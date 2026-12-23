@@ -264,7 +264,9 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ s8 count;
-    /* 0x01 */ char unk01[0xB];
+    /* 0x01 */ char unk01[1];
+    /* 0x02 */ u8 flags;
+    /* 0x03 */ char unk03[9];
     /* 0x0C */ UnkAudioGroupEntry entries[1];
 } UnkAudioGroup;
 
@@ -810,6 +812,9 @@ void func_800A0E80_A1A80(ALSndPlayer *sndp, s16 vol);
 void func_800A0ED0_A1AD0(ALSndPlayer *sndp, ALPan pan);
 void func_800A0F20_A1B20(ALSndPlayer *sndp, u8 mix);
 
+void func_800A0CD0_A18D0(ALSndPlayer *, s16);
+s32 func_800A0DE0_A19E0(ALSndPlayer *);
+
 void func_8000E0E0_ECE0(UnkAudioConfig *cfg, s32 base) {
     str800D5298 *p = &D_800D5860_D6460;
 
@@ -1092,13 +1097,23 @@ str800D5298 *func_8000E9DC_F5DC(void) {
     return &D_800D5860_D6460;
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_8000E9E8_F5E8);
+void func_8000E9E8_F5E8(str800D5298 *arg0) {
+    u8 *src = (u8 *)func_8000E9DC_F5DC();
+    u8 *dst = (u8 *)arg0;
+    u32 i;
+
+    for (i = 0; i < 0x6C; i++) {
+        dst[i] = src[i];
+    }
+}
 
 s16 func_8000EA34_F634(void) {
     return func_8000E9DC_F5DC()->unk70;
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_8000EA54_F654);
+s32 func_8000EA54_F654(void) {
+    return 0x610103;
+}
 
 s32 func_8000EA60_F660(s32 arg0) {
     return 0;
@@ -2045,7 +2060,10 @@ ALMicroTime func_80010570_11170(void *oscState, f32 *out) {
     return delta;
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80010DFC_119FC);
+void func_80010DFC_119FC(UnkSeqNode *node) {
+    node->next = D_800D58DC_D64DC;
+    D_800D58DC_D64DC = node;
+}
 
 f32 func_80010E14_11A14(u8 arg0) {
     f32 base = 1.0309929847717285f;
@@ -2631,9 +2649,31 @@ void func_80011AF8_126F8(void) {
     D_800D58E4_D64E4->unk38 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_8001240C_1300C);
+void func_8001240C_1300C(UnkStruct_800048D0 *arg0) {
+    s32 state;
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_8001248C_1308C);
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    if (arg0->unkC >= 0) {
+        func_800A0D20_A1920(D_800D58E4_D64E4->unk00, arg0->unkC);
+        state = func_800A0DE0_A19E0(D_800D58E4_D64E4->unk00);
+        if (state == 1) {
+            func_800A0D90_A1990(D_800D58E4_D64E4->unk00);
+            arg0->unk4 = state;
+        }
+    }
+}
+
+void func_8001248C_1308C(UnkStruct_800048D0 *arg0) {
+    if (arg0->unkC >= 0) {
+        func_800A0D20_A1920(D_800D58E4_D64E4->unk00, arg0->unkC);
+        arg0->unk8 = func_800A0DE0_A19E0(D_800D58E4_D64E4->unk00);
+        if (arg0->unk8 == 0) {
+            func_800A0CD0_A18D0(D_800D58E4_D64E4->unk00, arg0->unkC);
+            arg0->unkC = -1;
+        }
+    }
+}
 
 void func_800124FC_130FC(UnkStruct_800048D0 *arg0) {
     switch (arg0->unk4) {
@@ -2650,7 +2690,97 @@ void func_800124FC_130FC(UnkStruct_800048D0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80012548_13148);
+void func_80012548_13148(UnkSeqVoice *v) {
+    UnkAudioGroup *group;
+    UnkAudioLink *links;
+    UnkAudioEntry *entry;
+    s32 count;
+    s32 flags;
+    s32 i;
+
+    if (!(v->flags & 1)) {
+        return;
+    }
+    group = (UnkAudioGroup *)D_800D58E4_D64E4->unk0C[v->unk0E];
+    if (D_800D58E4_D64E4->unk32 < 0x7F && !(group->flags & 1)) {
+        return;
+    }
+    v->state = 3;
+    if (v->unk08 == 1) {
+        v->unkF4 = 4000;
+        func_800A0D90_A1990(D_800D58E4_D64E4->unk00);
+        return;
+    }
+    if (v->unk08 == 2 || v->unk1E > 0) {
+        return;
+    }
+    count = v->unk1F;
+    links = v->links;
+    if (count != 0) {
+        for (i = 0; i < count; i++) {
+            entry = &D_800D58E4_D64E4->unk08[links[i].unk0];
+            if (entry->unk10 == links[i].unk4 && entry->unk0C >= 0) {
+                return;
+            }
+        }
+    }
+    flags = 0;
+    i = 0;
+    if (group->flags & 1) {
+        flags |= 4;
+    }
+    if (group->flags & 2) {
+        flags |= 8;
+    }
+    do {
+        v->unk40 = group->entries[v->unk1E].unk00;
+        v->unk4A = 0;
+        v->unk50 = 0x7F;
+        v->unk52 = 0x40;
+        v->unk54 = 0;
+        v->unk75 = 0;
+        v->unk8C = 0;
+        v->unk94 = 1.0f;
+        v->unk84 = 0;
+        v->unk85 = 0;
+        v->unk61 = 0;
+        v->unk5E = 0;
+        v->unk6C = 0;
+        v->unkB8 = 0;
+        v->unkCC = 0;
+        if (!(v->flags & 0x10)) {
+            v->unk1A = D_800D58E4_D64E4->unk2C;
+        }
+        if (!(v->flags & 0x20)) {
+            v->unk1B = D_800D58E4_D64E4->unk2D;
+        }
+        if (!(v->flags & 0x40)) {
+            v->unk18 = D_800D58E4_D64E4->unk2A;
+        }
+        if (!(v->flags & 0x80)) {
+            v->unk1C = D_800D58E4_D64E4->unk2E;
+        }
+        if (!(v->flags & 0x100)) {
+            v->unkB2 = 0x7F;
+        }
+        if (!(v->flags & 0x200)) {
+            v->unkB3 = 0x40;
+        }
+        if (!(v->flags & 0x400)) {
+            v->unkB4 = 1.0f;
+        }
+        v->unkAC = -1.0f;
+        v->flags = flags;
+        v->state = 4;
+        for (; i < count; i++) {
+            v = (UnkSeqVoice *)&D_800D58E4_D64E4->unk08[links[i].unk0];
+            if (v->unk10 == links[i].unk4) {
+                break;
+            }
+        }
+        i++;
+    } while (i <= count);
+}
 
 void func_80012800_13400(UnkSfx4D4C *e) {
     u8 *p;

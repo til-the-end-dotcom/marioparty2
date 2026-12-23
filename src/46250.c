@@ -26,6 +26,7 @@ extern u8 D_800DF63D_E023D;
 extern u8 D_800DF63F_E023F;
 extern u8 D_800DF645_E0245;
 
+s32 func_80047E70_48A70(s32 arg0);
 s32 func_80046D2C_4792C(s32 arg0);
 void func_80046E94_47A94(s32 arg0);
 void func_80046EFC_47AFC(s32 arg0);
@@ -306,9 +307,42 @@ void func_80046238_46E38(void) {
     D_800DF645_E0245 = 1;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/46250", D_800D2528_D3128);
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80046308_46F08);
+
+void func_80046308_46F08(s32 arg0) {
+    s32 files[9] = { 0xA00DB, 0xA00DC, 0xA0199, 0xA0198, 0xA000B, 0xA000C, 0xA000D, 0xA00DD, 0xA00DC };
+    UnkDiceRelated *dice = &D_800DF4C0_E00C0[arg0];
+    void *data;
+    s32 i;
+
+    if (dice->unk_00 != 0) {
+        data = DataRead(files[dice->unk_00 - 1]);
+        dice->unk_14 = SprAnimRead(data);
+        dice->unk_0C = 1;
+        DataClose(data);
+    } else if (arg0 != 0 && D_800DF4C0_E00C0[0].unk_14 != -1) {
+        dice->unk_14 = D_800DF4C0_E00C0[0].unk_14;
+        D_800DF4C0_E00C0[0].unk_0C++;
+    } else if (dice->rollValueIdx == 0 || D_800DF645_E0245 == 1) {
+        data = DataRead(0xA0008);
+        dice->unk_14 = SprAnimRead(data);
+        dice->unk_0C = 1;
+        DataClose(data);
+    }
+    dice->sprites[dice->rollValueIdx] = SprCreate(2, 5);
+    for (i = 0; i < 2; i++) {
+        SprAnimSet(dice->sprites[dice->rollValueIdx], i, dice->unk_14, 0);
+        SprPrioSet(dice->sprites[dice->rollValueIdx], i, 0x4000);
+        SprAttrSet(dice->sprites[dice->rollValueIdx], i, 0x9000);
+        func_8008221C_82E1C(dice->sprites[dice->rollValueIdx], i, 0.0f);
+        SprScaleSet(dice->sprites[dice->rollValueIdx], i, 0.0f, 0.0f);
+        if (dice->unk_00 == 0) {
+            func_800822A8_82EA8(dice->sprites[dice->rollValueIdx], i, 0, 0);
+        }
+        func_8008225C_82E5C(dice->sprites[dice->rollValueIdx], i, 1);
+    }
+    dice->unk_0B = 1;
+}
 
 void func_8004655C_4715C(s32 arg0) {
     UnkDiceRelated *entry;
@@ -837,7 +871,56 @@ void func_80047B78_48778(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047BB8_487B8);
+void func_80047BB8_487B8(s32 arg0) {
+    UnkDiceRelated *dice = &D_800DF4C0_E00C0[arg0];
+    s32 count;
+    s32 i;
+
+    if (dice->unk_16 == -1) {
+        return;
+    }
+    dice->dice->work[0] = 2;
+    if (D_800DF63D_E023D != 4) {
+        func_80046918_47518(arg0);
+    }
+    if (D_800DF63D_E023D == 1) {
+        count = 0;
+        for (i = 0; i < 4; i++) {
+            if (D_800DF4C0_E00C0[i].unk28 != -1) {
+                count++;
+            }
+        }
+    } else {
+        count = 1;
+    }
+    if (count == 1) {
+        func_80079848_7A448(dice->unk28);
+    }
+    dice->unk28 = -1;
+    dice->unk2A = 0;
+    switch (D_800DF63D_E023D) {
+        case 3:
+            if (func_80047E70_48A70(arg0) == 0) {
+                func_8007959C_7A19C(0xD);
+            } else {
+                func_8007959C_7A19C(0xC);
+            }
+            break;
+        case 2:
+            break;
+        case 4:
+        case 5:
+            func_8007959C_7A19C(0x342);
+            break;
+        default:
+            if (dice->unk_0A == 5) {
+                func_8007959C_7A19C(0x342);
+            } else {
+                func_8007959C_7A19C(0x31B);
+            }
+            break;
+    }
+}
 
 void func_80047D2C_4892C(void) {
     D_800DF63D_E023D = 1;
@@ -864,13 +947,21 @@ s32 func_80047DE8_489E8(s32 arg0) {
     return D_800DF4C0_E00C0[arg0].rollValue[D_800DF4C0_E00C0[arg0].rollValueIdx];
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047E20_48A20);
+s32 func_80047E20_48A20(s32 arg0) {
+    return D_800DF4C0_E00C0[arg0].unk_00 - 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047E48_48A48);
+s32 func_80047E48_48A48(s32 arg0) {
+    return D_800DF4C0_E00C0[arg0].unk_00 - 8;
+}
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047E70_48A70);
+s32 func_80047E70_48A70(s32 arg0) {
+    return D_800DF4C0_E00C0[arg0].unk_01 - 3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047E98_48A98);
+s32 func_80047E98_48A98(s32 arg0) {
+    return D_800DF4C0_E00C0[arg0].unk_01 - 5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80047EC0_48AC0);
 

@@ -135,6 +135,12 @@ void SprExec(Gfx **, s32, s32);
 void SprLayerHook(Gfx **, Mtx *, HuCamera *);
 #define SPRITE_STACK_MAX 256
 
+// The sprites of one priority layer, as the ends of their part of the draw list.
+typedef struct SprLayer {
+    /* 0x00 */ HuSprite *last;
+    /* 0x04 */ HuSprite *first;
+} SprLayer; // Size 0x8
+
 void func_8007F630_80230(void) {
     s16 i;
     void **p;
@@ -468,9 +474,90 @@ void InitData(HuSprGrp *group, u16 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", LinkSprite);
+void LinkSprite(HuSprite *sprite, HuSprite *next, HuSprite *prev) {
+    if (next != NULL) {
+        next->unk_11C = sprite;
+    }
+    if (prev != NULL) {
+        prev->unk_118 = sprite;
+    }
+    sprite->unk_118 = next;
+    sprite->unk_11C = prev;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", GetFirstSprite);
+HuSprite *GetFirstSprite(void) {
+    SprLayer layers[256];
+    HuSprGrp *group;
+    HuSprite *sprite;
+    HuSprite *other;
+    s16 layer;
+    s16 min;
+    s16 max;
+    s16 i;
+    s16 j;
+
+    min = -1;
+    max = 0;
+    other = NULL;
+    D_800F841C_F901C = 0;
+    group = D_800F64B4_F70B4;
+    for (layer = 0; layer < 256; layer++) {
+        layers[layer].last = layers[layer].first = NULL;
+    }
+    while (group != NULL) {
+        for (i = 0; i < group->unk_0A; i++) {
+            sprite = group->members[i];
+            if (sprite->unk_24 & 0x8000) {
+                continue;
+            }
+            layer = (u8)(sprite->prio >> 8);
+            if (min < 0) {
+                min = max = layer;
+                layers[(u16)max].last = layers[(u16)max].first = sprite;
+            } else {
+                if (layer <= max) {
+                    for (j = layer; j < max + 1; j++) {
+                        other = layers[j].first;
+                        if (other != NULL && sprite->prio <= other->prio) {
+                            if (layers[j].last != NULL && sprite->prio <= layers[j].last->prio) {
+                                other = layers[j].last;
+                            }
+                            break;
+                        }
+                    }
+                    if (j == max + 1) {
+                        other = layers[max].first;
+                    }
+                } else {
+                    other = layers[max].first;
+                }
+                while (other != NULL && other->prio >= sprite->prio) {
+                    other = other->unk_118;
+                }
+                if (other != NULL) {
+                    LinkSprite(sprite, other, other->unk_11C);
+                } else {
+                    LinkSprite(sprite, NULL, layers[min].last);
+                }
+                if (layers[layer].last == NULL || sprite->prio <= layers[layer].last->prio) {
+                    layers[layer].last = sprite;
+                }
+                if (layers[layer].first == NULL || sprite->prio > layers[layer].first->prio) {
+                    layers[layer].first = sprite;
+                }
+                if (layer < min) {
+                    min = layer;
+                }
+                if (layer > max) {
+                    max = layer;
+                }
+            }
+            D_800F841C_F901C++;
+        }
+        group = group->prev;
+    }
+    return layers[max].first;
+}
 
 s16 func_80080698_81298(HuSprGrp *arg0) {
     HuSprite *sprite;
@@ -829,7 +916,12 @@ void SprLayerHook(Gfx **gfx, Mtx *mtx, HuCamera *cam) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprPosSet);
+void SprPosSet(s16 group, s16 member, s16 x, s16 y) {
+    HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
+
+    sprite->unk_48 = x;
+    sprite->unk_4C = y;
+}
 
 void func_80081B28_82728(s16 group, s16 member, s16 arg2) {
     HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
@@ -946,7 +1038,13 @@ u8 func_80082314_82F14(s16 group, s16 member) {
     return D_800FA1B0_FADB0[group]->members[member]->unk_88;
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprScaleSet);
+void SprScaleSet(s16 group, s16 member, f32 x, f32 y) {
+    HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
+
+    sprite->unk_50 = x;
+    sprite->unk_54 = y;
+    sprite->unk_60 = sprite->unk_64 = 1.0f;
+}
 
 void SprPrioSet(s16 group, s16 member, u16 arg2) {
     HuSprite *sprite_ptr = D_800FA1B0_FADB0[group]->members[member];

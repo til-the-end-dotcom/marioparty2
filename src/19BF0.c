@@ -45,7 +45,13 @@ extern s32 D_800C9A70_CA670[][10];
 f32 func_8002CA14_2D614(s16);
 void func_800192E4_19EE4(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/19BF0", func_80018FF0_19BF0);
+void func_8002C524_2D124(s16, s16, s16);
+
+s32 func_80018FF0_19BF0(omObjData *arg0) {
+    MinigameE5848Work *work = arg0->data;
+
+    return work->timer.unk02 & 0x3FFF;
+}
 
 s32 func_80019000_19C00(omObjData *obj) {
     MinigameE5848Work *work = obj->data;
@@ -142,7 +148,16 @@ s32 func_80019000_19C00(omObjData *obj) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/19BF0", func_80019114_19D14);
+void func_80019114_19D14(u8 mdl) {
+    f32 frame;
+
+    if (mdl != 0) {
+        frame = func_80029CE4_2A8E4(mdl);
+        if (frame >= func_80029D0C_2A90C(mdl)) {
+            func_800298A4_2A4A4(mdl, 4, 4);
+        }
+    }
+}
 
 void func_80019178_19D78(omObjData *obj) {
     s32 i;
@@ -155,9 +170,45 @@ void func_80019178_19D78(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/19BF0", func_800191D4_19DD4);
+void func_800191D4_19DD4(omObjData *obj, u8 index, f32 x, f32 y, f32 z, f32 rotX, f32 rotY) {
+    u8 mdl = obj->model[index];
+    f32 frame;
 
-INCLUDE_ASM("asm/nonmatchings/19BF0", func_800192E4_19EE4);
+    if (obj->mdlcnt <= index) {
+        return;
+    }
+    if (mdl != 0) {
+        frame = func_80029CE4_2A8E4(mdl);
+        if (frame >= func_80029D0C_2A90C(mdl)) {
+            if (D_800FC834_FD434[mdl].hmf->unk98 != NULL) {
+                D_800FC834_FD434[mdl].hmf->unk98->unk08 = 0.0f;
+            }
+            func_80029C74_2A874(mdl, 0.0f);
+        }
+        func_800298A4_2A4A4(mdl, 4, 0);
+        func_80029714_2A314(mdl, x, y, z);
+        func_8002979C_2A39C(mdl, rotX, rotY, 0.0f);
+    }
+}
+
+void func_800192E4_19EE4(omObjData *obj) {
+    MinigameE5848Work *work = obj->data;
+    MinigameTimerC *timer = &work->timer;
+    s16 *motions = obj->motion;
+    s16 motion;
+    s16 attr = 0;
+
+    if (timer->unk00 & 1) {
+        attr = 2;
+    }
+    if (work->unkE8[22].unk00 & 4) {
+        motion = motions[22] & 0x3FFF;
+        func_8002C524_2D124(obj->model[0], motion, attr);
+    } else {
+        motion = func_80029E14_2AA14(obj->motion[22] & 0x3FFF);
+        func_8002C524_2D124(obj->model[0], motion, attr);
+    }
+}
 
 void func_80019378_19F78(omObjData *obj) {
     u16 model = obj->model[0];

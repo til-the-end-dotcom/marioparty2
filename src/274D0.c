@@ -63,7 +63,8 @@ void func_8002A5D4_2B1D4(HmfData *arg0, HmfData *arg1, f32 arg2, s16 arg3, s16 a
 s16 func_80038398_38F98(HmfData *, s32);
 void func_8002AF2C_2BB2C(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
 void func_8002B184_2BD84(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
-void func_8002B4C4_2C0C4(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
+void func_8002B4C4_2C0C4(HmfData *hmf, f32 progress, f32 distance, s32 first, u16 num);
+extern f32 D_800CA02C_CAC2C;
 void func_8002C5D8_2D1D8(void);
 void func_8002CA48_2D648(s32, s32, s32);
 void func_8002CD78_2D978(s16 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
@@ -950,9 +951,25 @@ void func_800297E8_2A3E8(s16 idx, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029834_2A434);
+void func_80029834_2A434(s16 mask, s32 attr) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_800298A4_2A4A4);
+    for (i = 0; i < HU3D_MODEL_MAX; i++) {
+        HmfModel *model = &D_800FC834_FD434[i];
+
+        if (model->hmf != NULL) {
+            model->unk18 = attr | (model->unk18 & ~mask);
+        }
+    }
+}
+
+void func_800298A4_2A4A4(s16 modelId, s32 mask, s32 attr) {
+    HmfModel *model = &D_800FC834_FD434[modelId];
+
+    if (model->hmf != NULL) {
+        model->unk18 = attr | (model->unk18 & ~mask);
+    }
+}
 
 void HmfModelObjAttrSet(s16 idx, s32 arg1, s32 arg2) {
     HmfData *temp_a3 = D_800FC834_FD434[idx].hmf;
@@ -974,9 +991,17 @@ void func_80029988_2A588(s16 idx, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029A34_2A634);
+void func_80029A34_2A634(s16 modelId, const char *name, s16 modelId2) {
+    func_8003847C_3907C(D_800FC834_FD434[modelId].hmf, name, D_800FC834_FD434[modelId2].hmf);
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029A8C_2A68C);
+void func_80029A8C_2A68C(s16 modelId) {
+    func_800298A4_2A4A4(modelId, 1, 1);
+    D_800F64C4_F70C4 = D_800FC834_FD434[modelId].unk18;
+    if (func_800308D8_314D8(D_800FC834_FD434[modelId].hmf) != 0) {
+        func_8002A00C_2AC0C(modelId);
+    }
+}
 
 s32 func_80029AFC_2A6FC(s16 arg0) {
     if (D_800FC834_FD434[arg0].hmf->unk0A != 0) {
@@ -1025,9 +1050,13 @@ void func_80029C74_2A874(s16 arg0, f32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029CE4_2A8E4);
+f32 func_80029CE4_2A8E4(s16 modelId) {
+    return D_800FC834_FD434[modelId].unk40;
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029D0C_2A90C);
+f32 func_80029D0C_2A90C(s16 modelId) {
+    return D_800F92B4_F9EB4[D_800FC834_FD434[modelId].unk02].unk02;
+}
 
 f32 func_80029D5C_2A95C(s16 model) {
     if (D_800FC834_FD434[model].unk58 < 0.0f) {
@@ -1043,7 +1072,9 @@ f32 func_80029DA4_2A9A4(s16 arg0) {
     return D_800F92B4_F9EB4[D_800FC834_FD434[arg0].unk06].unk02;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029E14_2AA14);
+s16 func_80029E14_2AA14(s16 modelId) {
+    return D_800FC834_FD434[modelId].unk02;
+}
 
 f32 func_80029E3C_2AA3C(s16 idx) {
     if (D_800FC834_FD434[idx].unk04 == 0xFF) {
@@ -1052,17 +1083,35 @@ f32 func_80029E3C_2AA3C(s16 idx) {
     return D_800FC834_FD434[idx].unk4C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029E80_2AA80);
+void func_80029E80_2AA80(s16 modelId, s16 mask, s16 attr) {
+    HmfModel *model = &D_800FC834_FD434[modelId];
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029EDC_2AADC);
+    model->unk03 = (model->unk03 & ~mask) | attr;
+    if (model->unk04 != 0xFF) {
+        model->unk05 = (model->unk05 & ~mask) | attr;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029F04_2AB04);
+void func_80029EDC_2AADC(s16 modelId, s16 layer) {
+    D_800FC834_FD434[modelId].unk01 = layer;
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029F2C_2AB2C);
+u8 func_80029F04_2AB04(s16 modelId) {
+    return D_800FC834_FD434[modelId].unk01;
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029F94_2AB94);
+void func_80029F2C_2AB2C(s16 modelId, u32 attr) {
+    func_800298A4_2A4A4(modelId, 0x1C00, attr);
+    D_800FC834_FD434[modelId].hmf->unk00 = (attr >> 10) & 7;
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029FBC_2ABBC);
+void func_80029F94_2AB94(s16 modelId, f32 speed) {
+    D_800FC834_FD434[modelId].unk48 = speed;
+}
+
+void func_80029FBC_2ABBC(s16 modelId, f32 speed) {
+    D_800FC834_FD434[modelId].unk54 = speed;
+}
 
 void func_80029FE4_2ABE4(s16 model, f32 arg1) {
     HmfModel *temp = &D_800FC834_FD434[model];
@@ -1364,7 +1413,92 @@ void func_8002B184_2BD84(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B4C4_2C0C4);
+void func_8002B4C4_2C0C4(HmfData *hmf, f32 progress, f32 distance, s32 first, u16 num) {
+    UnkHmfJitterTbl tbl = D_800D2210_D2E10;
+    UnkHmfVtxGroup *grp = (UnkHmfVtxGroup *)hmf->unkB0 + (u16)first;
+    f32 scale = 1.0f - progress;
+    f32 sin = func_800B83C0_B8FC0(D_800CA02C_CAC2C);
+    f32 cos = func_800B7890_B8490(D_800CA02C_CAC2C);
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 idx;
+    s16 *p;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 dx;
+    s16 dy;
+    s16 dz;
+    s16 count;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < num; i++) {
+        x = grp->unk0C;
+        y = grp->unk10;
+        z = grp->unk14;
+        if (distance == 1.0f) {
+            dx = x * distance;
+            dy = y * distance;
+            dz = z * distance;
+        } else {
+            dx = x * distance * tbl.v[i & 7];
+            dy = y * distance * tbl.v[i & 7];
+            dz = z * distance * tbl.v[i & 7];
+        }
+        count = grp->unk00 & 0x7F;
+        p = grp->unk02;
+        switch (i & 3) {
+            case 0:
+            case 2:
+                for (j = 0; j < count; j++) {
+                    idx = *p;
+                    src = (Vtx_t *)hmf->unk40 + idx;
+                    dst = &hmf->unk44[D_800FDBE0_FE7E0][idx].v;
+                    vx = src->ob[0] - x;
+                    vy = src->ob[1] - y;
+                    vz = src->ob[2] - z;
+                    dst->ob[0] = vx * scale + dx;
+                    dst->ob[1] = (vy * cos + vz * sin) * scale + dy;
+                    dst->ob[2] = (-vy * sin + vz * cos) * scale + dz;
+                    p++;
+                }
+                break;
+            case 1:
+                for (j = 0; j < count; j++) {
+                    idx = *p;
+                    src = (Vtx_t *)hmf->unk40 + idx;
+                    dst = &hmf->unk44[D_800FDBE0_FE7E0][idx].v;
+                    vx = src->ob[0] - x;
+                    vy = src->ob[1] - y;
+                    vz = src->ob[2] - z;
+                    dst->ob[0] = (vx * cos - vz * sin) * scale + dx;
+                    dst->ob[1] = vy * scale + dy;
+                    dst->ob[2] = (vx * sin + vz * cos) * scale + dz;
+                    p++;
+                }
+                break;
+            case 3:
+                for (j = 0; j < count; j++) {
+                    idx = *p;
+                    src = (Vtx_t *)hmf->unk40 + idx;
+                    dst = &hmf->unk44[D_800FDBE0_FE7E0][idx].v;
+                    vx = src->ob[0] - x;
+                    vy = src->ob[1] - y;
+                    vz = src->ob[2] - z;
+                    dst->ob[0] = (vx * cos + vy * sin) * scale + dx;
+                    dst->ob[1] = (-vx * sin + vy * cos) * scale + dy;
+                    dst->ob[2] = vz * scale + dz;
+                    p++;
+                }
+                break;
+        }
+        grp++;
+    }
+}
 
 void func_8002BB4C_2C74C(s16 arg0, char *arg1, char *arg2) {
     HmfData_Unk84_Entry2 *found = NULL;
@@ -1561,7 +1695,9 @@ void func_8002C5D8_2D1D8(void) {
     D_800FA60C_FB20C = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C5E4_2D1E4);
+void func_8002C5E4_2D1E4(s16 dst, s16 src) {
+    D_800FC834_FD434[dst].hmf = D_800FC834_FD434[src].hmf;
+}
 
 void func_8002C628_2D228(s16 arg0, s16 arg1, const char *name) {
     HmfData *hmf = D_800FC834_FD434[arg1].hmf;

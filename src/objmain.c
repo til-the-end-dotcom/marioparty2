@@ -1297,7 +1297,12 @@ void func_80078A08_79608(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80078EA8_79AA8);
+s32 func_80078EA8_79AA8(void) {
+    if (D_800FDD98_FE998 == NULL) {
+        return 0;
+    }
+    return D_800FDD98_FE998->work[0] & 1;
+}
 
 s32 func_80078EC8_79AC8(void) {
     s32 i;
