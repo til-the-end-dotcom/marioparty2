@@ -66,6 +66,10 @@ extern s32 D_801067D8_4066D8_name_6C[][4];
 extern s16 D_80106684_406584_name_6C[][4];
 extern s32 D_801067CC_4066CC_name_6C[];
 extern s32 D_801067A4_4066A4_name_6C;
+extern event_table_entry D_80106634_406534_name_6C[];
+extern s16 D_801065F8_4064F8_name_6C[];
+extern Object *D_80106790_406690_name_6C;
+extern s16 D_80106610_406510_name_6C[];
 
 void func_80102CE4_402BE4_name_6C(void);
 void func_801032A0_4031A0_name_6C(void);
@@ -97,6 +101,12 @@ void func_8005AA98_5B698(s16 arg0);
 omObjData* func_800732B0_73EB0(u32 arg0);
 UnkBoard8 *func_8005E688_5F288(s32, s32);
 s32 func_80057480_58080(s16 x, s16 y, s32 w, s32 h);
+void func_801033B8_4032B8_name_6C(void);
+void func_801034B8_4033B8_name_6C(void);
+void func_80074154_74D54(s32, s32);
+void func_80074F7C_75B7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+Process* func_80056FD4_57BD4(Vec* arg0, Vec* arg1, Vec* arg2, f32 arg3);
+void func_800B3870_B4470(f32 m[4][4], f32 angle);
 
 void func_80102830_402730_name_6C(void) {
     FlagSpace *entry;
@@ -277,15 +287,80 @@ void func_801031D0_4030D0_name_6C(void) {
     omOvlGotoEx(0x6C, 1, 0x192);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6C_name/402700", func_8010320C_40310C_name_6C);
+void func_8010320C_40310C_name_6C(void) {
+    omInitObjMan(10, 0);
+    switch (D_800FD8A8_FE4A8.difficulty) {
+    case 0:
+        func_800572E0_57EE0(0, 1, 0);
+        break;
+    case 1:
+        func_800572E0_57EE0(0, 2, 0);
+        break;
+    case 2:
+        func_800572E0_57EE0(0, 0, 0);
+        break;
+    }
+    func_800753D4_75FD4(50);
+    func_80073410_74010(-1);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6C_name/402700", func_801032A0_4031A0_name_6C);
+void func_801032A0_4031A0_name_6C(void) {
+    omInitObjMan(80, 40);
+    func_80020070_20C70(2);
+    func_80026D28_27928(1);
+    func_80026DAC_279AC(0, 120, 120, 120);
+    func_80026DAC_279AC(1, 64, 64, 96);
+    func_80026E00_27A00(1, -100.0f, 100.0f, 300.0f);
+    func_80074154_74D54(55, 79);
+    func_8005568C_5628C(D_80106634_406534_name_6C);
+    func_80102830_402730_name_6C();
+    func_801033B8_4032B8_name_6C();
+    func_801034B8_4033B8_name_6C();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6C_name/402700", func_8010333C_40323C_name_6C);
+void func_8010333C_40323C_name_6C(void) {
+    func_801032A0_4031A0_name_6C();
+    func_80074DB8_759B8(0);
+    switch (D_800FD8A8_FE4A8.difficulty) {
+    case 0:
+        PlayMusic(74);
+        break;
+    case 2:
+        if (func_80075390_75F90(8)) {
+            PlayMusic(61);
+        } else {
+            PlayMusic(79);
+        }
+        break;
+    case 1:
+        PlayMusic(77);
+        break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6C_name/402700", func_801033B8_4032B8_name_6C);
+void func_801033B8_4032B8_name_6C(void) {
+    Object *obj;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6C_name/402700", func_80103428_403328_name_6C);
+    obj = func_80043510_44110(167, NULL);
+    func_80043DAC_449AC(obj);
+    D_80106790_406690_name_6C = obj;
+    obj->flags |= 2;
+    func_800B3170_B3D70(&obj->coords, &GetSpaceData(D_801065F8_4064F8_name_6C[D_800FD8A8_FE4A8.difficulty])->coords);
+}
+
+void func_80103428_403328_name_6C(s16 index) {
+    Object *obj;
+
+    if (D_80106794_406694_name_6C[index] == NULL) {
+        obj = func_80043510_44110(174, NULL);
+        func_800298A4_2A4A4(obj->omObj1->model[0], 0x80000, 0x80000);
+        func_80029A8C_2A68C(obj->omObj1->model[0]);
+        func_80043DAC_449AC(obj);
+        D_80106794_406694_name_6C[index] = obj;
+        obj->flags |= 2;
+    }
+}
 
 void func_801034B8_4033B8_name_6C(void) {
     s32 i;
@@ -1054,4 +1129,17 @@ void func_801064A0_4063A0_name_6C(void) {
     omAddPrcObj(func_801062A0_4061A0_name_6C, 4101, 4096, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6C_name/402700", func_801064DC_4063DC_name_6C);
+void func_801064DC_4063DC_name_6C(void) {
+    switch (D_800FD8A8_FE4A8.difficulty) {
+    case 0:
+        func_800572E0_57EE0(0, 1, 0);
+        break;
+    case 1:
+        func_800572E0_57EE0(0, 2, 0);
+        break;
+    case 2:
+        func_800572E0_57EE0(0, 0, 0);
+        break;
+    }
+    omOvlReturnEx(1);
+}
