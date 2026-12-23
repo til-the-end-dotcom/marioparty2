@@ -191,15 +191,10 @@ void func_80079848_7A448(s32 seNo);
 void *DataRead(s32 dirAndFile);
 void DataClose(void *data);
 
-void func_800B3160_B3D60(Vec *out, f32 x, f32 y, f32 z);
-void func_800B3170_B3D70(Vec *out, Vec *a);
 void func_800B31C0_B3DC0(Vec *out, Vec *a, Vec *b);
 void func_800B3200_B3E00(Vec *out, Vec *a, Vec *b);
 void func_800B3240_B3E40(Vec *out, f32 scalar, Vec *a);
-f32 func_800B34B0_B40B0(Vec *a, Vec *b);
 f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
-f32 func_800B7890_B8490(f32 angle);
-f32 func_800B83C0_B8FC0(f32 angle);
 f32 func_800A4FA0_A5BA0(f32 x);
 
 #endif
