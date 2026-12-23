@@ -34,7 +34,25 @@ void func_800A3F84_A4B84(Mtx *m, f32 x, f32 y, f32 z, f32 *ox, f32 *oy, f32 *oz)
     func_800A3E5C_A4A5C(mf, x, y, z, ox, oy, oz);
 }
 
-INCLUDE_ASM("asm/nonmatchings/A4B10", func_800A4010_A4C10);
+void func_800A4010_A4C10(f32 mf[4][4], Mtx *m) {
+    s32 i;
+    s32 j;
+    s32 e1;
+    s32 e2;
+    s32 *ai;
+    s32 *af;
+
+    ai = (s32 *)&m->m[0][0];
+    af = (s32 *)&m->m[2][0];
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 2; j++) {
+            e1 = FTOFIX32(mf[i][j * 2]);
+            e2 = FTOFIX32(mf[i][j * 2 + 1]);
+            *ai++ = (e1 & 0xFFFF0000) | ((e2 >> 16) & 0xFFFF);
+            *af++ = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
+        }
+    }
+}
 
 void func_800A40A8_A4CA8(f32 mf[4][4], Mtx *m) {
     s32 i;
@@ -60,6 +78,24 @@ void func_800A40A8_A4CA8(f32 mf[4][4], Mtx *m) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/A4B10", func_800A4150_A4D50);
+void func_800A4150_A4D50(f32 mf[4][4]) {
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/A4B10", func_800A41A0_A4DA0);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            if (i == j) {
+                mf[i][j] = 1.0;
+            } else {
+                mf[i][j] = 0.0;
+            }
+        }
+    }
+}
+
+void func_800A41A0_A4DA0(Mtx *m) {
+    f32 mf[4][4];
+
+    func_800A4150_A4D50(mf);
+    func_800A4010_A4C10(mf, m);
+}
