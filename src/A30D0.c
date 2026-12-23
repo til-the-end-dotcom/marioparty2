@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/A30D0", func_800A24D0_A30D0);
+INCLUDE_ASM("asm/nonmatchings/A30D0", cosf);
 
 INCLUDE_ASM("asm/nonmatchings/A30D0", func_800A2620_A3220);
 

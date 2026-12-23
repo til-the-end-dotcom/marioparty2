@@ -28,13 +28,12 @@ typedef struct {
 } HuVec3I;
 
 /* Libultra trigonometry takes angles in radians. */
-f32 func_800A4FA0_A5BA0(f32 angle);
-f32 func_800A24D0_A30D0(f32 angle);
-f32 func_800AD230_ADE30(f32 x);
+f32 sinf(f32 angle);
+f32 cosf(f32 angle);
+f32 sqrtf(f32 x);
 
 /* KMC and libhmath square-root entry points remain distinct from libultra. */
 f64 sqrt(f64 x);
-f32 func_800AD230_ADE30(f32 x);
 f64 func_800B1820_B2420(f64 x);
 f32 func_800B1830_B2430(f32 x);
 
