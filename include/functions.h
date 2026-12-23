@@ -141,4 +141,6 @@ void func_80062294_62E94(void);
 
 void func_80011128_11D28(s32);
 
+s32 func_80017BB8_main(s16, s16);
+
 #endif

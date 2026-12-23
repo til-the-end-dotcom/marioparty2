@@ -52,4 +52,6 @@ extern s16 D_800FA188_FAD88;
 
 extern char D_80101080_101C80[];
 
+extern u16 D_801011FC_101DFC;
+
 #endif //_TYPES_H_

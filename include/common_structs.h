@@ -147,10 +147,11 @@ typedef struct SpaceData {
 } SpaceData;
 
 typedef struct UnkomOvl {
-    s32 unk_00;
-    u16 unk_04;
-    char unk_06[2]; //unused pad?
-} UnkomOvl;
+    s32 unk_00; //overlay number
+    u8 type;
+    u8 unk_05;
+    u16 unk_06;
+} UnkomOvl; //sizeof 8
 
 #include "game/object.h"
 

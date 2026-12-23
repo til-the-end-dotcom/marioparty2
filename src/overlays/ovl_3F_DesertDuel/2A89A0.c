@@ -1,4 +1,5 @@
 #include "common.h"
+extern s32 D_80108C98_2AEE38_DesertDuel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_DesertDuel/2A89A0", func_80102800_2A89A0_DesertDuel);
 
@@ -76,4 +77,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_DesertDuel/2A89A0", func_80107EE4_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_DesertDuel/2A89A0", func_80108580_2AE720_DesertDuel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_DesertDuel/2A89A0", func_80108720_2AE8C0_DesertDuel);
+s32 func_80108720_2AE8C0_DesertDuel(void) {
+    return D_80108C98_2AEE38_DesertDuel;
+}

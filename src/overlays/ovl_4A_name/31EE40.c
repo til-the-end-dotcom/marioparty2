@@ -1,4 +1,5 @@
 #include "common.h"
+extern s32 D_80108CF0_325330_name_4A;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80102800_31EE40_name_4A);
 
@@ -46,7 +47,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80107918_323F58
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80107F3C_32457C_name_4A);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_801080DC_32471C_name_4A);
+s32 func_801080DC_32471C_name_4A(void) {
+    return D_80108CF0_325330_name_4A;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_801080E8_324728_name_4A);
 

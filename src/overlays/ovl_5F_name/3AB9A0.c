@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/data.h"
+#include "game/malloc.h"
 
 void func_80102A14_3ABBB4_name_5F(void);
 void func_80102AF0_3ABC90_name_5F(void);
@@ -13,6 +14,10 @@ extern s16 D_80114E4A_3BDFEA_name_5F;
 extern void* D_80114E4C_3BDFEC_name_5F;
 extern void* D_80114E50_3BDFF0_name_5F;
 extern void* D_80114E54_3BDFF4_name_5F;
+#define UNK_SIZE 4
+void func_80104E98_3AE038_name_5F(s32 arg0);
+
+extern OvlEntrypoint D_80113700_3BC8A0_name_5F;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80102800_3AB9A0_name_5F);
 
@@ -236,7 +241,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80109A80_3B2C20
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80109FA0_3B3140_name_5F);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010A000_3B31A0_name_5F);
+void func_8010A000_3B31A0_name_5F(void) {
+    s32 i;
+
+    for (i = 0; i < UNK_SIZE; i++) {
+        func_80104E98_3AE038_name_5F(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010A038_3B31D8_name_5F);
 
@@ -356,11 +367,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80112C64_3BBE04
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80112E68_3BC008_name_5F);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80112FE8_3BC188_name_5F);
+void func_80112FE8_3BC188_name_5F(void *ptr) {
+    func_8010A2B0_3B3450_name_5F(ptr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80113004_3BC1A4_name_5F);
+void func_80113004_3BC1A4_name_5F(void *ptr) {
+    func_80109988_3B2B28_name_5F(ptr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80113020_3BC1C0_name_5F);
+void func_80113020_3BC1C0_name_5F(void *ptr) {
+    func_80109A04_3B2BA4_name_5F(ptr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8011303C_3BC1DC_name_5F);
 

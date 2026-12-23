@@ -188,4 +188,5 @@ void SprAnimKill(s16);
 s16 SprAnimRead(void *);
 void func_80083B9C_8479C(void);
 
+
 #endif

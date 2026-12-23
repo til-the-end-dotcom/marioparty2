@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/data.h"
+#include "game/malloc.h"
 
 void func_80102A14_3BE174_name_60(void);
 void func_80102AF0_3BE250_name_60(void);
@@ -9,6 +10,10 @@ extern s16 D_801148F4_3D0054_name_60;
 extern s16 D_80114AC2_3D0222_name_60;
 
 void func_80105B94_3C12F4_name_60(void);
+#define UNK_SIZE 4
+void func_80104E98_3C05F8_name_60(s32 arg0);
+
+extern OvlEntrypoint D_801132A0_3CEA00_name_60;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80102800_3BDF60_name_60);
 
@@ -243,7 +248,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80109A80_3C51E0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80109FA0_3C5700_name_60);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_8010A000_3C5760_name_60);
+void func_8010A000_3C5760_name_60(void) {
+    s32 i;
+
+    for (i = 0; i < UNK_SIZE; i++) {
+        func_80104E98_3C05F8_name_60(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_8010A038_3C5798_name_60);
 
@@ -379,11 +390,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112610_3CDD70
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112818_3CDF78_name_60);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112B8C_3CE2EC_name_60);
+void func_80112B8C_3CE2EC_name_60(void *ptr) {
+    func_8010A2B0_3C5A10_name_60(ptr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112BA8_3CE308_name_60);
+void func_80112BA8_3CE308_name_60(void *ptr) {
+    func_80109988_3C50E8_name_60(ptr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112BC4_3CE324_name_60);
+void func_80112BC4_3CE324_name_60(void *ptr) {
+    func_80109A04_3C5164_name_60(ptr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112BE0_3CE340_name_60);
 

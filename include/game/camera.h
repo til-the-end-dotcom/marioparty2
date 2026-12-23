@@ -18,26 +18,27 @@ typedef struct HuCamera {
     /* 0x002 */ s16 unk2;
     /* 0x004 */ s16 unk4;
     /* 0x008 */ f32 unk8;
-    /* 0x00C */ f32 unkC;
-    /* 0x010 */ Vec pos;
-    /* 0x01C */ Vec at;
-    /* 0x028 */ Vec up;
-    /* 0x034 */ Vec screenScale;
-    /* 0x040 */ Vec screenPos;
-    /* 0x04C */ s32 unk4C;
-    /* 0x050 */ f32 fov[3];
-    /* 0x05C */ f32 unk5C;
-    /* 0x060 */ Vp viewports[3];
-    /* 0x090 */ f32 screenLeft;
-    /* 0x094 */ f32 screenTop;
-    /* 0x098 */ f32 screenRight;
-    /* 0x09C */ f32 screenBottom;
-    /* 0x0A0 */ void (*unkA0)(void*, struct HmfModel*); // TODO: unsure about first arg type.
-    /* 0x0A4 */ void* unkA4;
-    /* 0x0A8 */ void (*unkA8)(s16);
-    /* 0x0AC */ void (*unkAC)(s16);
-    /* 0x0B0 */ HuCamMtxs mtxs[3];
-} HuCamera; //0x230 in size?
+    /* 0x00C */ Vec pos;
+    /* 0x018 */ Vec at;
+    /* 0x024 */ Vec up;
+    /* 0x030 */ Vec screenScale;
+    /* 0x03C */ Vec screenPos;
+    /* 0x048 */ s32 unk48;
+    /* 0x04C */ f32 fov;
+    /* 0x050 */ f32 near;
+    /* 0x054 */ f32 far;
+    /* 0x058 */ Vp viewports[4];
+    /* 0x098 */ f32 screenLeft;
+    /* 0x09C */ f32 screenTop;
+    /* 0x0A0 */ f32 screenRight;
+    /* 0x0A4 */ f32 screenBottom;
+    /* 0x0A8 */ void (*unkA8)(void*, struct HmfModel*); // TODO: unsure about first arg type.
+    /* 0x0AC */ void* unkAC;
+    /* 0x0B0 */ void (*unkB0)(s16);
+    /* 0x0B4 */ void (*unkB4)(s16);
+    /* 0x0B8 */ HuCamMtxs mtxs[5];
+    /* 0x338 */ char unk338[0x10];
+} HuCamera; // sizeof 0x348 (MP3: 0x230)
 
 typedef struct RectF {
 /* 0x00 */ f32 x1;

@@ -1,4 +1,5 @@
 #include "common.h"
+extern s32 D_80109DE8_2C7D68_PirateDuel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80102800_2C0780_PirateDuel);
 
@@ -46,7 +47,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_801070F4_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80107724_2C56A4_PirateDuel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_801078C4_2C5844_PirateDuel);
+s32 func_801078C4_2C5844_PirateDuel(void) {
+    return D_80109DE8_2C7D68_PirateDuel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_801078D0_2C5850_PirateDuel);
 
