@@ -15,6 +15,13 @@ extern u16 D_8010163C_10223C[4];
 
 static void func_80044E50_45A50(void);
 
+extern s16 D_800F9560_FA160;
+extern s16 D_800FA60A_FB20A;
+extern s16 D_800FD2B4_FDEB4;
+extern s16 D_800FD898_FE498;
+extern s16 D_801026D6_1032D6;
+s16 func_800568FC_574FC(void);
+
 static void func_80044DD0_459D0(u16 arg0, u16 arg1, char *arg2, u8 arg3, u8 arg4) {
     D_800F8420_F9020 = arg4;
     DrawDebugText((arg0 + 1), (arg1 + 1), arg2);
@@ -70,7 +77,19 @@ s32 func_80044F78_45B78(UnkData* arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_80044F88_45B88);
+void func_80044F88_45B88(s16 x, s16 y) {
+    GW_PLAYER *player;
+    s32 i;
+
+    sprintf(D_80101080_101C80, "   GAM COI  ?  R BL  !  K BTL I BN");
+    func_80044DD0_459D0(x * 8, y * 8, D_80101080_101C80, 0xF, 9);
+    for (i = 0; i < 4;) {
+        player = BoardPlayerGet(i);
+        i++;
+        sprintf(D_80101080_101C80, "%d: %3d %3d %2d %2d %2d %2d %2d %2d %2d %2d", i, player->coins_total, player->coins_max, player->happening_spaces_landed_on, player->red_spaces_landed_on, player->blue_spaces_landed_on, player->chance_spaces_landed_on, player->bowser_spaces_landed_on, player->battle_spaces_landed_on, player->item_spaces_landed_on, player->bank_spaces_landed_on);
+        func_80044DD0_459D0(x * 8, (y + i) * 8, D_80101080_101C80, 0xF, 9);
+    }
+}
 
 void func_800450C0_45CC0(s32 arg0, s16 arg1) {
     sprintf(D_80101080_101C80, "KMS: %d", starBlockSpaceIndex);
@@ -80,9 +99,25 @@ void func_800450C0_45CC0(s32 arg0, s16 arg1) {
     func_80044DD0_459D0(arg0, ((arg1 + 1) * 8), D_80101080_101C80, 0xF, 9);
 }
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_80045184_45D84);
+void func_80045184_45D84(s16 x, s16 y) {
+    sprintf(D_80101080_101C80, "STAR:%2d", func_800568FC_574FC());
+    func_80044DD0_459D0(x * 8, y * 8, D_80101080_101C80, 0xF, 9);
+}
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_800451F8_45DF8);
+void func_800451F8_45DF8(s16 x, s16 y) {
+    sprintf(D_80101080_101C80, "1VS3:%2d", D_800FD898_FE498);
+    func_80044DD0_459D0(x * 8, (y + 1) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "2VS2:%2d", D_800FA60A_FB20A);
+    func_80044DD0_459D0(x * 8, (y + 2) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "4   :%2d", D_801026D6_1032D6);
+    func_80044DD0_459D0(x * 8, (y + 3) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "4   :%2d", D_801026D6_1032D6);
+    func_80044DD0_459D0(x * 8, (y + 3) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "BTL :%2d", D_800F9560_FA160);
+    func_80044DD0_459D0(x * 8, (y + 4) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "ITEM:%2d", D_800FD2B4_FDEB4);
+    func_80044DD0_459D0(x * 8, (y + 5) * 8, D_80101080_101C80, 0xF, 9);
+}
 
 void func_800453C4_45FC4(s32 arg0, s16 arg1) {
     sprintf(D_80101080_101C80, "YOBIDASI COIN:%2d", D_800FDBD8_FE7D8);
@@ -92,6 +127,18 @@ void func_800453C4_45FC4(s32 arg0, s16 arg1) {
     func_80044DD0_459D0(arg0, ((arg1 + 1) * 8), D_80101080_101C80, 0xF, 9);
 }
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_80045488_46088);
+void func_80045488_46088(s16 x, s16 y) {
+    sprintf(D_80101080_101C80, "1P STAR:%2d", gPlayers[0].stars);
+    func_80044DD0_459D0(x * 8, y * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "2P STAR:%2d", gPlayers[1].stars);
+    func_80044DD0_459D0(x * 8, (y + 1) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "3P STAR:%2d", gPlayers[2].stars);
+    func_80044DD0_459D0(x * 8, (y + 2) * 8, D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "4P STAR:%2d", gPlayers[3].stars);
+    func_80044DD0_459D0(x * 8, (y + 3) * 8, D_80101080_101C80, 0xF, 9);
+}
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_800455CC_461CC);
+void func_800455CC_461CC(s16 x, s16 y) {
+    sprintf(D_80101080_101C80, "MAP: %d    TURN: %d", GwSystem.current_board_index + 1, GwSystem.current_turn - 1);
+    func_80044DD0_459D0(x * 8, y * 8, D_80101080_101C80, 0xF, 9);
+}

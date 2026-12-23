@@ -14,7 +14,13 @@ extern char *D_800CC110_CCD10[];
 extern u8 D_800CC128_CCD28[];
 extern s32 *D_800CC1D8_CCDD8[];
 
-INCLUDE_ASM("asm/nonmatchings/512A0", func_800506A0_512A0);
+void func_800506A0_512A0(omObjData *obj) {
+    GW_PLAYER *player = BoardPlayerGet(obj->work[0]);
+
+    func_800B3170_B3D70(&D_800CC1F0_CCDF0->coords, &player->player_obj->coords);
+    func_800B3170_B3D70(&D_800CC1F0_CCDF0->rot, &player->player_obj->rot);
+    D_800CC1F0_CCDF0->velocity.x = player->player_obj->velocity.x;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D38_D3938);
 

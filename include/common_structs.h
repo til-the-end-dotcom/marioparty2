@@ -91,14 +91,14 @@ typedef struct GW_PLAYER {
 /* 0x24 */ struct Object_s* player_obj;
 /* 0x28 */ s16 coins_total;
 /* 0x2A */ s16 coins_max; //used for coin star
-/* 0x2C */ u8 happening_spaces_landed_on;
-/* 0x2D */ u8 red_spaces_landed_on;
-/* 0x2E */ u8 blue_spaces_landed_on;
-/* 0x2F */ u8 chance_spaces_landed_on;
-/* 0x30 */ u8 bowser_spaces_landed_on;
-/* 0x31 */ u8 battle_spaces_landed_on;
-/* 0x32 */ u8 item_spaces_landed_on;
-/* 0x33 */ u8 bank_spaces_landed_on;
+/* 0x2C */ s8 happening_spaces_landed_on;
+/* 0x2D */ s8 red_spaces_landed_on;
+/* 0x2E */ s8 blue_spaces_landed_on;
+/* 0x2F */ s8 chance_spaces_landed_on;
+/* 0x30 */ s8 bowser_spaces_landed_on;
+/* 0x31 */ s8 battle_spaces_landed_on;
+/* 0x32 */ s8 item_spaces_landed_on;
+/* 0x33 */ s8 bank_spaces_landed_on;
 } GW_PLAYER __attribute__((aligned(4))); //sizeof 0x34
 //P1 800FD2C0, P2 800FD2F4, P3 800FD328, P4 800FD35C
 

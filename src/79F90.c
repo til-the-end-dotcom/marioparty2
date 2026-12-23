@@ -63,6 +63,14 @@ extern u16 D_800CD520_CE120;
 extern u16 D_800CD522_CE122;
 extern s16 D_800E2140_E2D40[6];
 
+void func_8000E3FC_EFFC(str800D5298 *);
+extern u8 D_01750450[];
+extern u8 D_0190A090[];
+extern u8 D_01CBF410[];
+extern str800D5298 D_80101100_101D00;
+extern s16 D_800CD52A_CE12A;
+extern s16 D_800CD52E_CE12E;
+
 s16 PlayMusic(s16 musId) {
     if (D_800CD520_CE120 == 0) {
         return 0;
@@ -289,6 +297,30 @@ void func_80079D10_7A910(s16 player, s16 duration, s16 off, s16 on) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/79F90", func_80079D7C_7A97C);
+s32 func_80079D7C_7A97C(void) {
+    if (D_800CD528_CE128 == D_800CD52A_CE12A) {
+        return D_800CD52C_CE12C != D_800CD52E_CE12E;
+    }
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/79F90", func_80079DB4_7A9B4);
+void func_80079DB4_7A9B4(void) {
+    str800D5298 *info;
+
+    func_8000E9E8_F5E8(&D_80101100_101D00);
+    info = &D_80101100_101D00;
+    info->unk28 = 1;
+    if (D_800CD52C_CE12C == 0) {
+        D_80101100_101D00.unk8 = D_01750450;
+        D_80101100_101D00.unkC = D_0190A090;
+    } else {
+        D_80101100_101D00.unk8 = D_01750450;
+        D_80101100_101D00.unkC = D_01CBF410;
+    }
+    func_8000E3FC_EFFC(&D_80101100_101D00);
+    if (_CheckFlag(2) != 0) {
+        func_8000EA88_F688(0);
+    } else {
+        func_8000EA88_F688(1);
+    }
+}
