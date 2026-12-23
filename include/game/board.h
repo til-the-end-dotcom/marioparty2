@@ -218,7 +218,7 @@ void func_800542E8_54EE8(s32 arg0, s16 arg1);
 s16 func_80054BB0_557B0(u16 linkIdx, u16 spaceIdx);
 void func_8005521C_55E1C(s16 spaceIdx, s32 newSpaceType);
 void func_8005568C_5628C(event_table_entry *arg0);
-void func_800556F4_562F4(s16 spaceIdx, s16 arg1);
+s32 func_800556F4_562F4(s16 spaceIdx, s16 arg1);
 void func_80055928_56528(s16 *arg0);
 void func_8005600C_56C0C(s32 arg0, s32 arg1);
 void func_800560A4_56CA4(s32 arg0, s32 arg1);
@@ -291,5 +291,9 @@ void func_80044D98_45998(void *arg0);
 
 extern s32 D_800E210C_E2D0C;
 extern s16 D_800E2110_E2D10;
+
+extern void (*D_800DF718_E0318[14])(void); // item event hooks, set by the board overlays
+
+extern Object* D_800DFE5C_E0A5C;
 
 #endif

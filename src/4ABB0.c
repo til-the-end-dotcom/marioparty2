@@ -1,31 +1,325 @@
 #include "common.h"
+#include "game/board.h"
+#include "enums.h"
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_80049FB0_4ABB0);
+#define UNK_SIZE 4
+#define UNK_SIZE2 2
+
+typedef struct ItemSlotEntry {
+    /* 0x00 */ s16 obj;
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 w;
+    /* 0x08 */ s16 h;
+} ItemSlotEntry;
+
+typedef struct UnkSize10 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 curPlayerNo;
+    /* 0x08 */ char unk_08[0x08];
+} UnkSize10;
+
+typedef struct UnkSize10_2 {
+    s32 unk_00;
+    s32 curPlayerNo;
+    s32 unk_08;
+    char unk_0C[4];
+} UnkSize10_2;
+
+void func_8004B65C_4C25C(void);
+void func_8004BE4C_4CA4C(void);
+void func_8004C3CC_4CFCC(s32 arg0, s32 arg1);
+s32 func_800600C0_60CC0(s32 playerNo);
+s32 func_800609D8_615D8(void);
+void func_80060034_60C34(u32 playerNo, s32 turnStatus);
+
+extern ItemSlotEntry D_800DF660_E0260[5];
+extern omObjData *D_800DF6BC_E02BC;
+extern s16 D_800DF6C8_E02C8;
+extern s16 D_800DF6C6_E02C6;
+extern s16 D_800DF6CC_E02CC;
+extern s16 D_800DF6CA_E02CA;
+extern s16 D_800DF6E0_E02E0[4];
+extern omObjData *D_800DF6F8_E02F8[4];
+extern s16 D_800DF6E8_E02E8[4][2];
+extern u8 D_800DF708_E0308;
+extern u32 D_800FDC6C_FE86C;
+extern u32 D_800CBDC4_CC9C4;
+extern u8 D_800CBD68_CC968[];
+extern s8 D_800DF6C5_E02C5;
+
+void func_80049FB0_4ABB0(void) {
+    if (D_800FDC6C_FE86C >= (D_800CBDC4_CC9C4 + 4)) {
+        func_8007959C_7A19C(0x324);
+        D_800CBDC4_CC9C4 = D_800FDC6C_FE86C;
+    }
+}
 
 //same as func_800DED3C_F295C_shared_board in mp3
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_80049FFC_4ABFC);
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004A908_4B508);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004A98C_4B58C);
+void func_8004A98C_4B58C(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004A9EC_4B5EC);
+    for (i = 0; i < ARRAY_COUNT(D_800DF660_E0260); i++) {
+        D_800DF660_E0260[i].obj = -1;
+    }
+
+    D_800DF6BC_E02BC = NULL;
+    D_800DF6C8_E02C8 = -1;
+    D_800DF6C6_E02C6 = -1;
+    D_800DF6CC_E02CC = -1;
+    D_800DF6CA_E02CA = -1;
+}
+
+void func_8004A9EC_4B5EC(void) {
+    ItemSlotEntry *entry;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(D_800DF660_E0260); i++) {
+        entry = &D_800DF660_E0260[i];
+        if (entry->obj != -1) {
+            func_8008CCA8_8D8A8(entry->obj);
+            entry->obj = -1;
+        }
+    }
+
+    if (D_800DF6BC_E02BC != NULL) {
+        omDelObj(D_800DF6BC_E02BC);
+        D_800DF6BC_E02BC = NULL;
+    }
+
+    if (D_800DF6C6_E02C6 != -1) {
+        SprKill(D_800DF6C6_E02C6);
+        D_800DF6C6_E02C6 = -1;
+    }
+
+    if (D_800DF6C8_E02C8 != -1) {
+        SprAnimKill(D_800DF6C8_E02C8);
+        D_800DF6C8_E02C8 = -1;
+    }
+
+    if (D_800DF6CA_E02CA != -1) {
+        SprKill(D_800DF6CA_E02CA);
+        D_800DF6CA_E02CA = -1;
+    }
+
+    if (D_800DF6CC_E02CC != -1) {
+        SprAnimKill(D_800DF6CC_E02CC);
+        D_800DF6CC_E02CC = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AB24_4B724);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AC60_4B860);
+void func_8004AC60_4B860(void) {
+    void *data;
+
+    if (D_800DF6CA_E02CA == -1) {
+        D_800DF6CA_E02CA = SprCreate(1, 5);
+        data = DataRead(0xA001B);
+        D_800DF6CC_E02CC = SprAnimRead(data);
+        DataClose(data);
+        SprAnimSet(D_800DF6CA_E02CA, 0, D_800DF6CC_E02CC, 0);
+        SprPrioSet(D_800DF6CA_E02CA, 0, 0x100);
+        SprAttrSet(D_800DF6CA_E02CA, 0, 0x1000);
+        SprPosSet(D_800DF6CA_E02CA, 0, 0x32, D_800CBD68_CC968[D_800DF6C5_E02C5]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AD34_4B934);
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B214_4BE14);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B224_4BE24);
+void func_8004B224_4BE24(u8 *output, s32 count) {
+    s8 pool[256];
+    s32 i;
+    s32 j;
+    s32 randIndex;
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B304_4BF04);
+    for (i = 0; i <= count; i++) {
+        pool[i] = i;
+    }
+
+    for (i = 0; i <= count; i++) {
+        randIndex = func_8005A358_5AF58((f32)(count - i + 1));
+        output[i] = pool[randIndex];
+
+        /* Remove picked element by shifting the rest down */
+        for (j = randIndex; j < count; j++) {
+            pool[j] = pool[j + 1];
+        }
+    }
+}
+
+void func_8004B304_4BF04(u8 *outSpaceTypes) {
+    s32 redAssignmentFlags[MB_MAX_PLAYERS];
+    u8 shuffledOrder[MB_MAX_PLAYERS];
+    s32 greenCount;
+    s32 blueCount;
+    s32 i;
+    s32 greenIndex;
+    s32 randPercent;
+
+    /* Zero out redAssignmentFlags array */
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        redAssignmentFlags[i] = 0;
+    }
+
+    /* Count how many players are BLUE and HAPPENING */
+    greenCount = 0;
+    blueCount = 0;
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (func_800600C0_60CC0(i) == SPACE_BLUE) {
+            blueCount++;
+        } else if (func_800600C0_60CC0(i) != SPACE_RED) {
+            greenCount += func_800600C0_60CC0(i) == SPACE_GREEN;
+        }
+    }
+
+    randPercent = func_8005A358_5AF58(100.0f);
+
+    /* Decide which green slots become SPACE_RED */
+    switch (greenCount) {
+        case 1:
+            switch (blueCount) {
+                case 3:
+                    if (randPercent < 20) {
+                        redAssignmentFlags[0] = 1;
+                    }
+                    break;
+                case 2:
+                    if (randPercent < 60) {
+                        redAssignmentFlags[0] = 1;
+                    }
+                    break;
+                case 1:
+                    if (randPercent < 50) {
+                        redAssignmentFlags[0] = 1;
+                    }
+                    break;
+                case 0:
+                    if (randPercent < 70) {
+                        redAssignmentFlags[0] = 1;
+                    }
+                    break;
+            }
+            break;
+
+        case 2:
+            switch (blueCount) {
+                case 2:
+                    if (randPercent < 15) {
+                        redAssignmentFlags[1] = 1;
+                        redAssignmentFlags[0] = 1;
+                    } else if (randPercent < 30) {
+                        redAssignmentFlags[1] = 1;
+                    }
+                    break;
+                case 1:
+                    if (randPercent < 20) {
+                        redAssignmentFlags[1] = 1;
+                        redAssignmentFlags[0] = 1;
+                    } else if (randPercent < 80) {
+                        redAssignmentFlags[1] = 1;
+                    }
+                    break;
+                case 0:
+                    if (randPercent < 70) {
+                        redAssignmentFlags[1] = 1;
+                        redAssignmentFlags[0] = 1;
+                    } else if (randPercent < 85) {
+                        redAssignmentFlags[1] = 1;
+                    }
+                    break;
+            }
+            break;
+
+        case 3:
+            switch (blueCount) {
+                case 1:
+                    if (randPercent < 10) {
+                        redAssignmentFlags[2] = 1;
+                        redAssignmentFlags[1] = 1;
+                        redAssignmentFlags[0] = 1;
+                    } else if (randPercent < 30) {
+                        redAssignmentFlags[2] = 1;
+                        redAssignmentFlags[1] = 1;
+                    } else if (randPercent < 40) {
+                        redAssignmentFlags[2] = 1;
+                    }
+                    break;
+                case 0:
+                    if (randPercent < 60) {
+                        redAssignmentFlags[2] = 1;
+                        redAssignmentFlags[1] = 1;
+                        redAssignmentFlags[0] = 1;
+                    } else if (randPercent < 70) {
+                        redAssignmentFlags[2] = 1;
+                        redAssignmentFlags[1] = 1;
+                    } else if (randPercent < 90) {
+                        redAssignmentFlags[2] = 1;
+                    }
+                    break;
+            }
+            break;
+
+        case 4:
+            if (randPercent < 25) {
+                redAssignmentFlags[3] = 1;
+                redAssignmentFlags[2] = 1;
+                redAssignmentFlags[1] = 1;
+                redAssignmentFlags[0] = 1;
+            } else if (randPercent < 35) {
+                redAssignmentFlags[3] = 1;
+                redAssignmentFlags[2] = 1;
+                redAssignmentFlags[1] = 1;
+            } else if (randPercent < 60) {
+                redAssignmentFlags[3] = 1;
+                redAssignmentFlags[2] = 1;
+            } else if (randPercent < 75) {
+                redAssignmentFlags[3] = 1;
+            }
+            break;
+    }
+
+    /* Shuffle Happening player indices */
+    func_8004B224_4BE24(shuffledOrder, greenCount - 1);
+
+    greenIndex = 0;
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        switch (func_800600C0_60CC0(i)) {
+            case SPACE_RED:
+                outSpaceTypes[i] = SPACE_RED;
+                break;
+            case SPACE_BLUE:
+                outSpaceTypes[i] = SPACE_BLUE;
+                break;
+            case SPACE_GREEN:
+                if (redAssignmentFlags[shuffledOrder[greenIndex++]] == FALSE) {
+                    outSpaceTypes[i] = SPACE_BLUE;
+                } else {
+                    outSpaceTypes[i] = SPACE_RED;
+                }
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B65C_4C25C);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B974_4C574);
+Process *func_8004B974_4C574(void) {
+    Process *proc;
+    UnkSize10 *data;
+
+    proc = omAddPrcObj(&func_8004B65C_4C25C, 0, 0x2000, 0x40);
+    data = HuMemMemoryAlloc(proc->heap, sizeof(UnkSize10));
+    proc->user_data = data;
+    data->unk_00 = 0;
+    return proc;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B9C4_4C5C4);
 
@@ -37,20 +331,124 @@ INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BBFC_4C7FC);
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BDE4_4C9E4);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BE4C_4CA4C);
+void func_8004BE4C_4CA4C(void) {
+    u8 happeningPlayers[MB_MAX_PLAYERS];
+    u8 spaceTypes[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
+    s32 *temp_s3;
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004C00C_4CC0C);
+    temp_s3 = HuPrcCurrentGet()->user_data;
+
+    while (1) {
+        switch (*temp_s3) {
+            case 10:
+                if (func_800609D8_615D8() == 0) {
+                    *temp_s3 = 0xB;
+                }
+                break;
+            case 11:
+                for (j = 0, i = 0; i < MB_MAX_PLAYERS; i++) {
+                    if (func_800600C0_60CC0(i) == SPACE_HAPPENING) {
+                        j = 1;
+                        happeningPlayers[i] = 1;
+                    } else {
+                        happeningPlayers[i] = 0;
+                    }
+                }
+                if (j == 0) {
+                    *temp_s3 = 1;
+                } else {
+                    *temp_s3 = 0xC;
+                }
+                break;
+            case 12:
+                func_8004B304_4BF04(spaceTypes);
+                func_8007959C_7A19C(0x353);
+                for (i = 0; i < 24; i++) {
+                    for (j = 0; j < MB_MAX_PLAYERS; j++) {
+                        if (happeningPlayers[j] != 0) {
+                            func_80060034_60C34(j, i + 5);
+                        }
+                    }
+                    HuPrcVSleep();
+                }
+                for (i = 0; i < MB_MAX_PLAYERS; i++) {
+                    if (func_800600C0_60CC0(i) != spaceTypes[i]) {
+                        func_80060034_60C34(i, spaceTypes[i]);
+                    }
+                }
+                *temp_s3 = 1;
+                break;
+            case 1:
+                omDelPrcObj(NULL);
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
+
+Process *func_8004C00C_4CC0C(void) {
+    Process *temp_v0;
+    UnkSize10_2 *temp_v0_2;
+
+    temp_v0 = omAddPrcObj(func_8004BE4C_4CA4C, 0, 0x2000, 0x40);
+    temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkSize10_2));
+    temp_v0->user_data = temp_v0_2;
+    temp_v0_2->unk_00 = 0xA;
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004C060_4CC60);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004C248_4CE48);
+void func_8004C248_4CE48(void) {
+    s32 i, j;
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004C2C0_4CEC0);
+    for (i = 0; i < UNK_SIZE; i++) {
+        D_800DF6E0_E02E0[i] = -1;
+        D_800DF6F8_E02F8[i] = 0;
+        for (j = 0; j < UNK_SIZE2; j++) {
+            D_800DF6E8_E02E8[i][j] = -1;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004C394_4CF94);
+void func_8004C2C0_4CEC0(s32 arg0) {
+    s32 i;
+
+    if (D_800DF6E0_E02E0[arg0] != -1) {
+        SprKill(D_800DF6E0_E02E0[arg0]);
+        D_800DF6E0_E02E0[arg0] = -1;
+    }
+    if (D_800DF6F8_E02F8[arg0] != 0) {
+        omDelObj(D_800DF6F8_E02F8[arg0]);
+        D_800DF6F8_E02F8[arg0] = 0;
+    }
+
+    for (i = 0; i < UNK_SIZE2; i++) {
+        if (D_800DF6E8_E02E8[arg0][i] != -1) {
+            SprAnimKill(D_800DF6E8_E02E8[arg0][i]);
+            D_800DF6E8_E02E8[arg0][i] = -1;
+        }
+    }
+}
+
+void func_8004C394_4CF94(void) {
+    s32 i;
+
+    for (i = 0; i < UNK_SIZE; i++) {
+        func_8004C2C0_4CEC0(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004C3CC_4CFCC);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004CA14_4D614);
+void func_8004CA14_4D614(s32 arg0, s32 arg1) {
+    D_800DF708_E0308 = 0;
+    func_8004C3CC_4CFCC(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004CA34_4D634);
+void func_8004CA34_4D634(s32 player, s32 coins) {
+    D_800DF708_E0308 = 1;
+    func_8004C3CC_4CFCC(player, coins);
+}

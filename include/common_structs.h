@@ -266,6 +266,7 @@ typedef struct Unk3 {
     s16 winID;
     char unk_0A[2];
     char* unk_0C; //messageID / pointer to message?
+    char* unk_10;
 } Unk3;
 
 typedef struct {
