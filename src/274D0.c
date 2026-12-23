@@ -29,7 +29,7 @@ extern s32 D_800FDC98_FE898;
 extern u16 D_800F8710_F9310[];
 extern u16 D_800F9564_FA164;
 extern u8 D_800FA5D8_FB1D8;
-extern s32 D_800FC88C_FD48C;
+extern HuCamMtxs *D_800FC88C_FD48C;
 extern u16 D_800FCA00_FD600[][128];
 extern HuCamera *D_800FD2A8_FDEA8;
 extern Gfx *D_800FDBCC_FE7CC;
@@ -70,7 +70,42 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_800268D0_274D0);
 void func_80026994_27594(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002699C_2759C);
+void func_8002699C_2759C(s16 arg0) {
+    s16 var_s1;
+
+    D_800F8424_F9024 = D_800FA620_FB220->unk40[D_800FDBE0_FE7E0][arg0];
+    for (var_s1 = 0; var_s1 < D_800FA620_FB220->unk00 + 1; var_s1++) {
+        Light *temp_s0 = &D_800F8424_F9024[var_s1];
+
+        temp_s0->l.col[0] = temp_s0->l.colc[0] = D_800FA620_FB220->unk02[var_s1].r;
+        temp_s0->l.col[1] = temp_s0->l.colc[1] = D_800FA620_FB220->unk02[var_s1].g;
+        temp_s0->l.col[2] = temp_s0->l.colc[2] = D_800FA620_FB220->unk02[var_s1].b;
+        if (D_800FA620_FB220->unk02[var_s1].stat & 1) {
+            f32 sp10[4][4];
+            f32 temp_f24 = D_800FA620_FB220->unk02[var_s1].unk04;
+            f32 temp_f26 = D_800FA620_FB220->unk02[var_s1].unk05;
+            f32 temp_f28 = D_800FA620_FB220->unk02[var_s1].unk06;
+            f32 temp_f22;
+            f32 temp_f20;
+            f32 temp_f24_2;
+            f32 temp_f0;
+
+            func_800A40A8_A4CA8(sp10, &D_800FC88C_FD48C->lookAtMtx);
+            temp_f22 = temp_f24 * sp10[0][0] + temp_f26 * sp10[1][0] + temp_f28 * sp10[2][0];
+            temp_f20 = temp_f24 * sp10[0][1] + temp_f26 * sp10[1][1] + temp_f28 * sp10[2][1];
+            temp_f24_2 = temp_f24 * sp10[0][2] + temp_f26 * sp10[1][2] + temp_f28 * sp10[2][2];
+            temp_f0 = temp_f22 * temp_f22 + temp_f20 * temp_f20 + temp_f24_2 * temp_f24_2;
+            temp_f0 = func_800B1830_B2430(temp_f0);
+            temp_s0->l.dir[0] = (temp_f22 / temp_f0) * 120.0f;
+            temp_s0->l.dir[1] = (temp_f20 / temp_f0) * 120.0f;
+            temp_s0->l.dir[2] = (temp_f24_2 / temp_f0) * 120.0f;
+        } else {
+            temp_s0->l.dir[0] = D_800FA620_FB220->unk02[var_s1].unk04;
+            temp_s0->l.dir[1] = D_800FA620_FB220->unk02[var_s1].unk05;
+            temp_s0->l.dir[2] = D_800FA620_FB220->unk02[var_s1].unk06;
+        }
+    }
+}
 
 void func_80026C40_27840(void) {
     s16 var_a3;
@@ -116,7 +151,37 @@ void func_80026E00_27A00(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80026F00_27B00);
+void func_80026F00_27B00(HmfData_UnkD0 *arg0) {
+    Light *temp_s0 = &arg0->unk08[D_800FDBE0_FE7E0];
+
+    temp_s0->l.col[0] = temp_s0->l.colc[0] = arg0->unk00;
+    temp_s0->l.col[1] = temp_s0->l.colc[1] = arg0->unk01;
+    temp_s0->l.col[2] = temp_s0->l.colc[2] = arg0->unk02;
+    if (arg0->unk03 & 1) {
+        f32 sp10[4][4];
+        f32 temp_f22 = arg0->unk04;
+        f32 temp_f26 = arg0->unk05;
+        f32 temp_f28 = arg0->unk06;
+        f32 temp_f24;
+        f32 temp_f20;
+        f32 temp_f22_2;
+        f32 temp_f0;
+
+        func_800A40A8_A4CA8(sp10, &D_800FC88C_FD48C->lookAtMtx);
+        temp_f24 = temp_f22 * sp10[0][0] + temp_f26 * sp10[1][0] + temp_f28 * sp10[2][0];
+        temp_f20 = temp_f22 * sp10[0][1] + temp_f26 * sp10[1][1] + temp_f28 * sp10[2][1];
+        temp_f22_2 = temp_f22 * sp10[0][2] + temp_f26 * sp10[1][2] + temp_f28 * sp10[2][2];
+        temp_f0 = temp_f24 * temp_f24 + temp_f20 * temp_f20 + temp_f22_2 * temp_f22_2;
+        temp_f0 = func_800B1830_B2430(temp_f0);
+        temp_s0->l.dir[0] = (temp_f24 / temp_f0) * 120.0f;
+        temp_s0->l.dir[1] = (temp_f20 / temp_f0) * 120.0f;
+        temp_s0->l.dir[2] = (temp_f22_2 / temp_f0) * 120.0f;
+    } else {
+        temp_s0->l.dir[0] = arg0->unk04;
+        temp_s0->l.dir[1] = arg0->unk05;
+        temp_s0->l.dir[2] = arg0->unk06;
+    }
+}
 
 void func_800270C0_27CC0(HuAllocFunc malloc, HuFreeFunc free) {
     HuMallocHeader *newBlock;
@@ -416,7 +481,7 @@ Gfx *func_80029368_29F68(Gfx *arg0, s16 arg1, u16 arg2) {
             arg0 = D_800FDBCC_FE7CC;
         }
         if (temp_s0->unk70 != NULL) {
-            temp_s0->unk70(&D_800FDBCC_FE7CC, D_800FC88C_FD48C, (s32)D_800FD2A8_FDEA8);
+            temp_s0->unk70(&D_800FDBCC_FE7CC, (s32)D_800FC88C_FD48C, (s32)D_800FD2A8_FDEA8);
         } else if (temp_s0->hmf->unk3C != NULL) {
             gSPDisplayList(D_800FDBCC_FE7CC++, temp_s0->hmf->unk3C);
         }

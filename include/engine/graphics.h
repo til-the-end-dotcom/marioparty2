@@ -2,6 +2,7 @@
 #define __GRAPHICS_H
 
 #include "ultra64.h"
+#include "engine/sched.h"
 
 typedef struct {
     s32 unk00;
@@ -31,15 +32,7 @@ extern void		osViSetYScale(f32);
 
 // TODO: Move to respective header files
 typedef struct {
-    s32 unk00;
-    OSMesgQueue *unk04;
-    s32 unk08;
-} unkSchedStruct;
-
-typedef struct {
     u8 unk00[0x20];
 } unkGraphicsMessage2; // OSMesg
-
-void func_8007E4D4_7F0D4(unkSchedStruct*, OSMesgQueue*, s32);
 
 #endif

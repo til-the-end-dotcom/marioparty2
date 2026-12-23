@@ -39,16 +39,38 @@ void func_80092A5C_9365C(Gfx **gfx);
 
 extern Gfx D_800CDCC8_CE8C8[];
 extern s32 D_800F8418_F9018;
+extern u8 D_800F92DC_F9EDC;
+
+extern u8 D_800CDC50_CE850;
+extern u8 D_800F8C56_F9856;
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_8008EFB0_8FBB0);
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_8008EFF8_8FBF8);
 
-INCLUDE_ASM("asm/nonmatchings/8FBB0", InitFadeIn);
+void InitFadeIn(s16 type, s16 duration) {
+    if (D_800F92DC_F9EDC == 0) {
+        D_800F8C56_F9856 = 1;
+        D_800F92DC_F9EDC = 1;
+        if (type != 0xFF) {
+            D_800CDC50_CE850 = type;
+        }
+        D_800FCE88_FDA88 = duration;
+        D_80101054_101C54 = 0;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/8FBB0", InitFadeOut);
-
-extern u8 D_800F92DC_F9EDC;
+void InitFadeOut(s16 type, s16 duration) {
+    if (D_800F92DC_F9EDC == 0) {
+        D_800F8C56_F9856 = 2;
+        D_800F92DC_F9EDC = 1;
+        if (type != 0xFF) {
+            D_800CDC50_CE850 = type;
+        }
+        D_800FCE88_FDA88 = duration;
+        D_80101054_101C54 = 0;
+    }
+}
 
 s32 func_8008F618_90218(void) {
     return D_800F92DC_F9EDC;

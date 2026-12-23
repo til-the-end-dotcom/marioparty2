@@ -1,13 +1,14 @@
 #include "common.h"
+#include "stdarg.h"
 #include "game/vibrator.h"
 #include "types.h"
 
-void func_8008DCDC_8E8DC(void);
+void func_8008DCDC_8E8DC(u32 mesId);
 extern s8 D_800ED8E6_EE4E6;
 extern s16 D_800ED8E8_EE4E8;
 extern u8 D_800ED8E9_EE4E9;
 extern s16 D_800ED8EA_EE4EA;
-extern s8 D_8010106E_101C6E[];
+extern s8 D_8010106E_101C6E[5];
 
 typedef struct UnkWinIconTbl {
     /* 0x00 */ u32 file;
@@ -57,10 +58,10 @@ void func_80040148_40D48(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32
                         s32 tmem);
 void func_800404B0_410B0(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height, s32 uls, s32 ult, s32 lrs, s32 lrt,
                         s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt, s32 rtile, s32 tmem);
-s32 func_80088540_89140(s16* contId);
+void func_80088540_89140(s16 *contId);
 void func_80088080_88C80(void);
 void func_80088510_89110(s16);
-s32 func_800884DC_890DC(s16* contId);
+void func_800884DC_890DC(s16 *contId);
 void func_8008857C_8917C(s16);
 s16 func_8008925C_89E5C(s32 arg0);
 s16 func_800896A0_8A2A0(s16, s16);
@@ -429,14 +430,29 @@ void func_800884AC_890AC(s16 contId) {
     func_8007EE0C_7FA0C(&siMesg, func_800883B8_88FB8, &contId, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_800884DC_890DC);
+void func_800884DC_890DC(s16 *contId) {
+    VibratorState *state;
+
+    state = &D_800ED860_EE460[*contId];
+    if (state->stat != 0) {
+        state->mode = 2; // set to starting mode
+    }
+}
 
 void func_80088510_89110(s16 contId) {
     unkMesg siMesg;
     func_8007EE0C_7FA0C(&siMesg, func_800884DC_890DC, &contId, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80088540_89140);
+void func_80088540_89140(s16 *contId) {
+    VibratorState *state;
+
+    state = &D_800ED860_EE460[*contId];
+    if (state->stat != 0) {
+        state->mode = 1;     // set to stopping mode
+        state->duration = 3; // 3-frame wind-down
+    }
+}
 
 void func_8008857C_8917C(s16 contId) {
     unkMesg siMesg;
@@ -1247,7 +1263,7 @@ void func_8008D974_8E574(u32 arg0, s16 arg1) {
     D_800ED8E6_EE4E6 = 1;
     D_800ED8EA_EE4EA = 0;
     D_800ED8E8_EE4E8 = 0;
-    func_8008DCDC_8E8DC();
+    func_8008DCDC_8E8DC(arg0);
     D_8010106E_101C6E[arg1] = D_800ED8E9_EE4E9;
 }
 
@@ -1261,9 +1277,51 @@ void func_8008DAC0_8E6C0(s8 arg0) {
     D_801013FA_101FFA = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008DACC_8E6CC);
+void func_8008DACC_8E6CC(s16 count, s16 *out, ...) {
+    va_list ap;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008DBE0_8E7E0);
+    D_800ED8E6_EE4E6 = 0;
+    va_start(ap, out);
+    D_800ED8EA_EE4EA = 0;
+    D_800ED8E8_EE4E8 = 0;
+    for (i = 0; i < count; i++) {
+        func_8008DCDC_8E8DC(va_arg(ap, u32));
+    }
+    for (i = 0; i < 5; i++) {
+        D_8010106E_101C6E[i] = 0;
+    }
+    D_801013FA_101FFA = 0xC;
+    out[0] = D_800ED8E8_EE4E8 + 10;
+    out[1] = D_800ED8EA_EE4EA + 6;
+    va_end(ap);
+}
+
+void func_8008DBE0_8E7E0(s16 *arg0, s16 arg1, s16 arg2) {
+    u32 i;
+
+    if (arg2 < arg1) {
+        arg0[1] = 0x64;
+        arg0[0] = 0x64;
+        return;
+    }
+
+    D_800ED8E6_EE4E6 = 0;
+    D_800ED8EA_EE4EA = 0;
+    D_800ED8E8_EE4E8 = 0;
+
+    for (i = arg1; arg2 >= i; i++) {
+        func_8008DCDC_8E8DC(i);
+    }
+
+    for (i = 0; i < ARRAY_COUNT(D_8010106E_101C6E); i++) {
+        D_8010106E_101C6E[i] = 0;
+    }
+
+    D_801013FA_101FFA = 0xC;
+    arg0[0] = D_800ED8E8_EE4E8 + 10;
+    arg0[1] = D_800ED8EA_EE4EA + 6;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/84FF0", D_800D3740_D4340);
 

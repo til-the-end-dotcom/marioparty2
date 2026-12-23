@@ -15,6 +15,10 @@ void func_8007A2CC_7AECC(s32, s16, s32, f32, Vec *, Vec *);
 void func_8007A4A0_7B0A0(u8, s32, s32, s32, f32, s32, s32);
 void func_8007B658_7C258(UnkStruct_800D6A78 *, UnkStruct_800D6A78 *);
 
+extern omObjData *D_800FA5D4_FB1D4;
+extern s32 D_80102748_103348;
+
+void func_8007BA14_7C614(omObjData *arg0);
 void func_8007B818_7C418(Vec *, Vec *, f32 *, Vec *, Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/7AA60", func_80079E60_7AA60);
@@ -113,9 +117,21 @@ void func_8007B818_7C418(Vec *eye, Vec *target, f32 *zoom, Vec *rot, Vec *center
     center->z = target->z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007B9B8_7C5B8);
+void func_8007B9B8_7C5B8(void) {
+    D_800FA5D4_FB1D4 = omAddObj(0x7FD8, 0, 0, -1, func_8007BA14_7C614);
+    omSetStatBit(D_800FA5D4_FB1D4, 0xA0);
+    *OM_GET_WORK_PTR(D_800FA5D4_FB1D4, u32) = D_80102748_103348;
+}
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007BA14_7C614);
+void func_8007BA14_7C614(omObjData *arg0) {
+    u32 *timer = OM_GET_WORK_PTR(arg0, u32);
+
+    if (*timer == 0) {
+        D_801011FC_101DFC = 1;
+        return;
+    }
+    *timer -= 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007BA44_7C644);
 

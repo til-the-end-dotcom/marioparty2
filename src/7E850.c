@@ -1,13 +1,6 @@
 #include "common.h"
 #include "engine/siman.h"
 
-
-typedef struct SchedClient {
-    /* 0x00 */ struct SchedClient *next;
-    /* 0x04 */ OSMesgQueue *mq;
-    /* 0x08 */ s32 mask;
-} SchedClient;
-
 typedef struct ScTask {
     /* 0x00 */ OSTask list;
     /* 0x40 */ OSMesgQueue *msgQ;
@@ -34,6 +27,8 @@ void func_8007E8D4_7F4D4(void);
 extern s16 func_8007C0BC_7CCBC(s32, s32, s32);
 extern void func_8007C134_7CD34(s16);
 extern void func_8007C254_7CE54(void);
+
+extern s32 D_800F9290_F9E90;
 
 u16 func_8007DC50_7E850(void) {
     return GetSaveFileChecksum(0, (EEPROM_MAXBLOCKS * EEPROM_BLOCK_SIZE) - 0x10);
@@ -83,7 +78,20 @@ void func_8007E260_7EE60(void) {
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E2A0_7EEA0);
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E4D4_7F0D4);
+void func_8007E4D4_7F0D4(SchedClient *c, OSMesgQueue *mq, s32 mask) {
+    OSIntMask prevMask = osSetIntMask(1);
+
+    c->next = D_800EB910_EC510;
+    c->mq = mq;
+    c->mask = mask;
+    D_800EB910_EC510 = c;
+    osSetIntMask(prevMask);
+    if (mask & 2) {
+        if (D_800F9290_F9E90) {
+            osSendMesg(mq, (OSMesg)2, OS_MESG_NOBLOCK);
+        }
+    }
+}
 
 void func_8007E560_7F160(SchedClient *c) {
     SchedClient *client;
@@ -330,13 +338,14 @@ void func_8007ECD0_7F8D0(s16 type) {
  * or to run custom functions?
  */
 void func_8007ED44_7F944(void *arg0) {
-    unkMesgWrapper msgWrapper;
+    SchedClient client;
+    unkMesg *msg;
 
-    func_8007E4D4_7F0D4(&msgWrapper, &D_800FD3C8_FDFC8, 3);
+    func_8007E4D4_7F0D4(&client, &D_800FD3C8_FDFC8, 3);
 
     while (TRUE) {
-        osRecvMesg(&D_800FD3C8_FDFC8, (OSMesg *)&msgWrapper.unkMsg, OS_MESG_BLOCK);
-        switch ((s32)msgWrapper.unkMsg) {
+        osRecvMesg(&D_800FD3C8_FDFC8, (OSMesg *)&msg, OS_MESG_BLOCK);
+        switch ((s32)msg) {
             case 1:
                 func_8007ECD0_7F8D0((s16)0);
                 break;
@@ -344,8 +353,8 @@ void func_8007ED44_7F944(void *arg0) {
                 func_8007ECD0_7F8D0((s16)1);
                 break;
             default: {
-                unkMesg *recvdMsg;
-                recvdMsg = msgWrapper.unkMsg;
+                unkMesg *recvdMsg = msg;
+
                 recvdMsg->ret = recvdMsg->func(recvdMsg->arg);
                 if (recvdMsg->recvQueue != NULL) {
                     osSendMesg(recvdMsg->recvQueue, NULL, OS_MESG_BLOCK);
