@@ -52,6 +52,11 @@ typedef struct SharksPathPoint2 {
     /* 0x0C */ s32 unk_0C[4];
 } SharksPathPoint2;
 
+typedef struct Unk800F8C60 {
+    /* 0x00 */ s32 unk_00[28];
+    /* 0x70 */ s32 playedGames;
+} Unk800F8C60;
+
 extern s16 D_8011236A_3A022A_name_5C;
 extern s16 D_80112F38_3A0DF8_name_5C;
 extern s16 D_80112420_3A02E0_name_5C;
@@ -104,9 +109,11 @@ extern s16 D_801123CA_3A028A_name_5C;
 extern s16 D_800F9208_F9E08;
 extern u16 D_800FD80C_FE40C;
 extern u16 D_800CAD94[][4];
+extern Unk800F8C60 D_800F8C60;
+
+void func_80029760_2A360(s16 idx, Vec *arg1);
 
 void func_801071E4_3950A4_name_5C(s32 arg0, s16 model, f32 y);
-
 void *func_8002A9F4_2B5F4(s16 model, s32 name);
 void func_800B1E50_B2A50(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_80023554_24154(s16 arg0, s16 arg1, s32 arg2, void *arg3);
@@ -117,6 +124,10 @@ s32 func_8008DFC4_8EBC4(s16 x, s16 y, s32 type);
 void func_8008E644_8F244(s32 win, s32 alpha);
 void func_80106DE4_394CA4_name_5C(omObjData *);
 f32 func_80107058_394F18_name_5C(SharksPathPoint *path, f32 speed);
+void func_801064D4_394394_name_5C(s32 arg0);
+s32 func_80106500_3943C0_name_5C(void);
+void func_801065D0_394490_name_5C(u32 message, s16 index);
+void func_8010687C_39473C_name_5C(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80102800_3906C0_name_5C);
 
@@ -206,13 +217,64 @@ void func_80103A54_391914_name_5C(s16 count, s16 arg1, s16 frame) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_801121C8_3A0088_name_5C);
+void func_80103B30_3919F0_name_5C(void) {
+    s16 models[6] = { 2, 4, 6, 8, 9, 10 };
+    Vec offsets[6] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 51.375f, 152.5f }, { 0.0f, 51.375f, 148.25f }, { 0.0f, 51.375f, 73.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    Vec pos;
+    Vec2f screen;
+    s16 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_801121D4_3A0094_name_5C);
+    func_8010687C_39473C_name_5C();
+    for (i = 0; i < 6; i++) {
+        func_80029760_2A360(D_80112F60_3A0E20_name_5C[models[i]], &pos);
+        pos.x += offsets[i].x;
+        pos.y += offsets[i].y;
+        pos.z += offsets[i].z;
+        func_800207C4_213C4(0, &pos, &screen);
+        D_80112FB0_3A0E70_name_5C[i][0] = screen.x;
+        D_80112FB0_3A0E70_name_5C[i][1] = screen.y;
+    }
+    if (D_80112366_3A0226_name_5C == 0) {
+        D_80112458_3A0318_name_5C[2] = 0;
+    }
+    if (D_80113028_3A0EE8_name_5C == 0) {
+        D_80112458_3A0318_name_5C[3] = 0;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103B30_3919F0_name_5C);
+void func_80103D08_391BC8_name_5C(void) {
+    s8 text[8];
+    s16 i;
+    s32 total = D_800F8C60.playedGames;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103D08_391BC8_name_5C);
+    if (total == 0) {
+        func_801064D4_394394_name_5C(0x39F);
+    } else if (total == 7) {
+        func_801064D4_394394_name_5C(0x39A);
+    } else if (total == 77) {
+        func_801064D4_394394_name_5C(0x39B);
+    } else if (total == 777) {
+        func_801064D4_394394_name_5C(0x39C);
+    } else if (total == 7777) {
+        func_801064D4_394394_name_5C(0x39D);
+    } else if (total == 77777) {
+        func_801064D4_394394_name_5C(0x39E);
+    } else if (total == 99999) {
+        func_801064D4_394394_name_5C(0x3A0);
+    } else {
+        sprintf((char *)text, "%5d", total);
+        for (i = 0; i < 4; i++) {
+            if (text[i] != ' ') {
+                break;
+            }
+        }
+        func_801065D0_394490_name_5C((u32)&text[i], 0);
+        func_801064D4_394394_name_5C(0x399);
+    }
+    func_80106500_3943C0_name_5C();
+    func_801064D4_394394_name_5C(0x392);
+    func_80106500_3943C0_name_5C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103E1C_391CDC_name_5C);
 
@@ -347,7 +409,7 @@ void func_801065AC_39446C_name_5C(void) {
     func_8008E4D0_8F0D0(D_8011236A_3A022A_name_5C, 1);
 }
 
-void func_801065D0_394490_name_5C(u32 message) {
+void func_801065D0_394490_name_5C(u32 message, s16 index) {
     func_80089308_89F08(D_8011236A_3A022A_name_5C, message, 0);
 }
 
