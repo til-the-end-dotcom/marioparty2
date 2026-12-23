@@ -204,7 +204,7 @@ void func_8004108C_41C8C(void *arg0);
 void func_80053AA0_546A0(s32 arg0);
 void func_8005734C_57F4C(s16 playerNo, s16 link, s16 idx);
 s32 func_8005DCA0_5E8A0(s16 playerNo);
-void func_8005DD68_5E968(s16 playerNo, s16 motion, u16 arg2);
+void func_8005DD68_5E968(s32 playerNo, s16 motion, u16 arg2);
 void func_80020070_20C70(u32 camNum);
 
 void omPrcSetStatBit(Process *prc, s32 stat);
