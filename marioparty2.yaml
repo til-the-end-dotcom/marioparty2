@@ -427,6 +427,7 @@ segments:
       - [0xD5780, .rodata, B87C0]
       - [0xD5790, .rodata, B8920]
       - [0xD57A0, .rodata, B8AC0]
+      - [0xD57E0, .rodata, B8FC0]
       - {0xD57F0, type: bss, vram: 0x800D4BF0, name: globalBSS }
   - type: code
     start: 0x0D57F0
