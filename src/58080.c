@@ -8,14 +8,6 @@
 #include "game/malloc.h"
 #include "game/gamework_data.h"
 
-typedef struct Name81Alloc {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u16 unk06;
-    /* 0x08 */ f32 unk08;
-    /* 0x0C */ Vec *unk0C;
-} Name81Alloc;
-
 typedef struct DlgKeyWork {
     /* 0x00 */ s32 *mesTbl;
     /* 0x04 */ s16 winId;
@@ -868,7 +860,7 @@ s32 func_8005A624_5B224(s32 arg0, Vec *target, f32 speed, s32 arg3) {
     return 1;
 }
 
-Name81Alloc *func_8005A718_5B318(s32 arg0, f32 arg1, s16 arg2, Vec *arg3) {
+Name81Alloc *func_8005A718_5B318(Object *arg0, f32 arg1, s16 arg2, Vec *arg3) {
     Name81Alloc *p = HuMemMemoryAllocPerm(sizeof(Name81Alloc));
 
     p->unk00 = arg0;

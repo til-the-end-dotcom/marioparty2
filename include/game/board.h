@@ -107,6 +107,14 @@ typedef struct UnkEA790Struct {
     /* 0x68 */ GW_PLAYER* player;
 } UnkEA790Struct;
 
+typedef struct Name81Alloc {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ Vec *unk0C;
+} Name81Alloc;
+
 typedef struct BoardStatus {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk1;
