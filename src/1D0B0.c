@@ -278,6 +278,13 @@ extern s16 D_800FD80C_FE40C;
 extern Process *D_800FC894_FD494;
 extern Process *D_800FD7F0_FE3F0;
 void func_8000E978_main(void);
+// ROM addresses of a sound bank: samples (mbf) and sequences (sbf)
+#define SND_BANK_SET(config, mbf, sbf) \
+    do {                               \
+        (config).unk8 = (mbf);         \
+        (config).unkC = (sbf);         \
+    } while (0)
+
 extern str800D5298 D_80101100_101D00;
 extern u16 D_800A190E_main;
 extern u16 D_800A190C_main;
@@ -304,7 +311,97 @@ void func_8001C81C_1D41C(void);
 void func_8001C868_1D468(void);
 void func_8001C894_1D494(void);
 
-INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001C4B0_1D0B0);
+void func_8001C4B0_1D0B0(void) {
+    s32 i;
+    s32 eepromStatus;
+
+    HuPrcVSleep();
+
+    D_800FD474_FE074.x = 325.0f;
+    D_800FD474_FE074.y = 0.0f;
+    D_800FD474_FE074.z = 0.0f;
+
+    D_800FA610_FB210 = 2250.0f;
+
+    D_8010274C_10334C.x =
+        D_8010274C_10334C.y =
+            D_8010274C_10334C.z = D_800FD474_FE074.y;
+
+    for (i = 0; i < 4; i++) {
+        D_80102770_103370[i].x = 325.0f;
+        D_80102770_103370[i].y =
+            D_80102770_103370[i].z = 0.0f;
+
+        D_800F94A8_FA0A8[i] = 2250.0f;
+
+        D_801013B0_101FB0[i].x =
+            D_801013B0_101FB0[i].y =
+                D_801013B0_101FB0[i].z = 0.0f;
+    }
+
+    D_800FD7F5_FE3F5 = 3;
+    D_800FFDF2_1009F2 = 0x1000;
+    D_800F9562_FA162 = 0x2004;
+    D_80102702_103302 = 0x180;
+    func_8008EFB0_8FBB0();
+    func_800277B0_283B0(&HuMemMemoryAllocPerm, &HuMemMemoryFreePerm, D_800FFDF2_1009F2, D_800F9562_FA162, D_80102702_103302, D_800FD7F5_FE3F5);
+    func_80020070_20C70(1);
+    func_8007C5D0_7D1D0();
+    func_80068B80_69780((u32)D_01142DD0);
+    D_800FD80C_FE40C = 0;
+
+    do {
+        if (HuGetPadInserted(D_800FD80C_FE40C) != 0) {
+            break;
+        }
+    } while (++D_800FD80C_FE40C < 4);
+
+    if (D_800FD80C_FE40C == 4) {
+        D_800FD80C_FE40C = -1;
+    }
+
+    HuMemHeapAllocPermSizeGet();
+    D_800FC894_FD494 = HuPrcCreate(&func_8001C81C_1D41C, 0xF000, 0x3000, 0);
+    HuPrcCreate(&func_8001C868_1D468, 0x4000, 0x3000, 0);
+    D_800FD7F0_FE3F0 = HuPrcCreate(&func_8001C894_1D494, 0x1000, 0x3000, 0);
+
+    eepromStatus = func_8007DD68_7E968();
+    func_8001C8E0_1D4E0();
+    func_8000E9E8_F5E8(&D_80101100_101D00);
+    if (eepromStatus == 1) {
+        omOvlCallEx(0x5A, 0, 0x81);
+    } else {
+        omOvlCallEx(0x57, 0, 0x84);
+    }
+
+    SND_BANK_SET(D_80101100_101D00, D_01750450, D_01CBF410);
+    D_800CD52E_CE12E = 1;
+    D_800CD52C_CE12C = 1;
+    D_80101100_101D00.unk0 = 0x70018F;
+    D_80101100_101D00.unk10 = D_01E2A560;
+    D_80101100_101D00.unk28 = 1;
+    D_80101100_101D00.unk2C = 0;
+    D_80101100_101D00.unk14 = (void *)0x802E0000;
+    D_80101100_101D00.unk18 = 0x80000;
+    D_80101100_101D00.unk5C = 0x6E;
+    D_80101100_101D00.unk60 = 0;
+    D_80101100_101D00.unk64 = 0;
+    D_80101100_101D00.unk68 = D_800FA190_FAD90;
+    func_8000E38C_EF8C(&D_80101100_101D00);
+
+    if (_CheckFlag(2) != 0) {
+        func_8000EA88_F688(0);
+    } else {
+        func_8000EA88_F688(1);
+    }
+    D_800F8C60.languageIndex = 2;
+
+    HuPrcKill(HuPrcCurrentGet());
+
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8001C81C_1D41C(void) {
     while (TRUE) {

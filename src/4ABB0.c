@@ -13,6 +13,21 @@ typedef struct ItemSlotEntry {
     /* 0x08 */ s16 h;
 } ItemSlotEntry;
 
+typedef struct ItemRect {
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ItemRect;
+
+typedef struct ItemRectTable {
+    ItemRect *rects[6];
+} ItemRectTable; // sizeof 0x18
+
+typedef struct MinigameListTable {
+    u8 *lists[6];
+} MinigameListTable; // sizeof 0x18
+
 typedef struct UnkSize10 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 curPlayerNo;
@@ -59,8 +74,14 @@ extern u8 D_800CBD10_CC910[];
 extern s8 D_800DF6C0_E02C0[];
 extern u8 D_800DF698_E0298[][5];
 extern s8 D_800DF6B6_E02B6[];
+extern const ItemRectTable D_800D26E8_D32E8;
+extern const MinigameListTable D_800D2700_D3300;
+extern u8 D_800CBDC8_CC9C8[];
+extern u8 D_800CBD77_CC977[];
 extern u8 D_800CBD18_CC918[];
 extern s8 D_800CBD70_CC970[][2];
+s32 func_80060A1C_6161C(void);
+s16 func_80068040_68C40(s16);
 
 void func_80049FB0_4ABB0(void) {
     if (D_800FDC6C_FE86C >= (D_800CBDC4_CC9C4 + 4)) {
@@ -285,7 +306,124 @@ INCLUDE_RODATA("asm/nonmatchings/4ABB0", D_800D26E8_D32E8);
 
 INCLUDE_RODATA("asm/nonmatchings/4ABB0", D_800D2700_D3300);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AD34_4B934);
+void func_8004AD34_4B934(s32 arg0) {
+    ItemRectTable rectTable;
+    MinigameListTable listTable;
+    ItemSlotEntry *entry;
+    omObjData *obj;
+    s32 category;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    rectTable = D_800D26E8_D32E8;
+    listTable = D_800D2700_D3300;
+
+    switch (arg0) {
+        case -1:
+            category = func_80060A1C_6161C();
+            if (category == -1) {
+                category = 3;
+            }
+            break;
+        case 0:
+        default:
+            category = 3;
+            break;
+        case 1:
+            category = 4;
+            break;
+        case 2:
+            category = 5;
+            break;
+    }
+
+    D_800DF6C5_E02C5 = category;
+
+    for (i = 0; i < D_800CBD10_CC910[category]; i++) {
+        entry = &D_800DF660_E0260[i];
+        entry->x = rectTable.rects[category][i].x;
+        entry->y = rectTable.rects[category][i].y;
+        entry->w = rectTable.rects[category][i].w;
+        entry->h = rectTable.rects[category][i].h;
+        entry->obj = func_800888A8_894A8(entry->x + entry->w / 2, entry->y + entry->h / 2, entry->w, entry->h, 0, 4);
+        func_80089A7C_8A67C(entry->obj, 0x2328);
+        func_8008D88C_8E48C(entry->obj);
+        func_800898F0_8A4F0(entry->obj, entry->w / 2, entry->h / 2);
+        func_80089B2C_8A72C(entry->obj, 0);
+
+        while (1) {
+            D_800DF6C0_E02C0[i] = listTable.lists[category][func_8005A358_5AF58(D_800CBDC8_CC9C8[category])];
+
+            for (j = 0; j < i; j++) {
+                if (j == i) {
+                    continue;
+                }
+                if (D_800DF6C0_E02C0[j] == D_800DF6C0_E02C0[i]) {
+                    break;
+                }
+            }
+            if (j != i) {
+                continue;
+            }
+
+            for (k = 0; k < D_800CBD18_CC918[category]; k++) {
+                if (D_800DF6C0_E02C0[i] == (s8)D_800DF698_E0298[category][k]) {
+                    break;
+                }
+            }
+            if (k != D_800CBD18_CC918[category]) {
+                continue;
+            }
+
+            switch (GwSystem.current_game_length) {
+                case 0:
+                    if (GwSystem.current_turn > 5) {
+                        break;
+                    }
+                case 1:
+                    if (GwSystem.current_turn > 20) {
+                        break;
+                    }
+                case 2:
+                    if (GwSystem.current_turn > 35) {
+                        break;
+                    }
+                    switch (D_800DF6C0_E02C0[i]) {
+                        case 0x19:
+                        case 0x24:
+                        case 0x38:
+                        case 0x47:
+                        case 0x48:
+                            continue;
+                    }
+                    break;
+            }
+
+            switch (D_800DF6C0_E02C0[i]) {
+                case 0x10:
+                case 0x23:
+                    if (func_80068040_68C40(D_800DF6C0_E02C0[i] - 1) == 0) {
+                        continue;
+                    }
+                    break;
+            }
+            break;
+        }
+
+        func_8008AD84_8B984();
+        func_800890CC_89CCC(entry->obj, D_800DF6C0_E02C0[i] + 0x3D8, -2, 4);
+        func_80089C78_8A878(entry->obj, D_800CBD77_CC977[D_800DF6C0_E02C0[i]]);
+        func_80089A48_8A648(entry->obj, 0);
+    }
+
+    obj = omAddObj(-0x8000, 0, 0, -1, func_80049FFC_4ABFC);
+    D_800DF6BC_E02BC = obj;
+    obj->work[0] = 3;
+    obj->trans.y = 0.0f;
+    obj->rot.z = 0.0f;
+    func_8004AB24_4B724();
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B214_4BE14);
 

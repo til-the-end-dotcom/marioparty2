@@ -84,6 +84,8 @@ void func_8003EE44_3FA44(HmfData *);
 void func_8003EEA4_3FAA4(HmfData *);
 s16 func_8003DF08_3EB08(void *);
 void func_8003E4F4_3F0F4(s16, u8, u8);
+s32 func_80027FA4_28BA4(s32, void *, s32);
+HeapNode *func_800240C8_24CC8(s32, s32);
 typedef struct UnkStruct_800D408C_Tex {
     /* 0x00 */ u16 unk0;
     /* 0x02 */ u16 unk2;
@@ -167,7 +169,41 @@ void func_80020E70_21A70(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80020EBC_21ABC);
+s32 func_80020EBC_21ABC(void *data, s32 model, u8 attr) {
+    s16 i;
+    s16 id;
+
+    for (i = 0; i < D_800FA18C_FAD8C; i++) {
+        if (D_800F86D8_F92D8[i].unk00 == -1) {
+            break;
+        }
+    }
+    if (i == D_800FA18C_FAD8C) {
+        return 0xFFFF;
+    }
+    id = func_80027FA4_28BA4(model, NULL, 4);
+    if (id == -1) {
+        return 0xFFFF;
+    }
+    D_800F86D8_F92D8[i].unk00 = id;
+    if (data != (void *)-1) {
+        id = func_8003DF08_3EB08(data);
+        D_800FFDFC_1009FC[id].unk08 = 1;
+        if (id == -1) {
+            func_800283DC_28FDC(D_800F86D8_F92D8[i].unk00);
+            D_800F86D8_F92D8[i].unk00 = -1;
+        }
+    } else {
+        id = -1;
+    }
+    D_800F86D8_F92D8[i].unk02 = id;
+    D_800F86D8_F92D8[i].unk10 = attr;
+    D_800F86D8_F92D8[i].unk12 = D_800F86D8_F92D8[i].unk13 = D_800F86D8_F92D8[i].unk14 = D_800F86D8_F92D8[i].unk15 = 0xFF;
+    D_800F86D8_F92D8[i].unk08 = D_800F86D8_F92D8[i].unk0A = 0;
+    D_800F86D8_F92D8[i].unk06 = D_800F86D8_F92D8[i].unk04 = 0;
+    D_800F86D8_F92D8[i].unk20 = 0;
+    return (u16)i;
+}
 
 u16 func_8002109C_21C9C(s16 arg0, u16 arg1) {
     s16 id = func_80020EBC_21ABC((void *)-1, D_800FC834_FD434[D_800F86D8_F92D8[arg0].unk00].unk18, arg1);
@@ -721,7 +757,10 @@ INCLUDE_ASM("asm/nonmatchings/21920", func_80024AB4_256B4);
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_80024B00_25700);
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80024D10_25910);
+void func_80024D10_25910(void) {
+    omAddObj(0x7F76, 0, 0, -1, (omObjFunc)func_80024D58_25958);
+    D_800F904C_F9C4C = func_800240C8_24CC8(0x13, 10);
+}
 
 /*
  * Returns the total size of allocated buffers in the permanent heap.
