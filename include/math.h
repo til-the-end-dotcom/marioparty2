@@ -41,6 +41,7 @@ f32 func_800B1830_B2430(f32 x);
 
 /* Scalar libm uses d for degrees and a trailing f for single precision. */
 f64 func_800B80D0_B8CD0(f64 angle);
+f64 fabs(f64);
 f32 func_800B83C0_B8FC0(f32 angle);
 f64 func_800B75D0_B81D0(f64 angle);
 f32 func_800B7890_B8490(f32 angle);
