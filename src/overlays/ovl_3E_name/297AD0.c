@@ -85,6 +85,18 @@ extern DecisionTreeNonLeafNode D_80112044_2A7314_name_3E[];
 extern s16 D_80112140_2A7410_name_3E[];
 extern DecisionTreeNonLeafNode D_80111DEC_2A70BC_name_3E[];
 extern DecisionTreeNonLeafNode D_801120A4_2A7374_name_3E[];
+extern u16 D_800F6098_F6C98[];
+// buttons pressed this frame, per pad
+extern ScreenPos D_8011233C_2A760C_name_3E[];
+extern ScreenPos D_8011235C_2A762C_name_3E[];
+extern s32 D_8011237C_2A764C_name_3E[];
+extern u8 D_80112394_2A7664_name_3E[6][3];
+extern u8 D_801123A8_2A7678_name_3E[14][3];
+extern const f64 D_801135E0_2A88B0_name_3E;
+extern const f64 D_801135E8_2A88B8_name_3E;
+extern s16 D_80111994_2A6C64_name_3E[];
+extern s16 D_801119E4_2A6CB4_name_3E[];
+extern s16 D_801119F4_2A6CC4_name_3E[];
 
 void func_80105C50_29AF20_name_3E(s16 arg0);
 void func_80106518_29B7E8_name_3E(void);
@@ -99,6 +111,33 @@ void func_800632E4_63EE4(void (*func)(void));
 void func_80105DDC_29B0AC_name_3E(void);
 void func_80103BC4_298E94_name_3E(void);
 void func_80103C94_298F64_name_3E(void);
+void func_8010AB58_29FE28_name_3E(void);
+f32 sinf(f32 x);
+void func_80102A44_297D14_name_3E(void);
+void func_80102AB0_297D80_name_3E(void);
+void func_80102B54_297E24_name_3E(void);
+void func_80105D54_29B024_name_3E(void);
+void func_8010602C_29B2FC_name_3E(void);
+void func_801062F4_29B5C4_name_3E(void);
+void func_801064B8_29B788_name_3E(void);
+void func_80106684_29B954_name_3E(void);
+void func_801066FC_29B9CC_name_3E(void);
+void func_80106C44_29BF14_name_3E(void);
+void func_8010BA48_2A0D18_name_3E(void);
+void func_8010C6DC_2A19AC_name_3E(void);
+void func_8010CA78_2A1D48_name_3E(void);
+void func_8010CAE8_2A1DB8_name_3E(void);
+void func_8010CFCC_2A229C_name_3E(void);
+void func_8010D9F4_2A2CC4_name_3E(void);
+void func_8010DE58_2A3128_name_3E(void);
+void func_8010E3D0_2A36A0_name_3E(void);
+void func_8010E640_2A3910_name_3E(void);
+void func_8010E874_2A3B44_name_3E(void);
+void func_8010EB88_2A3E58_name_3E(void);
+void func_8010F1FC_2A44CC_name_3E(void);
+void func_8010F430_2A4700_name_3E(void);
+void func_8010F940_2A4C10_name_3E(void);
+void func_80111338_2A6608_name_3E(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_80102800_297AD0_name_3E);
 
@@ -339,7 +378,54 @@ void func_801058A4_29AB74_name_3E(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_801058DC_29ABAC_name_3E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_80105974_29AC44_name_3E);
+void func_80105974_29AC44_name_3E(void) {
+    s32 i;
+
+    omInitObjMan(160, 40);
+    func_80026DAC_279AC(1, 100, 100, 100);
+    func_80026DAC_279AC(2, 200, 200, 200);
+    func_80062E10_63A10(2, 0x40, 8, 0);
+    func_80055928_56528(D_801119E4_2A6CB4_name_3E);
+    func_80055980_56580(D_801119F4_2A6CC4_name_3E);
+
+    func_8004D60C_4E20C(0, func_8010BA48_2A0D18_name_3E);
+    func_8004D60C_4E20C(1, func_8010C6DC_2A19AC_name_3E);
+    func_8004D60C_4E20C(8, func_8010CA78_2A1D48_name_3E);
+    func_8004D60C_4E20C(2, func_8010CAE8_2A1DB8_name_3E);
+    func_8004D60C_4E20C(3, func_8010DE58_2A3128_name_3E);
+    func_8004D60C_4E20C(4, func_8010E3D0_2A36A0_name_3E);
+    func_8004D60C_4E20C(5, func_8010E640_2A3910_name_3E);
+    func_8004D60C_4E20C(6, func_8010CFCC_2A229C_name_3E);
+    func_8004D60C_4E20C(7, func_8010D9F4_2A2CC4_name_3E);
+    func_8004D60C_4E20C(9, func_8010E874_2A3B44_name_3E);
+    func_8004D60C_4E20C(10, func_8010EB88_2A3E58_name_3E);
+    func_8004D60C_4E20C(12, func_8010F1FC_2A44CC_name_3E);
+    func_8004D60C_4E20C(11, func_8010F430_2A4700_name_3E);
+    func_8004D60C_4E20C(13, func_8010F940_2A4C10_name_3E);
+    func_80044D98_45998(func_80111338_2A6608_name_3E);
+
+    for (i = 0; i < 7; i++) {
+        func_800542E8_54EE8(i, D_80111994_2A6C64_name_3E[i]);
+    }
+
+    if (_CheckFlag(0x4D)) {
+        _ClearFlag(0x4D);
+        if (D_800F8CE4_F98E4.unk_2E != 0) {
+            func_80102A44_297D14_name_3E();
+        } else {
+            func_80102AB0_297D80_name_3E();
+        }
+    }
+    func_80102B54_297E24_name_3E();
+    func_80105DDC_29B0AC_name_3E();
+    func_80105D54_29B024_name_3E();
+    func_8010602C_29B2FC_name_3E();
+    func_801062F4_29B5C4_name_3E();
+    func_801064B8_29B788_name_3E();
+    func_80106684_29B954_name_3E();
+    func_801066FC_29B9CC_name_3E();
+    func_80106C44_29BF14_name_3E();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_80105B9C_29AE6C_name_3E);
 

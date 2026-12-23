@@ -66,6 +66,16 @@ typedef struct UnkMBGuideData {
     s16 amount;
     s16 spriteGroup;
 } UnkMBGuideData;
+typedef struct ScreenPos {
+    f32 x;
+    f32 y;
+} ScreenPos;
+/* a loaded HMF model, indexed by omObjData model id */
+typedef struct HmfModelData {
+    /* 0x00 */ char unk_00[0x74];
+    /* 0x74 */ f32 mtx[4][4];
+    /* 0xB4 */ char unk_B4[0xC];
+} HmfModelData; // sizeof 0xC0
 
 typedef struct UnkBoard8 {
     struct UnkBoard8* unk_00; //double check this
@@ -275,5 +285,11 @@ void func_80053AA0_546A0(s32 arg0);
 void func_8005734C_57F4C(s16 playerNo, s16 link, s16 idx);
 s32 func_8005DCA0_5E8A0(s16 playerNo);
 void func_8005DD68_5E968(s32 playerNo, s16 motion, u16 arg2);
+void func_80055C88_56888(s32 messageId, char *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
+void func_80055E3C_56A3C(s32 playerNo);
+void func_80062E10_63A10(s16 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_80055980_56580(s16 *arg0);
+void func_80044D98_45998(void *arg0);
+f32 sinf(f32 x);
 
 #endif
