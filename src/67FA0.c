@@ -29,7 +29,36 @@ extern f32 D_800E2030_E2C30;
 extern Vec2f D_800E2034_E2C34;
 extern s32 D_80100028_100C28;
 
-INCLUDE_ASM("asm/nonmatchings/67FA0", func_800673A0_67FA0);
+typedef struct SprPos {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} SprPos;
+
+extern f32 D_800CCDF0_CD9F0[];
+extern SprPos D_800CCE08_CDA08[];
+extern f32 D_800CCE18_CDA18[];
+extern s32 D_800CCE28_CDA28[][6];
+extern s32 D_800CCEE8_CDAE8[][6];
+UnkBoard8 *func_8005E688_5F288(s16, s16);
+void func_80063C40_64840(s32 playerNo, s32 arg1);
+void func_8005390C_5450C(s32);
+
+UnkBoard8 *func_800673A0_67FA0(void) {
+    UnkBoard8 *sprites = func_8005E688_5F288(4, 0);
+    void *data = DataRead(0xA00B3);
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        sprites->model[i] = SprAnimRead(data);
+        SprAnimSet(sprites->spriteGroup, i, sprites->model[i], 0);
+        SprPrioSet(sprites->spriteGroup, i, 0);
+        SprAttrSet(sprites->spriteGroup, i, 0x8009800);
+        SprPosSet(sprites->spriteGroup, i, D_800CCE08_CDA08[i].x, D_800CCE08_CDA08[i].y);
+        SprRotSet(sprites->spriteGroup, i, D_800CCE18_CDA18[i]);
+    }
+    DataClose(data);
+    return sprites;
+}
 
 void func_800674BC_680BC(UnkBoard8 *arg0) {
     func_8005E6E4_5F2E4(arg0);
@@ -47,7 +76,34 @@ void func_800674D8_680D8(UnkBoard8* arg0, u16 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/67FA0", func_80067558_68158);
+void func_80067558_68158(void) {
+    GW_PLAYER *player;
+    Object *obj;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        player = BoardPlayerGet(i);
+        func_800442DC_44EDC(player->player_obj);
+        if (gPlayers[i].turn_status != 0) {
+            D_800E2020_E2C20[i] = MBModelFileCreate(D_800CCEE8_CDAE8[GwSystem.current_board_index][player->character], 0xD, 1.0f, D_800CCDF0_CD9F0[player->character], NULL);
+        } else {
+            D_800E2020_E2C20[i] = MBModelFileCreate(D_800CCE28_CDA28[GwSystem.current_board_index][player->character], 0xD, 1.0f, D_800CCDF0_CD9F0[player->character], NULL);
+        }
+        func_800B3160_B3D60(&D_800E2020_E2C20[i]->scale, 1.2f, 1.2f, 1.2f);
+    }
+    if (D_800CC1F0_CCDF0 != NULL) {
+        func_800442DC_44EDC(D_800CC1F0_CCDF0);
+    }
+    for (i = 0; i < 4; i++) {
+        player = BoardPlayerGet(i);
+        obj = player->player_obj;
+        player->player_obj = D_800E2020_E2C20[i];
+        D_800E2020_E2C20[i] = obj;
+    }
+    for (i = 0; i < 4; i++) {
+        func_80063C40_64840(i, 1);
+    }
+}
 
 void func_80067720_68320(void) {
     GW_PLAYER* player;
@@ -78,7 +134,11 @@ void func_80067804_68404(void) {
     func_80067558_68158();
 }
 
-INCLUDE_ASM("asm/nonmatchings/67FA0", func_80067820_68420);
+void func_80067820_68420(void) {
+    func_80067720_68320();
+    func_8005390C_5450C(0xFF);
+    func_80061584_62184();
+}
 
 void func_8006784C_6844C(void) {
     Vec2f pos;

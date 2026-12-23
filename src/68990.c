@@ -2,18 +2,53 @@
 #include "game/gamework_data.h"
 
 void func_80067E78_68A78(s16 bitPos, s16 *byteIdx, s16 *bitIdx);
-u8 *func_800680F8_68CF8(s16 board);
+GwBoardRecord *func_800680F8_68CF8(s16 board);
 
 extern u8 D_800F8CD8[];
 extern s32 D_800E2040_E2C40;
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067D90_68990);
+extern u8 D_800FD8A8_FE4A8[];
+extern u8 D_800FD420_FE020[];
+void func_800A5530_A6130(void *, s32);
+
+void func_80067D90_68990(void) {
+    GW_COMMON *common = &D_800F8C60;
+    s32 i;
+    s32 j;
+
+    func_800A5530_A6130(common, 0xC4);
+    common->unk_00 = 5;
+    common->unk_70 = 0;
+    common->unk_74 = 0;
+    common->unk_76 = -1;
+    common->unk_77 = 0;
+    _SetFlag(2);
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 6; j++) {
+            common->boardRecord[i].characterCount[j] = 0;
+        }
+        common->boardRecord[i].playCount = 0;
+    }
+    GwSystem.current_board_index = 0;
+    GwSystem.chosenMinigameIndex = 0;
+    GwSystem.current_game_length = 0;
+    func_800A5530_A6130(D_800FD8A8_FE4A8, 0x12);
+    func_800A5530_A6130(D_800FD420_FE020, 0x12);
+}
 
 void func_80067E6C_68A6C(s16 arg0) {
     GwSystem.chosenMinigameIndex = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067E78_68A78);
+void func_80067E78_68A78(s16 bitPos, s16 *byteIdx, s16 *bitIdx) {
+    if (bitPos < 0 && GwSystem.chosenMinigameIndex > 0) {
+        bitPos = GwSystem.chosenMinigameIndex - 1;
+    } else if (bitPos < 0) {
+        bitPos = 0;
+    }
+    *byteIdx = bitPos / 8;
+    *bitIdx = bitPos % 8;
+}
 
 void func_80067EF8_68AF8(s16 bitPos) {
     s16 outBytePos;
@@ -69,17 +104,21 @@ void func_800680EC_68CEC(s16 arg0) {
     GwSystem.current_board_index = arg0;
 }
 
-u8 *func_800680F8_68CF8(s16 board) {
+GwBoardRecord *func_800680F8_68CF8(s16 board) {
     if (board < 0) {
         board = GwSystem.current_board_index;
     }
-    return D_800F8C60.boardRecord[board];
+    return &D_800F8C60.boardRecord[board];
 }
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80068128_68D28);
+s32 func_80068128_68D28(s16 board) {
+    GwBoardRecord *record = func_800680F8_68CF8(board);
+
+    return record->playCount & 0x3FF;
+}
 
 void func_80068150_68D50(s16 board) {
-    u16 *record = (u16 *)func_800680F8_68CF8(board);
+    GwBoardRecord *record = func_800680F8_68CF8(board);
     u16 flags;
     u16 num;
 
@@ -87,34 +126,46 @@ void func_80068150_68D50(s16 board) {
         board = GwSystem.current_board_index;
     }
     if (board < 8) {
-        flags = *record & 0xFC00;
-        num = *record & 0x3FF;
+        flags = record->playCount & 0xFC00;
+        num = record->playCount & 0x3FF;
         if (++num >= 1000) {
             num = 999;
         }
-        *record = num | flags;
+        record->playCount = num | flags;
     }
 }
 
 void func_800681D8_68DD8(s16 board, s16 character) {
-    u8 *record = func_800680F8_68CF8(board);
+    GwBoardRecord *record = func_800680F8_68CF8(board);
 
     if (board < 0) {
         board = GwSystem.current_board_index;
     }
     if (board < 8) {
-        record += character;
-        if (record[2] < 99) {
-            record[2]++;
+        if (record->characterCount[character] < 99) {
+            record->characterCount[character]++;
         }
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80068268_68E68);
+s32 func_80068268_68E68(s16 board, u16 flags) {
+    GwBoardRecord *record = func_800680F8_68CF8(board);
+    s32 cur = record->playCount & 0xFC00;
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_800682A4_68EA4);
+    return cur & flags;
+}
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_800682E0_68EE0);
+void func_800682A4_68EA4(s16 board, u16 flags) {
+    GwBoardRecord *record = func_800680F8_68CF8(board);
+
+    record->playCount |= flags & 0xFC00;
+}
+
+void func_800682E0_68EE0(s16 board, u16 flags) {
+    GwBoardRecord *record = func_800680F8_68CF8(board);
+
+    record->playCount &= ~(flags & 0xFC00);
+}
 
 void func_80068320_68F20(void) {
 }

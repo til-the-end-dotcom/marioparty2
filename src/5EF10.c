@@ -76,7 +76,26 @@ void func_8005E584_5F184(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/5EF10", func_8005E5C4_5F1C4);
+UnkBoard8 *func_8005E5C4_5F1C4(s16 amount) {
+    UnkBoard8 *sprites = HuMemMemoryAllocTemp(0x10); // without the arrays for rotation, scale and position
+    s32 i;
+
+    if (sprites != NULL) {
+        D_800E1D14_E2914++;
+        sprites->unk_00 = D_800E1D10_E2910;
+        sprites->unk_04 = NULL;
+        if (D_800E1D10_E2910 != NULL) {
+            D_800E1D10_E2910->unk_04 = sprites;
+        }
+        D_800E1D10_E2910 = sprites;
+        sprites->amount = amount;
+        sprites->model = HuMemMemoryAllocTemp(amount * sizeof(s16));
+        for (i = 0; i < amount; i++) {
+            sprites->model[i] = -1;
+        }
+    }
+    return sprites;
+}
 
 UnkBoard8 *func_8005E688_5F288(s16 arg0, s16 arg1) {
     UnkBoard8 *temp_v0;
