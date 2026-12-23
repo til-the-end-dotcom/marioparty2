@@ -116,7 +116,6 @@ extern HuSprGrp *D_800F8C40_F9840;
 extern u16 D_80101074_101C74;
 void func_800B3820_B4420(Mtx *);
 void SprBegin(void);
-void func_80053558_main(void);
 HuSprite *GetFirstSprite(void);
 extern void *D_800F9294_F9E94;
 void SprDisp(Gfx **, HuSprite *, s32);
@@ -134,7 +133,6 @@ extern void func_800A29A0_A35A0(Mtx *m,
 
 void SprExec(Gfx **, s32, s32);
 void SprLayerHook(Gfx **, Mtx *, HuCamera *);
-extern s32 D_800A1EA0_main;
 #define SPRITE_STACK_MAX 256
 
 void func_8007F630_80230(void) {

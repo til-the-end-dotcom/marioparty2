@@ -488,7 +488,6 @@ u8 func_8009F760_A0360(ALCSPlayer *seqp, u8 chan);
 ALPan func_8009F740_A0340(ALCSPlayer *seqp, u8 chan);
 u8 func_8009F720_A0320(ALCSPlayer *seqp, u8 chan);
 extern s16 D_800D58D0_D64D0;
-s32 func_80001134_main(s32 arg0, s32 arg1);
 extern s16 D_800D58D4_D64D4;
 typedef struct {
     /* 0x00 */ u32 flags;

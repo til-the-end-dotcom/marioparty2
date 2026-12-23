@@ -277,8 +277,8 @@ extern u8 D_800FD7F5_FE3F5;
 extern s16 D_800FD80C_FE40C;
 extern Process *D_800FC894_FD494;
 extern Process *D_800FD7F0_FE3F0;
-void func_8000E978_main(void);
-// ROM addresses of a sound bank: samples (mbf) and sequences (sbf)
+// ROM addresses of a sound bank: samples (mbf) and sequences (sbf).
+// The macro and its name are inferred: the code only matches if these stores are a statement block of their own.
 #define SND_BANK_SET(config, mbf, sbf) \
     do {                               \
         (config).unk8 = (mbf);         \
@@ -286,17 +286,12 @@ void func_8000E978_main(void);
     } while (0)
 
 extern str800D5298 D_80101100_101D00;
-extern u16 D_800A190E_main;
-extern u16 D_800A190C_main;
-extern s32 D_800CDD50_main;
-extern u8 D_800D09A8_main;
 extern u8 *D_800DEF7C_DFB7C;
 extern u8 *D_800DEF8C_DFB8C;
 extern u8 D_800F92DD_F9EDD;
 void func_8003CB70_3D770(HmfLoadData *);
 extern u8 D_800F842C_F902C;
 s32 func_8001FC8C_2088C(HmfLoadData *, void *);
-void func_8001203C_main(HmfLoadData *, u8 *, s32);
 void func_80038654_39254(HmfLoadData *);
 void func_8003EF04_3FB04(HmfLoadData *);
 

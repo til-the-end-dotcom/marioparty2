@@ -8,7 +8,6 @@ UnkBoard8 *func_800673A0_67FA0(void);
 void func_80067558_68158(void);
 f32 func_80052E5C_53A5C(void);
 void func_800537A0_543A0(Vec2f *arg0);
-void func_800E6FCC_shared_board(void);
 void func_80067C18_68818(void);
 void func_8006784C_6844C(void);
 void func_80053F54_54B54(void);

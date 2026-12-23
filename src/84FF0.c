@@ -169,7 +169,6 @@ extern u8 D_800CD854_CE454[];
 extern void *D_800FFDF4_1009F4;
 extern void *D_800FA6F4_FB2F4;
 void func_80088F44_89B44(u8 *buf, s32 w, s32 h);
-void func_8005B040_main(u8 *buf, s16 w, s16 h);
 extern u8 D_800CD874_CE474[];
 extern s16 D_800ED8B0_EE4B0;
 #define SET_CHOICE(window,no) do { (window)->unk_31 = (window)->unk_32 = (no); } while (0)
@@ -1387,7 +1386,8 @@ void func_80088604_89204(s16 contId, s16 onTime, s16 offTime, s16 duration) {
 extern u8 D_01142DD0[]; // ROM address of the message data
 extern u8 D_800F851A_F911A;
 
-// 1: Japanese, 2: English, 3 and 4: other languages
+// 1: Japanese, 2: English, 3 and 4: other languages (inferred from the message files).
+// The macro and its name are inferred: the code only matches if this store is a statement block of its own.
 #define LANGUAGE_SET(lang)         \
     do {                           \
         D_800CD851_CE451 = (lang); \

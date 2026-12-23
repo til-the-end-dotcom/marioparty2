@@ -140,10 +140,8 @@ enum {
     AL_FILTER_SET_FXAMT
 };
 ALParam *func_800A13EC_A1FEC(void);
-extern N_ALSynth *D_800A2884_main;
 extern u8 D_800F8428_F9028;
 s32 func_800A150C_A210C(ALMicroTime t);
-s32 func_8006A9C8_main(void *filter, s32 paramID, void *param);
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_8008EFB0_8FBB0);
 
