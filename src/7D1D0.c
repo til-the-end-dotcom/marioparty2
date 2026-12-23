@@ -167,7 +167,7 @@ void func_8007C8E0_7D4E0(void) {
     }
 }
 
-void func_8007C91C_7D51C(s8 arg0, s8 arg1, s8 arg2) {
+void func_8007C91C_7D51C(u8 arg0, u8 arg1, u8 arg2) {
     D_800FA62C_FB22C.unk_00 = arg0;
     D_800FA62C_FB22C.unk_01 = arg1;
     D_800FA62C_FB22C.unk_02 = arg2;
