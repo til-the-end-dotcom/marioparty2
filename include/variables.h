@@ -2,6 +2,7 @@
 #define _TYPES_H_
 
 #include "ultra64.h"
+#include "common_structs.h"
 
 extern s16 omovlhisidx;
 extern omOvlHisData omovlhis[12];
@@ -53,5 +54,6 @@ extern s16 D_800FA188_FAD88;
 extern char D_80101080_101C80[];
 
 extern u16 D_801011FC_101DFC;
+extern D_800CCF58_main_Struct* D_800F92B4_F9EB4;
 
 #endif //_TYPES_H_

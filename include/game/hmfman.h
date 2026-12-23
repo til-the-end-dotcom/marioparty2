@@ -27,39 +27,39 @@ typedef struct {
 } HmfModelData_Unk64_Unk60_Unk54_Struct; // size: 0x34
 
 typedef struct {
-    char unk00[0x1C];
-    u8 unk1C;
-    u8 unk1D;
-    s16 unk1E;
-    s16 unk20;
-    s16 unk22;
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-    u16 unk2C;
-    u16 unk2E;
-    char unk30[0x12];
-    s16 unk42;
-    s16 unk44;
-    s16 unk46;
-    s16 unk48;
-    s16 unk4A;
-    s16 unk4C;
-    char unk4E[2];
-    s32 unk50;
-    HmfModelData_Unk64_Unk60_Unk54_Struct* unk54;
-    void *unk58;
-    s32 unk5C;
-    s32 unk60;
-    char unk64[4];
+    /* 0x00 */ s16 unk1E;
+    /* 0x02 */ s16 unk20;
+    /* 0x04 */ s16 unk22;
+    /* 0x06 */ s16 unk24;
+    /* 0x08 */ s16 unk26;
+    /* 0x0A */ s16 unk28;
+    /* 0x0C */ s16 unk2A;
+    /* 0x0E */ u16 unk2C;
+    /* 0x10 */ u16 unk2E;
+    /* 0x12 */ char unk00[0x1C];
+    /* 0x2E */ u8 unk1C;
+    /* 0x2F */ u8 unk1D;
+    /* 0x30 */ char unk30[0x12];
+    /* 0x42 */ s16 unk42;
+    /* 0x44 */ s16 unk44;
+    /* 0x46 */ s16 unk46;
+    /* 0x48 */ s16 unk48;
+    /* 0x4A */ s16 unk4A;
+    /* 0x4C */ s16 unk4C;
+    /* 0x4E */ char unk4E[2];
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ HmfModelData_Unk64_Unk60_Unk54_Struct* unk54;
+    /* 0x58 */ void *unk58;
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ s32 unk60;
+    /* 0x64 */ char unk64[4];
 } HmfModelData_Unk64_Unk60_Struct;
 
 typedef struct {
     /* 0x00 */ char unk00[2];
     /* 0x02 */ s16 unk02;
-    /* 0x04 */ char unk04[0x14];
-} HmfModelData_Unk64_Unk8C_Struct;
+    /* 0x04 */ char unk04[0x18];
+} HmfModelData_Unk64_Unk8C_Struct; // size: 0x1C
 
 typedef struct {
     char unk00[2];
@@ -124,9 +124,10 @@ typedef struct {
     /* 0x06 */ u8 unk06;
     /* 0x07 */ u8 unk07;
     /* 0x08 */ u8 unk08;
-    /* 0x09 */ u8 unk09;
-    /* 0x0A */ u8 unk0A;
-} HmfData_Unk88_Entry; // size: 0xB
+    /* 0x09 */ char unk0B[3];
+    /* 0x0C */ u8 unk09;
+    /* 0x0D */ u8 unk0A;
+} HmfData_Unk88_Entry; // size: 0xE
 
 typedef struct {
     /* 0x00 */ s8 unk00; // UnkLightData_unk02?
@@ -157,38 +158,37 @@ typedef struct {
     /* 0x1C */ s16 unk1C;
     /* 0x1E */ s16 unk1E;
     /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[6];
-    /* 0x28 */ s16 unk28;
-    /* 0x2A */ s16 unk2A;
-    /* 0x2C */ char unk2C[0xC];
+    /* 0x22 */ char unk22[4];
+    /* 0x26 */ s16 unk28;
+    /* 0x28 */ s16 unk2A;
+    /* 0x2A */ char unk2A_pad[0xE];
     /* 0x38 */ s32 unk38;
     /* 0x3C */ HmfModelData_Unk64_Unk3C_Struct* unk3C;
     /* 0x40 */ void* unk40;
-    /* 0x44 */ Vtx* unk44[3];
-    /* 0x50 */ void* unk50;
-    /* 0x54 */ void *unk54;
-    /* 0x58 */ char unk58[4];
-    /* 0x5C */ u16 *unk5C;
-    /* 0x60 */ HmfModelData_Unk64_Unk60_Struct* unk60;
-    /* 0x64 */ s16 unk64;
-    /* 0x66 */ char unk66[2];
-    /* 0x68 */ HmfData_Unk68_Entry* unk68;
-    /* 0x6C */ char unk6C[0x14];
-    /* 0x80 */ HmfData_Unk80_Entry* unk80;
-    /* 0x84 */ HmfData_Unk84_Entry* unk84;  // Array of entries
-    /* 0x88 */ HmfData_Unk88_Entry* unk88;
-    /* 0x8C */ HmfModelData_Unk64_Unk8C_Struct* unk8C;
-    /* 0x90 */ HmfModelData_Unk64_Unk8C_Struct* unk90;
-    /* 0x94 */ HmfModelData_Unk64_Unk8C_Struct* unk94;
-    /* 0x98 */ HmfModelData_Unk64_Unk98_Struct* unk98;
-    /* 0x9C */ void *unk9C;
-    /* 0xA0 */ f32 unkA0;
-    /* 0xA4 */ f32 unkA4;
-    /* 0xA8 */ f32 unkA8;
-    /* 0xAC */ f32 unkAC;
-    /* 0xB0 */ void *unkB0;
-    /* 0xB4 */ s32 unkB4;
-    /* 0xB8 */ char unkB8[4];
+    /* 0x44 */ Vtx* unk44[4];
+    /* 0x54 */ void* unk50;
+    /* 0x58 */ void *unk54;
+    /* 0x5C */ char unk58[4];
+    /* 0x60 */ u16 *unk5C;
+    /* 0x64 */ HmfModelData_Unk64_Unk60_Struct* unk60;
+    /* 0x68 */ s16 unk64;
+    /* 0x6A */ char unk66[2];
+    /* 0x6C */ HmfData_Unk68_Entry* unk68;
+    /* 0x70 */ char unk6C[0x14];
+    /* 0x84 */ HmfData_Unk80_Entry* unk80;
+    /* 0x88 */ HmfData_Unk84_Entry* unk84;  // Array of entries
+    /* 0x8C */ HmfData_Unk88_Entry* unk88;
+    /* 0x90 */ HmfModelData_Unk64_Unk8C_Struct* unk8C;
+    /* 0x94 */ HmfModelData_Unk64_Unk8C_Struct* unk90;
+    /* 0x98 */ HmfModelData_Unk64_Unk8C_Struct* unk94;
+    /* 0x9C */ HmfModelData_Unk64_Unk98_Struct* unk98;
+    /* 0xA0 */ void *unk9C;
+    /* 0xA4 */ f32 unkA0;
+    /* 0xA8 */ f32 unkA4;
+    /* 0xAC */ f32 unkA8;
+    /* 0xB0 */ f32 unkAC;
+    /* 0xB4 */ void *unkB0;
+    /* 0xB8 */ s32 unkB4;
     /* 0xBC */ void *unkBC;
     /* 0xC0 */ void* unkC0; // light data only?
     /* 0xC4 */ void *unkC4;
