@@ -168,7 +168,62 @@ INCLUDE_ASM("asm/nonmatchings/19BF0", func_800191D4_19DD4);
 
 INCLUDE_ASM("asm/nonmatchings/19BF0", func_800192E4_19EE4);
 
-INCLUDE_ASM("asm/nonmatchings/19BF0", func_80019378_19F78);
+void func_80019378_19F78(omObjData *obj) {
+    u16 model = obj->model[0];
+    MinigameE5848Work *work = obj->data;
+    MinigameTimerC *timer;
+    f32 frame;
+    s16 motion;
+    s32 attr;
+    u16 interp;
+    s16 chr;
+    MgPlayerMotion *entry;
+
+    if (work->unkD6 != 0) {
+        chr = gPlayers[work->player].character;
+        attr = 0;
+        if (work->unkD2 != 0) {
+            timer = &work->timer;
+            if (timer->unk00 & 4) {
+                motion = obj->motion[timer->unk02] & 0x3FFF;
+                work->frameMax = func_8002CA14_2D614(motion);
+                interp = work->frameMax / 5.0f;
+            } else {
+                motion = func_80029E14_2AA14(obj->motion[timer->unk02] & 0x3FFF);
+                work->frameMax = func_80029D0C_2A90C(obj->motion[timer->unk02] & 0x3FFF);
+                interp = work->frameMax / 5.0f;
+            }
+            if (timer->unk00 & 1) {
+                attr = 2;
+            }
+            if (timer->unk06 >= 0) {
+                func_80025554_26154(work->unk5A, work->unk5B, chr, timer->unk06);
+            }
+            func_80029BF0_2A7F0(model, motion, 0, interp, attr);
+            func_80029FBC_2ABBC(model, timer->unk0C);
+            if (work->flags & 0x100) {
+                func_800192E4_19EE4(obj);
+            }
+        }
+        work->unkD6 = 0;
+    } else {
+        entry = &work->unkE8[(u16)func_80018FF0_19BF0(obj)];
+        if (entry->unk00 & 1) {
+            return;
+        }
+        frame = func_80029E3C_2AA3C(model);
+        if (frame == -1.0f) {
+            frame = func_80029CE4_2A8E4(model);
+        }
+        if (frame >= work->frameMax) {
+            work->unkD0++;
+            if (work->unkD2 <= work->unkD0) {
+                work->unkD2 = 0;
+                work->unkD0 = 0xFFFF;
+            }
+        }
+    }
+}
 
 void func_80019644_1A244(omObjData *obj) {
     MinigameE5848Work *work = obj->data;

@@ -285,7 +285,12 @@ s32 func_80029AFC_2A6FC(s16);
 void func_80029B80_2A780(s16, s16);
 void func_80029BF0_2A7F0(s16, s16, s16, s16, s16);
 void func_80029C74_2A874(s16, f32);
+f32 func_80029CE4_2A8E4(s16 modelId);
+f32 func_80029D0C_2A90C(s16 modelId);
+s16 func_80029E14_2AA14(s16 modelId);
 f32 func_80029E3C_2AA3C(s16 arg0);
+void func_80029FBC_2ABBC(s16 modelId, f32 arg1);
+void func_8002C570_2D170(s16 modelId);
 void func_80029E80_2AA80(s16, s16, s16);
 
 void func_80029FE4_2ABE4(s16, f32);

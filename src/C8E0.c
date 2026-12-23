@@ -169,11 +169,9 @@ void func_8000BEEC_CAEC(omObjData *arg0, f32 arg1);
 void func_8000BE74_CA74(omObjData *arg0, f32 arg1);
 extern s16 D_800BF7E4_C03E4[][14];
 s32 func_80025718_26318(s16, s16, s16);
-extern s16 D_800EB784_minigame[][14];
-extern s16 D_800EBE10_minigame[];
+extern s16 D_800F6090_F6C90[];
 u8 func_80025684_26284(s32);
-extern s32 D_800C9A70_CA670[][7];
-extern s32 D_800A178C_main[][6];
+extern s32 D_800C9A70_CA670[][10];
 
 void func_8000BCE0_C8E0(omObjData *obj, u16 index, u16 player, s32 dataNum, s32 attr, f32 speed) {
     s32 base = D_800BF860_C0460[gPlayers[player].character];
@@ -429,7 +427,14 @@ void func_8000C578_D178(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C584_D184);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C610_D210);
+void func_8000C610_D210(MinigameSeWork *work, s32 se) {
+    s8 player = work->unk59;
+    s16 id = D_800BF7E4_C03E4[player][se];
+
+    work->unkC5 = func_80079798_7A398(id, player);
+    work->unkC4 = se;
+    D_800F6090_F6C90[work->unk59] = id;
+}
 
 void func_8000C690_D290(void) {
     s32 i;
@@ -535,7 +540,11 @@ void func_8000CC74_D874(omObjData *obj, s32 model, s32 motion) {
     func_80025384_25F84(model, motion, chr, base | func_80025718_26318(chr, motion, 0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CD28_D928);
+void func_8000CD28_D928(omObjData *obj, s32 player, s32 index) {
+    MgPlayerData *work = obj->data;
+
+    work->unkF2[index] = func_80025684_26284(D_800C9A70_CA670[gPlayers[player].character][index] | D_800CD438_CE038[gPlayers[0].character][1]);
+}
 
 s32 func_8000CDC8_D9C8(omObjData *obj, s16 x, s16 z) {
     MinigameE23E0Work *work = obj->data;
@@ -722,7 +731,28 @@ void func_8000D7E0_E3E0(f32 mtx[4][4], Vec *vec) {
     vec->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000D81C_E41C);
+void func_8000D81C_E41C(omObjData *obj, f32 arg1) {
+    MinigameE2E98Work *work = obj->data;
+    omObjData *held;
+    MinigameE2E98Work *heldWork;
+
+    if (work->flags & 0x10) {
+        held = work->held;
+        heldWork = held->data;
+        if (work->releaseFunc == NULL || work->releaseFunc(obj, held) != 1) {
+            work->flags &= ~0x150;
+            heldWork->flags &= ~0x10;
+            func_800298A4_2A4A4(held->model[0], 0x4000, 0);
+            func_8002C570_2D170(obj->model[0]);
+            if (held->model[1] != 0) {
+                func_800298A4_2A4A4(held->model[1], 4, 0);
+            }
+            func_80001F44_2B44(obj, held);
+            work->held = NULL;
+            work->unkB4 = 1.0f;
+        }
+    }
+}
 
 s32 func_8000D900_E500(omObjData *obj, omObjData *other) {
     MinigameE2E98Work *work = obj->data;

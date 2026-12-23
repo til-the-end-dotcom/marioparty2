@@ -213,9 +213,82 @@ void func_8000B204_BE04(omObjData *obj, s32 flags, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/B6E0", func_8000B298_BE98);
+void func_8000B298_BE98(omObjData *obj, f32 x, f32 y, f32 z) {
+    MinigameCbPairWork *work = obj->data;
+    MinigameCbPairWork *otherWork;
+    omObjData *other;
+    f32 frame;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/B6E0", func_8000B4D8_C0D8);
+    if (work->callback134 == NULL || work->callback134(obj, &x, &y, &z) != 1) {
+        func_8002C570_2D170(obj->model[0]);
+        frame = func_80029E3C_2AA3C(obj->model[0]);
+        if (frame == -1.0f) {
+            frame = func_80029CE4_2A8E4(obj->model[0]);
+        }
+        if (frame >= 30.0f && frame <= 50.0f) {
+            x += func_800B83C0_B8FC0(work->angle) * (work->reach + work->radius);
+            z += func_800B7890_B8490(work->angle) * (work->reach + work->radius);
+            for (i = 0; i < D_800FC87A_FD47A; i++) {
+                other = D_800FFFD8_100BD8[i];
+                otherWork = other->data;
+                if (work != otherWork) {
+                    dx = other->trans.x - x;
+                    dy = other->trans.y - y;
+                    dz = other->trans.z - z;
+                    if (func_800B1830_B2430(dx * dx + dy * dy + dz * dz) < otherWork->radius + work->hitRadius) {
+                        func_80019B28_1A728(other, 1);
+                        func_80019B9C_1A79C(other, 0);
+                        func_800191D4_19DD4(obj, 7, x, y, z, 0.0f, 0.0f);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void func_8000B4D8_C0D8(omObjData *obj, f32 x, f32 y, f32 z) {
+    MinigameCbPairWork *work = obj->data;
+    MinigameCbPairWork *otherWork;
+    omObjData *other;
+    f32 frame;
+    f32 angle;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s32 i;
+
+    if (work->callback138 == NULL || work->callback138(obj, &x, &y, &z) != 1) {
+        func_8002C570_2D170(obj->model[0]);
+        frame = func_80029E3C_2AA3C(obj->model[0]);
+        if (frame == -1.0f) {
+            frame = func_80029CE4_2A8E4(obj->model[0]);
+        }
+        if (frame >= 10.0f && frame <= 25.0f) {
+            angle = work->angle - 90.0f + (frame - 10.0f) * 12.0f;
+            x += func_800B83C0_B8FC0(angle) * (work->reach + work->radius);
+            z += func_800B7890_B8490(angle) * (work->reach + work->radius);
+            for (i = 0; i < D_800FC87A_FD47A; i++) {
+                other = D_800FFFD8_100BD8[i];
+                otherWork = other->data;
+                if (work != otherWork) {
+                    dx = other->trans.x - x;
+                    dy = other->trans.y - y;
+                    dz = other->trans.z - z;
+                    if (func_800B1830_B2430(dx * dx + dy * dy + dz * dz) < otherWork->radius + work->hitRadius) {
+                        func_80019B9C_1A79C(other, 0x25);
+                        otherWork->unk40 = D_800BF7C0_C03C0 * 2.0f;
+                        otherWork->angle = func_8002D958_2E558(func_800B75A8_B81A8(dx, dz) + 90.0f);
+                        otherWork->unkC0 = 90;
+                    }
+                }
+            }
+        }
+    }
+}
 
 s32 func_8000B770_C370(omObjData *obj) {
     MinigameE4510Work *work = obj->data;
