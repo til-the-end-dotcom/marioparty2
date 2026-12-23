@@ -2229,7 +2229,74 @@ void func_8008AD84_8B984(void) {
     D_800F9512_FA112 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008AD94_8B994);
+void func_8008AD94_8B994(s16 id, u8 c, u8 color, s16 x, s16 y) {
+    TextWindow *window = &D_800F920C_F9E0C[id];
+    u8 *buf;
+    u8 *src;
+    u8 *dst;
+    s16 pitch;
+    s16 width;
+    s16 i;
+    s16 j;
+    u8 height;
+    s32 skip;
+    s32 n;
+    s16 rowLen;
+
+    func_8008B62C_8C22C(id);
+    if (y < 0) {
+        y = 0;
+    }
+    if (x < 0) {
+        x = 0;
+    }
+    buf = func_8008B3BC_8BFBC(id);
+    src = (u8 *)D_800FD8C4_FE4C4 + ((s32 *)D_800FD8C4_FE4C4)[2] + ((n = c) - 0x30) * 60;
+    width = 10;
+    if (D_800CD851_CE451 != 1) {
+        width = D_800CD888_CE488[n];
+    }
+    window->unk_34 = width;
+    height = 12;
+    rowLen = 5;
+    if ((window->unk_38 & 4) && c != 0x80 && c != 0x81 && color == 0) {
+        func_8008B154_8BD54(id, x - 1, y - 2, width + (n = window->unk_29 + 3), 14);
+    }
+    dst = buf + (x + y * window->unk44) / 2;
+    pitch = window->unk44 / 2;
+    color++;
+    if (x & 1) {
+        for (i = 0; i < height; i++) {
+            for (j = 0; j < width / 2; j++) {
+                if ((*src & 0xF0) == 0xF0) {
+                    *(dst + j) = (*(dst + j) & 0xF0) | color;
+                }
+                if ((*src & 0xF) == 0xF) {
+                    *(dst + j + 1) = (*(dst + j + 1) & 0xF) | (color << 4);
+                }
+                src++;
+            }
+            src += rowLen - j;
+            dst += pitch;
+        }
+    } else {
+        width >>= 1;
+        for (i = 0; i < height; i++) {
+            for (j = 0; j < width; j++) {
+                if ((*src & 0xF0) == 0xF0) {
+                    *dst = (*dst & 0xF) | (color << 4);
+                }
+                if ((*src & 0xF) == 0xF) {
+                    *dst = (*dst & 0xF0) | color;
+                }
+                src++;
+                dst++;
+            }
+            src += rowLen - j;
+            dst += pitch - j;
+        }
+    }
+}
 
 void func_8008B154_8BD54(s16 id, s16 x, s16 y, s16 w, s16 h) {
     TextWindow *window = &D_800F920C_F9E0C[id];

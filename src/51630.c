@@ -38,7 +38,7 @@ void func_800A5530_A6130(void *, int);
 void func_80053DEC_549EC(void);
 void func_80042D38_43938(Vec *);
 s32 func_80051864_52464(u16 arg0);
-void func_80052B4C_5374C(void);
+void func_80052B4C_5374C(Gfx **dl, s32 arg1, u8 camIndex);
 void func_80051788_52388(void);
 void func_800514F0_520F0(void);
 void func_80052FE8_53BE8(void);
@@ -108,6 +108,9 @@ void func_80053F30_54B30(u16 arg0);
 #define ALIGN16(size) (((u32)((size) + 15) / 16) * 16)
 
 // Unpacks LZSS data with a window of 0x400 bytes.
+
+extern Gfx D_800CC228_CCE28[];
+void func_80051BCC_527CC(Gfx **, u16 *, s16, s16);
 
 void func_80050A30_51630(u8 *romAddr) {
     HuArchive *archive;
@@ -645,7 +648,56 @@ void func_80051BCC_527CC(Gfx** arg0, u16* arg1, s16 arg2, s16 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80052B4C_5374C);
+void func_80052B4C_5374C(Gfx **dl, s32 arg1, u8 camIndex) {
+    s32 x;
+    s32 y;
+    s16 ofsX;
+    s16 ofsY;
+    s16 prof;
+    s16 i;
+    s16 j;
+
+    if (camIndex == 0 && (D_800DF9C0_E05C0 & 4)) {
+        func_8005154C_5214C();
+        if (D_800DF9C0_E05C0 & 1) {
+            func_800516DC_522DC();
+            prof = func_8007C058_7CC58(0, 0, 0);
+            func_80051A74_52674();
+            func_8007C094_7CC94(prof);
+            y = D_800DF9C8_E05C8 + D_800DF9C4_E05C4 - 120;
+            ofsY = y % 48;
+            x = D_800DF9C6_E05C6 + D_800DF9C2_E05C2;
+            y = x - 160;
+            ofsX = y % 64;
+            gSPDisplayList((*dl)++, D_800CC228_CCE28);
+            gDPSetEnvColor((*dl)++, 255, 255, 255, D_800CC20C_CCE0C);
+            if (D_800CC20C_CCE0C < 255) {
+                if (D_800DF9C0_E05C0 & 8) {
+                    gDPSetCombineLERP((*dl)++, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, 0, ENVIRONMENT,
+                                      ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, 0, ENVIRONMENT);
+                } else {
+                    gDPSetCombineLERP((*dl)++, 0, 0, 0, TEXEL0, 0, 0, 0, ENVIRONMENT,
+                                      0, 0, 0, TEXEL0, 0, 0, 0, ENVIRONMENT);
+                }
+                gDPSetRenderMode((*dl)++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+            } else {
+                if (D_800DF9C0_E05C0 & 8) {
+                    gDPSetCombineLERP((*dl)++, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, 0, TEXEL0,
+                                      ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, 0, TEXEL0);
+                }
+                gDPSetRenderMode((*dl)++, G_RM_AA_SUB_SURF, G_RM_AA_SUB_SURF2);
+            }
+            for (i = 0; i < 6; i++) {
+                for (j = 0; j < 6; j++) {
+                    if (D_800DFDC0_E09C0[j][i] != NULL) {
+                        func_80051BCC_527CC(dl, D_800DFDC0_E09C0[j][i]->pixels, j * 64 - ofsX, i * 48 - ofsY);
+                    }
+                }
+            }
+            func_80051510_52110();
+        }
+    }
+}
 
 f32 func_80052E5C_53A5C(void) {
     return D_800CC210_CCE10;
