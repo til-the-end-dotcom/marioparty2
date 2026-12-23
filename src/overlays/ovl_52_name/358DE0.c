@@ -22,6 +22,7 @@ typedef struct ObjBobArgs {
     /* 0x08 */ f32 amplitude;
     /* 0x0C */ f32 base;
 } ObjBobArgs;
+extern u8 D_01164160[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_80102800_358DE0_name_52);
 
@@ -224,7 +225,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_80105674_35BC54
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_80105A48_35C028_name_52);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_80105B8C_35C16C_name_52);
+void func_80105B8C_35C16C_name_52(void) {
+    func_80018E30_19A30(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_80050A30_51630(D_01164160);
+}
 
 void func_80105C24_35C204_name_52(void) {
     func_80050E1C_51A1C();

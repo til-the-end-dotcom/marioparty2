@@ -56,19 +56,55 @@ extern CoconutConkWork D_8010D1D4_17AB64_LightsOut[50];
 extern s16 D_8010CD08_17A698_LightsOut;
 extern omObjData *D_8010D30C_17AC9C_LightsOut;
 
-extern s16 D_8010CB90_17A520_LightsOut[];
+extern const s16 D_8010CB90_17A520_LightsOut[];
 
 void func_8010B0CC_178A5C_LightsOut(omObjData *);
 void func_8010AE00_178790_LightsOut(omObjData *);
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+typedef union LightsOutMtx {
+    Mtx m;
+    struct {
+        u16 i[4][4];
+        u16 f[4][4];
+    } part;
+} LightsOutMtx;
+void func_800B1FA0_B2BA0(Mtx *, f32, f32, f32);
+void func_800A3F10_A4B10(Mtx *, Mtx *, Mtx *);
+extern s16 D_800FFFD6_100BD6;
+extern HuSprite_Unk84_Struct *D_8010CCC4_17A654_LightsOut;
+extern s32 D_8010CD04_17A694_LightsOut;
+extern u16 D_8010CC88_17A618_LightsOut;
+extern s32 D_8010CC80_17A610_LightsOut;
+extern void *D_8010CCC8_17A658_LightsOut[];
 
 void func_80102800_170190_LightsOut(void) {
     func_8010B1C8_178B58_LightsOut();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010281C_1701AC_LightsOut);
+void func_8010281C_1701AC_LightsOut(Gfx **gfxp) {
+    Gfx *gfx = *gfxp;
+    s32 i;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal16(gfx++, 0, D_8010CCC4_17A654_LightsOut->unk0C);
+    for (i = 0; i < 112; i += 8) {
+        gDPLoadTextureTile_4b(gfx++, D_8010CCC4_17A654_LightsOut->unk08, G_IM_FMT_CI, 288, 0, 0, i, 287, i + 7, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 288 << 2, 8 << 2);
+        gSPTextureRectangle(gfx++, 17 << 2, (i + 120) << 2, 305 << 2, (i + 128) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_80102B50_1704E0_LightsOut(void) {
 }
@@ -112,7 +148,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102F9C_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103114_170AA4_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010335C_170CEC_LightsOut);
+void func_8010335C_170CEC_LightsOut(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 i;
+    s16 alpha;
+
+    if (D_8010CD04_17A694_LightsOut != 0) {
+        alpha = (D_8010CC88_17A618_LightsOut < 256) ? D_8010CC88_17A618_LightsOut : 255;
+        gfx = *gfxp;
+        gDPPipeSync(gfx++);
+        gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+        gSPClearGeometryMode(gfx++, 0x3F0604);
+        gSPSetGeometryMode(gfx++, 0x200404);
+        gDPSetTexturePersp(gfx++, G_TP_NONE);
+        gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, alpha);
+        gDPSetRenderMode(gfx++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+        gDPSetCombine(gfx++, 0x119623, 0xFF2FFFFF);
+        gDPSetTextureLUT(gfx++, G_TT_NONE);
+        for (i = 0; i < 240; i += 10) {
+            gDPLoadTextureTile_4b(gfx++, D_8010CCC8_17A658_LightsOut[D_8010CC80_17A610_LightsOut], G_IM_FMT_I, 320, 240, 0, i, 319, i + 9, 0,
+                                  G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
+                                  G_TX_NOLOD, G_TX_NOLOD);
+            gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 10 << 2);
+            gSPTextureRectangle(gfx++, 0, i << 2, 320 << 2, (i + 10) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        }
+        *gfxp = gfx;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103620_170FB0_LightsOut);
 
@@ -327,7 +389,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B04C_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B0CC_178A5C_LightsOut);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", D_8010CB90_17A520_LightsOut);
+const s16 D_8010CB90_17A520_LightsOut[] = {0x8260, 0x8261, 0x8262, 0};
 
 void func_8010B1C8_178B58_LightsOut(void) {
     omObjData *obj;
@@ -356,7 +418,29 @@ void func_8010B1C8_178B58_LightsOut(void) {
     func_8007273C_7333C(D_8010CB90_17A520_LightsOut, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B3B8_178D48_LightsOut);
+void func_8010B3B8_178D48_LightsOut(s16 index, f32 x, f32 y, f32 z, f32 *pos) {
+    HuCamera *camera = &D_800C9B80_CA780[index];
+    Mtx *lookAt = &camera->mtxs[D_800FFFD6_100BD6].lookAtMtx;
+    LightsOutMtx mtx;
+    f32 viewX;
+    f32 viewY;
+    f32 viewZ;
+    f32 depth;
+    Mtx *m = &mtx.m;
+    s16 screen;
+
+    func_800B1FA0_B2BA0(m, x, y, z);
+    func_800A3F10_A4B10(m, lookAt, m);
+    viewX = (s32)((mtx.part.i[3][0] << 16) | mtx.part.f[3][0]) >> 16;
+    viewY = (s32)((mtx.part.i[3][1] << 16) | mtx.part.f[3][1]) >> 16;
+    viewZ = (s32)((mtx.part.i[3][2] << 16) | mtx.part.f[3][2]) >> 16;
+    depth = fabs(viewZ * func_800B80D0_B8CD0(D_800C9B80_CA780[index].fov / 2.0) / func_800B7890_B8490(D_800C9B80_CA780[index].fov / 2.0));
+    if (depth != 0.0) {
+        screen = D_800FFFD6_100BD6;
+        pos[0] = (s16)(camera->viewports[screen].vp.vscale[0] / 4.0 * viewX / depth / 1.33333337306976318) + camera->viewports[screen].vp.vtrans[0] / 4.0;
+        pos[1] = (s16)(camera->viewports[screen].vp.vscale[1] / 4.0 * -viewY / depth) + camera->viewports[screen].vp.vtrans[1] / 4.0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B648_178FD8_LightsOut);
 

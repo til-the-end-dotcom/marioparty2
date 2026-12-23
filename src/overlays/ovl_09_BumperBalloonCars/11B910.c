@@ -43,10 +43,11 @@ extern omObjData *D_8010A598_1236A8_BumperBalloonCars;
 extern omObjData *D_80108CD0_121DE0_BumperBalloonCars;
 extern s16 D_80108652_121762_BumperBalloonCars;
 
-extern s16 D_801085F0_121700_BumperBalloonCars[];
+extern const s16 D_801085F0_121700_BumperBalloonCars[];
 
 void func_80107BB8_120CC8_BumperBalloonCars(omObjData *);
 void func_80106CEC_11FDFC_BumperBalloonCars(omObjData *);
+extern HuSprite_Unk84_Struct *D_801086C4_1217D4_BumperBalloonCars;
 
 void func_80102800_11B910_BumperBalloonCars(void) {
     func_80107CCC_120DDC_BumperBalloonCars();
@@ -75,7 +76,28 @@ void func_80102AB4_11BBC4_BumperBalloonCars(void) {
     D_80108CD0_121DE0_BumperBalloonCars = omAddObj(10, 2, 0, -1, func_801028FC_11BA0C_BumperBalloonCars);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80102AFC_11BC0C_BumperBalloonCars);
+void func_80102AFC_11BC0C_BumperBalloonCars(Gfx **gfxp) {
+    Gfx *gfx = *gfxp;
+    s32 i;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal16(gfx++, 0, D_801086C4_1217D4_BumperBalloonCars->unk0C);
+    for (i = 0; i < 72; i += 8) {
+        gDPLoadTextureTile_4b(gfx++, D_801086C4_1217D4_BumperBalloonCars->unk08, G_IM_FMT_CI, 320, 0, 0, i, 319, i + 7, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 8 << 2);
+        gSPTextureRectangle(gfx++, 0, (i + 168) << 2, 320 << 2, (i + 176) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_80102E28_11BF38_BumperBalloonCars(void) {
 }
@@ -186,7 +208,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107BB8_120CC8_BumperBalloonCars);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_801085F0_121700_BumperBalloonCars);
+const s16 D_801085F0_121700_BumperBalloonCars[] = {0x8260, 0x8261, 0x8262, 0};
 
 void func_80107CCC_120DDC_BumperBalloonCars(void) {
     omObjData *obj;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gcc/string.h"
 #include "types.h"
 
 extern u16 D_80103670_414B00_MsgTest;
@@ -12,6 +13,15 @@ extern void func_801029C4_413E54_MsgTest(void);
 extern void func_80103548_4149D8_MsgTest(void);
 
 void func_80103494_414924_MsgTest(void);
+typedef struct MsgTestEntry {
+    /* 0x00 */ u8 *name;
+    /* 0x04 */ u32 start;
+    /* 0x08 */ u32 end;
+} MsgTestEntry; //sizeof 0xC
+void func_8008DF9C_8EB9C(s32, s16);
+void func_8008EBE4_8F7E4(s16, s16);
+extern MsgTestEntry D_80103688_414B18_MsgTest[];
+extern u16 D_8010163C_10223C[];
 
 void func_80102800_413C90_MsgTest() {
     omObjData *temp_v0;
@@ -52,7 +62,146 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_801029C4_413
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80102B68_413FF8_MsgTest);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80102D58_4141E8_MsgTest);
+void func_80102D58_4141E8_MsgTest(void) {
+    s16 pos[2];
+    s16 win2;
+    s16 win;
+    s16 count;
+    s16 done;
+    MsgTestEntry *e;
+    u8 *mes;
+    u8 *p;
+    s16 i;
+    s16 idx;
+    s16 msg;
+    s32 big;
+    s16 noWait;
+
+    for (count = 0; D_80103688_414B18_MsgTest[count].start != 0xFFFF; count++) {
+    }
+    win = func_8008E73C_8F33C(-1, 60, 20, 200, 20, 0);
+    func_8008E978_8F578(win);
+    done = 0;
+    idx = 0;
+    do {
+        e = &D_80103688_414B18_MsgTest[idx];
+        for (i = 0; i < func_800A5610_A6210((char *)e->name); i++) {
+            if (e->name[i] == '.') {
+                e->name[i] = 0x85;
+            }
+            if (e->name[i] == '!') {
+                e->name[i] = 0xC2;
+            }
+            if (e->name[i] == '_' || e->name[i] == '-') {
+                e->name[i] = '=';
+            }
+        }
+        func_8008AD44_8B944(win);
+        func_800890CC_89CCC(win, (s32)e->name, -1, -1);
+        func_8008DBE0_8E7E0(pos, e->start, e->end);
+        mes = func_80068CD4_698D4(e->start);
+        for (i = 0, p = mes; i < 5; i++, p++) {
+            if (p[0] == 0x1A && p[1] == 0x1A && p[2] == 0x1A) {
+                break;
+            }
+        }
+        func_80068D24_69924(mes);
+        if (i == 5) {
+            win2 = func_8008E73C_8F33C(0, 50, 44, pos[0], pos[1], 0);
+            big = 0;
+        } else {
+            win2 = func_8008E73C_8F33C(7, 50, 44, pos[0], pos[1], 0);
+            big = 1;
+        }
+        func_8008DF9C_8EB9C(win2, 0x3F);
+        func_8008E978_8F578(win2);
+        msg = e->start;
+        while ((u32)msg <= e->end) {
+            func_8008AD44_8B944(win2);
+            mes = func_80068CD4_698D4(msg);
+            p = mes;
+            noWait = 0;
+            while (*p != 0) {
+                if (*p == 0xFF) {
+                    noWait = 1;
+                    break;
+                }
+                p += (*p == 0x18);
+                p++;
+            }
+            p = mes;
+            for (i = 0; i < 5; i++, p++) {
+                if (p[0] == 0x1A && p[1] == 0x1A && p[2] == 0x1A) {
+                    break;
+                }
+            }
+            if ((big == 1) & (i == 5)) {
+                func_8008EBE4_8F7E4(win2, 0);
+                big = 0;
+            } else if ((i != 5) & (big != 1)) {
+                func_8008EBE4_8F7E4(win2, 7);
+                big = 1;
+            }
+            func_80068D24_69924(mes);
+            func_800890CC_89CCC(win2, msg, -1, -1);
+            while (func_8008BA30_8C630(win2) != 0) {
+                HuPrcVSleep();
+            }
+            if (D_800F920C_F9E0C[win2].unk_30 != 0) {
+                func_8008BB48_8C748(win2, 0, 0);
+            } else if (noWait == 0) {
+                while (!(D_8010163C_10223C[0] & 0xC03F)) {
+                    HuPrcVSleep();
+                }
+            }
+            if ((D_800F920C_F9E0C[win2].unkA8 & 0x4000) || (D_8010163C_10223C[0] & 0x4000)) {
+                if (e->start < msg) {
+                    msg -= 2;
+                } else {
+                    msg -= 1;
+                }
+            }
+            if ((D_800F920C_F9E0C[win2].unkA8 & 8) || (D_8010163C_10223C[0] & 8)) {
+                if (idx != 0) {
+                    idx -= 2;
+                } else {
+                    idx -= 1;
+                }
+                break;
+            }
+            if ((D_800F920C_F9E0C[win2].unkA8 & 4) || (D_8010163C_10223C[0] & 4)) {
+                break;
+            }
+            if ((D_800F920C_F9E0C[win2].unkA8 & 2) || (D_8010163C_10223C[0] & 2)) {
+                if (idx - 5 >= 0) {
+                    idx -= 6;
+                } else {
+                    idx = -1;
+                }
+                break;
+            }
+            if ((D_800F920C_F9E0C[win2].unkA8 & 1) || (D_8010163C_10223C[0] & 1)) {
+                if (idx + 5 < count) {
+                    idx += 4;
+                } else {
+                    idx = count - 1;
+                }
+                break;
+            }
+            if ((D_800F9D24_FA924[0] & 0x30) == 0x30) {
+                done = 1;
+                break;
+            }
+            msg++;
+        }
+        func_8008CCA8_8D8A8(win2);
+        D_800F920C_F9E0C[win2].unkA8 = 0;
+        idx++;
+        if (idx >= count) {
+            idx--;
+        }
+    } while (done == 0);
+}
 
 void func_8010340C_41489C_MsgTest(omObjData *arg0) {
     if ((D_80103670_414B00_MsgTest != 0) || (D_801011FC_101DFC != 0)) {

@@ -32,7 +32,7 @@ void func_80103EF8_2715D8_DizzyDancing(omObjData *);
 void func_80104AB4_272194_DizzyDancing(omObjData *);
 void func_80104118_2717F8_DizzyDancing(omObjData *);
 void func_80106DA4_274484_DizzyDancing(omObjData *obj);
-void func_8010311C_2707FC_DizzyDancing(Gfx **, s32, s32);
+void func_8010311C_2707FC_DizzyDancing(Gfx **);
 
 extern u16 D_8010163C_10223C[4];
 extern CogsSlotFull84 D_801079D8_2750B8_DizzyDancing[];
@@ -46,10 +46,12 @@ extern DizzyPlayerWork D_80107AB0_275190_DizzyDancing[4];
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
 
 
-extern s16 D_80107848_274F28_DizzyDancing[];
+extern const s16 D_80107848_274F28_DizzyDancing[];
 
 void func_80107230_274910_DizzyDancing(omObjData *);
 void func_80106F68_274648_DizzyDancing(omObjData *);
+void func_8010449C_271B7C_DizzyDancing(omObjData *);
+void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
 
 void func_80102800_26FEE0_DizzyDancing(void) {
     func_801072F0_2749D0_DizzyDancing();
@@ -160,7 +162,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80102F0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80102F9C_27067C_DizzyDancing);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_8010311C_2707FC_DizzyDancing);
+void func_8010311C_2707FC_DizzyDancing(Gfx **gfxp) {
+    Gfx *gfx = *gfxp;
+    s32 i;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_80107868_274F48_DizzyDancing->unk0C);
+    for (i = 0; i < 80; i += 4) {
+        gDPLoadTextureTile(gfx++, D_80107868_274F48_DizzyDancing->unk08, G_IM_FMT_RGBA, G_IM_SIZ_8b, 320, 0, 0, i, 319, i + 4, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 4 << 2);
+        gSPTextureRectangle(gfx++, 0, (i + 160) << 2, 320 << 2, (i + 164) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_80103440_270B20_DizzyDancing(void) {
 }
@@ -217,7 +240,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_8010432
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_8010449C_271B7C_DizzyDancing);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80104AB4_272194_DizzyDancing);
+void func_80104AB4_272194_DizzyDancing(omObjData *obj) {
+    obj->model[0] = func_80018A98_19698(0x46000B, 0x6B9);
+    obj->model[1] = func_80018A30_19630(1, 0xA9);
+    HmfModelObjAttrSet(obj->model[1], 0x80000000, 0);
+    func_80029A8C_2A68C(obj->model[1]);
+    func_80029AFC_2A6FC(obj->model[1]);
+    func_800B1F50_B2B50(D_800FC834_FD434[obj->model[1]].mtx, 0.0f, 5.0f, 0.0f);
+    obj->trans.y = 1000.0f;
+    func_80029714_2A314(obj->model[1], 0.0f, 64.5f, 0.0f);
+    func_800297E8_2A3E8(obj->model[1], 0.0f, 0.0f, 0.0f);
+    func_80029EDC_2AADC(obj->model[0], 1);
+    func_80029EDC_2AADC(obj->model[1], 1);
+    obj->func = func_8010449C_271B7C_DizzyDancing;
+}
 
 void func_80104BCC_2722AC_DizzyDancing(void) {
     D_80107A68_275148_DizzyDancing = omAddObj(50, 2, 0, -1, func_80104AB4_272194_DizzyDancing);
@@ -296,7 +332,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80106FC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80107230_274910_DizzyDancing);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", D_80107848_274F28_DizzyDancing);
+const s16 D_80107848_274F28_DizzyDancing[] = {0x8260, 0x8261, 0x8262, 0};
 
 void func_801072F0_2749D0_DizzyDancing(void) {
     omObjData *obj;

@@ -140,7 +140,41 @@ void func_8010401C_35E92C_name_53(void) {
     func_80103FB8_35E8C8_name_53();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_53_name/35D110", func_801041E4_35EAF4_name_53);
+void func_801041E4_35EAF4_name_53(void) {
+    void *data;
+    s32 i;
+
+    if (D_80105DB6_3606C6_name_53 == -1) {
+        D_80105DB6_3606C6_name_53 = SprCreate(1, 5);
+        data = DataRead(0xA0019);
+        D_80105DB8_3606C8_name_53 = SprAnimRead(data);
+        DataClose(data);
+        SprAnimSet(D_80105DB6_3606C6_name_53, 0, D_80105DB8_3606C8_name_53, 0);
+        SprPrioSet(D_80105DB6_3606C6_name_53, 0, 0x4770);
+        SprAttrSet(D_80105DB6_3606C6_name_53, 0, 0x1000);
+        SprPosSet(D_80105DB6_3606C6_name_53, 0, D_80105D70_360680_name_53[0][1] + 100, D_80105D70_360680_name_53[0][2] + 50);
+        func_80082450_83050(D_80105DB6_3606C6_name_53, 0, 0, 0, 0);
+        D_80105DB2_3606C2_name_53 = SprCreate(1, 5);
+        data = DataRead(0xA001C);
+        D_80105DB4_3606C4_name_53 = SprAnimRead(data);
+        DataClose(data);
+        SprAnimSet(D_80105DB2_3606C2_name_53, 0, D_80105DB4_3606C4_name_53, 0);
+        SprPrioSet(D_80105DB2_3606C2_name_53, 0, 0x4770);
+        SprAttrSet(D_80105DB2_3606C2_name_53, 0, 0x1000);
+        SprPosSet(D_80105DB2_3606C2_name_53, 0, D_80105D70_360680_name_53[0][1] + 100, D_80105D70_360680_name_53[0][2] - 30);
+        data = DataRead(0xA010D);
+        D_80105DB0_3606C0_name_53 = SprAnimRead(data);
+        DataClose(data);
+        for (i = 0; i < 2; i++) {
+            D_80105DAC_3606BC_name_53[i] = SprCreate(1, 5);
+            SprAnimSet(D_80105DAC_3606BC_name_53[i], 0, D_80105DB0_3606C0_name_53, 1);
+            SprPrioSet(D_80105DAC_3606BC_name_53[i], 0, 0x4770);
+            SprAttrSet(D_80105DAC_3606BC_name_53[i], 0, 0x1000);
+            SprPosSet(D_80105DAC_3606BC_name_53[i], 0, D_80105D70_360680_name_53[0][1] + i * 200, D_80105D70_360680_name_53[0][2] - 40);
+            func_80082450_83050(D_80105DAC_3606BC_name_53[i], 0, 0xFF, 0, 0);
+        }
+    }
+}
 
 void func_801044A8_35EDB8_name_53(void) {
     void *temp_v0;
