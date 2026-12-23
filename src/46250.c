@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 typedef struct UnkSharedBoard {
     s32 playerNo;
@@ -33,6 +34,8 @@ static void func_800491F0_49DF0(void);
 static void func_800495E4_4A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 static void func_80049800_4A400(void);
 static void func_80049760_4A360(void);
+
+static void func_80048AA8_496A8(void);
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80045650_46250);
 
@@ -231,7 +234,16 @@ Process* func_80048A48_49648(s32 playerNo) {
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80048AA8_496A8);
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80048E0C_49A0C);
+static void func_80048E0C_49A0C(void* arg0) {
+    Process* temp_v0;
+
+    D_800FC734_FD334 = 0;
+    temp_v0 = omAddPrcObj(func_80048AA8_496A8, 0x4800U, 0, 0);
+    temp_v0->user_data = arg0;
+    HuPrcChildLink(HuPrcCurrentGet(), temp_v0);
+    HuPrcChildWatch();
+    D_800FC734_FD334 = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80048E80_49A80);
 

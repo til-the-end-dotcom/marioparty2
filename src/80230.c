@@ -1,4 +1,6 @@
 #include "common.h"
+#include "game/board.h"
+#include "types.h"
 
 #define HUSPR_READ16(p) (((p)[0] << 8) + (p)[1])
 
@@ -100,6 +102,8 @@ u16 func_80083C64_84864(u8 **arg0);
 u32 func_80083C88_84888(u8 **arg0);
 void func_80083F70_84B70(s16 arg0);
 void func_800841B8_84DB8(HuSprAnmDesc **arg0);
+
+void RestoreAnimState(HuSprite *arg0);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_8007F630_80230);
 
@@ -685,7 +689,34 @@ void AnimateSprite(HuSprAnm *anm) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprFinish);
+void SprFinish(HuSprite *sprite) {
+    HuSprAnm *anm = &sprite->unk_68;
+
+    RestoreAnimState(sprite);
+    if (!(sprite->unk_68.unk04 & 0x80)) {
+        if (func_800832FC_83EFC(anm) == 0) {
+            sprite->unk_68.unk04 |= 0x80;
+        }
+    } else {
+        if (D_800FDC9C_FE89C == 0 || (sprite->unk_24 & 0x1000000)) {
+            AnimateSprite(anm);
+        }
+    }
+    sprite->unk_88 = anm->unk04;
+    sprite->unk_0E = (u16)anm->unk06;
+    sprite->unk_90 = (u16)anm->unk14;
+    sprite->unk_93 = anm->unk17;
+    sprite->unk_94 = anm->unk18;
+    sprite->unk_92 = anm->unk16;
+    sprite->unk_8A = (u16)anm->unk0A;
+    sprite->unk_8C = anm->unk0C;
+    sprite->unk_10 = anm->unk10;
+    sprite->unk_18 = sprite->unk_50 * sprite->unk_60;
+    sprite->unk_1C = sprite->unk_54 * sprite->unk_64;
+    if (sprite->unk_98 != NULL) {
+        func_800841B8_84DB8(&sprite->unk_98);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80083748_84348);
 
