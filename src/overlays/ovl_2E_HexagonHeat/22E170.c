@@ -28,7 +28,6 @@ extern f32 D_800BF7DC_C03DC;
 extern f32 D_800BF79C_C039C;
 extern s32 D_800F8FD0_F9BD0;
 
-void func_8000C018_CC18(u16);
 void func_8000C56C_D16C(s8);
 void func_801047B8_230128_HexagonHeat(omObjData *);
 void func_80105B78_2314E8_HexagonHeat(omObjData *);

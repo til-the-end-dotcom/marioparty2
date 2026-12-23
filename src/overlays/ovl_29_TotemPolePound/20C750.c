@@ -20,7 +20,6 @@ void func_80106710_210660_TotemPolePound(omObjData *obj);
 void func_80102CB4_20CC04_TotemPolePound(omObjData *);
 void func_8010289C_20C7EC_TotemPolePound(omObjData *, s32);
 void func_80105558_20F4A8_TotemPolePound(omObjData *);
-void func_8000C018_CC18(u16);
 void func_801034A4_20D3F4_TotemPolePound(omObjData *);
 void func_801068B0_210800_TotemPolePound(omObjData *);
 

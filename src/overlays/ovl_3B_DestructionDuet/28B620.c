@@ -23,7 +23,6 @@ extern const s16 D_80108430_291250_DestructionDuet[];
 
 void func_80105CFC_28EB1C_DestructionDuet(omObjData *, s32, s32, s32, f32, f32, f32);
 void func_801063CC_28F1EC_DestructionDuet(omObjData *);
-void func_8000C018_CC18(u16);
 void func_8000C3C8_CFC8(void);
 void func_80102D40_28BB60_DestructionDuet(omObjData *);
 void func_80104204_28D024_DestructionDuet(omObjData *);

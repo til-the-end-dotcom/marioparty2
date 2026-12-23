@@ -166,5 +166,6 @@ void func_8005E584_5F184(void);
 s32 func_800696E4_6A2E4(void);
 s16 func_80079798_7A398(s16, s16);
 void func_8002308C_23C8C(s32);
+void func_8000C018_CC18(u16);
 
 #endif

@@ -1,7 +1,6 @@
 #include "common.h"
 #include "game/mgplayer.h"
 
-void func_8000C018_CC18(u16);
 void func_80104BC0_10E1D0_GrabBag(omObjData *);
 void func_80105DEC_10F3FC_GrabBag(omObjData *);
 

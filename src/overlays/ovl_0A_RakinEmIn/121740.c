@@ -25,7 +25,6 @@ void func_801065E0_125520_RakinEmIn(omObjData *obj);
 void func_801033B0_1222F0_RakinEmIn(omObjData *);
 void func_80106164_1250A4_RakinEmIn(omObjData *);
 void func_80103BB0_122AF0_RakinEmIn(omObjData *);
-void func_8000C018_CC18(u16);
 void func_801051D8_124118_RakinEmIn(omObjData *);
 void func_80105E98_124DD8_RakinEmIn(omObjData *);
 void func_80106920_125860_RakinEmIn(omObjData *);

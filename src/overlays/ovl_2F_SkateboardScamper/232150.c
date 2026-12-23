@@ -39,7 +39,6 @@ void func_8002F2C4_2FEC4(s16, void *, void *, f32 *);
 s16 *func_8002F848_30448(void *);
 void func_8003C984_3D584(s16, Vec *);
 f32 func_80106300_235C50_SkateboardScamper(f32);
-void func_8000C018_CC18(u16);
 void func_8002CD6C_2D96C(s32);
 void func_801054BC_234E0C_SkateboardScamper(omObjData *);
 void func_80105D10_235660_SkateboardScamper(omObjData *);
