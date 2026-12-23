@@ -1,6 +1,10 @@
 #include "common.h"
 #include "game/board.h"
 #include "game/gamework_data.h"
+#include "game/coaster.h"
+#include "game/audio.h"
+#include "game/wipe.h"
+#include "engine/input.h"
 
 typedef struct {
     /* 0x00 */ u8 r;
@@ -68,12 +72,45 @@ extern s32 D_800F8420_F9020;
 extern DbgRect D_800F8FE8_F9BE8[];
 extern s8 D_800CD31A_CDF1A;
 extern u8 D_800FD420_FE020[];
-extern u8 D_800FD8A8_FE4A8[];
 extern s16 D_800E20D4_E2CD4;
 extern omOvlHisData D_800E20D8_E2CD8[];
 extern s32 D_800CD2D4_CDED4[];
-extern s8 D_800FD8AA_FE4AA;
 extern s16 D_800E20D2_E2CD2;
+
+extern u8 D_01164160[];
+s32 func_80075478_76078(s32 flag);
+extern s32 D_800CD2C4_CDEC4;
+extern s32 D_800CD2C8_CDEC8[];
+extern Unk3 *D_800CD2D0_CDED0;
+extern u8 D_800CD2FF_CDEFF[];
+extern s32 D_800E2100_E2D00;
+extern s16 D_800E2120_E2D20;
+extern u8 D_800F8C56_F9856;
+extern Object *D_800FA618_FB218;
+extern s16 D_800FDCC8_FE8C8;
+void func_8007451C_7511C(void);
+void func_8007468C_7528C(void);
+void func_80074638_75238(void);
+void func_80074808_75408(void);
+void func_80074D28_75928(void);
+void func_800734E8_740E8(void);
+void func_80073D2C_7492C(s32 playerNo);
+void func_800498CC_4A4CC(void);
+void func_800514F0_520F0(void);
+void func_80051500_52100(void);
+void func_8005321C_53E1C(f32, f32);
+void func_80054228_54E28(void);
+s32 func_8005485C_5545C(s32, s32);
+void func_800553A8_55FA8(s16 spaceIdx);
+void func_8005660C_5720C(s16 playerNo, s16 spaceIdx);
+Process *func_80056D80_57980(Vec *from, Vec *to, Vec *out, s32 time);
+Process *func_80056FD4_57BD4(Vec *from, Vec *to, Vec *out, f32 speed);
+void func_8005AA48_5B648(Object *obj, char *name, s16 model);
+void func_8005E154_5ED54(s16 playerNo);
+void func_8005E2F4_5EEF4(void);
+void func_8005E310_5EF10(void);
+void func_80062268_62E68(void);
+void func_800B3870_B4470(Mtx *, f32);
 
 void func_80073EA0_74AA0(s32 overlay, s16 event, u16 stat) {
     omOvlHisData *his = &D_800E20D8_E2CD8[D_800E20D4_E2CD4++];
@@ -86,7 +123,27 @@ void func_80073EA0_74AA0(s32 overlay, s16 event, u16 stat) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80073EF8_74AF8);
+void func_80073EF8_74AF8(void) {
+    _SetFlag(0xC);
+    if (func_80075390_75F90(4) != 0 || func_80075478_76078(4) != 0) {
+        func_800753D4_75FD4(6);
+    } else {
+        func_80075424_76024(6);
+    }
+    D_800E20D0_E2CD0 = 1;
+    D_800E20D4_E2CD4 = 0;
+    D_800E20D2_E2CD2 = 2;
+    if (func_80075478_76078(4) != 0) {
+        func_80073EA0_74AA0(D_800CD2D4_CDED4[D_800FD8A8_FE4A8.world], 4, 0x192);
+    }
+    if (func_80075390_75F90(6) == 0) {
+        func_80073EA0_74AA0(0x6E, 0, 0x192);
+        func_80073EA0_74AA0(0x64, 1, 0x192);
+    }
+    func_8007451C_7511C();
+    func_80075424_76024(6);
+    _ClearFlag(0x16);
+}
 
 void func_80073FE0_74BE0(void) {
     omOvlHisData *overlay;
@@ -99,7 +156,7 @@ void func_80073FE0_74BE0(void) {
         if (func_80075390_75F90(7) != 0) {
             func_80075424_76024(7);
         }
-        omOvlCallEx(D_800CD2D4_CDED4[D_800FD8AA_FE4AA], D_800E20D2_E2CD2, 0x192);
+        omOvlCallEx(D_800CD2D4_CDED4[D_800FD8A8_FE4A8.world], D_800E20D2_E2CD2, 0x192);
         D_800E20D2_E2CD2 = 2;
     } else {
         _ClearFlag(0xC);
@@ -111,7 +168,16 @@ void func_800740AC_74CAC(void) {
     D_800E20D0_E2CD0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_800740B8_74CB8);
+void func_800740B8_74CB8(void) {
+    s32 world;
+
+    func_80075424_76024(6);
+    _ClearFlag(0x16);
+    world = D_800FD8A8_FE4A8.world;
+    func_8007451C_7511C();
+    D_800FD8A8_FE4A8.world = world;
+    func_80073EA0_74AA0(D_800CD2D4_CDED4[world], 1, 0x192);
+}
 
 void func_8007411C_74D1C(void) {
     func_8007E128_7ED28();
@@ -122,7 +188,66 @@ void func_8007411C_74D1C(void) {
 void func_8007414C_74D4C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074154_74D54);
+void func_80074154_74D54(s32 arg0, s16 arg1) {
+    Vec angle;
+    GW_PLAYER *player;
+    SpaceData *space;
+    SpaceData *next;
+
+    func_80050A30_51630(D_01164160);
+    if (arg0 >= 0) {
+        func_80050E00_51A00(arg0);
+    }
+    func_80054228_54E28();
+    if (arg1 >= 0) {
+        func_8005485C_5545C(10, arg1);
+        func_800542B8_54EB8(2);
+    }
+    gPlayers[0].character = D_800FD8A8_FE4A8.character[0];
+    gPlayers[1].character = D_800FD8A8_FE4A8.character[1];
+    func_800433D8_43FD8();
+    func_8005E2B8_5EEB8();
+    func_8005E2F4_5EEF4();
+    func_8005E570_5F170();
+    func_80088640_89240();
+    func_80062268_62E68();
+    D_800FA618_FB218 = func_80043510_44110(0xA9, D_800CD2C8_CDEC8);
+    func_8005E154_5ED54(1);
+    player = BoardPlayerGet(1);
+    player->player_obj->flags |= 1;
+    func_80043DAC_449AC(player->player_obj);
+    func_8005AA48_5B648(D_800FA618_FB218, "point2", player->player_obj->omObj1->model[0]);
+    player->player_obj->flags |= 2;
+    func_8005E154_5ED54(0);
+    player = BoardPlayerGet(0);
+    player->player_obj->flags |= 1;
+    func_80043DAC_449AC(player->player_obj);
+    player->player_obj->flags |= 2;
+    func_8005AA48_5B648(D_800FA618_FB218, "point1", player->player_obj->omObj1->model[0]);
+    if (player->cur_space_index != 0 && D_800CD2C0_CDEC0 != 0) {
+        space = GetSpaceData(func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index - 1));
+        next = GetSpaceData(func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index));
+        if (!(next->unk_02 & 1)) {
+            func_80056658_57258(&space->coords, &next->coords, &angle);
+            func_800B3870_B4470(&D_800FC834_FD434[D_800FA618_FB218->omObj1->model[0]].mtx, func_800B727C_B7E7C(func_800B1830_B2430(angle.x * angle.x + angle.z * angle.z), angle.y) + -90.0);
+        }
+    }
+    if (player->cur_space_index != 0) {
+        space = GetSpaceData(func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index - 1));
+        next = GetSpaceData(func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index));
+    } else {
+        space = GetSpaceData(func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index));
+        next = GetSpaceData(func_80054BB0_557B0(player->next_chain_index, player->next_space_index));
+    }
+    func_80056658_57258(&space->coords, &next->coords, &D_800FA618_FB218->rot);
+    omAddObj(1000, 0, 0, -1, (omObjFunc)func_8007414C_74D4C);
+    D_800E2104_E2D04 = -1;
+    D_800E2106_E2D06 = 0;
+    D_800E2108_E2D08 = 0;
+    func_800734E8_740E8();
+    func_8005E310_5EF10();
+    func_8005321C_53E1C(2000.0f, 4000.0f);
+}
 
 void func_800744C0_750C0(void) {
     func_8006239C_62F9C();
@@ -136,7 +261,35 @@ void func_800744C0_750C0(void) {
     func_80050AE0_516E0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_8007451C_7511C);
+void func_8007451C_7511C(void) {
+    CoasterWork *work = &D_800FD8A8_FE4A8;
+    GW_SYSTEM *system = &GwSystem;
+    s32 i;
+
+    system->current_player_index = 0;
+    system->chosenMinigameIndex = -1;
+    system->unk_25 = 0;
+    func_80075144_75D44();
+    func_80073410_74010(-1);
+    D_800E2120_E2D20 = -1;
+    D_800CD2C0_CDEC0 = 1;
+    D_800CD2C4_CDEC4 = 0;
+    D_800CD2D0_CDED0 = NULL;
+    if (func_80075390_75F90(6) == 0) {
+        work->world = 0;
+        work->coins = 0;
+        work->lives = 3;
+        work->winStreak = 0;
+        for (i = 0; i < 52; i++) {
+            if (i >= 4) {
+                func_80075424_76024(i);
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            BoardPlayerGet(i)->coins = 0;
+        }
+    }
+}
 
 void func_800745FC_751FC(s32 arg0) {
     D_800E2112_E2D12 = arg0;
@@ -180,7 +333,7 @@ void func_8007468C_7528C(void) {
             func_800740AC_74CAC();
         }
         if (D_800E2104_E2D04 & 1) {
-            func_80073EA0_74AA0(D_800CD2D4_CDED4[D_800FD8AA_FE4AA], 3, 0x192);
+            func_80073EA0_74AA0(D_800CD2D4_CDED4[D_800FD8A8_FE4A8.world], 3, 0x192);
             func_80073EA0_74AA0((s16)func_8003F6F0_402F0(GwSystem.chosenMinigameIndex), 0, 0x94);
         }
         if (D_800E2104_E2D04 & 2) {
@@ -193,11 +346,150 @@ void func_8007468C_7528C(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074808_75408);
+void func_80074808_75408(void) {
+    Vec angle;
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player = BoardPlayerGet(0);
+    Process *process;
+    Object *coaster;
+    SpaceData *space;
+    Vec *to;
+    s16 spaceIdx;
+    u16 chain;
+    u16 index;
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074D28_75928);
+    func_80051500_52100();
+    func_80053608_54208(3.0f);
+    while (func_8008F618_90218() != 0) {
+        HuPrcVSleep();
+    }
+    func_80075424_76024(5);
+    D_800FDCC8_FE8C8 = 1;
+    while (TRUE) {
+        system->chosenMinigameIndex = -1;
+        spaceIdx = func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index);
+        space = GetSpaceData(spaceIdx);
+        D_800E2100_E2D00 = func_800556F4_562F4(spaceIdx, 1);
+        if (D_800E2104_E2D04 >= 0) {
+            HuPrcSleep(-1);
+        }
+        while (TRUE) {
+            if ((D_8010163C_10223C[player->port] & 0x8000) || space->space_type == 3) {
+                if (D_800CD2D0_CDED0 != NULL) {
+                    func_8004CD70_4D970(D_800CD2D0_CDED0);
+                    D_800CD2D0_CDED0 = NULL;
+                }
+                chain = player->next_chain_index;
+                index = player->next_space_index;
+                if (space->space_type == 2 && func_80054BB0_557B0(chain, index) != D_800E2120_E2D20) {
+                    continue;
+                }
+                D_800E2120_E2D20 = spaceIdx;
+                spaceIdx = func_80054BB0_557B0(chain, index);
+                space = GetSpaceData(spaceIdx);
+                if (space->unk_02 & 1) {
+                    Vec *pos;
+                    Process *jump;
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074DB8_759B8);
+                    func_80044530_45130(D_800FA618_FB218, -1, (s16)func_80029CE4_2A8E4(D_800FA618_FB218->omObj1->model[0]), 1, 2);
+                    D_800FA618_FB218->velocity.y = 4.0f;
+                    D_800FA618_FB218->velocity.z = -0.4f;
+                    pos = &D_800FA618_FB218->coords;
+                    jump = func_80056D80_57980(pos, &GetSpaceData(func_80054BB0_557B0(player->next_chain_index, player->next_space_index))->coords, pos, 20);
+                    HuPrcChildLink(HuPrcCurrentGet(), jump);
+                    HuPrcChildWatch();
+                    func_80067170_67D70(-1, 2);
+                } else {
+                    func_80044530_45130(D_800FA618_FB218, 0, (s16)func_80029CE4_2A8E4(D_800FA618_FB218->omObj1->model[0]), 1, 2);
+                    coaster = D_800FA618_FB218;
+                    to = &GetSpaceData(func_80054BB0_557B0(player->next_chain_index, player->next_space_index))->coords;
+                    process = func_80056FD4_57BD4(&coaster->coords, to, &coaster->coords, 1.9f);
+                    HuPrcChildLink(HuPrcCurrentGet(), process);
+                    func_80056658_57258(&coaster->coords, to, &angle);
+                    func_80056B78_57778(&coaster->rot, &angle, &coaster->rot, (s32)func_800B34B0_B40B0(&coaster->coords, to) / 1.9f);
+                    if (D_800CD2C0_CDEC0 != 0) {
+                        func_800B3870_B4470(&D_800FC834_FD434[coaster->omObj1->model[0]].mtx, func_800B727C_B7E7C(func_800B1830_B2430(angle.x * angle.x + angle.z * angle.z), angle.y) + -90.0);
+                    }
+                    HuPrcChildWatch();
+                    func_80044530_45130(D_800FA618_FB218, -1, (s16)func_80029CE4_2A8E4(D_800FA618_FB218->omObj1->model[0]), 1, 2);
+                }
+                player->cur_chain_index = player->next_chain_index;
+                player->cur_space_index = player->next_space_index;
+                player->next_space_index++;
+                switch (space->space_type) {
+                    case 1:
+                    case 2:
+                        func_800553A8_55FA8(spaceIdx);
+                        func_8007959C_7A19C(0x315);
+                        break;
+                    case 0:
+                        func_800553A8_55FA8(spaceIdx);
+                        func_8007959C_7A19C(0x371);
+                        break;
+                }
+                switch (space->space_type) {
+                    case 0:
+                    case 2:
+                        func_80067170_67D70(-1, 0);
+                        break;
+                }
+                func_800753D4_75FD4(5);
+                break;
+            }
+            if (D_800CD2D0_CDED0 == NULL) {
+                D_800CD2D0_CDED0 = func_8004CC7C_4D87C(0x12, 0xA0, 1);
+            }
+            HuPrcVSleep();
+        }
+    }
+}
+
+void func_80074D28_75928(void) {
+    s32 port;
+
+    do {
+        HuPrcVSleep();
+        if (func_8008F618_90218() != 0 || D_800FDCC8_FE8C8 == 0 || D_800F8C56_F9856 == 3) {
+            continue;
+        }
+        port = gPlayers[0].port;
+        if (D_800F6098_F6C98[port] & 0x1000) {
+            break;
+        }
+    } while (TRUE);
+    func_80073D2C_7492C(port);
+}
+
+void func_80074DB8_759B8(s32 arg0) {
+    GW_PLAYER *player = BoardPlayerGet(0);
+
+    func_8005660C_5720C(0, func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index));
+    func_800B3170_B3D70(&D_800FA618_FB218->coords, &player->player_obj->coords);
+    func_800514F0_520F0();
+    func_80053608_54208(1.0f);
+    func_80053980_54580(-1.0f);
+    func_80029708_2A308(1);
+    InitFadeIn(0xFF, 16);
+    func_80053620_54220(&gPlayers[GwSystem.current_player_index].player_obj->coords);
+    switch (arg0) {
+        case 0:
+            omAddPrcObj(func_80074808_75408, 0xEFFF, 0, 0);
+            omAddPrcObj(func_8007468C_7528C, 0x1005, 0, 0);
+            omAddPrcObj(func_80074638_75238, 0x1005, 0, 0);
+            omPrcSetStatBit(omAddPrcObj(func_80074D28_75928, 0x1005, 0, 0), 0x80);
+            D_800FDCC8_FE8C8 = 0;
+            func_800745FC_751FC(1);
+            if (func_80011308_11F08(D_800FA188_FAD88) < 0x7F) {
+                func_800498CC_4A4CC();
+            }
+            break;
+        case 1:
+            omAddPrcObj(func_8007468C_7528C, 0x1005, 0, 0);
+            omAddPrcObj(func_80074638_75238, 0x1005, 0, 0);
+            func_800745FC_751FC(1);
+            break;
+    }
+}
 
 void func_80074F7C_75B7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_800E210C_E2D0C = arg0;
@@ -207,7 +499,13 @@ void func_80074F7C_75B7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_800E2108_E2D08 = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074FAC_75BAC);
+void func_80074FAC_75BAC(s32 world, s32 event, s32 arg2, s32 arg3) {
+    D_800E2104_E2D04 = 4;
+    D_800FD8A8_FE4A8.world = world;
+    D_800E20D2_E2CD2 = event;
+    D_800E2106_E2D06 = arg2;
+    D_800E2108_E2D08 = arg3;
+}
 
 void func_80074FDC_75BDC(s16 arg0, s16 arg1) {
     D_800E2104_E2D04 = 8;
@@ -220,16 +518,94 @@ void func_80075010_75C10(s32 arg0) {
     D_800CD2C0_CDEC0 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_8007501C_75C1C);
+void func_8007501C_75C1C(void) {
+    D_800E2104_E2D04 = 1;
+    D_800E2108_E2D08 = 1;
+    D_800E2106_E2D06 = 9;
+    func_8007959C_7A19C(0x325);
+    HuPrcSleep(-1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075060_75C60);
+void func_80075060_75C60(void) {
+    CoasterWork *work = &D_800FD8A8_FE4A8;
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075144_75D44);
+    work->chainIndex = gPlayers[0].cur_chain_index;
+    work->spaceIndex = gPlayers[0].cur_space_index;
+    if (func_80075390_75F90(0x32) != 0) {
+        work->minigame = 9;
+    } else if (func_80075390_75F90(0x2C) != 0) {
+        work->minigame = 8;
+    } else if (func_80075390_75F90(0x26) != 0) {
+        work->minigame = 7;
+    } else if (func_80075390_75F90(0x20) != 0) {
+        work->minigame = 6;
+    } else if (func_80075390_75F90(0x1A) != 0) {
+        work->minigame = 5;
+    } else if (func_80075390_75F90(0x15) != 0) {
+        work->minigame = 4;
+    } else if (func_80075390_75F90(0x11) != 0) {
+        work->minigame = 3;
+    } else if (func_80075390_75F90(0xC) != 0) {
+        work->minigame = 2;
+    } else {
+        work->minigame = 1;
+    }
+    work->unk_11 = -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_800751E0_75DE0);
+void func_80075144_75D44(void) {
+    CoasterWork *work = &D_800FD8A8_FE4A8;
+    GW_PLAYER *player1 = &gPlayers[0];
+    GW_PLAYER *player2 = &gPlayers[1];
+
+    player1->cur_chain_index = work->chainIndex;
+    player1->cur_space_index = work->spaceIndex;
+    player1->next_chain_index = work->chainIndex;
+    player1->next_space_index = work->spaceIndex + 1;
+    player1->character = work->character[0];
+    player2->character = work->character[1];
+    D_800FD2A2_FDEA2 = work->minigame;
+    D_800FD840_FE440 = work->unk_11;
+}
+
+void func_800751E0_75DE0(void) {
+    CoasterWork *work = &D_800FD8A8_FE4A8;
+
+    work->chainIndex = gPlayers[0].cur_chain_index;
+    work->spaceIndex = gPlayers[0].cur_space_index;
+    work->minigame = D_800FD2A2_FDEA2;
+    work->unk_11 = D_800FD840_FE440;
+    if (D_800FD2A2_FDEA2 == -1) {
+        if (func_80075390_75F90(0x32) != 0) {
+            work->minigame = 9;
+        } else if (func_80075390_75F90(0x2C) != 0) {
+            work->minigame = 8;
+        } else if (func_80075390_75F90(0x26) != 0) {
+            work->minigame = 7;
+        } else if (func_80075390_75F90(0x20) != 0) {
+            work->minigame = 6;
+        } else if (func_80075390_75F90(0x1A) != 0) {
+            work->minigame = 5;
+        } else if (func_80075390_75F90(0x15) != 0) {
+            work->minigame = 4;
+        } else if (func_80075390_75F90(0x11) != 0) {
+            work->minigame = 3;
+        } else if (func_80075390_75F90(0xC) != 0) {
+            work->minigame = 2;
+        } else {
+            work->minigame = 1;
+        }
+    }
+    if (D_800FD840_FE440 == -1) {
+        work->unk_11 = 0;
+    } else if (func_80075390_75F90(D_800CD2FF_CDEFF[work->minigame] + work->unk_11 - 1) == 0) {
+        work->unk_11--;
+    }
+    bcopy(&D_800FD8A8_FE4A8, D_800FD420_FE020, sizeof(CoasterWork));
+}
 
 void func_80075354_75F54(void) {
-    bcopy(D_800FD420_FE020, D_800FD8A8_FE4A8, 0x12);
+    bcopy(D_800FD420_FE020, &D_800FD8A8_FE4A8, sizeof(CoasterWork));
     func_80075144_75D44();
     func_80075424_76024(0);
 }

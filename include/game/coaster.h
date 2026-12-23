@@ -12,7 +12,8 @@ typedef struct CoasterWork {
     /* 0x05 */ s8 flags[7];
     /* 0x0C */ s8 winStreak;
     /* 0x0D */ s8 coins;
-    /* 0x0E */ char unk_0E[2];
+    /* 0x0E */ s8 chainIndex;
+    /* 0x0F */ s8 spaceIndex;
     /* 0x10 */ s8 minigame;
     /* 0x11 */ s8 unk_11;
 } CoasterWork; // sizeof 0x12
