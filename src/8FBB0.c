@@ -792,7 +792,3 @@ void func_80092AB0_936B0(void) {
     func_800283DC_28FDC(D_800ED902_EE502);
     D_8010116C_101D6C = 0;
 }
-
-INCLUDE_ASM("asm/nonmatchings/8FBB0", func_80092AF0_936F0);
-
-INCLUDE_ASM("asm/nonmatchings/8FBB0", func_80092C90_93890);

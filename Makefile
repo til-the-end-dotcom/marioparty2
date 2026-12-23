@@ -122,6 +122,9 @@ $(patsubst %,$(BUILD_DIR)/src/%.c.o,ADE30 B1BC0 B2420 B2430): OPTFLAGS := -O2 -f
 KEEP_NOP_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,A57A0 A5BA0 B1910)
 STRIP_NOP = $(PYTHON) tools/strip_nop.py --quiet
 $(KEEP_NOP_OBJECTS): STRIP_NOP := :
+# Not optimised. -g goes to the assembler only (-Wa,-g), so that it leaves the jump delay slots unfilled as in the ROM. The -g
+# that MP3 gives its -O0 files makes the assembler crash on our separate .c -> .s -> .o steps.
+$(BUILD_DIR)/src/936F0.c.o: OPTFLAGS := -O0 -Wa,-g
 # libm: IDO 5.3
 IDO_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,B7A90 B7B50 B7EB0 B81D0 B8490 B8640 B87C0 B8920 B8AC0 B8C00 B8C70 B8CD0 B8FC0)
 
