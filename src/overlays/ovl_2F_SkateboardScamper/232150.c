@@ -47,7 +47,6 @@ void func_80108528_237E78_SkateboardScamper(omObjData *);
 void func_8010857C_237ECC_SkateboardScamper(omObjData *);
 void func_801085CC_237F1C_SkateboardScamper(omObjData *);
 void func_80102F64_2328B4_SkateboardScamper(void);
-void func_80029708_2A308(s32);
 void func_8002F290_2FE90(void *, s32);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108CB0_238600_SkateboardScamper);

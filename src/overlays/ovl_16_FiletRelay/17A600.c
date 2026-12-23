@@ -7,7 +7,6 @@ extern u8 D_80109678_181428_FiletRelay[];
 
 s32 func_80102CFC_17AAAC_FiletRelay(u8 *sourceData, u8 *encodingScheme);
 void func_8002F290_2FE90(void *, s32);
-void func_80029708_2A308(s32);
 void func_80103A30_17B7E0_FiletRelay(void);
 void func_80103CF0_17BAA0_FiletRelay(void);
 

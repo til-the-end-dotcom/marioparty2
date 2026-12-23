@@ -34,7 +34,6 @@ void func_80042B38_43738(s32 playerPadNo);
 s32 func_80044DA4_459A4(void);
 void func_800494FC_4A0FC(s32 playerNo);
 void func_8005660C_5720C(s16 playerNo, s16 spaceIdx);
-void func_80029708_2A308(s32);
 void func_8005E374_5EF74(void);
 void func_80052E68_53A68(f32 zoom);
 void func_800650F0_65CF0(void); // CHECK

@@ -21,7 +21,6 @@ void func_8007935C_79F5C(s16 arg0, s16 arg1, s16 arg2);
 void func_8001A4C0_1B0C0(void);
 void func_80023124_23D24(void);
 void func_8002864C_2924C(void);
-void func_80029708_2A308(s32);
 void func_8002F1A4_2FDA4(void);
 void func_80069698_6A298(void);
 void func_80076CA0_778A0(u16 group, omObjData *obj);

@@ -275,6 +275,7 @@ s16 func_8002838C_28F8C(s32 arg0, void (*arg1)(Gfx**, s32, s32), u8 arg2);
 void func_800283DC_28FDC(s16);
 
 void func_800295D4_2A1D4(u32 arg0, u32 arg1);
+void func_80029708_2A308(u8 arg0);
 void func_80029714_2A314(s16 arg0, f32 x, f32 y, f32 z);
 void func_8002979C_2A39C(s16 arg0, f32 x, f32 y, f32 z);
 void func_800297E8_2A3E8(s16 arg0, f32 x, f32 y, f32 z);

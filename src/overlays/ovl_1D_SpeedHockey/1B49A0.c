@@ -6,7 +6,6 @@ extern f32 D_80106A80_1B8BD0_SpeedHockey;
 
 void func_8010411C_1B626C_SpeedHockey(void);
 void func_8010443C_1B658C_SpeedHockey(void);
-void func_80029708_2A308(s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_80102850_1B49A0_SpeedHockey);
 
