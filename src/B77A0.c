@@ -1,3 +1,36 @@
 #include "common.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/B77A0", func_800B6BA0_B77A0);
+typedef struct {
+    Vec pos;
+    Vec at;
+    Vec up;
+} LookAtCam;
+
+void func_800B6BA0_B77A0(f32 m[4][4], LookAtCam *cam, Vec *axes) {
+    const Vec *eye;
+    const Vec *ax;
+
+    func_800B3200_B3E00(&axes[2], &cam->pos, &cam->at);
+    func_800B33E0_B3FE0(&axes[2]);
+    func_800B3530_B4130(&axes[0], &cam->up, &axes[2]);
+    func_800B33E0_B3FE0(&axes[0]);
+    func_800B3530_B4130(&axes[1], &axes[2], &axes[0]);
+    func_800B33E0_B3FE0(&axes[1]);
+    eye = &cam->pos;
+    ax = axes;
+    m[0][0] = axes[0].x;
+    m[1][0] = axes[0].y;
+    m[2][0] = axes[0].z;
+    m[3][0] = -(eye->x * ax[0].x + eye->y * ax[0].y + eye->z * ax[0].z);
+    m[0][1] = axes[1].x;
+    m[1][1] = axes[1].y;
+    m[2][1] = axes[1].z;
+    m[3][1] = -(eye->x * ax[1].x + eye->y * ax[1].y + eye->z * ax[1].z);
+    m[0][2] = axes[2].x;
+    m[1][2] = axes[2].y;
+    m[2][2] = axes[2].z;
+    m[3][2] = -(eye->x * ax[2].x + eye->y * ax[2].y + eye->z * ax[2].z);
+    m[0][3] = m[1][3] = m[2][3] = 0.0f;
+    m[3][3] = 1.0f;
+}

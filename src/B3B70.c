@@ -1,3 +1,6 @@
 #include "common.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/B3B70", func_800B2F70_B3B70);
+s32 func_800B2F70_B3B70(f32 arg0, f32 arg1) {
+    return (-arg1 <= arg0) & (arg0 <= arg1);
+}
