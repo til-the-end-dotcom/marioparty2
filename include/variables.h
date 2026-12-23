@@ -44,4 +44,6 @@ extern s16 D_800E1FA2_E2BA2;
 extern s16 D_800CCC64_CD864;
 extern u8 D_800F851A_F911A;
 
+extern s16 D_80101058_101C58;
+
 #endif //_TYPES_H_
