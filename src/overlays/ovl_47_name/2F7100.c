@@ -69,7 +69,7 @@ extern s16 D_80110B0C_30540C_name_47[];
 extern s16 D_80110A60_305360_name_47[][2];
 extern s16 D_80110A58_305358_name_47[][2];
 extern s16 D_800FA188_FAD88;
-extern Object *D_80112360_306C60_name_47[];
+extern omObjData *D_80112360_306C60_name_47[];
 extern Object *D_80112350_306C50_name_47[];
 extern VecTbl8 D_801121C8_306AC8_name_47;
 /* 0.5 / 1.0 step constants, still in the overlay's rodata */

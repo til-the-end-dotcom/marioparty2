@@ -36,9 +36,8 @@ typedef struct HuCamera {
     /* 0x0AC */ void* unkAC;
     /* 0x0B0 */ void (*unkB0)(s16);
     /* 0x0B4 */ void (*unkB4)(s16);
-    /* 0x0B8 */ HuCamMtxs mtxs[5];
-    /* 0x338 */ char unk338[0x10];
-} HuCamera; // sizeof 0x348 (MP3: 0x230)
+    /* 0x0B8 */ HuCamMtxs mtxs[4];
+} HuCamera; // sizeof 0x2B8 (MP3: 0x230)
 
 typedef struct RectF {
 /* 0x00 */ f32 x1;

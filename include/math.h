@@ -4,6 +4,8 @@
 #include "ultra64.h"
 #include "common_structs.h"
 
+typedef f32 HuMtx4F[4][4];
+
 #define M_E 2.71828182845904523536
 #define M_1_E 0.36787944117144232160
 #define M_PI 3.14159265358979323846
