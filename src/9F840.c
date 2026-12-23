@@ -5,6 +5,9 @@ u32 func_8009EEC0_9FAC0(ALCSeq *seq, u32 track, ALEvent *event);
 u32 func_8009F68C_A028C(ALCSeq *seq, u32 track);
 u8 func_8009F5D4_A01D4(ALCSeq *seq, u32 track);
 
+void func_8009EC40_9F840(ALCSeq *seq, u8 *ptr);
+void func_8009ED4C_9F94C(ALCSeq *seq, ALEvent *evt);
+
 void func_8009EC40_9F840(ALCSeq *seq, u8 *ptr) {
     u32 i;
     u32 tmpOff;
@@ -171,7 +174,29 @@ s32 func_8009F24C_9FE4C(ALCSeq *seq) {
     return seq->lastTicks;
 }
 
-INCLUDE_ASM("asm/nonmatchings/9F840", func_8009F254_9FE54);
+void func_8009F254_9FE54(ALCSeq *seq, ALCSeqMarker *m, u32 ticks) {
+    ALEvent evt;
+    ALCSeq tempSeq;
+    s32 i;
+
+    func_8009EC40_9F840(&tempSeq, (u8 *)seq->base);
+    do {
+        m->validTracks = tempSeq.validTracks;
+        m->lastTicks = tempSeq.lastTicks;
+        m->lastDeltaTicks = tempSeq.lastDeltaTicks;
+        for (i = 0; i < 16; i++) {
+            m->curLoc[i] = tempSeq.curLoc[i];
+            m->curBUPtr[i] = tempSeq.curBUPtr[i];
+            m->curBULen[i] = tempSeq.curBULen[i];
+            m->lastStatus[i] = tempSeq.lastStatus[i];
+            m->evtDeltaTicks[i] = tempSeq.evtDeltaTicks[i];
+        }
+        func_8009ED4C_9F94C(&tempSeq, &evt);
+        if (evt.type == AL_SEQ_END_EVT) {
+            break;
+        }
+    } while (tempSeq.lastTicks < ticks);
+}
 
 void func_8009F4EC_A00EC(ALCSeq *seq, ALCSeqMarker *m) {
     s32 i;
