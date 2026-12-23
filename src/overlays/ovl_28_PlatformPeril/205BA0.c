@@ -23,7 +23,6 @@ void func_8010707C_20A41C_PlatformPeril(omObjData *);
 void func_80106040_2093E0_PlatformPeril(omObjData *);
 void func_80106CBC_20A05C_PlatformPeril(omObjData *);
 void func_80107DA0_20B140_PlatformPeril(void);
-void func_8000C578_D178(u8);
 
 void func_80102800_205BA0_PlatformPeril(void) {
     func_80107EEC_20B28C_PlatformPeril();

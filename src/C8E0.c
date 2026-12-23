@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types.h"
 #include "game/mgplayer.h"
+#include "game/mgobj.h"
 
 typedef struct MinigameArea {
     /* 0x00 */ char unk00[0x42];
@@ -61,7 +62,6 @@ extern s16 D_800FD86A_FE46A[];
 extern u8 D_80102704_103304[];
 
 void func_8002CB0C_2D70C(s16, s16, f32);
-void func_8000C460_D060(void);
 f32 func_800B3500_B4100(Vec *, Vec *);
 void func_8002D9AC_2E5AC(Vec *);
 f32 func_8000DA2C_E62C(f32, f32, f32, f32);
@@ -93,17 +93,6 @@ typedef struct MinigameE1370Work {
     /* 0x08 */ char unk08[0xC];
     /* 0x14 */ f32 value;
 } MinigameE1370Work;
-typedef struct MinigameE13CCWork {
-    /* 0x00 */ char unk00[6];
-    /* 0x06 */ u16 flags;
-    /* 0x08 */ char unk08[0xC];
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ char unk18[0x80];
-    /* 0x98 */ s32 unk98;
-    /* 0x9C */ char unk9C[4];
-    /* 0xA0 */ s32 unkA0;
-    /* 0xA4 */ Vec unkA4;
-} MinigameE13CCWork;
 typedef struct MinigameE1510Work {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ u8 player;
@@ -228,44 +217,44 @@ void func_8000BEF8_CAF8(omObjData *obj, u8 flags, f32 value) {
     }
 }
 
-void func_8000BF24_CB24(omObjData *obj, s32 a, s32 b, f32 x, f32 y, f32 z) {
-    MinigameE13CCWork *work = obj->data;
+void func_8000BF24_CB24(omObjData *obj, f32 speed, f32 minX, f32 minZ, f32 maxX, f32 maxZ) {
+    MgObjWork *work = obj->data;
 
     work->flags |= 8;
-    work->unk14 = a;
-    work->unkA0 = b;
-    work->unkA4.x = x;
-    work->unkA4.y = y;
-    work->unkA4.z = z;
+    work->unk14 = speed;
+    work->minX = minX;
+    work->minZ = minZ;
+    work->maxX = maxX;
+    work->maxZ = maxZ;
 }
 
-void func_8000BF54_CB54(omObjData *obj, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z) {
-    MinigameE13CCWork *work = obj->data;
+void func_8000BF54_CB54(omObjData *obj, f32 speed, f32 height, f32 minX, f32 minZ, f32 maxX, f32 maxZ) {
+    MgObjWork *work = obj->data;
 
     work->flags |= 0x10;
-    work->unk14 = a;
-    work->unk98 = b;
-    work->unkA0 = c;
-    work->unkA4.x = x;
-    work->unkA4.y = y;
-    work->unkA4.z = z;
+    work->unk14 = speed;
+    work->unk98 = height;
+    work->minX = minX;
+    work->minZ = minZ;
+    work->maxX = maxX;
+    work->maxZ = maxZ;
 }
 
-void func_8000BF8C_CB8C(omObjData *arg0, s32 arg1, f32 arg2) {
-    MgPlayerData *temp_data = arg0->data;
+void func_8000BF8C_CB8C(omObjData *obj, f32 speed, f32 radius) {
+    MgObjWork *work = obj->data;
 
-    temp_data->unk06 |= 0x20;
-    temp_data->unk14 = arg1;
-    temp_data->unk9C = arg2;
+    work->flags |= 0x20;
+    work->unk14 = speed;
+    work->radius = radius;
 }
 
-void func_8000BFA8_CBA8(omObjData *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    MgPlayerData *temp_data = arg0->data;
+void func_8000BFA8_CBA8(omObjData *obj, f32 speed, f32 height, f32 radius) {
+    MgObjWork *work = obj->data;
 
-    temp_data->unk06 |= 0x40;
-    temp_data->unk14 = arg1;
-    temp_data->unk98 = arg2;
-    temp_data->unk9C = arg3;
+    work->flags |= 0x40;
+    work->unk14 = speed;
+    work->unk98 = height;
+    work->radius = radius;
 }
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BFC8_CBC8);

@@ -15,7 +15,9 @@ typedef struct MgObjWork {
     /* 0x0C */ f32 unk0C;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[0x88];
+    /* 0x18 */ char unk18[0x80];
+    /* 0x98 */ f32 unk98;
+    /* 0x9C */ f32 radius;
     /* 0xA0 */ f32 minX;
     /* 0xA4 */ f32 minZ;
     /* 0xA8 */ f32 maxX;
@@ -26,7 +28,9 @@ typedef struct MgObjWork {
 void func_8000BE8C_CA8C(omObjData *, f32);
 void func_8000BEA4_CAA4(omObjData *, f32);
 void func_8000BF24_CB24(omObjData *, f32, f32, f32, f32, f32);
+void func_8000BF54_CB54(omObjData *, f32, f32, f32, f32, f32, f32);
 void func_8000BF8C_CB8C(omObjData *, f32, f32);
+void func_8000BFA8_CBA8(omObjData *, f32, f32, f32);
 void func_8000BFF0_CBF0(omObjData *);
 
 #endif

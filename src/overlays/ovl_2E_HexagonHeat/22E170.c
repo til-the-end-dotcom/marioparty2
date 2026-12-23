@@ -38,7 +38,6 @@ void func_80105D7C_2316EC_HexagonHeat(omObjData *);
 void func_80105EF0_231860_HexagonHeat(omObjData *);
 void func_80106058_2319C8_HexagonHeat(omObjData *);
 void func_8002F290_2FE90(void *, s32);
-void func_8000C578_D178(u8);
 
 void func_80102800_22E170_HexagonHeat(void) {
     s32 camIndex;

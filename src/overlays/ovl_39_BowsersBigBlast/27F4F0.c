@@ -34,7 +34,6 @@ void func_801065CC_2832BC_BowsersBigBlast(omObjData *);
 void func_8010290C_27F5FC_BowsersBigBlast(omObjData *);
 void func_80102974_27F664_BowsersBigBlast(omObjData *);
 void func_80102AA8_27F798_BowsersBigBlast(omObjData *);
-void func_8000C578_D178(u8);
 
 void func_80102800_27F4F0_BowsersBigBlast(void) {
     func_80107840_284530_BowsersBigBlast();

@@ -35,7 +35,6 @@ void func_80106180_28EFA0_DestructionDuet(omObjData *obj);
 void func_80106220_28F040_DestructionDuet(omObjData *obj);
 void func_80029708_2A308(s32);
 void func_8002F290_2FE90(void *, s32);
-void func_8000C578_D178(u8);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", D_80108430_291250_DestructionDuet);
 
