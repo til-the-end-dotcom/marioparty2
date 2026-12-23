@@ -22,7 +22,7 @@ extern CharMotion D_80104ED8_36DAF8_name_56[];
 void func_80102954_36B574_name_56(omObjData *);
 void func_801038D4_36C4F4_name_56(omObjData *);
 void func_80102A8C_36B6AC_name_56(omObjData *);
-void func_801034E4_36C104_name_56(s16);
+void func_801034E4_36C104_name_56(s16 set);
 void func_80103778_36C398_name_56(s16);
 void func_80072FDC_73BDC(void);
 f32 func_8003B628_3C228(HmfModelData_Unk64_Unk8C_Struct *, u16, f32, f32, f32);
@@ -36,6 +36,8 @@ extern s16 D_80104216_36CE36_name_56;
 extern u8 D_80103EC2_36CAE2_name_56;
 extern char *D_80103ED0_36CAF0_name_56[];
 extern char D_80104D80_36D9A0_name_56[];
+
+extern s32 D_80104220_36CE40_name_56[];
 
 void func_80102800_36B420_name_56(void) {
     func_80020070_20C70(1);

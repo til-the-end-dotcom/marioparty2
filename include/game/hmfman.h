@@ -313,4 +313,14 @@ void Hu3DModelScaleSet(s16 arg0, f32 x, f32 y, f32 z);
 
 void func_800277B0_283B0(void* arg0, void* arg1, u16 arg2, u16 arg3, u16 arg4, u8 arg5);
 
+typedef struct UnkStruct_80016784 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+} UnkStruct_80016784;
+
+UnkStruct_80016784 *func_800231D8_23DD8(s16 arg0, s16 arg1);
+void func_80023A08_24608(s16 arg0, UnkStruct_80016784 *arg1, s16 arg2);
+
 #endif

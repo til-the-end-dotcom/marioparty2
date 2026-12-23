@@ -122,12 +122,6 @@ typedef struct UnkStruct_800D408C {
 extern UnkStruct_800D408C *D_800FFDFC_1009FC;
 #define HMFSPR_TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 : (n) < 9 ? 3 : (n) < 17 ? 4 : (n) < 33 ? 5 : (n) < 65 ? 6 : (n) < 129 ? 7 : (n) < 257 ? 8 : 9)
 extern s16 D_800C9C54_CA854[];
-typedef struct UnkStruct_80016784 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ void *unk04;
-    /* 0x08 */ void *unk08;
-} UnkStruct_80016784;
 void func_80023434_24034(s16, s16, UnkStruct_80016784 *, s16);
 s32 func_80038398_38F98(HmfData *, s32);
 extern void *D_800FD43C_FE03C;

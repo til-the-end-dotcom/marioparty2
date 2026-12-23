@@ -9,8 +9,8 @@ extern void func_80103468_4148F8_MsgTest(omObjData *data);
 extern u16 D_800CD410_CE010;
 extern void func_8007C898_7D498(s16);
 extern s16 D_800CD436_CE036;
-extern void func_801029C4_413E54_MsgTest(void);
-extern void func_80103548_4149D8_MsgTest(void);
+void func_801029C4_413E54_MsgTest(void);
+void func_80103548_4149D8_MsgTest(void);
 
 void func_80103494_414924_MsgTest(void);
 typedef struct MsgTestEntry {
@@ -22,6 +22,17 @@ void func_8008DF9C_8EB9C(s32, s16);
 void func_8008EBE4_8F7E4(s16, s16);
 extern MsgTestEntry D_80103688_414B18_MsgTest[];
 extern u16 D_8010163C_10223C[];
+
+void func_80023D74_24974(void *);
+extern s16 D_80104400_415890_MsgTest[];
+extern s16 D_80103686_414B16_MsgTest;
+extern s16 D_80103672_414B02_MsgTest;
+extern s16 D_80103674_414B04_MsgTest;
+extern f32 D_80103678_414B08_MsgTest;
+extern f32 D_8010367C_414B0C_MsgTest;
+extern s16 D_80103680_414B10_MsgTest;
+extern s16 D_80103684_414B14_MsgTest;
+void func_800899F4_8A5F4(s16 winId, f32 angle);
 
 void func_80102800_413C90_MsgTest() {
     omObjData *temp_v0;
@@ -60,7 +71,30 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", D_80103B90_415
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_801029C4_413E54_MsgTest);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80102B68_413FF8_MsgTest);
+void func_80102B68_413FF8_MsgTest(void) {
+    s16 stickX;
+    s16 stickY;
+
+    if (D_80103680_414B10_MsgTest >= 0) {
+        stickX = D_800F870C_F930C[0];
+        stickY = -D_800FDC94_FE894[0];
+        D_80103672_414B02_MsgTest += stickX / 10.0f;
+        D_80103674_414B04_MsgTest += stickY / 10.0f;
+        func_800896DC_8A2DC(D_80103680_414B10_MsgTest, D_80103672_414B02_MsgTest, D_80103674_414B04_MsgTest);
+        if (D_800F9D24_FA924[0] & 0x20) {
+            D_80103678_414B08_MsgTest += 5.0;
+        }
+        if (D_800F9D24_FA924[0] & 0x10) {
+            D_80103678_414B08_MsgTest -= 5.0;
+        }
+        func_800899F4_8A5F4(D_80103680_414B10_MsgTest, D_80103678_414B08_MsgTest);
+        if (D_800F9D24_FA924[0] & 0x2000) {
+            D_8010367C_414B0C_MsgTest += 0.1f;
+        }
+        func_80089764_8A364(D_80103680_414B10_MsgTest, D_8010367C_414B0C_MsgTest, D_8010367C_414B0C_MsgTest);
+        func_8006D4D0_6E0D0(D_80103684_414B14_MsgTest-- / 30);
+    }
+}
 
 void func_80102D58_4141E8_MsgTest(void) {
     s16 pos[2];
@@ -217,9 +251,56 @@ void func_80103468_4148F8_MsgTest(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80103494_414924_MsgTest);
+void func_80103494_414924_MsgTest(void) {
+    s16 shown;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80103548_4149D8_MsgTest);
+    do {
+        HuPrcVSleep();
+    } while (D_80103680_414B10_MsgTest == -1);
+    shown = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_8010163C_10223C[0] & 0x20) {
+            shown ^= 1;
+            if (shown) {
+                func_8008D5D8_8E1D8(D_80103680_414B10_MsgTest);
+                func_80089284_89E84(D_80103680_414B10_MsgTest, 0x400, 0x400);
+            } else {
+                func_80089284_89E84(D_80103680_414B10_MsgTest, 0x400, 0);
+                func_8008D6F0_8E2F0(D_80103680_414B10_MsgTest);
+            }
+        }
+    }
+}
+
+void func_80103548_4149D8_MsgTest(void) {
+    UnkStruct_80016784 *anim;
+    s16 model;
+    s16 motion;
+    s16 frame;
+
+    model = func_80018A98_19698(0x700D1, 0x2A9);
+    motion = func_80018A98_19698(0x70001, 8);
+    func_80029B80_2A780(model, motion);
+    func_80029714_2A314(model, 0.0f, 0.0f, 100.0f);
+    anim = func_800231D8_23DD8(model, 2);
+    frame = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_80103670_414B00_MsgTest) {
+            break;
+        }
+        func_80023A08_24608(model, anim, frame);
+        if (frame >= func_80029D0C_2A90C(motion)) {
+            frame = 0;
+        }
+        frame += 2;
+    }
+    func_80023D74_24974(anim);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", D_80103D18_4151A8_MsgTest);
 

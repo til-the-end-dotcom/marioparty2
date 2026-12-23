@@ -1,13 +1,6 @@
 #include "common.h"
 #include "types.h"
 
-typedef struct UnkStruct_80016784 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ void *unk04;
-    /* 0x08 */ void *unk08;
-} UnkStruct_80016784;
-
 typedef struct UnkRopeEffect {
     /* 0x00 */ char unk00[0x10];
     /* 0x10 */ u8 flags;
