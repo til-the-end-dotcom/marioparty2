@@ -31,8 +31,50 @@ extern u8 D_800FD830_FE430;
 void func_8009C888_9D488(u8 address, u8 *buffer);
 s32 __osEepStatus(OSMesgQueue *mq, OSContStatus *data);
 s32 __osSiRawStartDma(s32 direction, void *dramAddr);
+void osSiGetAccess(void);
+void __osSiRelAccess(void);
 
-INCLUDE_ASM("asm/nonmatchings/9D320", osEepromWrite);
+s32 osEepromWrite(OSMesgQueue *mq, u8 address, u8 *buffer) {
+    s32 ret;
+    u16 type;
+    u8 *ptr = (u8 *)&D_800FC8B0_FD4B0.ramarray;
+    __OSContEepromFormat eepromformat;
+    OSContStatus sdata;
+
+    osSiGetAccess();
+    ret = __osEepStatus(mq, &sdata);
+    type = sdata.type & (0x8000 | 0x4000);
+    if (ret == 0) {
+        switch (type) {
+            case 0x8000:
+                if (address >= 64) {
+                    ret = -1;
+                }
+                break;
+            case 0x8000 | 0x4000:
+                break;
+            default:
+                ret = 8;
+                break;
+        }
+    }
+    if (ret == 0) {
+        while (sdata.status & 0x80) {
+            __osEepStatus(mq, &sdata);
+        }
+        func_8009C888_9D488(address, buffer);
+        __osSiRawStartDma(OS_WRITE, &D_800FC8B0_FD4B0);
+        osRecvMesg(mq, NULL, OS_MESG_BLOCK);
+        __osSiRawStartDma(OS_READ, &D_800FC8B0_FD4B0);
+        D_800FD830_FE430 = 5;
+        osRecvMesg(mq, NULL, OS_MESG_BLOCK);
+        ptr += 4;
+        eepromformat = *(__OSContEepromFormat *)ptr;
+        ret = (eepromformat.rxsize & 0xC0) >> 4;
+    }
+    __osSiRelAccess();
+    return ret;
+}
 
 void func_8009C888_9D488(u8 address, u8 *buffer) {
     u8 *ptr = (u8 *)&D_800FC8B0_FD4B0.ramarray;

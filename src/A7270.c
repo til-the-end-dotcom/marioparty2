@@ -9,6 +9,9 @@ extern OSTime D_800FA6E8_FB2E8;
 u32 __osDisableInt(void);
 OSTime __osInsertTimer(OSTimer *t);
 void __osRestoreInt(u32);
+void __osSetCompare(u32);
+extern u32 D_800FDBDC_FE7DC;
+void __osSetTimerIntr(OSTime tim);
 
 void __osTimerServicesInit(void) {
     D_800FA6E8_FB2E8 = 0;
@@ -22,7 +25,43 @@ void __osTimerServicesInit(void) {
     D_800CDEE0_CEAE0->msg = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/A7270", __osTimerInterrupt);
+void __osTimerInterrupt(void) {
+    OSTimer *t;
+    u32 count;
+    u32 elapsed_cycles;
+
+    if (D_800CDEE0_CEAE0->next == D_800CDEE0_CEAE0) {
+        return;
+    }
+    while (1) {
+        t = D_800CDEE0_CEAE0->next;
+        if (t == D_800CDEE0_CEAE0) {
+            __osSetCompare(0);
+            D_800FDBDC_FE7DC = 0;
+            break;
+        }
+        count = osGetCount();
+        elapsed_cycles = count - D_800FDBDC_FE7DC;
+        D_800FDBDC_FE7DC = count;
+        if (elapsed_cycles < t->value) {
+            t->value -= elapsed_cycles;
+            __osSetTimerIntr(t->value);
+            return;
+        } else {
+            t->prev->next = t->next;
+            t->next->prev = t->prev;
+            t->next = NULL;
+            t->prev = NULL;
+            if (t->mq != NULL) {
+                osSendMesg(t->mq, t->msg, OS_MESG_NOBLOCK);
+            }
+            if (t->interval != 0) {
+                t->value = t->interval;
+                __osInsertTimer(t);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/A7270", __osSetTimerIntr);
 

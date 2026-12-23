@@ -11,6 +11,29 @@ extern u8 D_800FCE0D_FDA0D;
 extern u8 D_800FCE0E_FDA0E;
 extern u8 D_800FCE0F_FDA0F;
 extern u8 D_800FCE10_FDA10;
+void osUnmapTLBAll(void);
+extern u32 D_80101634_102234;
+
+typedef struct {
+    u32 inst1;
+    u32 inst2;
+    u32 inst3;
+    u32 inst4;
+} __osExceptionVector;
+void __osSetSR(u32 value);
+u32 func_800ADD60_AE960(void);
+void func_800ADD70_AE970(u32 value);
+void __osSetWatchLo(u32 value);
+s32 __osSpRawReadIo(u32 devAddr, u32 *data);
+s32 __osSpRawWriteIo(u32 devAddr, u32 data);
+extern __osExceptionVector __osExceptionPreamble[];
+extern u64 D_800CF0A0_CFCA0;
+extern s32 D_8000030C;
+extern void func_800A5530_A6130(void *, int);
+extern u8 D_8000031C[];
+extern s32 D_80000300;
+extern u32 D_800CF0A8_CFCA8;
+u32 __osGetCause(void);
 
 u32 func_800A7CA0_A88A0(void) {
     vu32 *ptr;
@@ -34,7 +57,45 @@ u32 func_800A7CA0_A88A0(void) {
     return size;
 }
 
-INCLUDE_ASM("asm/nonmatchings/A88A0", __osInitialize_common);
+void __osInitialize_common(void) {
+    u32 pifdata;
+
+    D_80101634_102234 = 1;
+    __osSetSR(func_800ADD60_AE960() | 0x20000000);
+    func_800ADD70_AE970(0x01000800);
+    __osSetWatchLo(0x04900000);
+    while (__osSpRawReadIo(0x1FC007FC, &pifdata)) {
+    }
+    while (__osSpRawWriteIo(0x1FC007FC, pifdata | 8)) {
+    }
+    *(__osExceptionVector *)0x80000000 = *__osExceptionPreamble;
+    *(__osExceptionVector *)0x80000080 = *__osExceptionPreamble;
+    *(__osExceptionVector *)0x80000100 = *__osExceptionPreamble;
+    *(__osExceptionVector *)0x80000180 = *__osExceptionPreamble;
+    osWritebackDCache((void *)0x80000000, 0x190);
+    osInvalICache((void *)0x80000000, 0x190);
+    createSpeedParam();
+    osUnmapTLBAll();
+    osMapTLBRdb();
+    D_800CF0A0_CFCA0 = D_800CF0A0_CFCA0 * 3 / 4;
+    if (D_8000030C == 0) {
+        func_800A5530_A6130(D_8000031C, 0x40);
+    }
+    if (D_80000300 == 0) {
+        D_800CF0A8_CFCA8 = 49656530;
+    } else if (D_80000300 == 2) {
+        D_800CF0A8_CFCA8 = 48628316;
+    } else {
+        D_800CF0A8_CFCA8 = 48681812;
+    }
+    if (__osGetCause() & 0x1000) {
+        while (TRUE) {
+        }
+    }
+    *(vu32 *)0xA4500008 = 1;
+    *(vu32 *)0xA4500010 = 0x3FFF;
+    *(vu32 *)0xA4500014 = 0xF;
+}
 
 void createSpeedParam(void) {
     D_800FCE0C_FDA0C = 7;
