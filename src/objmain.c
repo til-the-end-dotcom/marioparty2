@@ -388,6 +388,18 @@ INCLUDE_ASM("asm/nonmatchings/objmain", omMain);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80077EF0_78AF0);
 
+INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D359C_D419C);
+
+INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D35A4_D41A4);
+
+INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D35AC_D41AC);
+
+INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D35B4_D41B4);
+
+INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D35BC_D41BC);
+
+INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D35C4_D41C4);
+
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80077F50_78B50);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80078A08_79608);

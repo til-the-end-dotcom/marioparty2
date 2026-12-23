@@ -200,4 +200,8 @@ void func_80075638_76238(void) {
     }
 }
 
+INCLUDE_RODATA("asm/nonmatchings/74AA0", D_800D34E0_D40E0);
+
+INCLUDE_RODATA("asm/nonmatchings/74AA0", D_800D34E8_D40E8);
+
 INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075688_76288);

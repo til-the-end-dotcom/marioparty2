@@ -25,7 +25,6 @@ extern Light *D_800F8424_F9024;
 extern UnkLightData *D_800FA620_FB220;
 extern u8 D_800FDBE0_FE7E0;
 extern s32 D_800FDC98_FE898;
-extern const char D_800D21F8_D2DF8[];
 extern u16 D_800F8710_F9310[];
 extern u16 D_800F9564_FA164;
 extern u8 D_800FA5D8_FB1D8;
@@ -330,7 +329,7 @@ s32 func_800275C4_281C4(void) {
                     break;
             }
             if (var_v1 == D_800C9E52_CAA52) {
-                osSyncPrintf(D_800D21F8_D2DF8, D_800F64D0_F70D0[i]);
+                osSyncPrintf("%x\n", D_800F64D0_F70D0[i]);
             }
         }
     }
@@ -343,6 +342,8 @@ s32 func_800275C4_281C4(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_800277B0_283B0);
+
+INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D21FC_D2DFC);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", Hu3DModelCreate);
 
@@ -638,6 +639,8 @@ void func_8002AC10_2B810(s16 arg0, f32 arg1, f32 arg2, s32 arg3) {
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002ACF0_2B8F0);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002AF2C_2BB2C);
+
+INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D2210_D2E10);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B184_2BD84);
 
