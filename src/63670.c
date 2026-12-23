@@ -127,6 +127,16 @@ void func_8004A908_4B508(void);
 void func_8005DF18_5EB18(s16);
 void func_80055F60_56B60(s16 arg0, s32 arg1, s32 arg2);
 
+extern u16 D_800CCD74_CD974[];
+extern u8 D_800CCD7C_CD97C[][3];
+extern u16 D_800CCDB8_CD9B8[];
+extern u8 *D_800CCDC0_CD9C0[];
+extern s16 D_800F9208_F9E08;
+void func_80056068_56C68(s16, s32, s32);
+void func_80056168_56D68(void);
+void func_800563FC_56FFC(s16, s32, char *, char *, char *, char *, char *, s32);
+void func_800564B4_570B4(void);
+
 void func_80062A70_63670(s32 arg0, s16 arg1, s16 arg2) {
     omOvlHisData* temp_v1;
     temp_v1 = &D_800E1F58_E2B58[D_800E1F52_E2B52++];
@@ -869,7 +879,137 @@ success:
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/63670", func_800645C8_651C8);
+s32 func_800645C8_651C8(GW_PLAYER *player) {
+    char str[16];
+    GW_SYSTEM *system = &GwSystem;
+    omObjData *obj;
+    Process *process;
+    s32 i;
+    s32 rank;
+    s32 phase;
+    s32 richest;
+    s32 coins;
+    s32 total;
+    s32 min;
+
+    func_800115B4_121B4(D_800FA188_FAD88);
+    D_800F64B0_F70B0 = func_80079428_7A028(0x3D);
+    D_800E2018_E2C18 = func_80043510_44110(0xA, NULL);
+    func_800297E8_2A3E8(D_800E2018_E2C18->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    func_8002D4A0_2E0A0(D_800E2018_E2C18->omObj1->model[0]);
+    D_800E2018_E2C18->flags |= 1;
+    D_800E201C_E2C1C = func_80043510_44110(0x6D, NULL);
+    func_800297E8_2A3E8(D_800E201C_E2C1C->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    func_800B3170_B3D70(&D_800E2018_E2C18->coords, &player->player_obj->coords);
+    func_800B3170_B3D70(&D_800E201C_E2C1C->coords, &player->player_obj->coords);
+    D_800E2018_E2C18->velocity.x = 120.0f;
+    D_800E201C_E2C1C->velocity.x = 122.0f;
+    while (D_800E2018_E2C18->velocity.x > 30.0f) {
+        HuPrcVSleep();
+        D_800E2018_E2C18->velocity.x -= 1.0f;
+        D_800E201C_E2C1C->velocity.x -= 1.0f;
+    }
+    obj = omAddObj(500, 0, 0, -1, func_80064184_64D84);
+    obj->rot.x = 180.0f;
+    for (i = 0; i < 4; i++) {
+        if (gPlayers[i].coins >= 10) {
+            break;
+        }
+    }
+    func_8007959C_7A19C(0xE8);
+    if (i == 4) {
+        func_80056068_56C68(6, 0x23, 0x88);
+        omDelObj(obj);
+        while (D_800E2018_E2C18->velocity.x <= 120.0f) {
+            HuPrcVSleep();
+            D_800E2018_E2C18->velocity.x += 3.0f;
+            D_800E201C_E2C1C->velocity.x += 3.0f;
+        }
+        func_8004430C_44F0C(D_800E2018_E2C18);
+        func_8004430C_44F0C(D_800E201C_E2C1C);
+        func_800114E8_120E8(D_800F64B0_F70B0, 60);
+        D_800F64B0_F70B0 = -1;
+        D_800FA652_FB252 = 1;
+        process = omAddPrcObj(func_80064134_64D34, 0, 0, 0);
+        omPrcSetStatBit(process, 0xA0);
+        return 0;
+    }
+    for (phase = 0; phase < 2; phase++) {
+        if (system->current_turn >= D_800CCD7C_CD97C[system->current_game_length][phase] &&
+            system->current_turn < D_800CCD7C_CD97C[system->current_game_length][phase + 1]) {
+            break;
+        }
+    }
+    coins = 999;
+    for (i = 0; i < 4; i++) {
+        if (gPlayers[i].coins < coins) {
+            coins = gPlayers[i].coins;
+        }
+    }
+    for (rank = 0; rank < 3; rank++) {
+        if (coins < D_800CCD74_CD974[rank]) {
+            break;
+        }
+    }
+    total = func_8005A358_5AF58(100.0f);
+    for (i = 0; i < 4; i++) {
+        if (total < D_800CCDC0_CD9C0[rank][phase * 4 + i]) {
+            break;
+        }
+    }
+    coins = D_800CCDB8_CD9B8[i];
+    sprintf(str, "%d", coins);
+    func_800563FC_56FFC(6, 0x20, str, NULL, NULL, NULL, NULL, 0x88);
+    func_800564B4_570B4();
+    func_80056144_56D44();
+    func_80056168_56D68();
+    HuPrcVSleep();
+    richest = -1;
+    min = 0;
+    for (i = 0; i < 4; i++) {
+        if (gPlayers[i].coins >= coins) {
+            richest = i;
+            break;
+        }
+        if (gPlayers[i].coins > min) {
+            richest = i;
+            min = gPlayers[i].coins;
+        }
+    }
+    total = 0;
+    for (i = 0; i < 4; i++) {
+        if (gPlayers[i].coins < coins) {
+            total += gPlayers[i].coins;
+            func_8004CA14_4D614(i, -gPlayers[i].coins);
+            if (i == richest) {
+                func_8006135C_61F5C(i, -gPlayers[i].coins, 1);
+            } else {
+                func_8006135C_61F5C(i, -gPlayers[i].coins, 0);
+            }
+        } else {
+            total += coins;
+            func_8004CA14_4D614(i, -coins);
+            if (i == richest) {
+                func_8006135C_61F5C(i, -coins, 1);
+            } else {
+                func_8006135C_61F5C(i, -coins, 0);
+            }
+        }
+    }
+    HuPrcSleep(30);
+    sprintf(str, "%d", total);
+    if (total < coins * 4) {
+        func_800563FC_56FFC(6, 0x22, str, NULL, NULL, NULL, NULL, 0x88);
+        func_800564B4_570B4();
+    } else {
+        func_800563FC_56FFC(6, 0x21, str, NULL, NULL, NULL, NULL, 0x88);
+    }
+    func_800564B4_570B4();
+    func_80056144_56D44();
+    func_80056168_56D68();
+    D_800F9208_F9E08 = total;
+    return 1;
+}
 
 void func_80064C98_65898(void) {
     s32 var_a0;

@@ -5,7 +5,7 @@
 void func_800541C0_54DC0(void);
 void func_800540B0_54CB0(s16 arg0);
 f32 func_80051810_52410(void);
-void func_800542FC_54EFC(Gfx **arg0, Mtx *arg1, s32 arg2);
+void func_800542FC_54EFC(Gfx **dl, Mtx *arg1, u8 camIndex);
 void func_800553EC_55FEC(void);
 void func_800554EC_560EC(void);
 s16 func_800558F4_564F4(void);
@@ -39,6 +39,19 @@ extern s32 D_800CC350_CCF50[18];
 extern s32 D_800CC398_CCF98[18];
 
 extern s16 D_800F8D12_F9912;
+
+#include "game/camera.h"
+
+extern Gfx D_800CC4E0_CD0E0[];
+extern Vtx D_000CC460[];
+extern Vtx D_000CC4A0[];
+extern f32 D_800CC3E0_CCFE0[];
+extern f32 D_800CC428_CD028[];
+extern s16 D_800F928C_F9E8C;
+extern Mtx *D_800FD83C_FE43C;
+void func_80025830_26430(Mtx *, f32, f32, f32);
+void func_80053754_54354(Vec *);
+void func_800B30D0_B3CD0(Mtx *, Mtx *);
 
 void func_800540B0_54CB0(s16 arg0) {
     s32 *files;
@@ -111,7 +124,96 @@ void func_800542E8_54EE8(s32 arg0, s16 arg1) {
     D_800E1B8A_E278A[arg0] = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_800542FC_54EFC);
+void func_800542FC_54EFC(Gfx **dl, Mtx *arg1, u8 camIndex) {
+    GW_SYSTEM *system = &GwSystem;
+    Mtx mtx;
+    f32 vec[2];
+    Vtx *vtx;
+    f32 *scales;
+    f32 scale;
+    SpaceData *space;
+    Mtx *out;
+    s32 markerNo = 0;
+    s32 type;
+    s32 j;
+    u16 count;
+    s16 size;
+
+    if (camIndex == 0 && D_800FCE90_FDA90 != 0) {
+        gSPDisplayList((*dl)++, D_800CC4E0_CD0E0);
+        func_800204C0_210C0(0, dl);
+        func_8002064C_2124C(0, dl);
+        func_80053754_54354(&vec);
+        switch (D_800E1928_E2528) {
+            case 0:
+            case 3:
+                size = 32;
+                vtx = D_000CC460;
+                scales = D_800CC3E0_CCFE0;
+                break;
+            case 1:
+            case 4:
+                size = 8;
+                vtx = D_000CC4A0;
+                scales = D_800CC3E0_CCFE0;
+                break;
+            default:
+                size = 32;
+                vtx = D_000CC460;
+                scales = D_800CC428_CD028;
+                break;
+        }
+        for (type = 0; type < 18; type++) {
+            if (D_800E18E0_E24E0[type] == NULL) {
+                continue;
+            }
+            scale = scales[type];
+            gDPLoadTextureBlock((*dl)++, D_800E18E0_E24E0[type] + 0x10, G_IM_FMT_RGBA, G_IM_SIZ_32b, size, size, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
+                                G_TX_NOLOD, G_TX_NOLOD);
+            space = NULL;
+            if (type == 16) {
+                if (_CheckFlag(0xD) || _CheckFlag(0xC)) {
+                    continue;
+                }
+                if (system->current_board_index != 8) {
+                    space = GetSpaceData(D_800E1B8A_E278A[system->star_spawn_indices[system->unk_0A]]);
+                }
+            } else if (type == 17) {
+                if (_CheckFlag(0xD) || _CheckFlag(0xC)) {
+                    continue;
+                }
+                if (system->unk_1C != -1 && system->current_board_index != 8) {
+                    space = GetSpaceData(D_800E1B8A_E278A[system->unk_1C]);
+                }
+            }
+            for (j = 0; j < (count = D_800E18D0_E24D0); j++) {
+                if (j == 0 && space != NULL) {
+                    j = count;
+                } else {
+                    space = GetSpaceData(j);
+                    if (space->space_type != type) {
+                        continue;
+                    }
+                    if (!(space->unk_00 & 1)) {
+                        continue;
+                    }
+                }
+                func_800B30D0_B3CD0(&mtx, arg1 + 1);
+                func_80025770_26370(&mtx, space->coords.x, space->coords.y, space->coords.z);
+                if (type == 13 && markerNo < D_800E1960_E2560) {
+                    func_80026104_26D04(&mtx, D_800E1940_E2540[markerNo++]);
+                }
+                func_80025830_26430(&mtx, scale * space->rot.x, 1.0f, scale * space->rot.z);
+                out = &D_800FD83C_FE43C[D_800F928C_F9E8C++];
+                func_800B3040_B3C40(&mtx, out);
+                gSPMatrix((*dl)++, OS_K0_TO_PHYSICAL(out), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPVertex((*dl)++, vtx, 4, 0);
+                gSP1Quadrangle((*dl)++, 0, 1, 2, 3, 0);
+            }
+        }
+    }
+}
 
 u16 *func_8005484C_5544C(u16 *base, s32 offset) {
     return (u16 *)((u8 *)base + *(u16 *)((u8 *)base + offset));
