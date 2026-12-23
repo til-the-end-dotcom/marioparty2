@@ -37,5 +37,3 @@ void func_800B6D20_B7920(f32 mf[4][4], u16 *perspNorm, const PerspParams *p) {
         }
     }
 }
-
-INCLUDE_ASM("asm/nonmatchings/B7920", func_800B6E90_B7A90);
