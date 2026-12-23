@@ -22,13 +22,6 @@ typedef struct RectWork {
     /* 0x10 */ s32 unk_10;
 } RectWork;
 
-typedef struct ItemMessages {
-    /* 0x00 */ s32 none;
-    /* 0x04 */ s32 changed;
-    /* 0x08 */ s32 unchanged;
-    /* 0x0C */ s32 unk_0C[3];
-} ItemMessages;
-
 extern u16 D_801123F6_3A02B6_name_5C[5];
 extern s16 D_801123F0_3A02B0_name_5C;
 extern u16 D_801123F4_3A02B4_name_5C;

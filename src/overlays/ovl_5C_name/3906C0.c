@@ -52,21 +52,6 @@ typedef struct SharksPathPoint2 {
     /* 0x0C */ s32 unk_0C[4];
 } SharksPathPoint2;
 
-typedef struct MenuModel {
-    /* 0x00 */ s32 file;
-    /* 0x04 */ s32 flags;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 scene;
-    /* 0x10 */ s32 unk_10[6];
-} MenuModel;
-
-typedef struct ItemMessages {
-    /* 0x00 */ s32 none;
-    /* 0x04 */ s32 changed;
-    /* 0x08 */ s32 unchanged;
-    /* 0x0C */ s32 unk_0C[3];
-} ItemMessages;
-
 extern s16 D_8011236A_3A022A_name_5C;
 extern s16 D_80112F38_3A0DF8_name_5C;
 extern s16 D_80112420_3A02E0_name_5C;
@@ -111,10 +96,19 @@ extern u16 D_800F9D24_FA924[];
 extern s16 D_801123F0_3A02B0_name_5C;
 extern s16 D_801123F2_3A02B2_name_5C;
 extern u16 D_801123F4_3A02B4_name_5C;
+extern s32 D_800F8CD0_F98D0;
+extern s16 D_80111C34_39FAF4_name_5C;
+extern s16 D_8011236C_3A022C_name_5C;
+extern s32 D_80111C24_39FAE4_name_5C[];
+extern s16 D_801123CA_3A028A_name_5C;
+extern s16 D_800F9208_F9E08;
+extern u16 D_800FD80C_FE40C;
+extern u16 D_800CAD94[][4];
+
+void func_801071E4_3950A4_name_5C(s32 arg0, s16 model, f32 y);
 
 void *func_8002A9F4_2B5F4(s16 model, s32 name);
 void func_800B1E50_B2A50(f32 mf[4][4], f32 x, f32 y, f32 z);
-
 void func_80023554_24154(s16 arg0, s16 arg1, s32 arg2, void *arg3);
 void func_801098A4_397764_name_5C(s16 model, Vec *out, f32 (*mtx)[4]);
 void func_8010E2AC_39C16C_name_5C(void);
@@ -122,6 +116,7 @@ void func_80089BBC_8A7BC(s16 win_id, s32 alpha);
 s32 func_8008DFC4_8EBC4(s16 x, s16 y, s32 type);
 void func_8008E644_8F244(s32 win, s32 alpha);
 void func_80106DE4_394CA4_name_5C(omObjData *);
+f32 func_80107058_394F18_name_5C(SharksPathPoint *path, f32 speed);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80102800_3906C0_name_5C);
 
@@ -468,7 +463,33 @@ void func_80106DE4_394CA4_name_5C(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80106EB8_394D78_name_5C);
+void func_80106EB8_394D78_name_5C(void) {
+    s16 model;
+    s16 count;
+    s16 kind;
+    f32 y;
+
+    if (D_80111C34_39FAF4_name_5C == 0) {
+        D_8011236C_3A022C_name_5C = func_80018A98_19698(0x900B8, 0x299);
+        model = D_8011236C_3A022C_name_5C;
+    } else {
+        model = func_80027D3C_2893C(D_8011236C_3A022C_name_5C);
+    }
+    count = D_80111C34_39FAF4_name_5C++;
+    kind = count % 4;
+    func_80029E80_2AA80(model, 2, 2);
+    func_800297E8_2A3E8(model, 0.3f, 0.3f, 0.3f);
+    func_80029714_2A314(model, 0.0f, -100.0f, 0.0f);
+    func_8002979C_2A39C(model, 0.0f, 90.0f, 0.0f);
+    y = func_80107058_394F18_name_5C(D_80111C24_39FAE4_name_5C[kind], 8.0f);
+    if (count >= 4) {
+        HuPrcSleep(count / 4 * 30);
+    }
+    while (TRUE) {
+        func_801071E4_3950A4_name_5C(D_80111C24_39FAE4_name_5C[kind], model, y);
+        HuPrcVSleep();
+    }
+}
 
 f32 func_80107058_394F18_name_5C(SharksPathPoint *path, f32 speed) {
     SharksPathPoint *prev = NULL;

@@ -8,19 +8,6 @@ typedef struct SharksPathPoint {
     /* 0x18 */ f32 dist;
 } SharksPathPoint;
 
-typedef struct SharksPathPoint2 {
-    /* 0x00 */ Vec rot;
-    /* 0x0C */ s32 unk_0C[4];
-} SharksPathPoint2;
-
-typedef struct MenuModel {
-    /* 0x00 */ s32 file;
-    /* 0x04 */ s32 flags;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 scene;
-    /* 0x10 */ s32 unk_10[6];
-} MenuModel;
-
 typedef struct ItemMessages {
     /* 0x00 */ s32 none;
     /* 0x04 */ s32 changed;
@@ -52,6 +39,10 @@ extern s16 D_8010C562_3A9F52_name_5D;
 extern s16 D_8010C030_3A9A20_name_5D[];
 extern s16 D_8010C018_3A9A08_name_5D[];
 extern ItemMessages D_8010B300_3A8CF0_name_5D[];
+extern s32 D_800F8CD0_F98D0;
+extern s16 D_800F9208_F9E08;
+extern u16 D_800FD80C_FE40C;
+extern u16 D_800CAD94[][4];
 
 void func_8002BED4_2CAD4(s16 arg0, f32 du, f32 dv, u16 w, u16 h, s32 name, u8 reset);
 void func_8001A6BC_1B2BC(u16, s16);
@@ -104,7 +95,40 @@ void func_80103580_3A0F70_name_5D(void *ptr) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_8010359C_3A0F8C_name_5D);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_80103E58_3A1848_name_5D);
+void func_80103E58_3A1848_name_5D(s16 type) {
+    s16 groups[4];
+    s16 a;
+    s16 b;
+    s16 temp;
+    s16 i;
+
+    D_800F9208_F9E08 = 0;
+    if (type == 1 || type == 2) {
+        return;
+    }
+    if (type == 0 || type == 3) {
+        for (i = 0; i < MAX_PLAYERS; i++) {
+            gPlayers[i].group = 0;
+        }
+        return;
+    }
+    if (type == 4) {
+        GwSystem.current_player_index = 0;
+        gPlayers[0].group = 0;
+        gPlayers[1].group = gPlayers[2].group = gPlayers[3].group = 1;
+        return;
+    }
+    for (i = 0; i < 20; i++) {
+        a = rand8() % 4;
+        b = rand8() % 4;
+        temp = groups[a]; /* groups is never set in the original */
+        groups[a] = groups[b];
+        groups[b] = temp;
+    }
+    for (i = 0; i < MAX_PLAYERS; i++) {
+        gPlayers[i].group = groups[i];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_80103FF0_3A19E0_name_5D);
 

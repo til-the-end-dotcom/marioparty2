@@ -15,24 +15,6 @@ typedef struct MgmodePair {
     /* 0x02 */ u16 unk02;
 } MgmodePair;
 
-typedef struct FrameWork {
-    /* 0x00 */ s16 frame;
-    /* 0x02 */ s16 count;
-} FrameWork;
-
-typedef struct ShakeWork {
-    /* 0x00 */ f32 angle;
-    /* 0x04 */ s32 unk_04[3];
-} ShakeWork;
-
-typedef struct RectWork {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ f32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-} RectWork;
-
 extern s16 D_80104D9E_3AB9FE_name_5E;
 extern s16 D_80104DA0_3ABA00_name_5E;
 extern s16 D_80104DA2_3ABA02_name_5E;
@@ -69,6 +51,15 @@ extern s16 D_80104DF4_3ABA54_name_5E;
 extern u16 D_80104C70_3AB8D0_name_5E;
 extern s16 D_80104C72_3AB8D2_name_5E;
 extern s16 D_80104D90_3AB9F0_name_5E;
+extern s32 D_800F8CD0_F98D0;
+extern s16 D_800F9208_F9E08;
+extern u16 D_800FD80C_FE40C;
+extern f32 D_80104D30_3AB990_name_5E;
+extern f32 D_80104DE4_3ABA44_name_5E;
+extern f32 D_80104DF8_3ABA58_name_5E;
+extern u16 D_800CAD94[][4];
+
+void func_80102A64_3A96C4_name_5E(void);
 
 void func_80104B90_3AB7F0_name_5E(void);
 void func_8001A6BC_1B2BC(u16, s16);
@@ -80,8 +71,44 @@ void func_80103A1C_3AA67C_name_5E(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_80103C7C_3AA8DC_name_5E(void);
 void func_8010331C_3A9F7C_name_5E(u8 *str);
 void func_80103E98_3AAAF8_name_5E(omObjData *obj);
+void func_80102E34_3A9A94_name_5E(void);
+void func_80103E08_3AAA68_name_5E(omObjData *obj);
+void func_80104390_3AAFF0_name_5E(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80102830_3A9490_name_5E);
+void func_80102830_3A9490_name_5E(void) {
+    func_80020070_20C70(1);
+    func_8002D4D0_2E0D0(1);
+    func_80020D20_21920(25);
+    omInitObjMan(51, 25);
+    func_80088640_89240();
+    func_80079128_79D28();
+    omAddObj(10000, 0, 0, -1, func_80103E08_3AAA68_name_5E);
+    func_80026D28_27928(1);
+    D_80104DF8_3ABA58_name_5E = 8000.0f;
+    D_80104D30_3AB990_name_5E = 17.0f;
+    D_80104DE4_3ABA44_name_5E = 500.0f;
+    func_800202DC_20EDC(0, D_80104D30_3AB990_name_5E, D_80104DE4_3ABA44_name_5E, D_80104DF8_3ABA58_name_5E);
+    omPrcSetStatBit(omAddPrcObj(func_80104390_3AAFF0_name_5E, 0x1100, 0x800, 0), 0xA0);
+    InitFadeIn(0, 16);
+    func_80029708_2A308(1);
+    func_8002CA48_2D648(255, 255, 255);
+    D_80104DF4_3ABA54_name_5E = D_800FD80C_FE40C;
+    D_80104DFC_3ABA5C_name_5E = 1;
+    D_80104DF6_3ABA56_name_5E = func_8003F6F0_402F0(GwSystem.chosenMinigameIndex);
+    D_80104E18_3ABA78_name_5E = 0;
+    D_80104D96_3AB9F6_name_5E = GwSystem.chosenMinigameIndex - 1;
+    if (D_80104D96_3AB9F6_name_5E == 0x38) {
+        PlayMusic(0x3A);
+    } else {
+        PlayMusic(0x16);
+    }
+    D_80104D9A_3AB9FA_name_5E = ((D_800CAD94[D_80104D96_3AB9F6_name_5E][1] & 0x7FFF) >> 12) + 1;
+    if (D_80104D9A_3AB9FA_name_5E != 1) {
+        omAddPrcObj(func_80102A64_3A96C4_name_5E, 0x3F00, 0x2000, 0);
+    } else {
+        omAddPrcObj(func_80102E34_3A9A94_name_5E, 0x3F00, 0x2000, 0);
+    }
+}
 
 void func_801029F8_3A9658_name_5E(void) {
     s16 overlay;
