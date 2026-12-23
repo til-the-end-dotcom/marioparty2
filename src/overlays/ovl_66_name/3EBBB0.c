@@ -1,13 +1,7 @@
 #include "common.h"
 #include "game/board.h"
+#include "game/coaster.h"
 
-/* one text window of the rules screens */
-typedef struct RuleWin {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 winId;
-} RuleWin;
-
-extern s8 D_800FD8AA_FE4AA;
 extern s16 D_80106492_3EF842_name_66;
 extern Vec D_801064FC_3EF8AC_name_66;
 extern Vec D_80106508_3EF8B8_name_66;
@@ -20,7 +14,7 @@ extern Process *D_8010653C_3EF8EC_name_66;
 extern Object *D_80106540_3EF8F0_name_66;
 extern Object *D_80106544_3EF8F4_name_66;
 extern Object *D_80106548_3EF8F8_name_66;
-extern RuleWin D_80106458_3EF808_name_66[7];
+extern s32 D_80106458_3EF808_name_66[];
 extern UnkBoard8 *D_80106474_3EF824_name_66;
 
 void func_801030B8_3EC468_name_66(s32);
@@ -38,12 +32,12 @@ s32 func_8010288C_3EBC3C_name_66(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_66_name/3EBBB0", func_801028D0_3EBC80_name_66);
 
 void func_80102C88_3EC038_name_66(void) {
-    RuleWin *win;
+    s32 *win;
     s32 i;
 
     for (i = 0; i < 7; i++) {
         win = &D_80106458_3EF808_name_66[i];
-        func_8008CCA8_8D8A8(win->winId);
+        func_8008CCA8_8D8A8(*win);
     }
     func_8005E6E4_5F2E4(D_80106474_3EF824_name_66);
 }
@@ -55,7 +49,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_66_name/3EBBB0", func_80102CE4_3EC094
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_66_name/3EBBB0", func_801030B8_3EC468_name_66);
 
 void func_801031D0_3EC580_name_66(void) {
-    D_800FD8AA_FE4AA = 2;
+    D_800FD8A8_FE4A8.world = 2;
     omInitObjMan(10, 0);
     omOvlGotoEx(0x66, 1, 0x192);
 }
