@@ -172,8 +172,6 @@ s32 func_8007DD68_7E968(void);
 void func_8001C8E0_1D4E0(void);
 void func_8000E9E8_F5E8(str800D5298* arg0);
 
-s16 func_80049ED4_4AAD4(s32, s32);
-void func_80049F90_4AB90(s16);
 s16 func_80079428_7A028(s16);
 
 #endif

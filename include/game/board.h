@@ -299,4 +299,18 @@ extern void (*D_800DF718_E0318[14])(void); // item event hooks, set by the board
 
 extern s32 D_800DFE5C_E0A5C;
 
+/* work of the process that func_80049ED4_4AAD4 starts to follow an object */
+typedef struct UnkStruct80049ED4 {
+    /* 0x00 */ Process *process;
+    /* 0x04 */ Object *unk04;
+    /* 0x08 */ Object *target;
+    /* 0x0C */ Vec unk0C;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ u16 unk1E;
+} UnkStruct80049ED4;    /* 0x20 */
+
+UnkStruct80049ED4 *func_80049ED4_4AAD4(Object *target, s16 arg1);
+void func_80049F90_4AB90(UnkStruct80049ED4 *arg0);
+
 #endif
