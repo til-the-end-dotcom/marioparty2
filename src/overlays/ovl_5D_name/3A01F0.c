@@ -8,6 +8,26 @@ typedef struct SharksPathPoint {
     /* 0x18 */ f32 dist;
 } SharksPathPoint;
 
+typedef struct SharksPathPoint2 {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ s32 unk_0C[4];
+} SharksPathPoint2;
+
+typedef struct MenuModel {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 flags;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 scene;
+    /* 0x10 */ s32 unk_10[6];
+} MenuModel;
+
+typedef struct ItemMessages {
+    /* 0x00 */ s32 none;
+    /* 0x04 */ s32 changed;
+    /* 0x08 */ s32 unchanged;
+    /* 0x0C */ s32 unk_0C[3];
+} ItemMessages;
+
 extern s16 D_8010CC8C_3AA67C_name_5D;
 extern s16 D_8010CC8E_3AA67E_name_5D;
 extern s16 D_8010CC90_3AA680_name_5D;
@@ -22,7 +42,18 @@ extern s16 D_8010CDF4_3AA7E4_name_5D;
 extern s16 D_8010CDB8_3AA7A8_name_5D;
 extern s16 D_8010CC4E_3AA63E_name_5D;
 extern s16 D_8010CCE4_3AA6D4_name_5D;
+extern s16 D_8010CCD0_3AA6C0_name_5D;
+extern u16 D_8010163C_10223C[];
+extern u16 D_800F9D24_FA924[];
+extern u16 D_8010CC5C_3AA64C_name_5D[];
+extern u16 D_8010CC70_3AA660_name_5D[];
+extern u16 D_8010CC80_3AA670_name_5D[];
+extern s16 D_8010C562_3A9F52_name_5D;
+extern s16 D_8010C030_3A9A20_name_5D[];
+extern s16 D_8010C018_3A9A08_name_5D[];
+extern ItemMessages D_8010B300_3A8CF0_name_5D[];
 
+void func_8002BED4_2CAD4(s16 arg0, f32 du, f32 dv, u16 w, u16 h, s32 name, u8 reset);
 void func_8001A6BC_1B2BC(u16, s16);
 void func_80107FE4_3A59D4_name_5D(omObjData *);
 void func_80104224_3A1C14_name_5D(void *ptr);
@@ -31,9 +62,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_80102800_3A01F0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_801029EC_3A03DC_name_5D);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_8010336C_3A0D5C_name_5D);
+void func_8010336C_3A0D5C_name_5D(s16 item) {
+    s8 text[8];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_801034C0_3A0EB0_name_5D);
+    if (D_8010C030_3A9A20_name_5D[item] == 0) {
+        func_800890CC_89CCC(D_8010C562_3A9F52_name_5D, D_8010B300_3A8CF0_name_5D[item].none, -1, -1);
+    } else {
+        sprintf((char *)text, "%2d", D_8010C030_3A9A20_name_5D[item]);
+        if (text[0] == '0') {
+            text[0] = 0x10;
+        }
+        func_80089308_89F08(D_8010C562_3A9F52_name_5D, (u32)text, 0);
+        if (D_8010C030_3A9A20_name_5D[item] != D_8010C018_3A9A08_name_5D[item]) {
+            func_800890CC_89CCC(D_8010C562_3A9F52_name_5D, D_8010B300_3A8CF0_name_5D[item].changed, -1, -1);
+        } else {
+            func_800890CC_89CCC(D_8010C562_3A9F52_name_5D, D_8010B300_3A8CF0_name_5D[item].unchanged, -1, -1);
+        }
+    }
+    while (func_8008BA30_8C630(D_8010C562_3A9F52_name_5D) != 0) {
+        HuPrcVSleep();
+    }
+}
+
+void func_801034C0_3A0EB0_name_5D(void) {
+    f32 offset;
+
+    offset = 0.0f;
+    while (TRUE) {
+        func_8002BED4_2CAD4(D_8010CCD0_3AA6C0_name_5D, 0.0f, -offset, 32, 32, (s32)"extru1", 0);
+        offset += 0.3f;
+        if (offset > 32.0f) {
+            offset = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80103580_3A0F70_name_5D(void *ptr) {
     func_80104224_3A1C14_name_5D(ptr);
@@ -55,7 +118,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_8010543C_3A2E2C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_80105648_3A3038_name_5D);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_8010608C_3A3A7C_name_5D);
+void func_8010608C_3A3A7C_name_5D(void) {
+    f32 alpha;
+    s16 time;
+    s16 i;
+
+    for (time = 0; time < 6; time++) {
+        alpha = (5 - time) / 5.0f * 256.0f;
+        for (i = 0; i < 6; i++) {
+            func_8001A6BC_1B2BC(D_8010CC5C_3AA64C_name_5D[i], alpha);
+        }
+        for (i = 0; i < 4; i++) {
+            func_8001A6BC_1B2BC(D_8010CC70_3AA660_name_5D[i], alpha);
+            func_8001A6BC_1B2BC(D_8010CC80_3AA670_name_5D[i], alpha);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80106208_3A3BF8_name_5D(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     D_8010CC8C_3AA67C_name_5D = arg0;

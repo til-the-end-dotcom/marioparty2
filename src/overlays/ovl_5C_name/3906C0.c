@@ -47,6 +47,26 @@ typedef struct RectWork {
     /* 0x10 */ s32 unk_10;
 } RectWork;
 
+typedef struct SharksPathPoint2 {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ s32 unk_0C[4];
+} SharksPathPoint2;
+
+typedef struct MenuModel {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 flags;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 scene;
+    /* 0x10 */ s32 unk_10[6];
+} MenuModel;
+
+typedef struct ItemMessages {
+    /* 0x00 */ s32 none;
+    /* 0x04 */ s32 changed;
+    /* 0x08 */ s32 unchanged;
+    /* 0x0C */ s32 unk_0C[3];
+} ItemMessages;
+
 extern s16 D_8011236A_3A022A_name_5C;
 extern s16 D_80112F38_3A0DF8_name_5C;
 extern s16 D_80112420_3A02E0_name_5C;
@@ -61,7 +81,7 @@ extern s16 D_80112366_3A0226_name_5C;
 extern s16 D_80112F6C_3A0E2C_name_5C;
 extern s16 D_80112FB0_3A0E70_name_5C[][2];
 extern s16 D_80112174_3A0034_name_5C[][2];
-extern Vec2f D_80112A04_3A08C4_name_5C;
+extern Vec D_80112A04_3A08C4_name_5C;
 extern s16 D_80112334_3A01F4_name_5C;
 extern s16 D_80112336_3A01F6_name_5C;
 extern s16 D_801124D6_3A0396_name_5C;
@@ -75,20 +95,79 @@ extern ShakeWork D_80111470_39F330_name_5C[];
 extern RectWork *D_80112408_3A02C8_name_5C[];
 extern s8 D_80112318_3A01D8_name_5C[];
 extern u16 D_801123F6_3A02B6_name_5C[5];
+extern s16 D_80112428_3A02E8_name_5C[];
+extern s16 D_80112440_3A0300_name_5C[];
+extern SharksPathPoint2 *D_801129F0_3A08B0_name_5C;
+extern s16 D_80112F60_3A0E20_name_5C[];
+extern u16 D_801120B0_39FF70_name_5C[];
+extern s8 D_801122CC_3A018C_name_5C[];
+extern s16 D_80112476_3A0336_name_5C;
+extern s16 D_80112F40_3A0E00_name_5C[];
+extern s32 D_801114D8_39F398_name_5C;
+extern s16 D_80112F68_3A0E28_name_5C;
+extern s16 D_80112F70_3A0E30_name_5C;
+extern u16 D_8010163C_10223C[];
+extern u16 D_800F9D24_FA924[];
+extern s16 D_801123F0_3A02B0_name_5C;
+extern s16 D_801123F2_3A02B2_name_5C;
+extern u16 D_801123F4_3A02B4_name_5C;
 
+void *func_8002A9F4_2B5F4(s16 model, s32 name);
+void func_800B1E50_B2A50(f32 mf[4][4], f32 x, f32 y, f32 z);
+
+void func_80023554_24154(s16 arg0, s16 arg1, s32 arg2, void *arg3);
+void func_801098A4_397764_name_5C(s16 model, Vec *out, f32 (*mtx)[4]);
+void func_8010E2AC_39C16C_name_5C(void);
 void func_80089BBC_8A7BC(s16 win_id, s32 alpha);
 s32 func_8008DFC4_8EBC4(s16 x, s16 y, s32 type);
 void func_8008E644_8F244(s32 win, s32 alpha);
-
 void func_80106DE4_394CA4_name_5C(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80102800_3906C0_name_5C);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80102AB0_390970_name_5C);
+void func_80102AB0_390970_name_5C(void) {
+    func_8010E2AC_39C16C_name_5C();
+    if (D_801124D6_3A0396_name_5C != 0) {
+        D_80112368_3A0228_name_5C = 1;
+    } else {
+        D_80112368_3A0228_name_5C = 0;
+    }
+    if (D_801124D6_3A0396_name_5C < 10) {
+        D_80112366_3A0226_name_5C = 0;
+    } else {
+        D_80112366_3A0226_name_5C = 1;
+    }
+    if (D_80112428_3A02E8_name_5C[0] == D_80112440_3A0300_name_5C[0] && D_80112428_3A02E8_name_5C[1] == D_80112440_3A0300_name_5C[1] && D_80112428_3A02E8_name_5C[2] == D_80112440_3A0300_name_5C[2]) {
+        D_80113028_3A0EE8_name_5C = 1;
+    } else {
+        D_80113028_3A0EE8_name_5C = 0;
+    }
+    D_801106D0_39E590_name_5C = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80102B78_390A38_name_5C);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103770_391630_name_5C);
+void func_80103770_391630_name_5C(void) {
+    if (D_80112366_3A0226_name_5C == 0) {
+        func_800298A4_2A4A4(D_80112F6C_3A0E2C_name_5C, 4, 4);
+    }
+    if (D_80112368_3A0228_name_5C == 0) {
+        D_801114D8_39F398_name_5C = 0x393;
+    } else {
+        D_801114D8_39F398_name_5C = 0x394;
+    }
+    if (D_80113028_3A0EE8_name_5C == 0) {
+        func_800298A4_2A4A4(D_80112F70_3A0E30_name_5C, 4, 4);
+    }
+    if (_CheckFlag(16) == 0) {
+        func_800B1E50_B2A50(func_8002A9F4_2B5F4(D_80112F60_3A0E20_name_5C[4], "item") + 0x58, 0.0f, 0.0f, 0.0f);
+        func_800B1E50_B2A50(func_8002A9F4_2B5F4(D_80112F60_3A0E20_name_5C[4], "bmerge3") + 0x58, 0.0f, 0.0f, 0.0f);
+    }
+    if (_CheckFlag(17) == 0) {
+        func_800B1E50_B2A50(func_8002A9F4_2B5F4(D_80112F60_3A0E20_name_5C[4], "battle") + 0x58, 0.0f, 0.0f, 0.0f);
+        func_800B1E50_B2A50(func_8002A9F4_2B5F4(D_80112F60_3A0E20_name_5C[4], "bmerge4") + 0x58, 0.0f, 0.0f, 0.0f);
+    }
+}
 
 void func_801038A8_391768_name_5C(FrameWork *work) {
     s16 depth = (f32)work->frame / work->count * 700.0f + 290.0f;
@@ -281,7 +360,13 @@ void func_801065F8_3944B8_name_5C(void) {
     func_8008AD44_8B944(D_8011236A_3A022A_name_5C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80106618_3944D8_name_5C);
+void func_80106618_3944D8_name_5C(s16 model, u16 sprite, s32 node) {
+    f32 mtx[4][4];
+
+    func_80023554_24154(model, func_80029CE4_2A8E4(model), node, mtx);
+    func_801098A4_397764_name_5C(model, &D_80112A04_3A08C4_name_5C, mtx);
+    espPosSet(sprite, D_80112A04_3A08C4_name_5C.x, D_80112A04_3A08C4_name_5C.y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_801066D4_394594_name_5C);
 
@@ -305,7 +390,48 @@ void func_8010687C_39473C_name_5C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_801068BC_39477C_name_5C);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80106C0C_394ACC_name_5C);
+void func_80106C0C_394ACC_name_5C(void) {
+    s16 sprite;
+    s16 x;
+    s16 y;
+    s16 step;
+
+    x = 160;
+    y = 120;
+    sprite = func_8001AAAC_1B6AC(func_8001A2F8_1AEF8(0x900FF), 0, 1);
+    espPosSet(sprite, x, y);
+    espDispOff(sprite);
+    while (TRUE) {
+        if (D_8010163C_10223C[2] & 0x2000) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    espDispOn(sprite);
+    while (TRUE) {
+        step = 1;
+        if (D_800F9D24_FA924[2] & 0x2000) {
+            step = 5;
+        }
+        if (D_800F9D24_FA924[2] & 0x200) {
+            x -= step;
+        }
+        if (D_800F9D24_FA924[2] & 0x100) {
+            x += step;
+        }
+        if (D_800F9D24_FA924[2] & 0x800) {
+            y -= step;
+        }
+        if (D_800F9D24_FA924[2] & 0x400) {
+            y += step;
+        }
+        if (D_8010163C_10223C[2] & 0x8000) {
+            osSyncPrintf("XY = %d,%d\n", x, y);
+        }
+        espPosSet(sprite, x, y);
+        HuPrcVSleep();
+    }
+}
 
 void func_80106D70_394C30_name_5C(omObjData *obj) {
     if (D_801106D2_39E592_name_5C != 0 || D_801011FC_101DFC != 0) {

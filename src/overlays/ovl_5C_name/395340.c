@@ -7,7 +7,6 @@
 #define MG_ROT_X(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * func_800B7890_B8490(a)) + (vy) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) - (z) * func_800B83C0_B8FC0(a)) + (vz) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) + (y) * func_800B83C0_B8FC0(a)))
 #define MG_ROT_Y(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) + (z) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * func_800B7890_B8490(a)) + (vz) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) - (x) * func_800B83C0_B8FC0(a)))
 #define MG_ROT_Z(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) - (y) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) + (x) * func_800B83C0_B8FC0(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * func_800B7890_B8490(a)))
-
 typedef struct MgmodePair {
     /* 0x00 */ u16 unk00;
     /* 0x02 */ u16 unk02;
@@ -22,6 +21,20 @@ typedef struct SharksModelPose {
     /* 0x10 */ Vec rot;
     /* 0x1C */ Vec scale;
 } SharksModelPose;
+
+typedef struct SharksPathPoint2 {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ s32 unk_0C[4];
+} SharksPathPoint2;
+
+typedef struct MenuModel {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 flags;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 scene;
+    /* 0x10 */ s32 unk_10[6];
+} MenuModel;
+
 extern s16 D_80112424_3A02E4_name_5C;
 extern s16 D_80112F38_3A0DF8_name_5C;
 extern s16 D_80112374_3A0234_name_5C;
@@ -50,6 +63,17 @@ extern f32 D_80112F54_3A0E14_name_5C;
 // "CZoom  %f CFovy %f\n"
 extern Vec D_801129F4_3A08B4_name_5C;
 extern u16 D_8010163C_10223C[];
+extern s16 D_80112428_3A02E8_name_5C[];
+extern s16 D_80112440_3A0300_name_5C[];
+extern Vec D_80112A04_3A08C4_name_5C;
+extern s16 D_80112366_3A0226_name_5C;
+extern s16 D_801124D6_3A0396_name_5C;
+extern s16 D_80112368_3A0228_name_5C;
+extern s16 D_80113028_3A0EE8_name_5C;
+extern s16 D_801106D0_39E590_name_5C;
+extern SharksPathPoint2 *D_801129F0_3A08B0_name_5C;
+
+void func_801098E4_3977A4_name_5C(s16 camera, Vec *pos, Vec *out);
 
 void func_8001A6BC_1B2BC(u16, s16);
 void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
@@ -306,7 +330,17 @@ void func_801095F0_3974B0_name_5C(SharksModelPose *poses, s16 index, s16 model) 
     func_800297E8_2A3E8(model, 0.5f, 0.5f, 0.5f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/395340", func_801096BC_39757C_name_5C);
+void func_801096BC_39757C_name_5C(MenuModel *models, s16 scene) {
+    s32 i;
+
+    for (i = 0; models->file != -1; models++, i++) {
+        if (models->scene == scene && !(models->flags & 4) && D_800FC834_FD434[D_80112F60_3A0E20_name_5C[(s16)i]].hmf->unk14 != 0) {
+            func_800298A4_2A4A4(D_80112F60_3A0E20_name_5C[(s16)i], 4, 0);
+        } else {
+            func_800298A4_2A4A4(D_80112F60_3A0E20_name_5C[(s16)i], 4, 4);
+        }
+    }
+}
 
 void func_801097A4_397664_name_5C(s16 model, Vec *out, f32 (*mtx)[4]) {
     f32 xform[4][4];
@@ -323,7 +357,12 @@ void func_801097A4_397664_name_5C(s16 model, Vec *out, f32 (*mtx)[4]) {
     out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/395340", func_801098A4_397764_name_5C);
+void func_801098A4_397764_name_5C(s16 model, Vec *out, f32 (*mtx)[4]) {
+    Vec pos;
+
+    func_801097A4_397664_name_5C(model, &pos, mtx);
+    func_801098E4_3977A4_name_5C(0, &pos, out);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/395340", func_801098E4_3977A4_name_5C);
 
