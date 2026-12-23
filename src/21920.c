@@ -14,17 +14,6 @@ typedef struct UnkStruct_80017320 {
     /* 0x08 */ void *unk08;
 } UnkStruct_80017320;
 
-typedef struct BoardResultWork {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ Vec unk_0C;
-    /* 0x18 */ Vec unk_18;
-    /* 0x24 */ char unk_24[0x28];
-} BoardResultWork;
-
 typedef struct UnkStruct_800D1714 {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
@@ -43,7 +32,6 @@ extern UnkOvl81 D_800FD448_FE048;
 extern Vtx *D_800FA194_FAD94;
 extern Gfx *D_800FD804_FE404;
 extern u8 D_800FDBE0_FE7E0;
-extern HeapNode *D_800F904C_F9C4C;
 extern UnkStruct_800D1714 *D_800FD7F8_FE3F8;
 extern u8 D_800FDCA0_FE8A0[][3];
 
@@ -52,14 +40,12 @@ void func_80025830_26430(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_80025884_26484(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_800A3D80_A4980(f32 (*)[4], s32, f32 (*)[4]);
 void func_800B37C0_B43C0(Mtx *);
-u32 func_80024D58_25958(void);
-u32 func_800242BC_24EBC(HeapNode *heap);
+void func_80024D58_25958(void);
 void func_8003EE44_3FA44(HmfData *);
 void func_8003EEA4_3FAA4(HmfData *);
 s16 func_8003DF08_3EB08(void *);
 void func_8003E4F4_3F0F4(s16, u8, u8);
 s32 func_80027FA4_28BA4(s32, void *, s32);
-HeapNode *func_800240C8_24CC8(s32, s32);
 typedef struct UnkStruct_800D408C_Tex {
     /* 0x00 */ u16 unk0;
     /* 0x02 */ u16 unk2;
@@ -112,6 +98,50 @@ extern u8 D_801026FC_1032FC[];
 extern s16 D_800FFE00_100A00[][3][13];
 extern u8 D_80101658_102258[][3];
 extern char *D_800C9D64_CA964[];
+
+typedef struct UnkParticle {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ union {
+        u16 h;
+        u8 b[2];
+    } fade;
+    /* 0x06 */ s16 wait;
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ f32 speed;
+    /* 0x1C */ s16 model;
+} UnkParticle; // sizeof 0x20
+
+typedef struct UnkParticlePool {
+    /* 0x00 */ UnkParticle *particles;
+    /* 0x04 */ u8 *modes;
+    /* 0x08 */ u8 r;
+    /* 0x09 */ u8 g;
+    /* 0x0A */ u8 b;
+    /* 0x0C */ Vec scale;
+    /* 0x18 */ u16 count;
+} UnkParticlePool; // sizeof 0x1C
+
+extern s16 D_800C9C5C_CA85C[];
+extern char *D_800C9C68_CA868[];
+extern s16 D_800C9CB0_CA8B0[];
+extern s16 D_800C9E00_CAA00[];
+extern u8 D_800C9D00_CA900[];
+extern u8 D_800C9D14_CA914[];
+extern u8 D_800C9D28_CA928[];
+extern u8 D_800C9D3C_CA93C[];
+extern u8 D_800C9D50_CA950[];
+extern UnkParticlePool *D_800F904C_F9C4C;
+UnkParticlePool *func_800240C8_24CC8(s32, s16);
+void func_800242BC_24EBC(UnkParticlePool *);
+s16 func_800244F4_250F4(UnkParticlePool *, s16, f32, f32, f32, u16);
+void func_800246F8_252F8(UnkParticlePool *, s16, s16);
+void func_800247EC_253EC(UnkParticlePool *pool, f32 x, f32 y, f32 z);
+s32 func_80024AB4_256B4(s16, s16, s16);
+s32 func_80025718_26318(s16, s16, s16);
+void func_80029F2C_2AB2C(s16, s32);
+void func_80029EDC_2AADC(s16, s16);
 
 void func_80020D20_21920(s32 arg0) {
     s16 count = arg0;
@@ -685,23 +715,142 @@ void func_80023DAC_249AC(s16 arg0, char *name1, s16 arg2, char *name2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_800240C8_24CC8);
+UnkParticlePool *func_800240C8_24CC8(s32 dataNum, s16 count) {
+    UnkParticlePool *pool;
+    void *data;
+    s16 anim;
+    s16 model;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80024234_24E34);
-
-INCLUDE_ASM("asm/nonmatchings/21920", func_800242BC_24EBC);
-
-INCLUDE_ASM("asm/nonmatchings/21920", func_800244F4_250F4);
-
-INCLUDE_ASM("asm/nonmatchings/21920", func_800246F8_252F8);
-
-void func_800247EC_253EC(BoardResultWork *arg0, f32 x, f32 y, f32 z) {
-    arg0->unk_0C.x = x;
-    arg0->unk_0C.y = y;
-    arg0->unk_0C.z = z;
+    pool = func_80027154_27D54(sizeof(UnkParticlePool), 31000);
+    pool->count = count;
+    pool->particles = func_80027154_27D54(count * sizeof(UnkParticle), 31000);
+    pool->modes = func_80027154_27D54(count, 31000);
+    data = DataReadTemp(dataNum);
+    anim = func_8003DF08_3EB08(data);
+    DataCloseTemp(data);
+    for (i = 0; i < count; i++) {
+        model = func_80020EBC_21ABC((void *)-1, 0x284, 8);
+        pool->particles[i].model = model;
+        D_800F86D8_F92D8[model].unk02 = anim;
+        func_80021160_21D60(model, 4, 4);
+        pool->modes[i] = 0;
+    }
+    pool->scale.x = pool->scale.y = pool->scale.z = 1.0f;
+    pool->r = pool->g = pool->b = 0xFF;
+    return pool;
 }
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_800247FC_253FC);
+void func_80024234_24E34(UnkParticlePool *pool) {
+    s16 i;
+
+    for (i = 0; i < pool->count; i++) {
+        func_8002308C_23C8C(pool->particles[i].model);
+    }
+    func_800271D8_27DD8(pool->modes);
+    func_800271D8_27DD8(pool->particles);
+    func_800271D8_27DD8(pool);
+}
+
+void func_800242BC_24EBC(UnkParticlePool *pool) {
+    UnkParticle *particle;
+    s16 model;
+    s16 i;
+
+    for (i = 0; i < pool->count; i++) {
+        if (pool->modes[i] != 0) {
+            particle = &pool->particles[i];
+            model = D_800F86D8_F92D8[particle->model].unk00;
+            if (particle->wait != 0) {
+                particle->wait--;
+                if (particle->wait != 0) {
+                    continue;
+                }
+                func_800298A4_2A4A4(model, 4, 0);
+                D_800F86D8_F92D8[pool->particles[i].model].unk04 = 0;
+            }
+            switch (pool->modes[i]) {
+                case 2:
+                    particle->pos.y += particle->speed;
+                    particle->speed -= 0.3f;
+                    func_80029714_2A314(model, particle->pos.x, particle->pos.y, particle->pos.z);
+                case 1:
+                    func_800211E8_21DE8(particle->model, ~particle->fade.b[1]);
+                    break;
+                case 3:
+                    particle->pos.y += particle->speed;
+                    particle->speed -= 0.3f;
+                    func_80029714_2A314(model, particle->pos.x, particle->pos.y, particle->pos.z);
+                    break;
+            }
+            particle->fade.h += 15;
+            if (D_800FC834_FD434[model].unk18 & 4) {
+                pool->modes[i] = 0;
+            }
+        }
+    }
+}
+
+s16 func_800244F4_250F4(UnkParticlePool *pool, s16 arg1, f32 x, f32 y, f32 z, u16 mode) {
+    UnkStruct_800CBB60 *entry;
+    s16 i;
+    s16 model;
+
+    for (i = 0; i < pool->count; i++) {
+        if (pool->modes[i] == 0) {
+            break;
+        }
+    }
+    if (i == pool->count) {
+        return -1;
+    }
+    model = D_800F86D8_F92D8[pool->particles[i].model].unk00;
+    pool->particles[i].pos.x = x;
+    pool->particles[i].pos.y = y;
+    pool->particles[i].pos.z = z;
+    pool->particles[i].speed = 0.0f;
+    pool->particles[i].fade.h = 0;
+    pool->modes[i] = mode;
+    pool->particles[i].unk02 = arg1;
+    pool->particles[i].wait = 0;
+    func_800211E8_21DE8(pool->particles[i].model, 0xFF);
+    func_800298A4_2A4A4(model, 4, 0);
+    entry = &D_800F86D8_F92D8[pool->particles[i].model];
+    entry->unk04 = entry->unk0A = 0;
+    func_80021250_21E50(pool->particles[i].model, pool->r, pool->g, pool->b);
+    func_80029714_2A314(model, x, y, z);
+    func_800297E8_2A3E8(model, pool->scale.x, pool->scale.y, pool->scale.z);
+    func_80029EDC_2AADC(model, 1 << arg1);
+    return i;
+}
+
+void func_800246F8_252F8(UnkParticlePool *pool, s16 index, s16 wait) {
+    s16 model;
+
+    if (index != -1) {
+        model = D_800F86D8_F92D8[pool->particles[index].model].unk00;
+        if (wait == 0) {
+            func_800298A4_2A4A4(model, 4, 0);
+            D_800F86D8_F92D8[pool->particles[index].model].unk04 = 0;
+            pool->particles[index].wait = 0;
+        } else {
+            func_800298A4_2A4A4(model, 4, 4);
+            pool->particles[index].wait = wait;
+        }
+    }
+}
+
+void func_800247EC_253EC(UnkParticlePool *pool, f32 x, f32 y, f32 z) {
+    pool->scale.x = x;
+    pool->scale.y = y;
+    pool->scale.z = z;
+}
+
+void func_800247FC_253FC(UnkParticlePool *pool, u8 r, u8 g, u8 b) {
+    pool->r = r;
+    pool->g = g;
+    pool->b = b;
+}
 
 void func_8002480C_2540C(void) {
     s16 i, j, k;
@@ -719,29 +868,160 @@ void func_8002480C_2540C(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80024938_25538);
+void func_80024938_25538(s16 model, s16 player, s16 motion) {
+    void *data;
+    s32 dataNum;
+    u8 type = 0;
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80024AB4_256B4);
+    D_801026FC_1032FC[player] = 1;
+    switch (motion & 0xC0) {
+        case 0:
+            type = 2;
+            break;
+        case 0x40:
+            type = 1;
+            break;
+        case 0x80:
+            type = 0;
+            break;
+    }
+    dataNum = func_80024AB4_256B4(player, type, motion & 0xF);
+    if (dataNum != -1) {
+        data = DataRead(dataNum);
+        D_800FFE00_100A00[player][type][motion & 0xF] = func_8003D8F0_3E4F0(D_800FC834_FD434[model].hmf, data, 0, D_800C9C68_CA868[type * 6 + player]);
+        DataClose(data);
+        func_80029A8C_2A68C(model);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80024B00_25700);
+s32 func_80024AB4_256B4(s16 player, s16 type, s16 index) {
+    return (D_800C9C5C_CA85C[player] << 16) | D_800C9CB0_CA8B0[index * 3 + type];
+}
+
+void func_80024B00_25700(s16 model, s16 player, s16 motion) {
+    void *data;
+    s32 dataNum;
+    s16 index;
+    s16 old;
+    u8 type = 0;
+
+    switch (motion & 0xC0) {
+        case 0:
+            type = 2;
+            break;
+        case 0x40:
+            type = 1;
+            break;
+        case 0x80:
+            type = 0;
+            break;
+    }
+    index = motion & 0xF;
+    if (D_800FFE00_100A00[player][type][index] == -1) {
+        dataNum = func_80025718_26318(player, type, index);
+        if (dataNum != -1) {
+            data = DataRead(dataNum);
+            D_800FFE00_100A00[player][type][index] = func_8003D8F0_3E4F0(D_800FC834_FD434[model].hmf, data, 0, D_800C9C68_CA868[type * 6 + player]);
+            DataClose(data);
+        }
+    } else {
+        old = D_800FFE00_100A00[player][type][index];
+        D_800FFE00_100A00[player][type][index] = func_8003DBE8_3E7E8(D_800FC834_FD434[model].hmf, (u16)old, 0, D_800C9C68_CA868[type * 6 + player]);
+        func_8003E888_3F488(old);
+    }
+}
 
 void func_80024D10_25910(void) {
     omAddObj(0x7F76, 0, 0, -1, (omObjFunc)func_80024D58_25958);
     D_800F904C_F9C4C = func_800240C8_24CC8(0x13, 10);
 }
 
-/*
- * Returns the total size of allocated buffers in the permanent heap.
- */
-u32 func_80024D58_25958(void) {
-    return func_800242BC_24EBC(D_800F904C_F9C4C);
+void func_80024D58_25958(void) {
+    func_800242BC_24EBC(D_800F904C_F9C4C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80024D78_25978);
+void func_80024D78_25978(s16 type, f32 x, f32 y, f32 z) {
+    UnkStruct_800CBB60 *entry;
+    f32 posX;
+    f32 posY;
+    f32 posZ;
+    s16 index;
+    s16 slot;
+    s16 model;
+    s16 size;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_8002523C_25E3C);
+    if (type == 0) {
+        func_800247EC_253EC(D_800F904C_F9C4C, 12.0f, 12.0f, 12.0f);
+        index = func_800244F4_250F4(D_800F904C_F9C4C, 0, x, y, z, 4);
+        model = D_800F904C_F9C4C->particles[index].model;
+        HmfModelObjAttrSet(D_800F86D8_F92D8[model].unk00, 0x70000000, 0x70000000);
+        func_80029F2C_2AB2C(D_800F86D8_F92D8[model].unk00, 0x1400);
+        func_80021424_22024(model, (s32)D_800C9D14_CA914);
+        D_800F86D8_F92D8[model].unk10 |= 0x100;
+    } else if (type == 1) {
+        func_800247EC_253EC(D_800F904C_F9C4C, 12.0f, 12.0f, 12.0f);
+        index = func_800244F4_250F4(D_800F904C_F9C4C, 0, x, y, z, 4);
+        model = D_800F904C_F9C4C->particles[index].model;
+        HmfModelObjAttrSet(D_800F86D8_F92D8[model].unk00, 0x70000000, 0x70000000);
+        func_80029F2C_2AB2C(D_800F86D8_F92D8[model].unk00, 0x1400);
+        func_80021424_22024(model, (s32)D_800C9D50_CA950);
+        D_800F86D8_F92D8[model].unk10 |= 0x100;
+    } else {
+        for (i = 0; i < 4; i++) {
+            if (i == 0 || i == 3) {
+                posX = x;
+                posY = y;
+                posZ = z;
+            } else {
+                posX = x + ((rand8() & 0x1F) - 16) * 12.0f;
+                posY = y + ((rand8() & 0x1F) - 16) * 12.0f;
+                posZ = z + ((rand8() & 0x1F) - 16) * 1.2f;
+            }
+            size = i * 2.4f + 12.0f;
+            func_800247EC_253EC(D_800F904C_F9C4C, size, size, size);
+            slot = func_800244F4_250F4(D_800F904C_F9C4C, 0, posX, posY, posZ, 4);
+            if (slot == -1) {
+                break;
+            }
+            model = D_800F904C_F9C4C->particles[slot].model;
+            HmfModelObjAttrSet(D_800F86D8_F92D8[model].unk00, 0x70000000, 0x70000000);
+            func_80029F2C_2AB2C(D_800F86D8_F92D8[model].unk00, 0x1400);
+            switch (i) {
+                case 0:
+                    func_80021424_22024(model, (s32)D_800C9D00_CA900);
+                    break;
+                case 1:
+                    func_80021424_22024(model, (s32)D_800C9D14_CA914);
+                    break;
+                case 2:
+                    func_80021424_22024(model, (s32)D_800C9D28_CA928);
+                    break;
+                case 3:
+                    func_80021424_22024(model, (s32)D_800C9D3C_CA93C);
+                    break;
+            }
+            func_800246F8_252F8(D_800F904C_F9C4C, slot, i * 4);
+            D_800F86D8_F92D8[model].unk10 |= 0x100;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_8002529C_25E9C);
+void func_8002523C_25E3C(s16 model, void *arg1) {
+    HmfModel *entry = &D_800FC834_FD434[model];
+
+    entry->unkB8 = arg1;
+    if (entry->hmf != NULL) {
+        entry->hmf->unkDC = (s32)arg1;
+    }
+    if (entry->unk02 != 0xFF) {
+        D_800F92B4_F9EB4[entry->unk02].unk18 = (s32)arg1;
+    }
+}
+
+void func_8002529C_25E9C(s16 arg0, s32 arg1) {
+    D_800F92B4_F9EB4[arg0].unk18 = arg1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2110_D2D10);
 
@@ -767,7 +1047,43 @@ INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2188_D2D88);
 
 INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2194_D2D94);
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_800252C4_25EC4);
+s16 func_800252C4_25EC4(s32 dataNum) {
+    s16 ret = -1;
+    s16 index;
+
+    switch ((s16)(dataNum >> 16)) {
+        case 6:
+            ret = 0x500;
+            break;
+        case 5:
+            ret = 0x400;
+            break;
+        case 4:
+            ret = 0x300;
+            break;
+        case 7:
+            ret = 0x200;
+            break;
+        case 3:
+            ret = 0x100;
+            break;
+        case 2:
+            ret = 0;
+            break;
+    }
+    if (ret == -1) {
+        return -1;
+    }
+    index = dataNum;
+    if (index != 0xD3) {
+        if (index == 0xD2) {
+            ret |= 1;
+        } else if (index == 0xD1) {
+            ret |= 2;
+        }
+    }
+    return ret;
+}
 
 s16 func_80025384_25F84(s16 model, s16 motion, s16 chr, s32 dataNum) {
     void *data;
@@ -819,7 +1135,9 @@ void func_800256CC_262CC(s16 arg0, s16 arg1, u8 arg2, u8 arg3) {
     func_8003E4F4_3F0F4(D_800FDCA0_FE8A0[arg1][arg0], arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80025718_26318);
+s32 func_80025718_26318(s16 player, s16 type, s16 index) {
+    return (D_800C9C5C_CA85C[player] << 16) | D_800C9E00_CAA00[index * 3 + type];
+}
 
 INCLUDE_RODATA("asm/nonmatchings/21920", D_800D21B8_D2DB8);
 
