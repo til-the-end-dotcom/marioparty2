@@ -34,6 +34,12 @@ typedef struct FollowWork {
     /* 0x04 */ char unk_04[0xC];
 } FollowWork;
 
+/* child process that follows one board object */
+typedef struct LongFollowWork {
+    /* 0x00 */ void *target;
+    /* 0x04 */ char unk_04[0x1C];
+} LongFollowWork;
+
 extern s16 D_80110A84_2BF344_name_41[];
 extern s16 D_80110A94_2BF354_name_41[];
 extern Object *D_80111F0C_2C07CC_name_41;
@@ -163,6 +169,7 @@ void func_8010E474_2BCD34_name_41(s32, s32);
 void func_8010E960_2BD220_name_41(s32);
 void func_80103548_2B1E08_name_41(void);
 void func_80106780_2B5040_name_41(s16 arg0);
+void func_8010285C_2B111C_name_41(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80102800_2B10C0_name_41);
 
@@ -442,7 +449,24 @@ void func_801058A4_2B4164_name_41(void) {
     omOvlGotoEx(0x3D, 0, 0x192);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_801058E0_2B41A0_name_41);
+void func_801058E0_2B41A0_name_41(void) {
+    omInitObjMan(10, 0);
+    func_800572E0_57EE0(0, 0, 0);
+    func_800572E0_57EE0(1, 0, 0);
+    func_800572E0_57EE0(2, 0, 0);
+    func_800572E0_57EE0(3, 0, 0);
+    _SetFlag(0x43);
+    func_8010285C_2B111C_name_41();
+    D_800F8CE4_F98E4.data[0] = 0;
+    D_800F8CE4_F98E4.data[1] = 0;
+    D_800F8CE4_F98E4.data[2] = 0;
+    D_800F8CE4_F98E4.unk_3C = 0;
+    D_800F8CE4_F98E4.bank_coins = 0;
+    D_800F8CE4_F98E4.unk_34 = 0;
+    D_800F8CE4_F98E4.unk_32 = 0;
+    D_800F8CE4_F98E4.unk_2E = 0;
+    omOvlReturnEx(1);
+}
 
 void func_80105980_2B4240_name_41(void) {
     SpaceData *space;
@@ -582,7 +606,15 @@ void func_80105F58_2B4818_name_41(s16 arg0) {
     func_80041AEC_426EC(8, obj, D_80110B20_2BF3E0_name_41[arg0][0], D_80110B20_2BF3E0_name_41[arg0][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80106078_2B4938_name_41);
+void func_80106078_2B4938_name_41(void) {
+    s32 i;
+
+    D_80111F2C_2C07EC_name_41 = 0;
+    for (i = 0; i < 1; i++) {
+        D_80111F30_2C07F0_name_41[i] = 0;
+        func_80105F58_2B4818_name_41(i);
+    }
+}
 
 void func_801060D4_2B4994_name_41(void) {
     s32 count;

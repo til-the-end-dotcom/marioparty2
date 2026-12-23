@@ -730,9 +730,27 @@ void func_80106790_2FB090_name_47(void) {
     func_80041B60_42760(9, &GetSpaceData(D_80110BB0_3054B0_name_47)->coords, D_80110A54_305354_name_47[0][0], D_80110A54_305354_name_47[0][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_47_name/2F7100", func_801067CC_2FB0CC_name_47);
+void func_801067CC_2FB0CC_name_47(s32 arg0) {
+    if (D_80112360_306C60_name_47[arg0] != NULL) {
+        omDelObj(D_80112360_306C60_name_47[arg0]);
+        D_80112360_306C60_name_47[arg0] = NULL;
+    }
+    if (D_80112350_306C50_name_47[arg0] != NULL) {
+        func_8004430C_44F0C(D_80112350_306C50_name_47[arg0]);
+        D_80112350_306C50_name_47[arg0] = NULL;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_47_name/2F7100", func_80106844_2FB144_name_47);
+void func_80106844_2FB144_name_47(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (D_80112360_306C60_name_47[i] != NULL) {
+            omDelObj(D_80112360_306C60_name_47[i]);
+            D_80112360_306C60_name_47[i] = NULL;
+        }
+    }
+}
 
 void func_801068A8_2FB1A8_name_47(omObjData *obj) {
     GW_PLAYER *player;

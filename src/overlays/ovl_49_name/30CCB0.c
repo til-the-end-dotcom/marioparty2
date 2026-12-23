@@ -34,6 +34,12 @@ typedef struct FollowWork {
     /* 0x04 */ char unk_04[0xC];
 } FollowWork;
 
+/* child process that follows one board object */
+typedef struct LongFollowWork {
+    /* 0x00 */ void *target;
+    /* 0x04 */ char unk_04[0x1C];
+} LongFollowWork;
+
 extern s16 D_80112C48_31D0F8_name_49[];
 extern s16 D_80112C58_31D108_name_49[];
 extern Object *D_801149F0_31EEA0_name_49;
@@ -117,7 +123,7 @@ extern Object *D_80114A14_31EEC4_name_49;
 extern Object *D_80114A18_31EEC8_name_49[];
 extern Object *D_80114A88_31EF38_name_49;
 extern const f64 D_80114800_31ECB0_name_49;
-extern Object *D_80114A28_31EED8_name_49[10];
+extern Object *D_80114A28_31EED8_name_49[];
 extern Object *D_80114A20_31EED0_name_49;
 extern s16 D_80112D1C_31D1CC_name_49[];
 extern Vec D_80112D24_31D1D4_name_49[];
@@ -125,6 +131,10 @@ extern Vec D_80112D60_31D210_name_49[];
 // set when the second star greeting is used
 extern s16 D_80112D18_31D1C8_name_49[];
 extern s16 D_80112CC8_31D178_name_49[][2];
+extern s16 D_80112E40_31D2F0_name_49[];
+extern s16 D_80112CDC_31D18C_name_49[][2];
+extern Object *D_80114A70_31EF20_name_49;
+extern Object *D_80114A74_31EF24_name_49[];
 
 void func_8005B338_5BF38(Object **arg0);
 void func_80106084_310534_name_49(s16 arg0);
@@ -175,6 +185,9 @@ void func_80102FFC_30D4AC_name_49(void);
 void func_8010ECC4_319174_name_49(s32, s32);
 void func_80103500_30D9B0_name_49(void);
 void func_80106340_3107F0_name_49(s16 arg0);
+void func_8010FF2C_31A3DC_name_49(void);
+void func_8010285C_30CD0C_name_49(void);
+void func_80106BF8_3110A8_name_49(s16 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80102800_30CCB0_name_49);
 
@@ -458,7 +471,26 @@ void func_80105BFC_3100AC_name_49(void) {
     omOvlGotoEx(0x3D, 0, 0x192);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80105C38_3100E8_name_49);
+void func_80105C38_3100E8_name_49(void) {
+    omInitObjMan(10, 0);
+    func_800572E0_57EE0(0, 0, 0);
+    func_800572E0_57EE0(1, 0, 0);
+    func_800572E0_57EE0(2, 0, 0);
+    func_800572E0_57EE0(3, 0, 0);
+    _SetFlag(0x43);
+    func_8010285C_30CD0C_name_49();
+    D_800F8CE4_F98E4.unk_3C = 0;
+    D_800F8CE4_F98E4.bank_coins = 0;
+    D_800F8CE4_F98E4.unk_34 = 0;
+    D_800F8CE4_F98E4.unk_32 = 0;
+    D_800F8CE4_F98E4.unk_2E = 0;
+    D_800F8CE4_F98E4.data[0] = 5;
+    D_800F8CE4_F98E4.data[1] = 0;
+    D_800F8CE4_F98E4.data[2] = 0;
+    D_800F8CE4_F98E4.data[3] = 0;
+    D_800F8CE4_F98E4.data[4] = 3;
+    omOvlReturnEx(1);
+}
 
 void func_80105CE8_310198_name_49(void) {
     SpaceData *space;
@@ -601,7 +633,27 @@ void func_80106460_310910_name_49(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_801064C0_310970_name_49);
+void func_801064C0_310970_name_49(void) {
+    s32 count;
+    s32 i;
+    s32 bank;
+
+    for (bank = 0; bank < 3; bank++) {
+        count = 5 - (D_800F8CE4_F98E4.bank_coins - 1) / 10;
+        if (count < 1) {
+            count = 1;
+        }
+        if (count > 5) {
+            count = 5;
+        }
+        for (i = 0; i < count; i++) {
+            func_80044258_44E58(D_80114A28_31EED8_name_49[(bank * 5) + i]);
+        }
+        for (; i < 5; i++) {
+            func_800442DC_44EDC(D_80114A28_31EED8_name_49[(bank * 5) + i]);
+        }
+    }
+}
 
 void func_801065D4_310A84_name_49(s16 arg0) {
     Object *obj;
@@ -625,7 +677,16 @@ void func_801065D4_310A84_name_49(s16 arg0) {
     func_800442DC_44EDC(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80106740_310BF0_name_49);
+void func_80106740_310BF0_name_49(void) {
+    s32 i;
+
+    D_80114A20_31EED0_name_49 = NULL;
+    for (i = 0; i < 15; i++) {
+        D_80114A28_31EED8_name_49[i] = NULL;
+        func_801065D4_310A84_name_49(i);
+    }
+    func_801064C0_310970_name_49();
+}
 
 void func_801067A8_310C58_name_49(s16 arg0) {
     Object *obj;
@@ -683,7 +744,13 @@ void func_80106AD0_310F80_name_49(void) {
     func_80041B60_42760(9, &GetSpaceData(D_80112E3C_31D2EC_name_49)->coords, D_80112CD0_31D180_name_49[0][0], D_80112CD0_31D180_name_49[0][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80106B0C_310FBC_name_49);
+void func_80106B0C_310FBC_name_49(void) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        func_80041B60_42760(13, &GetSpaceData(D_80112E40_31D2F0_name_49[i])->coords, D_80112CDC_31D18C_name_49[i][0], D_80112CDC_31D18C_name_49[i][1]);
+    }
+}
 
 void func_80106B84_311034_name_49(void) {
     s32 i;
@@ -695,7 +762,15 @@ void func_80106B84_311034_name_49(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80106BF8_3110A8_name_49);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80106D34_3111E4_name_49);
+void func_80106D34_3111E4_name_49(void) {
+    s32 i;
+
+    D_80114A70_31EF20_name_49 = NULL;
+    for (i = 0; i < 3; i++) {
+        D_80114A74_31EF24_name_49[i] = NULL;
+        func_80106BF8_3110A8_name_49(i);
+    }
+}
 
 void func_80106D94_311244_name_49(void) {
     void *win;
@@ -1600,7 +1675,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_8010FE80_31A330
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_8010FF2C_31A3DC_name_49);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80110188_31A638_name_49);
+void func_80110188_31A638_name_49(void *arg0) {
+    Process *process;
+    LongFollowWork *work;
+
+    process = omAddPrcObj(func_8010FF2C_31A3DC_name_49, 0x4800, 0, 0x40);
+    work = process->user_data = HuMemMemoryAlloc(process->heap, sizeof(LongFollowWork));
+    work->target = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_801101E0_31A690_name_49);
 

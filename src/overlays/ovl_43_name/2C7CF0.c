@@ -34,6 +34,12 @@ typedef struct FollowWork {
     /* 0x04 */ char unk_04[0xC];
 } FollowWork;
 
+/* child process that follows one board object */
+typedef struct LongFollowWork {
+    /* 0x00 */ void *target;
+    /* 0x04 */ char unk_04[0x1C];
+} LongFollowWork;
+
 extern s16 D_80113AF8_2D8FE8_name_43[];
 extern s16 D_80113B08_2D8FF8_name_43[];
 extern Object *D_8011540C_2DA8FC_name_43;
@@ -116,6 +122,8 @@ extern Object *D_8011542C_2DA91C_name_43;
 extern s16 D_80113BF4_2D90E4_name_43[];
 extern Vec D_80113BF8_2D90E8_name_43[];
 extern Vec D_80113C34_2D9124_name_43[];
+extern Object *D_80115464_2DA954_name_43;
+extern Object *D_80115468_2DA958_name_43[];
 
 void func_8005B338_5BF38(Object **arg0);
 void func_801060F4_2CB5E4_name_43(s16 arg0);
@@ -166,6 +174,7 @@ void func_80110F2C_2D641C_name_43(s32);
 void func_80102FFC_2C84EC_name_43(void);
 void func_80103548_2C8A38_name_43(void);
 void func_80106C4C_2CC13C_name_43(s16 arg0);
+void func_80106A5C_2CBF4C_name_43(s16 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_name/2C7CF0", func_80102800_2C7CF0_name_43);
 
@@ -721,7 +730,15 @@ void func_80106A20_2CBF10_name_43(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_name/2C7CF0", func_80106A5C_2CBF4C_name_43);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_name/2C7CF0", func_80106BEC_2CC0DC_name_43);
+void func_80106BEC_2CC0DC_name_43(void) {
+    s32 i;
+
+    D_80115464_2DA954_name_43 = NULL;
+    for (i = 0; i < 3; i++) {
+        D_80115468_2DA958_name_43[i] = NULL;
+        func_80106A5C_2CBF4C_name_43(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_name/2C7CF0", func_80106C4C_2CC13C_name_43);
 

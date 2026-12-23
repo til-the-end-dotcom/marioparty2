@@ -127,6 +127,9 @@ extern Vec D_80110E5C_2EF58C_name_45[];
 // set when the second star greeting is used
 extern s16 D_80110E18_2EF548_name_45[];
 extern s16 D_80110DD0_2EF500_name_45[][2];
+extern u8 *D_80110F4C_2EF67C_name_45;
+extern s16 D_80110F50_2EF680_name_45;
+extern Object *D_801130C0_2F17F0_name_45;
 
 void func_8005B338_5BF38(Object **arg0);
 void func_80105D38_2E4468_name_45(s16 arg0);
@@ -785,9 +788,21 @@ void func_80106954_2E5084_name_45(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_801069D8_2E5108_name_45);
+void func_801069D8_2E5108_name_45(void) {
+    func_8003E52C_3F12C(D_80110F50_2EF680_name_45, (u8)D_800F8CE4_F98E4.data[0]);
+    func_80029A8C_2A68C(D_801130C0_2F17F0_name_45->omObj1->model[0]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80106A18_2E5148_name_45);
+void func_80106A18_2E5148_name_45(void) {
+    if (D_80110F4C_2EF67C_name_45 != NULL) {
+        DataClose(D_80110F4C_2EF67C_name_45);
+        D_80110F4C_2EF67C_name_45 = NULL;
+    }
+    if (D_80110F50_2EF680_name_45 != -1) {
+        func_8003E964_3F564(D_80110F50_2EF680_name_45);
+        D_80110F50_2EF680_name_45 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80106A74_2E51A4_name_45);
 
