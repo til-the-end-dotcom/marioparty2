@@ -1,0 +1,376 @@
+#include "common.h"
+#include "game/malloc.h"
+#include "game/board.h"
+
+#define MG_ROT_X(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * func_800B7890_B8490(a)) + (vy) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) - (z) * func_800B83C0_B8FC0(a)) + (vz) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) + (y) * func_800B83C0_B8FC0(a)))
+#define MG_ROT_Y(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) + (z) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * func_800B7890_B8490(a)) + (vz) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) - (x) * func_800B83C0_B8FC0(a)))
+#define MG_ROT_Z(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) - (y) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) + (x) * func_800B83C0_B8FC0(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * func_800B7890_B8490(a)))
+
+typedef struct MgmodePair {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} MgmodePair;
+
+typedef struct SharksModelPose {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 motAttr;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ Vec rot;
+    /* 0x1C */ Vec scale;
+} SharksModelPose;
+extern s16 D_8010CDF6_3AA7E6_name_5D;
+extern s16 D_8010CCE4_3AA6D4_name_5D;
+extern s16 D_8010CCA4_3AA694_name_5D;
+extern MgmodePair *D_8010CCA0_3AA690_name_5D;
+extern s16 D_8010CCA6_3AA696_name_5D;
+extern s16 D_8010CCAA_3AA69A_name_5D;
+extern s16 D_8010CCA8_3AA698_name_5D;
+extern s16 D_8010CCAE_3AA69E_name_5D;
+extern void *D_8010CCC0_3AA6B0_name_5D;
+extern s16 D_8010CCAC_3AA69C_name_5D;
+extern u16 *D_8010CCB4_3AA6A4_name_5D[3];
+extern s16 D_8010CCB0_3AA6A0_name_5D;
+extern s16 D_8010CCD0_3AA6C0_name_5D[];
+extern s16 D_8010CDC0_3AA7B0_name_5D[];
+extern s8 D_8010B614_3A9004_name_5D;
+extern Vec D_8010CE1C_3AA80C_name_5D;
+extern Vec D_8010CDD8_3AA7C8_name_5D;
+extern f32 D_800FA5BC_FB1BC[];
+extern f32 D_80101078_101C78;
+extern f32 D_800F8410_F9010;
+// "CZoom  %f CFovy %f\n"
+extern Vec D_8010CDE8_3AA7D8_name_5D;
+extern f32 D_8010B610_3A9000_name_5D;
+extern f32 D_8010CDD4_3AA7C4_name_5D;
+extern f32 D_8010CDBC_3AA7AC_name_5D;
+extern u16 D_8010163C_10223C[];
+
+void func_8001A6BC_1B2BC(u16, s16);
+void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
+void func_80025884_26484(f32 (*)[4], f32, f32, f32);
+void func_80025830_26430(f32 (*)[4], f32, f32, f32);
+void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_8010A230_3A7C20_name_5D(SharksModelPose *poses, s16 index, s16 model);
+s16 func_80029E14_2AA14(s16);
+void func_80109398_3A6D88_name_5D(void);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_801080C0_3A5AB0_name_5D);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_801082A0_3A5C90_name_5D);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_80108B68_3A6558_name_5D);
+
+void func_80109104_3A6AF4_name_5D(void) {
+    s16 prev;
+    s16 i;
+    s16 x0;
+    s16 dx;
+    s16 y0;
+    s16 dy;
+    f32 s;
+
+    prev = -1;
+    D_8010CDF6_3AA7E6_name_5D = 0;
+    D_8010CCE4_3AA6D4_name_5D = func_8001AAAC_1B6AC(func_8001A2F8_1AEF8(0x900F8), 0, 1);
+    func_8001A788_1B388(D_8010CCE4_3AA6D4_name_5D, 1);
+    espPosSet(D_8010CCE4_3AA6D4_name_5D, 0xA0, 0x78);
+    espDispOff(D_8010CCE4_3AA6D4_name_5D);
+    D_8010CCA4_3AA694_name_5D = 0xA0;
+    D_8010CCA6_3AA696_name_5D = 0x78;
+    D_8010CCA8_3AA698_name_5D = 10;
+    omAddPrcObj(func_80109398_3A6D88_name_5D, 0x3F00, 0x100, 0);
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_8010CDF6_3AA7E6_name_5D != 0) {
+            if (prev != D_8010CCAA_3AA69A_name_5D && D_8010CCAA_3AA69A_name_5D != -1) {
+                x0 = D_8010CCA4_3AA694_name_5D;
+                y0 = D_8010CCA6_3AA696_name_5D;
+                dx = D_8010CCA0_3AA690_name_5D[D_8010CCAA_3AA69A_name_5D].unk00 - D_8010CCA4_3AA694_name_5D;
+                dy = D_8010CCA0_3AA690_name_5D[D_8010CCAA_3AA69A_name_5D].unk02 - D_8010CCA6_3AA696_name_5D;
+                for (i = 1; i <= D_8010CCA8_3AA698_name_5D; i++) {
+                    s = func_800B83C0_B8FC0(90.0f / D_8010CCA8_3AA698_name_5D * i);
+                    D_8010CCA4_3AA694_name_5D = x0 + dx * s;
+                    D_8010CCA6_3AA696_name_5D = y0 + dy * s;
+                    espPosSet(D_8010CCE4_3AA6D4_name_5D, D_8010CCA4_3AA694_name_5D, D_8010CCA6_3AA696_name_5D);
+                    HuPrcVSleep();
+                }
+                prev = D_8010CCAA_3AA69A_name_5D;
+            }
+        } else {
+            prev = D_8010CCAA_3AA69A_name_5D;
+        }
+        espPosSet(D_8010CCE4_3AA6D4_name_5D, D_8010CCA4_3AA694_name_5D, D_8010CCA6_3AA696_name_5D);
+    }
+}
+
+void func_80109398_3A6D88_name_5D(void) {
+    s16 prev;
+    s16 i;
+
+    prev = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (prev == D_8010CDF6_3AA7E6_name_5D) {
+            continue;
+        }
+        if (D_8010CDF6_3AA7E6_name_5D != 0) {
+            espDispOn(D_8010CCE4_3AA6D4_name_5D);
+            for (i = 0; i < 5; i++) {
+                func_8001A6BC_1B2BC(D_8010CCE4_3AA6D4_name_5D, i * 63.75f);
+                HuPrcVSleep();
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                func_8001A6BC_1B2BC(D_8010CCE4_3AA6D4_name_5D, 255.0f - i * 63.75f);
+                HuPrcVSleep();
+            }
+            espDispOff(D_8010CCE4_3AA6D4_name_5D);
+        }
+        prev = D_8010CDF6_3AA7E6_name_5D;
+    }
+}
+
+void func_801094E8_3A6ED8_name_5D(s16 index) {
+    D_8010CCA4_3AA694_name_5D = D_8010CCA0_3AA690_name_5D[index].unk00;
+    D_8010CCA6_3AA696_name_5D = D_8010CCA0_3AA690_name_5D[index].unk02;
+    D_8010CCAA_3AA69A_name_5D = index;
+}
+
+void func_80109520_3A6F10_name_5D(MgmodePair *arg0) {
+    D_8010CCA0_3AA690_name_5D = arg0;
+}
+
+void func_8010952C_3A6F1C_name_5D(s16 arg0) {
+    D_8010CCA8_3AA698_name_5D = arg0;
+}
+
+void func_80109538_3A6F28_name_5D(s16 arg0) {
+    D_8010CCAA_3AA69A_name_5D = arg0;
+}
+
+void func_80109544_3A6F34_name_5D(void) {
+    f32 spd;
+    f32 rx;
+    f32 ry;
+    f32 len;
+    f32 s;
+
+    if (D_800F9D24_FA924[1] & 4) {
+        D_800FA610_FB210 = (D_800F9D24_FA924[0] & 0x2000) ? D_800FA610_FB210 + 30.0f : D_800FA610_FB210 + 10.0f;
+    }
+    if ((D_800F9D24_FA924[1] & 8) && D_800FA610_FB210 - 10.0f != 0.0f) {
+        D_800FA610_FB210 = (D_800F9D24_FA924[1] & 0x2000) ? D_800FA610_FB210 - 30.0f : D_800FA610_FB210 - 10.0f;
+    }
+    rx = D_8010CDE8_3AA7D8_name_5D.x;
+    ry = D_8010CDE8_3AA7D8_name_5D.y;
+    spd = (D_800F9D24_FA924[1] & 0x2000) ? 5.0f : 2.0f;
+    ry += (-D_800F870C_F930C[1] / 30) * spd;
+    if (ry >= 360.0f) {
+        ry -= 360.0f;
+    } else if (ry < 0.0f) {
+        ry += 360.0f;
+    }
+    D_8010CDE8_3AA7D8_name_5D.y = ry;
+    rx += (s8)(D_800FDC94_FE894[1] / 30) * spd;
+    if (rx >= 360.0f) {
+        rx -= 360.0f;
+    } else if (rx < 0.0f) {
+        rx += 360.0f;
+    }
+    D_8010CDE8_3AA7D8_name_5D.x = rx;
+    D_800FD474_FE074.x = (s16)D_8010CDE8_3AA7D8_name_5D.x;
+    D_800FD474_FE074.y = (s16)D_8010CDE8_3AA7D8_name_5D.y;
+    spd = (D_800F9D24_FA924[1] & 0x2000) ? 10.0f : 2.0f;
+    if (D_800F9D24_FA924[1] & 0x800) {
+        D_8010274C_10334C.x += func_800B83C0_B8FC0(ry) * func_800B83C0_B8FC0(rx) * -spd;
+        D_8010274C_10334C.y += func_800B7890_B8490(rx) * -spd;
+        D_8010274C_10334C.z += func_800B7890_B8490(ry) * func_800B83C0_B8FC0(rx) * -spd;
+    } else if (D_800F9D24_FA924[1] & 0x400) {
+        D_8010274C_10334C.x += func_800B83C0_B8FC0(ry) * func_800B83C0_B8FC0(rx) * spd;
+        D_8010274C_10334C.y += func_800B7890_B8490(rx) * spd;
+        D_8010274C_10334C.z += func_800B7890_B8490(ry) * func_800B83C0_B8FC0(rx) * spd;
+    } else if (D_800F9D24_FA924[1] & 0x200) {
+        rx = D_800C9B80_CA780->pos.z - D_8010274C_10334C.z;
+        s = -(D_800C9B80_CA780->pos.x - D_8010274C_10334C.x);
+        len = 1.0f / func_800B1830_B2430(rx * rx + s * s);
+        D_8010274C_10334C.x += rx * len * spd;
+        D_8010274C_10334C.y += 0.0f;
+        D_8010274C_10334C.z += s * len * spd;
+    } else if (D_800F9D24_FA924[1] & 0x100) {
+        rx = -(D_800C9B80_CA780->pos.z - D_8010274C_10334C.z);
+        s = D_800C9B80_CA780->pos.x - D_8010274C_10334C.x;
+        len = 1.0f / func_800B1830_B2430(rx * rx + s * s);
+        D_8010274C_10334C.x += rx * len * spd;
+        D_8010274C_10334C.y += 0.0f;
+        D_8010274C_10334C.z += s * len * spd;
+    }
+    if (D_800F9D24_FA924[1] & 2) {
+        D_8010B610_3A9000_name_5D += 1.0f;
+    }
+    if (D_800F9D24_FA924[1] & 1) {
+        D_8010B610_3A9000_name_5D -= 1.0f;
+    }
+    func_800202DC_20EDC(0, D_8010B610_3A9000_name_5D, D_8010CDD4_3AA7C4_name_5D, D_8010CDBC_3AA7AC_name_5D);
+    if (D_8010163C_10223C[1] & 0x4000) {
+        osSyncPrintf("CRot   (%f,%f,%f)\n", D_800FD474_FE074.x, D_800FD474_FE074.y, D_800FD474_FE074.z);
+        osSyncPrintf("Center (%f,%f,%f)\n", D_8010274C_10334C.x, D_8010274C_10334C.y, D_8010274C_10334C.z);
+        osSyncPrintf("CZoom  %f CFovy %f\n", D_800FA610_FB210, D_8010B610_3A9000_name_5D);
+    }
+}
+
+void func_80109B68_3A7558_name_5D(void) {
+    Vec pos;
+    Vec at;
+    Vec up;
+    f32 rx;
+    f32 ry;
+    f32 rz;
+    f32 ux;
+    f32 uy;
+    f32 uz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+
+    while (TRUE) {
+        if (D_8010B614_3A9004_name_5D == 0) {
+            rx = D_800FD474_FE074.x;
+            ry = D_800FD474_FE074.y;
+            rz = D_800FD474_FE074.z;
+            pos.x = D_8010274C_10334C.x + func_800B83C0_B8FC0(ry) * func_800B7890_B8490(rx) * D_800FA610_FB210;
+            pos.y = -func_800B83C0_B8FC0(rx) * D_800FA610_FB210 + D_8010274C_10334C.y;
+            pos.z = func_800B7890_B8490(ry) * func_800B7890_B8490(rx) * D_800FA610_FB210 + D_8010274C_10334C.z;
+            at.x = D_8010274C_10334C.x;
+            at.y = D_8010274C_10334C.y;
+            at.z = D_8010274C_10334C.z;
+            ux = func_800B83C0_B8FC0(ry) * func_800B83C0_B8FC0(rx);
+            uy = func_800B7890_B8490(rx);
+            uz = func_800B7890_B8490(ry) * func_800B83C0_B8FC0(rx);
+            dx = at.x - pos.x;
+            dy = at.y - pos.y;
+            dz = at.z - pos.z;
+            len = func_800B1830_B2430(dx * dx + dy * dy + dz * dz);
+            dx /= len;
+            dy /= len;
+            dz /= len;
+            up.x = MG_ROT_X(dx, dy, dz, rz, ux, uy, uz);
+            up.y = MG_ROT_Y(dx, dy, dz, rz, ux, uy, uz);
+            up.z = MG_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
+        } else {
+            pos = D_8010CE1C_3AA80C_name_5D;
+            at = D_8010CDD8_3AA7C8_name_5D;
+            up.x = 0.0f;
+            up.y = 1.0f;
+            up.z = 0.0f;
+        }
+        D_800FA5BC_FB1BC[0] = pos.x;
+        D_800FA5BC_FB1BC[1] = pos.z;
+        D_800FA5BC_FB1BC[-1] = D_800FD474_FE074.y;
+        D_800FA5BC_FB1BC[2] = D_800C9B80_CA780->fov;
+        D_800FA5BC_FB1BC[3] = D_80101078_101C78;
+        D_800FA5BC_FB1BC[4] = D_800F8410_F9010;
+        func_80020260_20E60(0, &pos, &at, &up);
+        func_800203DC_20FDC(0);
+        HuPrcVSleep();
+    }
+}
+
+void func_8010A13C_3A7B2C_name_5D(SharksModelPose *poses) {
+    SharksModelPose *pose = poses;
+    s16 model;
+    s16 i;
+
+    for (i = 0; pose->file != -1; pose++, i++) {
+        model = func_80018A98_19698(pose->file, pose->attr | 0x288);
+        D_8010CCD0_3AA6C0_name_5D[i] = model;
+        func_8010A230_3A7C20_name_5D(poses, i, model);
+        D_8010CDC0_3AA7B0_name_5D[i] = func_80029E14_2AA14(model);
+        if (D_8010CDC0_3AA7B0_name_5D[i] != -1) {
+            func_80029E80_2AA80(model, -1, pose->motAttr);
+        }
+    }
+}
+
+void func_8010A230_3A7C20_name_5D(SharksModelPose *poses, s16 index, s16 model) {
+    SharksModelPose *pose = &poses[index];
+
+    func_80029714_2A314(model, pose->rot.x * 5.0f * 0.5f, pose->rot.y * 5.0f * 0.5f, pose->rot.z * 5.0f * 0.5f);
+    func_8002979C_2A39C(model, pose->scale.x, pose->scale.y, pose->scale.z);
+    func_800297E8_2A3E8(model, 0.5f, 0.5f, 0.5f);
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_8010A2FC_3A7CEC_name_5D);
+
+void func_8010A3E4_3A7DD4_name_5D(s16 model, Vec *out, f32 (*mtx)[4]) {
+    f32 xform[4][4];
+    f32 world[4][4];
+    HmfModel *m;
+
+    m = &D_800FC834_FD434[model];
+    func_800B1F50_B2B50(xform, m->pos.x, m->pos.y, m->pos.z);
+    func_80025884_26484(xform, m->rot.x, m->rot.y, m->rot.z);
+    func_80025830_26430(xform, m->scale.x, m->scale.y, m->scale.z);
+    func_80025BA4_267A4(mtx, xform, world);
+    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
+    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
+    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_8010A4E4_3A7ED4_name_5D);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_8010A524_3A7F14_name_5D);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A5AB0", func_8010A82C_3A821C_name_5D);
+
+s16 func_8010AAE4_3A84D4_name_5D(void) {
+    s16 sprGrp;
+    s16 i;
+
+    D_8010CCAC_3AA69C_name_5D = func_8001A2F8_1AEF8(0x900C9);
+    sprGrp = func_8001AAAC_1B6AC(D_8010CCAC_3AA69C_name_5D, 0, 1);
+    D_8010CCAE_3AA69E_name_5D = sprGrp;
+    for (i = 0; i < ARRAY_COUNT(D_8010CCB4_3AA6A4_name_5D); i++) {
+        D_8010CCB4_3AA6A4_name_5D[i] = func_80027154_27D54(0x6000, 0x7918);
+    }
+    D_8010CCC0_3AA6B0_name_5D = func_80082550_83150(D_800F93FC_F9FFC[sprGrp].unk04, 0)->unk_84->unk00->unk00;
+    D_8010CCB0_3AA6A0_name_5D = 0;
+    espDispOff(sprGrp);
+    return sprGrp;
+}
+
+void func_8010ABDC_3A85CC_name_5D(s16 arg0) {
+    HvqImageHeader *imageData;
+    HvqFileHeader *decodeData;
+    u8 *workBuffer;
+
+    imageData = DataRead(arg0 | 0xB0000);
+    decodeData = DataRead((arg0 + 1) | 0xB0000);
+    func_80096C10_97810(0xFF);
+    func_80096708_97308(decodeData);
+    workBuffer = HuMemMemoryAllocPerm(0xC00);
+    func_80096188_96D88(imageData, D_8010CCB4_3AA6A4_name_5D[D_8010CCB0_3AA6A0_name_5D], 0x80, workBuffer);
+    HuMemMemoryFreePerm(workBuffer);
+    DataClose(imageData);
+    DataClose(decodeData);
+    func_80082550_83150(D_800F93FC_F9FFC[D_8010CCAE_3AA69E_name_5D].unk04, 0)->unk_84->unk00->unk00 =
+        D_8010CCB4_3AA6A4_name_5D[D_8010CCB0_3AA6A0_name_5D];
+    D_8010CCB0_3AA6A0_name_5D++;
+    if (D_8010CCB0_3AA6A0_name_5D >= ARRAY_COUNT(D_8010CCB4_3AA6A4_name_5D)) {
+        D_8010CCB0_3AA6A0_name_5D = 0;
+    }
+    espDispOn(D_8010CCAE_3AA69E_name_5D);
+}
+
+void func_8010AD10_3A8700_name_5D(void) {
+    s16 i;
+
+    func_80082550_83150(D_800F93FC_F9FFC[D_8010CCAE_3AA69E_name_5D].unk04, 0)->unk_84->unk00->unk00 = D_8010CCC0_3AA6B0_name_5D;
+    func_8001AC44_1B844(D_8010CCAE_3AA69E_name_5D);
+    SprAnimKill(D_8010CCAC_3AA69C_name_5D);
+    for (i = 0; i < ARRAY_COUNT(D_8010CCB4_3AA6A4_name_5D); i++) {
+        func_800271D8_27DD8(D_8010CCB4_3AA6A4_name_5D[i]);
+    }
+}

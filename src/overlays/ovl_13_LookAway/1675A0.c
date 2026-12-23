@@ -132,7 +132,3 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80106328_16
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", D_80106990_16B730_LookAway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_8010640C_16B1AC_LookAway);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80106640_16B3E0_LookAway);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_801066C4_16B464_LookAway);

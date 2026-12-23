@@ -630,7 +630,3 @@ void func_80113020_3BC1C0_name_5F(void *ptr) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8011303C_3BC1DC_name_5F);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80113070_3BC210_name_5F);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_801136C4_3BC864_name_5F);

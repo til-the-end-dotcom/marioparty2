@@ -138,7 +138,3 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106920_1
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", D_80107098_125FD8_RakinEmIn);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801069D8_125918_RakinEmIn);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106C10_125B50_RakinEmIn);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106C94_125BD4_RakinEmIn);

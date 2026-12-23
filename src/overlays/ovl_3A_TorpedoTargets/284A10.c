@@ -85,35 +85,3 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107580_289790_TorpedoTargets);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107764_289974_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801079B0_289BC0_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801079D4_289BE4_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107BAC_289DBC_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107C38_289E48_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107D54_289F64_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107DF0_28A000_TorpedoTargets);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", D_80109404_28B614_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107EDC_28A0EC_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80108234_28A444_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80108900_28AB10_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80108934_28AB44_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80108F94_28B1A4_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80109060_28B270_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801090F8_28B308_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801091F0_28B400_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80109214_28B424_TorpedoTargets);

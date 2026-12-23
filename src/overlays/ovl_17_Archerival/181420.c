@@ -186,7 +186,3 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_80106FCC_
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_80107860_186480_Archerival);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_801070A8_185CC8_Archerival);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_801072E0_185F00_Archerival);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_80107364_185F84_Archerival);

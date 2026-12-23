@@ -105,11 +105,3 @@ void func_801071B4_22DC84_HoneycombHavoc(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_801071E0_22DCB0_HoneycombHavoc);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80107240_22DD10_HoneycombHavoc);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_801072F8_22DDC8_HoneycombHavoc);
-
-void func_80107330_22DE00_HoneycombHavoc(void) {
-    omOvlReturnEx(1);
-}

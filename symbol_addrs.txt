@@ -364,3 +364,12 @@ sinf = 0x800A4FA0; // type:func rom:0xA5BA0
 cosf = 0x800A24D0; // type:func rom:0xA30D0
 sqrtf = 0x800AD230; // type:func rom:0xADE30
 memcpy = 0x800A5634; // type:func rom:0xA6234
+
+__osDispatchThread = 0x8009D49C; // type:func rom:0x9E09C
+
+// thread stacks and a struct base inside larger bss blocks
+D_800EBB70_EC770 = 0x800EBB70; // size:0x400 rom:0xEC770
+D_800EC120_ECD20 = 0x800EC120; // size:0x400 rom:0xECD20
+D_800EC6D0_ED2D0 = 0x800EC6D0; // size:0x400 rom:0xED2D0
+D_800F4EF0_F5AF0 = 0x800F4EF0; // size:0x1000 rom:0xF5AF0
+D_800F8438_F9038 = 0x800F8438; // rom:0xF9038

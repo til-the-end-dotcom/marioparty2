@@ -134,7 +134,3 @@ f32 func_801073BC_279AEC_TileDriver(f32 x) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_8010750C_279C3C_TileDriver);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80107890_279FC0_TileDriver);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80107914_27A044_TileDriver);

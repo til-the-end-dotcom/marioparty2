@@ -388,9 +388,6 @@ void func_801085A0_3C3D00_name_60(s32 arg0) {
     omOvlHisChg(1, 0x70, 0, 0x14);
 }
 
-
-
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_8010879C_3C3EFC_name_60);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_8010881C_3C3F7C_name_60);
@@ -666,7 +663,3 @@ void func_80112BC4_3CE324_name_60(void *ptr) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112BE0_3CE340_name_60);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80112C10_3CE370_name_60);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80113264_3CE9C4_name_60);

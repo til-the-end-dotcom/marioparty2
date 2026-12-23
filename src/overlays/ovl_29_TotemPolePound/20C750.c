@@ -188,7 +188,3 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80106
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", D_80107244_211194_TotemPolePound);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801069A0_2108F0_TotemPolePound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80106BC0_210B10_TotemPolePound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80106C44_210B94_TotemPolePound);

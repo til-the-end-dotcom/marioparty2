@@ -183,7 +183,3 @@ f32 func_8010AF58_1CF308_MagnetCarta(f32 x) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010B0A8_1CF458_MagnetCarta);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010B430_1CF7E0_MagnetCarta);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010B524_1CF8D4_MagnetCarta);

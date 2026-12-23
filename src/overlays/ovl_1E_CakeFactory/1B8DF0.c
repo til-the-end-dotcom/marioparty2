@@ -110,5 +110,3 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80106EE4
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801072F4_1BD8E4_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_8010740C_1BD9FC_CakeFactory);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801079B0_1BDFA0_CakeFactory);

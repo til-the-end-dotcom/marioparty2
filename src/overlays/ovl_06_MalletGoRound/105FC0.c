@@ -4,10 +4,8 @@
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108510_10BCD0_MalletGoRound);
 
 extern s32 D_801084A8_10BC68_MalletGoRound;
-extern s8 D_801084BC_10BC7C_MalletGoRound;
 
 s32 func_801054D4_108C94_MalletGoRound(u32 seed);
-void func_801083F8_10BBB8_MalletGoRound(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80102800_105FC0_MalletGoRound);
 
@@ -65,29 +63,3 @@ void func_801055A8_108D68_MalletGoRound(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801055D0_108D90_MalletGoRound);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_801085B0_10BD70_MalletGoRound);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_801085DC_10BD9C_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105630_108DF0_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105EEC_1096AC_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801062EC_109AAC_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80106C7C_10A43C_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801079EC_10B1AC_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80107F50_10B710_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801082A8_10BA68_MalletGoRound);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801083D8_10BB98_MalletGoRound);
-
-void func_801083F8_10BBB8_MalletGoRound(void) {
-    D_801084BC_10BC7C_MalletGoRound = 0;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80108404_10BBC4_MalletGoRound);

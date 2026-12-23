@@ -198,6 +198,7 @@ segments:
       - [0xA2D00, c]
       - [0xA3010, c]
       - [0xA30D0, c]
+      - [0xA3220, c]
       - [0xA3930, c]
       - [0xA4390, c]
       - [0xA4980, c]
@@ -209,6 +210,7 @@ segments:
       - [0xA5AC0, c]
       - [0xA5BA0, c]
       - [0xA5E10, c]
+      - [0xA6130, c]
       - [0xA6260, c]
       - [0xA62F0, c]
       - [0xA6320, c]
@@ -360,6 +362,9 @@ segments:
       - [0xB87C0, c]
       - [0xB8920, c]
       - [0xB8AC0, c]
+      - [0xB8C00, c]
+      - [0xB8C70, c]
+      - [0xB8CD0, c]
       - [0xB8FC0, c]
       - [0xB9190, data]
       - [0xD2400, .rodata, B6E0]
@@ -407,6 +412,7 @@ segments:
       - [0xD4F60, .rodata, A0580]
       - [0xD5010, .rodata, A1B70]
       - [0xD5030, .rodata, A30D0]
+      - [0xD5090, .rodata, A3220]
       - [0xD50B0, .rodata, A3930]
       - [0xD50E0, .rodata, A4390]
       - [0xD50F0, .rodata, A5110]
@@ -430,6 +436,7 @@ segments:
       - [0xD5780, .rodata, B87C0]
       - [0xD5790, .rodata, B8920]
       - [0xD57A0, .rodata, B8AC0]
+      - [0xD57B0, .rodata, B8CD0]
       - [0xD57E0, .rodata, B8FC0]
       - {0xD57F0, type: bss, vram: 0x800D4BF0, name: globalBSS }
   - type: code
@@ -489,8 +496,9 @@ segments:
     subalign: null
     subsegments:
       - [0xF3F10, c]
+      - [0xF3F70, c]
       - [0xF7D10, data]
-      - [0xF8410, .rodata, F3F10]
+      - [0xF8410, .rodata, F3F70]
       - {0xF84C0, type: bss, vram: 0x80106DB0, name: ovl_03_bss}
   - type: code
     start: 0x0F84C0
@@ -534,8 +542,10 @@ segments:
     subalign: null
     subsegments:
       - [0x105FC0, c]
+      - [0x108DF0, c]
       - [0x10BC10, data]
       - [0x10BCD0, .rodata, 105FC0]
+      - [0x10BD70, .rodata, 108DF0]
       - {0x10BE10, type: bss, vram: 0x80108650, name: ovl_06_bss}
   - type: code
     start: 0x10BE10
@@ -549,8 +559,12 @@ segments:
     subalign: null
     subsegments:
       - [0x10BE10, c]
+      - [0x10E130, c]
+      - [0x10F470, c]
       - [0x113910, data]
       - [0x113B40, .rodata, 10BE10]
+      - [0x113B70, .rodata, 10E130]
+      - [0x113B80, .rodata, 10F470]
       - {0x113C80, type: bss, vram: 0x8010A670, name: ovl_07_bss}
   - type: code
     start: 0x113C80
@@ -564,8 +578,11 @@ segments:
     subalign: null
     subsegments:
       - [0x113C80, c]
+      - [0x114640, c]
+      - [0x115B60, c]
       - [0x11B630, data]
-      - [0x11B7A0, .rodata, 113C80]
+      - [0x11B7A0, .rodata, 114640]
+      - [0x11B840, .rodata, 115B60]
       - {0x11B910, type: bss, vram: 0x8010A490, name: ovl_08_bss}
   - type: code
     start: 0x11B910
@@ -594,6 +611,7 @@ segments:
     subalign: null
     subsegments:
       - [0x121740, c]
+      - [0x125B50, c]
       - [0x125C00, data]
       - [0x125EE0, .rodata, 121740]
       - {0x125FE0, type: bss, vram: 0x801070A0, name: ovl_0A_bss}
@@ -609,8 +627,11 @@ segments:
     subalign: null
     subsegments:
       - [0x125FE0, c]
+      - [0x126030, c]
+      - [0x1277D0, c]
+      - [0x12BE50, c]
       - [0x12D840, data]
-      - [0x12E2E0, .rodata, 125FE0]
+      - [0x12E2E0, .rodata, 1277D0]
       - {0x12E3F0, type: bss, vram: 0x8010AC10, name: ovl_0B_bss}
   - type: code
     start: 0x12E3F0
@@ -624,8 +645,10 @@ segments:
     subalign: null
     subsegments:
       - [0x12E3F0, c]
+      - [0x133BA0, c]
       - [0x137D00, data]
       - [0x138170, .rodata, 12E3F0]
+      - [0x138310, .rodata, 133BA0]
       - {0x138530, type: bss, vram: 0x8010C940, name: ovl_0C_bss}
   - type: code
     start: 0x138530
@@ -654,8 +677,10 @@ segments:
     subalign: null
     subsegments:
       - [0x13CB90, c]
+      - [0x141320, c]
       - [0x143CF0, data]
       - [0x143E50, .rodata, 13CB90]
+      - [0x143F60, .rodata, 141320]
       - {0x144190, type: bss, vram: 0x80109E00, name: ovl_0E_bss}
   - type: code
     start: 0x144190
@@ -669,8 +694,13 @@ segments:
     subalign: null
     subsegments:
       - [0x144190, c]
+      - [0x147180, c]
+      - [0x1479E0, c]
+      - [0x149120, c]
       - [0x14C080, data]
       - [0x14C250, .rodata, 144190]
+      - [0x14C2A0, .rodata, 1479E0]
+      - [0x14C300, .rodata, 149120]
       - {0x14C320, type: bss, vram: 0x8010A990, name: ovl_0F_bss}
   - type: code
     start: 0x14C320
@@ -684,8 +714,12 @@ segments:
     subalign: null
     subsegments:
       - [0x14C320, c]
+      - [0x151A90, c]
+      - [0x153590, c]
       - [0x155280, data]
       - [0x155870, .rodata, 14C320]
+      - [0x155BF0, .rodata, 151A90]
+      - [0x155C60, .rodata, 153590]
       - {0x155C90, type: bss, vram: 0x8010C170, name: ovl_10_bss}
   - type: code
     start: 0x155C90
@@ -714,8 +748,12 @@ segments:
     subalign: null
     subsegments:
       - [0x160B20, c]
+      - [0x160C10, c]
+      - [0x1610C0, c]
+      - [0x161980, c]
       - [0x167060, data]
-      - [0x1673B0, .rodata, 160B20]
+      - [0x1673B0, .rodata, 1610C0]
+      - [0x167410, .rodata, 161980]
       - {0x1675A0, type: bss, vram: 0x80109280, name: ovl_12_bss}
   - type: code
     start: 0x1675A0
@@ -729,6 +767,7 @@ segments:
     subalign: null
     subsegments:
       - [0x1675A0, c]
+      - [0x16B3E0, c]
       - [0x16B490, data]
       - [0x16B560, .rodata, 1675A0]
       - {0x16B740, type: bss, vram: 0x801069A0, name: ovl_13_bss}
@@ -744,8 +783,10 @@ segments:
     subalign: null
     subsegments:
       - [0x16B740, c]
+      - [0x16EF10, c]
       - [0x16FE10, data]
       - [0x16FED0, .rodata, 16B740]
+      - [0x170070, .rodata, 16EF10]
       - {0x170190, type: bss, vram: 0x80107250, name: ovl_14_bss}
   - type: code
     start: 0x170190
@@ -759,6 +800,7 @@ segments:
     subalign: null
     subsegments:
       - [0x170190, c]
+      - [0x179A40, c]
       - [0x179B90, data]
       - [0x17A410, .rodata, 170190]
       - {0x17A5B0, type: bss, vram: 0x8010CC20, name: ovl_15_bss}
@@ -774,8 +816,13 @@ segments:
     subalign: null
     subsegments:
       - [0x17A5B0, c]
+      - [0x17A600, c]
+      - [0x17C100, c]
+      - [0x17EFA0, c]
       - [0x180A20, data]
-      - [0x181210, .rodata, 17A5B0]
+      - [0x181210, .rodata, 17A600]
+      - [0x181228, .rodata, 17C100]
+      - [0x1813F0, .rodata, 17EFA0]
       - {0x181420, type: bss, vram: 0x80109670, name: ovl_16_bss}
   - type: code
     start: 0x181420
@@ -789,6 +836,7 @@ segments:
     subalign: null
     subsegments:
       - [0x181420, c]
+      - [0x185F00, c]
       - [0x185FB0, data]
       - [0x186260, .rodata, 181420]
       - {0x186490, type: bss, vram: 0x80107870, name: ovl_17_bss}
@@ -819,8 +867,10 @@ segments:
     subalign: null
     subsegments:
       - [0x1913A0, c]
+      - [0x1960F0, c]
       - [0x19AB90, data]
       - [0x19B500, .rodata, 1913A0]
+      - [0x19B550, .rodata, 1960F0]
       - {0x19B590, type: bss, vram: 0x8010C9F0, name: ovl_19_bss}
   - type: code
     start: 0x19B590
@@ -864,8 +914,10 @@ segments:
     subalign: null
     subsegments:
       - [0x1ABE90, c]
+      - [0x1B39D0, c]
       - [0x1B4430, data]
       - [0x1B48C0, .rodata, 1ABE90]
+      - [0x1B4940, .rodata, 1B39D0]
       - {0x1B4950, type: bss, vram: 0x8010B2C0, name: ovl_1C_bss}
   - type: code
     start: 0x1B4950
@@ -879,8 +931,12 @@ segments:
     subalign: null
     subsegments:
       - [0x1B4950, c]
+      - [0x1B49A0, c]
+      - [0x1B68F0, c]
+      - [0x1B7900, c]
       - [0x1B8730, data]
-      - [0x1B8D90, .rodata, 1B4950]
+      - [0x1B8D90, .rodata, 1B49A0]
+      - [0x1B8DB8, .rodata, 1B7900]
       - {0x1B8DF0, type: bss, vram: 0x80106CA0, name: ovl_1D_bss}
   - type: code
     start: 0x1B8DF0
@@ -894,6 +950,7 @@ segments:
     subalign: null
     subsegments:
       - [0x1B8DF0, c]
+      - [0x1BDFA0, c]
       - [0x1BE020, data]
       - [0x1BE1F0, .rodata, 1B8DF0]
       - {0x1BE380, type: bss, vram: 0x80107D90, name: ovl_1E_bss}
@@ -909,8 +966,10 @@ segments:
     subalign: null
     subsegments:
       - [0x1BE380, c]
+      - [0x1C2D40, c]
       - [0x1C6260, data]
       - [0x1C6760, .rodata, 1BE380]
+      - [0x1C6A40, .rodata, 1C2D40]
       - {0x1C6BB0, type: bss, vram: 0x8010B030, name: ovl_1F_bss}
   - type: code
     start: 0x1C6BB0
@@ -924,6 +983,7 @@ segments:
     subalign: null
     subsegments:
       - [0x1C6BB0, c]
+      - [0x1CF7E0, c]
       - [0x1CF900, data]
       - [0x1CFA10, .rodata, 1C6BB0]
       - {0x1CFB60, type: bss, vram: 0x8010B7B0, name: ovl_20_bss}
@@ -954,8 +1014,14 @@ segments:
     subalign: null
     subsegments:
       - [0x1D6EE0, c]
+      - [0x1D8270, c]
+      - [0x1D9870, c]
+      - [0x1DD8C0, c]
       - [0x1E11C0, data]
       - [0x1E1630, .rodata, 1D6EE0]
+      - [0x1E1680, .rodata, 1D8270]
+      - [0x1E18F0, .rodata, 1D9870]
+      - [0x1E1980, .rodata, 1DD8C0]
       - {0x1E1C50, type: bss, vram: 0x8010D570, name: ovl_22_bss}
   - type: code
     start: 0x1E1C50
@@ -969,6 +1035,7 @@ segments:
     subalign: null
     subsegments:
       - [0x1E1C50, c]
+      - [0x1E7CC0, c]
       - [0x1E84C0, data]
       - [0x1E88A0, .rodata, 1E1C50]
       - {0x1E89B0, type: bss, vram: 0x80109560, name: ovl_23_bss}
@@ -999,6 +1066,7 @@ segments:
     subalign: null
     subsegments:
       - [0x1F1540, c]
+      - [0x1F6CA0, c]
       - [0x1F6D50, data]
       - [0x1F6F70, .rodata, 1F1540]
       - {0x1F71A0, type: bss, vram: 0x80108460, name: ovl_25_bss}
@@ -1030,8 +1098,10 @@ segments:
     subalign: null
     subsegments:
       - [0x1FEE60, c]
+      - [0x2032A0, c]
       - [0x2059E0, data]
       - [0x205B30, .rodata, 1FEE60]
+      - [0x205B80, .rodata, 2032A0]
       - {0x205BA0, type: bss, vram: 0x80109540, name: ovl_27_bss}
   - type: code
     start: 0x205BA0
@@ -1045,8 +1115,10 @@ segments:
     subalign: null
     subsegments:
       - [0x205BA0, c]
+      - [0x20B4D0, c]
       - [0x20C3E0, data]
       - [0x20C580, .rodata, 205BA0]
+      - [0x20C740, .rodata, 20B4D0]
       - {0x20C750, type: bss, vram: 0x801093B0, name: ovl_28_bss}
   - type: code
     start: 0x20C750
@@ -1060,6 +1132,7 @@ segments:
     subalign: null
     subsegments:
       - [0x20C750, c]
+      - [0x210B10, c]
       - [0x210BC0, data]
       - [0x210F90, .rodata, 20C750]
       - {0x2111A0, type: bss, vram: 0x80107250, name: ovl_29_bss}
@@ -1090,8 +1163,10 @@ segments:
     subalign: null
     subsegments:
       - [0x218BF0, c]
+      - [0x21EA10, c]
       - [0x223080, data]
       - [0x2236B0, .rodata, 218BF0]
+      - [0x223AF0, .rodata, 21EA10]
       - {0x223D30, type: bss, vram: 0x8010D940, name: ovl_2B_bss}
   - type: code
     start: 0x223D30
@@ -1120,6 +1195,7 @@ segments:
     subalign: null
     subsegments:
       - [0x2292D0, c]
+      - [0x22DD10, c]
       - [0x22DE20, data]
       - [0x22DFC0, .rodata, 2292D0]
       - {0x22E170, type: bss, vram: 0x801076A0, name: ovl_2D_bss}
@@ -1165,8 +1241,10 @@ segments:
     subalign: null
     subsegments:
       - [0x2386E0, c]
+      - [0x23F020, c]
       - [0x243CA0, data]
       - [0x245B30, .rodata, 2386E0]
+      - [0x246010, .rodata, 23F020]
       - {0x246110, type: bss, vram: 0x80110230, name: ovl_30_bss}
   - type: code
     start: 0x246110
@@ -1195,8 +1273,11 @@ segments:
     subalign: null
     subsegments:
       - [0x24DE70, c]
+      - [0x251680, c]
+      - [0x252450, c]
       - [0x253920, data]
       - [0x253A40, .rodata, 24DE70]
+      - [0x253A50, .rodata, 252450]
       - {0x253A80, type: bss, vram: 0x80108410, name: ovl_32_bss}
   - type: code
     start: 0x253A80
@@ -1210,6 +1291,7 @@ segments:
     subalign: null
     subsegments:
       - [0x253A80, c]
+      - [0x258ED0, c]
       - [0x258FF0, data]
       - [0x259840, .rodata, 253A80]
       - {0x259900, type: bss, vram: 0x80108680, name: ovl_33_bss}
@@ -1225,8 +1307,12 @@ segments:
     subalign: null
     subsegments:
       - [0x259900, c]
+      - [0x263050, c]
+      - [0x265540, c]
+      - [0x2658C0, c]
       - [0x267160, data]
       - [0x2672E0, .rodata, 259900]
+      - [0x267780, .rodata, 263050]
       - {0x2677B0, type: bss, vram: 0x801106B0, name: ovl_34_bss}
   - type: code
     start: 0x2677B0
@@ -1255,6 +1341,7 @@ segments:
     subalign: null
     subsegments:
       - [0x26FEE0, c]
+      - [0x274C00, c]
       - [0x274CB0, data]
       - [0x274D30, .rodata, 26FEE0]
       - {0x274F30, type: bss, vram: 0x80107850, name: ovl_36_bss}
@@ -1270,6 +1357,7 @@ segments:
     subalign: null
     subsegments:
       - [0x274F30, c]
+      - [0x279FC0, c]
       - [0x27A070, data]
       - [0x27A2E0, .rodata, 274F30]
       - {0x27A330, type: bss, vram: 0x80107C00, name: ovl_37_bss}
@@ -1285,8 +1373,12 @@ segments:
     subalign: null
     subsegments:
       - [0x27A330, c]
+      - [0x27D810, c]
+      - [0x27E2B0, c]
+      - [0x27E3F0, c]
       - [0x27F2A0, data]
       - [0x27F330, .rodata, 27A330]
+      - [0x27F440, .rodata, 27E3F0]
       - {0x27F4F0, type: bss, vram: 0x801079C0, name: ovl_38_bss}
   - type: code
     start: 0x27F4F0
@@ -1315,8 +1407,11 @@ segments:
     subalign: null
     subsegments:
       - [0x284A10, c]
+      - [0x289BC0, c]
+      - [0x28AB10, c]
       - [0x28B470, data]
       - [0x28B5E0, .rodata, 284A10]
+      - [0x28B614, .rodata, 289BC0]
       - {0x28B620, type: bss, vram: 0x80109410, name: ovl_3A_bss}
   - type: code
     start: 0x28B620
@@ -1345,8 +1440,12 @@ segments:
     subalign: null
     subsegments:
       - [0x291870, c]
+      - [0x294F20, c]
+      - [0x296550, c]
       - [0x297490, data]
       - [0x2976D0, .rodata, 291870]
+      - [0x2977E0, .rodata, 294F20]
+      - [0x297820, .rodata, 296550]
       - {0x297890, type: bss, vram: 0x80108820, name: ovl_3C_bss}
   - type: code
     start: 0x297890
@@ -1620,8 +1719,10 @@ segments:
     subalign: null
     subsegments:
       - [0x32A1C0, c]
+      - [0x331200, c]
       - [0x334BB0, data]
       - [0x335190, .rodata, 32A1C0]
+      - [0x335430, .rodata, 331200]
       - {0x335440, type: bss, vram: 0x8010DA80, name: ovl_4E_bss}
   - type: code
     start: 0x335440
@@ -1635,8 +1736,14 @@ segments:
     subalign: null
     subsegments:
       - [0x335440, c]
+      - [0x336DE0, c]
+      - [0x339250, c]
+      - [0x33FE50, c]
       - [0x342390, data]
       - [0x342FE0, .rodata, 335440]
+      - [0x342FF0, .rodata, 336DE0]
+      - [0x342FFC, .rodata, 339250]
+      - [0x343040, .rodata, 33FE50]
       - {0x343060, type: bss, vram: 0x80110420, name: ovl_4F_bss}
   - type: code
     start: 0x343060
@@ -1650,8 +1757,11 @@ segments:
     subalign: null
     subsegments:
       - [0x343060, c]
+      - [0x34DBC0, c]
+      - [0x351EF0, c]
       - [0x3521C0, data]
       - [0x352D40, .rodata, 343060]
+      - [0x352DF0, .rodata, 34DBC0]
       - {0x352E10, type: bss, vram: 0x801125B0, name: ovl_50_bss}
   - type: code
     start: 0x352E10
@@ -1725,8 +1835,15 @@ segments:
     subalign: null
     subsegments:
       - [0x3616F0, c]
+      - [0x364580, c]
+      - [0x365650, c]
+      - [0x366740, c]
+      - [0x367540, c]
+      - [0x3693E0, c]
+      - [0x36A4B0, c]
       - [0x36A640, data]
       - [0x36B3E0, .rodata, 3616F0]
+      - [0x36B410, .rodata, 365650]
       - {0x36B420, type: bss, vram: 0x8010C530, name: ovl_55_bss}
   - type: code
     start: 0x36B420
@@ -1815,8 +1932,10 @@ segments:
     subsegments:
       - [0x37F4B0, c, ovl_5B_entrypoint]
       - [0x37F4E0, c, 37F4B0]
+      - [0x3875F0, c]
       - [0x38F320, data]
       - [0x390550, .rodata, 37F4B0]
+      - [0x390610, .rodata, 3875F0]
       - {0x3906C0, type: bss, vram: 0x80113A10, name: ovl_5B_bss}
   - type: code
     start: 0x3906C0
@@ -1830,8 +1949,12 @@ segments:
     subalign: null
     subsegments:
       - [0x3906C0, c]
+      - [0x395340, c]
+      - [0x398050, c]
       - [0x39E590, data]
       - [0x3A0050, .rodata, 3906C0]
+      - [0x3A0150, .rodata, 395340]
+      - [0x3A018C, .rodata, 398050]
       - {0x3A01F0, type: bss, vram: 0x80112330, name: ovl_5C_bss}
   - type: code
     start: 0x3A01F0
@@ -1845,8 +1968,10 @@ segments:
     subalign: null
     subsegments:
       - [0x3A01F0, c]
+      - [0x3A5AB0, c]
       - [0x3A87C0, data]
       - [0x3A9010, .rodata, 3A01F0]
+      - [0x3A941C, .rodata, 3A5AB0]
       - {0x3A9460, type: bss, vram: 0x8010BA70, name: ovl_5D_bss}
   - type: code
     start: 0x3A9460
@@ -1876,8 +2001,10 @@ segments:
     subsegments:
       - [0x3AB9A0, c, ovl_5F_entrypoint]
       - [0x3AB9D0, c, 3AB9A0]
+      - [0x3BC210, c]
       - [0x3BC8A0, data]
       - [0x3BD850, .rodata, 3AB9A0]
+      - [0x3BDEF0, .rodata, 3BC210]
       - {0x3BDF60, type: bss, vram: 0x80114DC0, name: ovl_5F_bss}
   - type: code
     start: 0x3BDF60
@@ -1892,8 +2019,10 @@ segments:
     subsegments:
       - [0x3BDF60, c, ovl_60_entrypoint]
       - [0x3BDF90, c, 3BDF60]
+      - [0x3CE370, c]
       - [0x3CEA00, data]
       - [0x3CF980, .rodata, 3BDF60]
+      - [0x3CFFE8, .rodata, 3CE370]
       - {0x3D0050, type: bss, vram: 0x801148F0, name: ovl_60_bss}
   - type: code
     start: 0x3D0050
@@ -1923,8 +2052,9 @@ segments:
     subsegments:
       - [0x3D4D20, c, ovl_62_entrypoint]
       - [0x3D4D50, c, 3D4D20]
+      - [0x3D4F20, c]
       - [0x3E3530, data]
-      - [0x3E4060, .rodata, 3D4D20]
+      - [0x3E4060, .rodata, 3D4F20]
       - {0x3E4250, type: bss, vram: 0x80111D30, name: ovl_62_bss}
   - type: code
     start: 0x3E4250

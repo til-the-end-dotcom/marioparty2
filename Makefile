@@ -130,6 +130,7 @@ O2_OBJECTS := \
 	build/src/A2D00.c.o \
 	build/src/A3010.c.o \
 	build/src/A30D0.c.o \
+	build/src/A3220.c.o \
 	build/src/A3930.c.o \
 	build/src/A4390.c.o \
 	build/src/A4B10.c.o \
@@ -138,6 +139,7 @@ O2_OBJECTS := \
 	build/src/A54C0.c.o \
 	build/src/A5BA0.c.o \
 	build/src/A5E10.c.o \
+	build/src/A6130.c.o \
 	build/src/A6260.c.o \
 	build/src/A6350.c.o \
 	build/src/A6490.c.o \
