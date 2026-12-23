@@ -168,4 +168,8 @@ s16 func_80079798_7A398(s16, s16);
 void func_8002308C_23C8C(s32);
 void func_8000C018_CC18(u16);
 
+s32 func_8007DD68_7E968(void);
+void func_8001C8E0_1D4E0(void);
+void func_8000E9E8_F5E8(str800D5298* arg0);
+
 #endif

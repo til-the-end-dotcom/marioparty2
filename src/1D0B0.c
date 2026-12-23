@@ -1,7 +1,10 @@
 #include "common.h"
 #include "engine/graphics.h"
 #include "types.h"
+#include "game/gamework_data.h"
 #include "gcc/string.h"
+#include "game/wipe.h"
+#include "game/hmfman.h"
 
 typedef struct {
     s16 unk00;
@@ -84,38 +87,24 @@ typedef struct {
 } HmfObjectLinkData;
 
 typedef struct {
-    u8 unk00;
-    s8 unk01;
-    u8 unk02;
-    u8 unk03;
-    u8 unk04;
-    u8 unk05;
-    u8 unk06;
-    s8 unk07;
-    u8 unk08;
-    u8 unk09;
-    u8 unk0A;
-    char unk0B[1];
-    s16 unk0C;
-    s16 unk0E;
-    s16 unk10;
-    char unk12[0xA];
-    u8 unk1C;
-    char unk1D[3];
-    s16 unk20;
-    s16 unk22;
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-    char unk2C[0x16];
-    s16 unk42[3];
-    s16 unk48[3];
-    char unk4E[2];
-    s32 unk50;
-    HmfObjectLinkData *unk54;
-    void *unk58;
-    char unk5C[0xC];
+    /* 0x00 */ s16 unk1E;
+    /* 0x02 */ s16 unk20;
+    /* 0x04 */ s16 unk22;
+    /* 0x06 */ s16 unk24;
+    /* 0x08 */ s16 unk26;
+    /* 0x0A */ s16 unk28;
+    /* 0x0C */ s16 unk2A;
+    /* 0x0E */ char unk2C[4];
+    /* 0x12 */ char name[0x1C];
+    /* 0x2E */ u8 unk1C;
+    /* 0x2F */ char unk2F[0x13];
+    /* 0x42 */ s16 unk42[3];
+    /* 0x48 */ s16 unk48[3];
+    /* 0x4E */ char unk4E[2];
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ HmfObjectLinkData *unk54;
+    /* 0x58 */ void *unk58;
+    /* 0x5C */ char unk5C[0xC];
 } HmfObjectData;
 
 typedef struct {
@@ -196,7 +185,7 @@ typedef struct {
     void *unkB0;
     HmfDispData *unkB4;
     HmfMtnData *unkB8;
-    void *unkC0;
+    HmfData_UnkBC *unkC0;
     HmfMapData *unkC4;
     s32 unkC8;
     void *unkCC;
@@ -284,6 +273,36 @@ extern u8 *D_800DEF78_DFB78;
 void func_8001EF00_1FB00(HmfFaceData *, u8 *, HmfLoadData *, u16 *);
 void func_8001F1B8_1FDB8(s8 *, u16 *, u16 *, u16 *);
 s32 func_8001F8C0_204C0(HmfLoadData *);
+extern u8 D_800FD7F5_FE3F5;
+extern s16 D_800FD80C_FE40C;
+extern Process *D_800FC894_FD494;
+extern Process *D_800FD7F0_FE3F0;
+void func_8000E978_main(void);
+extern str800D5298 D_80101100_101D00;
+extern u16 D_800A190E_main;
+extern u16 D_800A190C_main;
+extern s32 D_800CDD50_main;
+extern u8 D_800D09A8_main;
+extern u8 *D_800DEF7C_DFB7C;
+extern u8 *D_800DEF8C_DFB8C;
+extern u8 D_800F92DD_F9EDD;
+void func_8003CB70_3D770(HmfLoadData *);
+extern u8 D_800F842C_F902C;
+s32 func_8001FC8C_2088C(HmfLoadData *, void *);
+void func_8001203C_main(HmfLoadData *, u8 *, s32);
+void func_80038654_39254(HmfLoadData *);
+void func_8003EF04_3FB04(HmfLoadData *);
+
+extern u8 D_01142DD0[]; // ROM addresses
+extern u8 D_01750450[];
+extern u8 D_01CBF410[];
+extern u8 D_01E2A560[];
+extern s16 D_800CD52E_CE12E;
+extern OSPiHandle *D_800FA190_FAD90;
+
+void func_8001C81C_1D41C(void);
+void func_8001C868_1D468(void);
+void func_8001C894_1D494(void);
 
 INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001C4B0_1D0B0);
 
@@ -316,7 +335,22 @@ void func_8001C894_1D494(void) {
 
 INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001C8E0_1D4E0);
 
-INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001CA48_1D648);
+void func_8001CA48_1D648(void) {
+    func_8001C8E0_1D4E0();
+    func_80068088_68C88(0, 18000);
+    func_80068088_68C88(1, 5400);
+    func_80068088_68C88(2, 3600);
+    func_80068088_68C88(3, 5400);
+    func_80068088_68C88(4, 0);
+    func_80068088_68C88(5, 1200);
+    func_80068088_68C88(6, 1500);
+    func_80068088_68C88(7, 1800);
+    func_80068088_68C88(8, 0);
+    func_80068088_68C88(9, 0);
+    func_80068088_68C88(10, 0);
+    func_80068088_68C88(11, 0);
+    func_80068088_68C88(12, 0);
+}
 
 // Initialize the graphics swap chain
 void func_8001CB00_1D700(void **arg1, s32 arg2, s32 arg3, u64 **arg4, s32 *arg5) {
@@ -531,7 +565,218 @@ void func_8001D184_1DD84(u32 arg0) {
     D_800DEF60_DFB60 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001D190_1DD90);
+
+
+s16 func_8001DA90_1E690(HmfLoadData *hmf, void *arg1);
+s16 func_8001E108_1ED08(HmfLoadData *hmf);
+s16 func_8001E57C_1F17C(HmfLoadData *hmf);
+s16 func_8001E78C_1F38C(HmfLoadData *hmf, u16 motionIndex, void *arg2);
+s32 func_8001F50C_2010C(HmfLoadData *hmf);
+
+void func_8001D190_1DD90(HmfLoadData *hmf, void *fileData, s32 flags) {
+    s16 i;
+    s16 recordCount;
+    s16 motionCount;
+    s16 mapCount;
+    s16 recordSize;
+    s32 flagsMask;
+    s16 modelCount;
+    s16 extraCount;
+    u8 *file;
+    char *fileHeader;
+    u8 *record;
+    u8 *recordStart;
+    s16 objectIndex;
+    HmfObjectData *data;
+
+    file = fileData;
+    fileHeader = (char *)file;
+    if (fileHeader[0] != 'F' || fileHeader[1] != 'O') {
+        osSyncPrintf("Unknown Hmf Format!\n");
+    }
+    hmf->unk2C = file;
+    hmf->unk34 = file + 0xC;
+    hmf->unk30 = hmf->unk2C + (hmf->unk2C[5] << 0x10) + (hmf->unk2C[6] << 8) + hmf->unk2C[7] + 8;
+
+    D_800DEF74_DFB74 = func_8001EA88_1F688(0x56545831, hmf->unk34, hmf->unk30);
+    D_800DEF78_DFB78 = func_8001EA88_1F688(0x46414331, hmf->unk34, hmf->unk30);
+    D_800DEF7C_DFB7C = func_8001EA88_1F688(0x4F424A31, hmf->unk34, hmf->unk30);
+    D_800DEF80_DFB80 = func_8001EA88_1F688(0x4D415431, hmf->unk34, hmf->unk30);
+    D_800DEF84_DFB84 = func_8001EA88_1F688(0x434F4C31, hmf->unk34, hmf->unk30);
+    D_800DEF88_DFB88 = func_8001EA88_1F688(0x41545231, hmf->unk34, hmf->unk30);
+    D_800DEF8C_DFB8C = func_8001EA88_1F688(0x4D544E31, hmf->unk34, hmf->unk30);
+    D_800DEF90_DFB90 = func_8001EA88_1F688(0x53545247, hmf->unk34, hmf->unk30);
+    hmf->unk38 = func_8001EA88_1F688(0x4D415031, hmf->unk34, hmf->unk30);
+
+    hmf->unk16 = 0;
+    hmf->unk14 = 0;
+    hmf->unk12 = 0;
+    hmf->unk10 = 0;
+    hmf->unk40 = NULL;
+    hmf->unk3C = NULL;
+    hmf->unkB0 = NULL;
+    hmf->unk9C = NULL;
+    hmf->unk0A = 0;
+    hmf->unkC0 = NULL;
+    hmf->unk5C = NULL;
+    hmf->unk58 = NULL;
+    hmf->unkCC = NULL;
+    hmf->unkD0 = NULL;
+
+    D_800DEF70_DFB70 = func_8001EA88_1F688(0x4D4F4445, hmf->unk34, hmf->unk30);
+    func_8001FFCC_20BCC(hmf);
+    if (D_800DEF74_DFB74 != NULL) {
+        func_8001DF00_1EB00(hmf);
+    }
+    if (D_800DEF80_DFB80 != NULL) {
+        func_8001E108_1ED08(hmf);
+    }
+    D_800F92DD_F9EDD = flags;
+    func_8003CB70_3D770(hmf);
+    if (D_800DEF88_DFB88 != NULL) {
+        func_8001E57C_1F17C(hmf);
+    }
+    hmf->unk90 = NULL;
+    hmf->unk8C = NULL;
+    hmf->unk98 = NULL;
+
+    record = D_800DEF7C_DFB7C + 8;
+    recordCount = record[0];
+    recordCount = (recordCount << 8) + record[1];
+    hmf->unk64 = 0;
+    hmf->unk80 = (HmfMotionData *)-1;
+    if ((recordCount << 0x10) == 0) {
+        hmf->unk16 = 0;
+        hmf->unk10 = 0;
+        return;
+    }
+
+    record += 4;
+    recordStart = record;
+    i = 0;
+    mapCount = 0;
+    modelCount = 0;
+    motionCount = 0;
+    extraCount = 0;
+    for (; i < recordCount; i++) {
+        switch (record[2]) {
+            case 0x3A:
+                modelCount++;
+                break;
+
+            case 0x3D:
+                motionCount++;
+                break;
+
+            case 0x61:
+                mapCount++;
+                break;
+
+            case 0x5D:
+                extraCount++;
+                break;
+        }
+        record += ((record[0] << 8) + record[1]) + 2;
+    }
+
+    if (motionCount != 0) {
+        hmf->unk80 = func_80027154_27D54(recordCount * sizeof(HmfMotionData), D_800FA1AA_FADAA);
+    }
+
+    if (flags & 0x200000) {
+        if (mapCount != 0) {
+            hmf->unkC4 = func_80027154_27D54(mapCount * sizeof(HmfMapData), D_800FA1AA_FADAA);
+            hmf->unk26 = mapCount;
+        }
+        if (extraCount != 0) {
+            hmf->unkC0 = func_80027154_27D54(sizeof(HmfData_UnkBC), D_800FA1AA_FADAA);
+        } else {
+            hmf->unkC0 = NULL;
+        }
+    } else {
+        hmf->unkC4 = NULL;
+        hmf->unkC0 = NULL;
+    }
+
+    hmf->unk60 = func_80027154_27D54(modelCount * sizeof(HmfObjectData), D_800FA1AA_FADAA);
+    record = recordStart;
+    hmf->unk1C = 0;
+    i = 0;
+    objectIndex = 0;
+    mapCount = 0;
+    motionCount = 0;
+    for (; i < recordCount; i++) {
+        switch (record[2]) {
+            case 0x3A: {
+                s16 linkIndex;
+                s16 vertexCount;
+                s32 attrMask;
+
+                recordStart = record + 5;
+                recordSize = (record[0] << 8) + record[1];
+                linkIndex = (record[6] << 8) + record[7];
+                hmf->unk60[objectIndex].unk26 = func_8001F380_1FF80(hmf, hmf->unk60[objectIndex].name, (record[3] << 8) + record[4]);
+                data = &hmf->unk60[objectIndex];
+                vertexCount = (record[8] << 8) + record[9];
+                data->unk22 = vertexCount;
+                hmf->unk1C += vertexCount;
+                hmf->unk60[objectIndex].unk50 = 0x2B00;
+                hmf->unk60[objectIndex].unk58 = NULL;
+                hmf->unk60[objectIndex].unk20 = -1;
+                if (hmf->unk14 != 0) {
+                    func_8001EB48_1F748(hmf, objectIndex, linkIndex, vertexCount);
+                    if (vertexCount != 0) {
+                        hmf->unk60[objectIndex].unk1C = hmf->unk60[objectIndex].unk54->unk33;
+                    } else {
+                        hmf->unk60[objectIndex].unk1C = 0xFF;
+                    }
+                }
+                attrMask = hmf->unk60[objectIndex].unk50 & 0x10000;
+                if (((D_800F842C_F902C != 0) & (recordSize >= 0x3A)) && recordStart[0x35] != 0 && recordStart[0x36] == 0) {
+                    if (recordSize == 0x3E) {
+                        hmf->unk60[objectIndex].unk50 = (recordStart[0x37] << 0x18) | (recordStart[0x39] << 8) | recordStart[0x3A] | attrMask;
+                    } else {
+                        hmf->unk60[objectIndex].unk50 = (recordStart[0x37] << 0x18) | attrMask;
+                    }
+                    hmf->unk60[objectIndex].unk24 = recordStart[0x38];
+                }
+                objectIndex++;
+                break;
+            }
+
+            case 0x10:
+                func_8001DA90_1E690(hmf, record + 5);
+                break;
+
+            case 0x3D:
+                func_8001E78C_1F38C(hmf, motionCount, record + 5);
+                motionCount++;
+                break;
+
+            case 0x61: {
+                if (flags & 0x200000) {
+                    hmf->unkC4[mapCount].unk1C = func_8001F380_1FF80(hmf, &hmf->unkC4[mapCount], (record[3] << 8) + record[4]);
+                    func_8001FBE0_207E0(hmf, record + 5, mapCount);
+                    mapCount++;
+                }
+                break;
+            }
+
+            case 0x5D:
+                if (flags & 0x200000) {
+                    func_8001FC8C_2088C(hmf, record + 5);
+                }
+                break;
+        }
+        record += ((record[0] << 8) + record[1]) + 2;
+    }
+
+    hmf->unk10 = objectIndex;
+    hmf->unk16 = motionCount;
+    func_80038654_39254(hmf);
+    func_8003EF04_3FB04(hmf);
+    func_8001F50C_2010C(hmf);
+}
 
 void func_8001D9D4_1E5D4(HmfLoadData *hmf) {
     s16 i;
@@ -655,7 +900,46 @@ s16 func_8001DA90_1E690(HmfLoadData *hmf, void *arg1) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001DE08_1EA08);
+s16 func_8001DE08_1EA08(void *arg0, s16 arg1) {
+    u8 *base;
+    u8 *data;
+    s16 recordCount;
+    s16 i;
+    s32 modelCount;
+    s32 motionCount;
+    s32 id;
+
+    base = D_800DEF7C_DFB7C;
+    recordCount = (base[8] << 8) + base[9];
+    data = base + 0xC;
+    i = 0;
+    modelCount = 0;
+    motionCount = 0;
+    if (recordCount > 0) {
+        do {
+            switch (data[2]) {
+                case 0x3A:
+                    id = (data[3] << 8) + data[4];
+                    if (arg1 == id) {
+                        return modelCount;
+                    }
+                    modelCount++;
+                    break;
+
+                case 0x3D:
+                    id = (data[3] << 8) + data[4];
+                    if (arg1 == id) {
+                        return motionCount | 0x8000;
+                    }
+                    motionCount++;
+                    break;
+            }
+            data += ((data[0] << 8) + data[1]) + 2;
+            i++;
+        } while (i < recordCount);
+    }
+    return -1;
+}
 
 void func_8001DF00_1EB00(HmfLoadData *hmf) {
     u8 *data;
