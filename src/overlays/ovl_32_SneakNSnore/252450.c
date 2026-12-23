@@ -4,7 +4,6 @@
 extern s32 D_801084A8_253B18_SneakNSnore;
 extern f32 D_800BF7A0_C03A0;
 
-void func_8000C460_D060(void);
 void func_80106EA4_252514_SneakNSnore(omObjData *);
 
 void func_80106DE0_252450_SneakNSnore(void) {

@@ -2,7 +2,6 @@
 #include "types.h"
 
 void func_80103368_126B48_DayAtTheRaces(void);
-
 void func_80029708_2A308(s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/126030", func_80102850_126030_DayAtTheRaces);

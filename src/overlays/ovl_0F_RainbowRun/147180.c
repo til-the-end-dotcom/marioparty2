@@ -5,6 +5,7 @@ extern s32 D_8010A790_14C120_RainbowRun;
 extern s8 D_8010A778_14C108_RainbowRun;
 
 s32 func_80105F4C_1478DC_RainbowRun(u32 seed);
+u32 func_800A4890_A5490(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_RainbowRun/147180", func_801057F0_147180_RainbowRun);
 

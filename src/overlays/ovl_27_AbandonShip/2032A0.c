@@ -4,7 +4,6 @@
 extern s32 D_8010960C_205C6C_AbandonShip;
 extern f32 D_800BF7A0_C03A0;
 
-void func_8000C460_D060(void);
 void func_80106D04_203364_AbandonShip(omObjData *);
 
 void func_80106C40_2032A0_AbandonShip(void) {

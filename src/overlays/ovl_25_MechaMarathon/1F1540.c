@@ -16,7 +16,6 @@ extern void *D_80108578_1F72B8_MechaMarathon[2];
 extern s16 D_80108580_1F72C0_MechaMarathon;
 extern char *D_801081A0_1F6EE0_MechaMarathon[];
 extern UnkActor D_80108878_1F75B8_MechaMarathon[];
-extern u16 D_800FA606_FB206;
 extern const s16 D_80108450_1F7190_MechaMarathon[];
 
 void func_80107D0C_1F6A4C_MechaMarathon(void);
@@ -26,7 +25,6 @@ void func_801076A4_1F63E4_MechaMarathon(omObjData *);
 void func_801052C0_1F4000_MechaMarathon(omObjData *);
 void func_80107808_1F6548_MechaMarathon(omObjData *);
 void func_801068A8_1F55E8_MechaMarathon(omObjData *);
-s32 func_80018F58_19B58(s32);
 void func_80107C1C_1F695C_MechaMarathon(omObjData *);
 
 void func_80102800_1F1540_MechaMarathon(void) {

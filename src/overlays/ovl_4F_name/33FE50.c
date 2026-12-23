@@ -23,7 +23,6 @@ void func_8010DDCC_340A0C_name_4F(omObjData *);
 void func_8010DFCC_340C0C_name_4F(omObjData *);
 void func_8010E660_3412A0_name_4F(omObjData *);
 void func_8010E950_341590_name_4F(omObjData *);
-void func_80042D38_43938(Vec *);
 
 void func_8010D210_33FE50_name_4F(void) {
     s32 i;

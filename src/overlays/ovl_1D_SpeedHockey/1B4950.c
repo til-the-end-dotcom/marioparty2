@@ -6,6 +6,7 @@ void func_801060C0_1B8210_SpeedHockey(void);
 void func_801060F8_1B8248_SpeedHockey(void);
 void func_801062EC_1B843C_SpeedHockey(void);
 void func_801064A0_1B85F0_SpeedHockey(void);
+void func_80104540_1B6690_SpeedHockey(void);
 
 void func_80102800_1B4950_SpeedHockey(void) {
     func_801060C0_1B8210_SpeedHockey();

@@ -12,7 +12,6 @@ typedef struct UnkBlastHit {
 extern u16 D_8010163C_10223C[];
 extern UnkBlastHit D_80107D50_284A40_BowsersBigBlast;
 extern omObjData *D_80107D28_284A18_BowsersBigBlast;
-extern u16 D_800FA606_FB206;
 extern const s16 D_80107CF0_2849E0_BowsersBigBlast[];
 extern const s16 D_80107CFC_2849EC_BowsersBigBlast[];
 extern const s16 D_80107D0C_2849FC_BowsersBigBlast[];
@@ -31,13 +30,12 @@ void func_80102B74_27F864_BowsersBigBlast(void);
 void func_80102C94_27F984_BowsersBigBlast(void);
 void func_80106A50_283740_BowsersBigBlast(omObjData *);
 void func_80106EC4_283BB4_BowsersBigBlast(omObjData *);
-void func_8000C460_D060(void);
 void func_801065CC_2832BC_BowsersBigBlast(omObjData *);
 void func_8000C018_CC18(u16);
 void func_8010290C_27F5FC_BowsersBigBlast(omObjData *);
 void func_80102974_27F664_BowsersBigBlast(omObjData *);
 void func_80102AA8_27F798_BowsersBigBlast(omObjData *);
-s32 func_80018F58_19B58(s32);
+void func_8000C578_D178(u8);
 
 void func_80102800_27F4F0_BowsersBigBlast(void) {
     func_80107840_284530_BowsersBigBlast();

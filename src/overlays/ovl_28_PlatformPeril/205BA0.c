@@ -3,8 +3,6 @@
 #include "engine/graphics.h"
 #include "types.h"
 
-extern omObjData *D_800F9CE0_FA8E0[];
-extern u16 D_800FA606_FB206;
 extern s8 D_800BF795_C0395;
 extern const s16 D_80109378_20C718_PlatformPeril[];
 extern const s16 D_80109384_20C724_PlatformPeril[];
@@ -23,10 +21,9 @@ void func_80106314_2096B4_PlatformPeril(void);
 void func_80106FEC_20A38C_PlatformPeril(void);
 void func_8010707C_20A41C_PlatformPeril(omObjData *);
 void func_80106040_2093E0_PlatformPeril(omObjData *);
-void func_8000C460_D060(void);
 void func_80106CBC_20A05C_PlatformPeril(omObjData *);
-s32 func_80018F58_19B58(s32);
 void func_80107DA0_20B140_PlatformPeril(void);
+void func_8000C578_D178(u8);
 
 void func_80102800_205BA0_PlatformPeril(void) {
     func_80107EEC_20B28C_PlatformPeril();

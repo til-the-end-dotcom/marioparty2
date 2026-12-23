@@ -17,7 +17,6 @@ extern omObjData *D_80107AC0_126A00_RakinEmIn;
 extern omObjData *D_80107370_1262B0_RakinEmIn;
 extern UnkActor D_801073B8_1262F8_RakinEmIn[];
 extern UnkActor D_80107520_126460_RakinEmIn[];
-extern u16 D_800FA606_FB206;
 extern const s16 D_80107098_125FD8_RakinEmIn[];
 
 void func_801069D8_125918_RakinEmIn(void);
@@ -29,7 +28,6 @@ void func_80103BB0_122AF0_RakinEmIn(omObjData *);
 void func_8000C018_CC18(u16);
 void func_801051D8_124118_RakinEmIn(omObjData *);
 void func_80105E98_124DD8_RakinEmIn(omObjData *);
-s32 func_80018F58_19B58(s32);
 void func_80106920_125860_RakinEmIn(omObjData *);
 
 void func_80102800_121740_RakinEmIn(void) {

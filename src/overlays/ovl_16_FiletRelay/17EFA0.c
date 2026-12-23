@@ -8,9 +8,7 @@ extern omObjData *D_801096D8_181488_FiletRelay;
 s32 func_80108990_180740_FiletRelay(void);
 s16 func_801089D4_180784_FiletRelay(void);
 s16 func_80108C20_1809D0_FiletRelay(s32 arg0);
-s16 func_8003DF08_3EB08(void *);
 void func_80108BCC_18097C_FiletRelay(void);
-void func_80023124_23D24(void);
 void func_8010729C_17F04C_FiletRelay(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_801071F0_17EFA0_FiletRelay);

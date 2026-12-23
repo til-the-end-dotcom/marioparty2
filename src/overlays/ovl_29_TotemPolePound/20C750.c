@@ -12,7 +12,6 @@ typedef struct UnkActor {
 extern omObjData *D_80108100_212050_TotemPolePound;
 extern omObjData *D_80107410_211360_TotemPolePound;
 extern UnkActor D_801072F0_211240_TotemPolePound[];
-extern u16 D_800FA606_FB206;
 extern const s16 D_80107244_211194_TotemPolePound[];
 
 void func_801069A0_2108F0_TotemPolePound(void);
@@ -23,7 +22,6 @@ void func_8010289C_20C7EC_TotemPolePound(omObjData *, s32);
 void func_80105558_20F4A8_TotemPolePound(omObjData *);
 void func_8000C018_CC18(u16);
 void func_801034A4_20D3F4_TotemPolePound(omObjData *);
-s32 func_80018F58_19B58(s32);
 void func_801068B0_210800_TotemPolePound(omObjData *);
 
 void func_80102800_20C750_TotemPolePound(void) {

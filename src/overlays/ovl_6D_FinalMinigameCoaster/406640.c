@@ -16,7 +16,6 @@ extern u8 D_01164160[];
 extern s32 D_801064AC_40A2EC_FinalMinigameCoaster[];
 extern s8 D_800FD8AC;
 
-void func_8005E584_5F184(void);
 void func_80067E6C_68A6C(s32);
 void func_800740AC_74CAC(void);
 void func_8007E018_7EC18(void);
@@ -28,12 +27,7 @@ void func_80106018_409E58_FinalMinigameCoaster(void);
 void func_80106160_409FA0_FinalMinigameCoaster(void);
 void func_80106214_40A054_FinalMinigameCoaster(void);
 void func_80106054_409E94_FinalMinigameCoaster(void);
-void func_80050AE0_516E0(void);
-void func_80050E1C_51A1C(void);
 s16 func_8005AAC0_5B6C0(s32, s32, s16, s16);
-void func_80057534_58134(s32);
-void func_80057730_58330(s32, s32);
-void func_8005762C_5822C(s32);
 
 void func_80102800_406640_FinalMinigameCoaster(void) {
     GwSystem.current_board_index = 7;

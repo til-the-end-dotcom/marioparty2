@@ -22,6 +22,7 @@ void func_80103D94_362C84_name_55(void);
 void func_80104B1C_363A0C_name_55(void);
 void func_80105074_363F64_name_55(void);
 void func_801054B4_3643A4_name_55(omObjData *);
+void func_80102AE0_3619D0_name_55(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80102800_3616F0_name_55);
 

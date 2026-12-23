@@ -151,4 +151,20 @@ s16 func_8003DBE8_3E7E8(HmfData*, u16, s16, char*);
 
 void func_8002FB6C_3076C(void);
 
+s32 func_80018F58_19B58(s32);
+void func_80021160_21D60(s16, s32, s32);
+void func_800211E8_21DE8(s16, u8);
+void func_80021250_21E50(s16, s32, s32, s32);
+void func_80023124_23D24(void);
+void func_8002DA3C_2E63C(s16 *, s16 *, s16 *, Vec *);
+s16 func_8003DF08_3EB08(void *);
+void func_80042D38_43938(Vec *);
+void func_80057534_58134(s32);
+void func_8005762C_5822C(s32);
+void func_80057730_58330(s32, s32);
+void func_8005E584_5F184(void);
+s32 func_800696E4_6A2E4(void);
+s16 func_80079798_7A398(s16, s16);
+void func_8002308C_23C8C(s32);
+
 #endif

@@ -182,6 +182,6 @@ HuSprite *func_80082550_83150(s16 group, s16 member);
 void SprAnimKill(s16);
 s16 SprAnimRead(void *);
 void func_80083B9C_8479C(void);
-
+HuSprite_Unk84_Struct *SprAnimGet(s16);
 
 #endif

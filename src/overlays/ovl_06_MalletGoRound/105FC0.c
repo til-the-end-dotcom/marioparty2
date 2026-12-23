@@ -5,6 +5,7 @@
 extern s8 D_80108490_10BC50_MalletGoRound;
 
 void func_8002C628_2D228(s16, s16, const char *);
+u32 func_800A4890_A5490(void);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108510_10BCD0_MalletGoRound);
 

@@ -9,8 +9,6 @@ extern omObjData *D_8010AEBC_12E69C_DayAtTheRaces;
 Process* func_80109B20_12D300_DayAtTheRaces();
 s32 func_80109DA0_12D580_DayAtTheRaces(void);
 s16 func_8010A018_12D7F8_DayAtTheRaces(s32 arg0);
-s16 func_8003DF08_3EB08(void *);
-void func_80023124_23D24(void);
 void func_80109FC4_12D7A4_DayAtTheRaces(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80108670_12BE50_DayAtTheRaces);

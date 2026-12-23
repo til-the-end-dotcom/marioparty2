@@ -14,7 +14,6 @@ extern s16 D_80108732_187352_Archerival;
 extern void *D_801078F8_186518_Archerival[];
 extern s16 D_80107904_186524_Archerival;
 extern char *D_8010760C_18622C_Archerival[];
-extern u16 D_800FA606_FB206;
 extern const s16 D_80107860_186480_Archerival[];
 
 void func_801070A8_185CC8_Archerival(void);
@@ -24,7 +23,6 @@ void func_8010697C_18559C_Archerival(omObjData *);
 void func_80106C00_185820_Archerival(omObjData *);
 void func_80103458_182078_Archerival(omObjData *);
 void func_80102BC0_1817E0_Archerival(Gfx **, s32, s32);
-s32 func_80018F58_19B58(s32);
 void func_80106FCC_185BEC_Archerival(omObjData *);
 
 void func_80102800_181420_Archerival(void) {

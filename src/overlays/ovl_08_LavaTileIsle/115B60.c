@@ -5,7 +5,6 @@ extern u8 D_8010A4E3_11B963_LavaTileIsle;
 extern s32 D_8010A2C4_11B744_LavaTileIsle[][4];
 extern f32 D_8010A304_11B784_LavaTileIsle[];
 
-void func_8000C460_D060(void);
 void func_8010479C_115C1C_LavaTileIsle(omObjData *);
 
 void func_801046E0_115B60_LavaTileIsle(void) {

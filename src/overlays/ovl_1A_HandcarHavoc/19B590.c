@@ -3,8 +3,6 @@
 
 extern f32 D_800FC8F8_FD4F8[][6];
 
-void func_8002DA3C_2E63C(s16 *, s16 *, s16 *, Vec *);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", D_8010B1F0_1A3F80_HandcarHavoc);
 
 typedef struct UnkSeqPlayParams {

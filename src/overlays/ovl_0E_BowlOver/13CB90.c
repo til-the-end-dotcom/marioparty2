@@ -5,6 +5,7 @@
 extern s8 D_80109A20_143DB0_BowlOver;
 
 void func_8002C628_2D228(s16, s16, const char *);
+u32 func_800A4890_A5490(void);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109AC0_143E50_BowlOver);
 

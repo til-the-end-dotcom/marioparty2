@@ -4,7 +4,6 @@
 extern s32 D_8010A7E0_113DF0_GrabBag;
 extern f32 D_800BF7A0_C03A0;
 
-void func_8000C460_D060(void);
 void func_80105F4C_10F55C_GrabBag(omObjData *);
 void func_80109940_112F50_GrabBag(omObjData *);
 

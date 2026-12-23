@@ -2,7 +2,6 @@
 
 #include "common.h"
 
-
 void func_80102830_2978C0_name_3D(void) {
     if (_CheckFlag(0) != 0) {
         _SetFlag(0x41);

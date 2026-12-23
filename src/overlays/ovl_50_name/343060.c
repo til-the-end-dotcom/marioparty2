@@ -13,8 +13,6 @@ extern omObjData *D_801125D8_352E38_name_50;
 extern omObjData *D_801125DC_352E3C_name_50;
 extern omObjData *D_801125E0_352E40_name_50;
 
-void func_8002308C_23C8C(s16);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80102800_343060_name_50);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80102974_3431D4_name_50);

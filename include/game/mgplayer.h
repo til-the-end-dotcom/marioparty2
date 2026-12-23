@@ -88,4 +88,9 @@ extern omObjData *D_800FFFD8_100BD8[];
 
 s32 func_80019B9C_1A79C(omObjData *, u16);
 
+void func_8000C460_D060(void);
+void func_8000C38C_CF8C(void);
+extern omObjData *D_800F9CE0_FA8E0[];
+extern u16 D_800FA606_FB206;
+
 #endif

@@ -25,15 +25,10 @@ extern UnkSprModel *D_800F86D8_F92D8;
 extern omObjData *D_801074F4_3D4D44_name_61;
 
 void func_8010622C_3D3A7C_name_61(s16);
-void func_80021160_21D60(s16, s32, s32);
-void func_800211E8_21DE8(s16, u8);
-void func_80021250_21E50(s16, s32, s32, s32);
-s16 func_8003DF08_3EB08(void *);
 void func_80105DEC_3D363C_name_61(omObjData *);
 f32 func_80042BE0_437E0(Vec *);
 void func_80056658_57258(Vec *, Vec *, Vec *);
 void func_801058B0_3D3100_name_61(s32);
-void func_80042D38_43938(Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80102800_3D0050_name_61);
 

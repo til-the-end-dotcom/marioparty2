@@ -5,9 +5,6 @@ extern void* D_80103E00_40B930_MinigameCoaster[];
 extern u8 D_01164160[];
 
 //?
-void func_8005E584_5F184(void);
-void func_80050AE0_516E0(void);
-void func_80050E1C_51A1C(void);
 void func_800581D0_58DD0(void);
 void func_80059704_5A304(void);
 void func_8005E260_5EE60(s16);
@@ -18,9 +15,6 @@ void func_80103D34_40B864_MinigameCoaster(void);
 void func_80103360_40AE90_MinigameCoaster(void);
 void func_80103C18_40B748_MinigameCoaster(omObjData *);
 s16 func_8005AAC0_5B6C0(s32, s32, s16, s16);
-void func_80057534_58134(s32);
-void func_80057730_58330(s32, s32);
-void func_8005762C_5822C(s32);
 
 void func_80102800_40A330(void) {
     GwSystem.current_board_index = 7;

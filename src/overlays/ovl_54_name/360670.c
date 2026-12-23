@@ -11,14 +11,13 @@ extern u8 D_01164160[];
 void func_80103430_3612A0_name_54(omObjData *);
 void func_801036A8_361518_name_54(void);
 void func_801037A8_361618_name_54(void);
-void func_80050E1C_51A1C(void);
-void func_80050AE0_516E0(void);
 s16 func_80079428_7A028(s16);
 void func_80102ACC_36093C_name_54(void);
 void func_801034C8_361338_name_54(void);
 void func_8005321C_53E1C(f32, f32);
 void func_801036EC_36155C_name_54(void);
 void func_80103474_3612E4_name_54(omObjData *obj);
+void func_8004430C_44F0C(Object *);
 
 void func_80102800_360670_name_54(void) {
     D_8010388C_3616FC_name_54 = GwSystem.current_player_index;

@@ -9,7 +9,6 @@ typedef struct UnkTeamPlayer {
 
 extern UnkTeamPlayer *D_80108AD0_2918F0_DestructionDuet[4];
 extern f32 D_80108420_291240_DestructionDuet[];
-extern u16 D_800FA606_FB206;
 extern s32 D_800F9D30_FA930[];
 extern f32 D_800BF7C0_C03C0;
 extern f32 D_800BF7C4_C03C4;
@@ -24,12 +23,8 @@ extern const s16 D_80108430_291250_DestructionDuet[];
 
 void func_80105CFC_28EB1C_DestructionDuet(omObjData *, s32, s32, s32, f32, f32, f32);
 void func_801063CC_28F1EC_DestructionDuet(omObjData *);
-void func_80029708_2A308(s32);
-void func_8002F290_2FE90(void *, s32);
 void func_8000C018_CC18(u16);
-void func_8000C38C_CF8C(void);
 void func_8000C3C8_CFC8(void);
-void func_8000C460_D060(void);
 void func_80102D40_28BB60_DestructionDuet(omObjData *);
 void func_80104204_28D024_DestructionDuet(omObjData *);
 void func_80104550_28D370_DestructionDuet(omObjData *);
@@ -39,6 +34,9 @@ void func_80106044_28EE64_DestructionDuet(omObjData *obj);
 void func_801060E0_28EF00_DestructionDuet(omObjData *obj);
 void func_80106180_28EFA0_DestructionDuet(omObjData *obj);
 void func_80106220_28F040_DestructionDuet(omObjData *obj);
+void func_80029708_2A308(s32);
+void func_8002F290_2FE90(void *, s32);
+void func_8000C578_D178(u8);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", D_80108430_291250_DestructionDuet);
 

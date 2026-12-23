@@ -7,7 +7,6 @@ extern f32 D_8010DFD0_1E26B0_ShellShocked;
 
 void func_8010281C_1D6EFC_ShellShocked(omObjData *object);
 static void func_8010C66C_1E0D4C_ShellShocked(s32 arg0);
-void func_80079798_7A398(s16, s16);
 f32 func_8010C000_1E06E0_ShellShocked(void);
 void func_80105190_1D9870_ShellShocked(void);
 void func_80109D08_1DE3E8_ShellShocked(omObjData *);

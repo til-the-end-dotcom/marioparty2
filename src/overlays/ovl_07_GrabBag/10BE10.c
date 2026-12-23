@@ -1,7 +1,5 @@
 #include "common.h"
-
-extern omObjData *D_800F9CE0_FA8E0[];
-extern u16 D_800FA606_FB206;
+#include "game/mgplayer.h"
 
 void func_801030F0_10C700_GrabBag(omObjData *);
 void func_8010364C_10CC5C_GrabBag(omObjData *);

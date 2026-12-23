@@ -22,12 +22,7 @@ extern omObjData *D_80112638_352E98_name_50;
 extern UnkSprModel *D_800F86D8_F92D8;
 extern Object *D_8011275C_352FBC_name_50;
 
-void func_80021160_21D60(s16, s32, s32);
-void func_800211E8_21DE8(s16, u8);
-void func_80021250_21E50(s16, s32, s32, s32);
-s16 func_8003DF08_3EB08(void *);
 void func_80110B1C_35137C_name_50(omObjData *);
-void func_80042D38_43938(Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/34DBC0", func_8010D360_34DBC0_name_50);
 

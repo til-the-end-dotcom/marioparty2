@@ -15,8 +15,6 @@ void func_801041C8_410628_Results(void);
 void func_80059C28_5A828(void);
 void func_8005E2FC_5EEFC(void);
 void func_8004340C_4400C(void);
-void func_80050AE0_516E0(void);
-void func_80050E1C_51A1C(void);
 
 void func_80102800_40EC60_Results(void) {
     omInitObjMan(0x14, 0x14);

@@ -7,6 +7,7 @@ void func_801095F0_12CDD0_DayAtTheRaces(void);
 void func_80109628_12CE08_DayAtTheRaces(void);
 void func_801098DC_12D0BC_DayAtTheRaces(void);
 void func_80109A90_12D270_DayAtTheRaces(void);
+void func_80103688_126E68_DayAtTheRaces(void);
 
 void func_80102800_125FE0_DayAtTheRaces(void) {
     func_801095F0_12CDD0_DayAtTheRaces();

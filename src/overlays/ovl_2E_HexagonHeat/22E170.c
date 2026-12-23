@@ -22,18 +22,14 @@ typedef struct TGPlayerWork {
 
 extern s32 D_80106750_2320C0_HexagonHeat[][4];
 extern f32 D_80106790_232100_HexagonHeat[];
-extern u16 D_800FA606_FB206;
 extern s32 D_800F9D30_FA930[];
 extern f32 D_800BF7D4_C03D4;
 extern f32 D_800BF7DC_C03DC;
 extern f32 D_800BF79C_C039C;
 extern s32 D_800F8FD0_F9BD0;
 
-void func_8002F290_2FE90(void *, s32);
 void func_8000C018_CC18(u16);
-void func_8000C38C_CF8C(void);
 void func_8000C56C_D16C(s8);
-void func_8000C460_D060(void);
 void func_801047B8_230128_HexagonHeat(omObjData *);
 void func_80105B78_2314E8_HexagonHeat(omObjData *);
 void func_80105BF0_231560_HexagonHeat(omObjData *);
@@ -42,6 +38,8 @@ void func_80105D00_231670_HexagonHeat(omObjData *);
 void func_80105D7C_2316EC_HexagonHeat(omObjData *);
 void func_80105EF0_231860_HexagonHeat(omObjData *);
 void func_80106058_2319C8_HexagonHeat(omObjData *);
+void func_8002F290_2FE90(void *, s32);
+void func_8000C578_D178(u8);
 
 void func_80102800_22E170_HexagonHeat(void) {
     s32 camIndex;
