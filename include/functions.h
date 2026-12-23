@@ -4,6 +4,7 @@
 #include "ultra64.h"
 #include "common_structs.h"
 #include "process.h"
+#include "game/hmfman.h"
 
 void func_80062B14_63714(void);
 
@@ -142,5 +143,9 @@ void func_80062294_62E94(void);
 void func_80011128_11D28(s32);
 
 s16 func_80025384_25F84(s16 model, s16 arg1, s16 arg2, s32 arg3);
+
+s16 func_8003DBE8_3E7E8(HmfData*, u16, s16, char*);
+
+void func_8002FB6C_3076C(void);
 
 #endif

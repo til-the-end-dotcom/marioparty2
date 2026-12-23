@@ -45,10 +45,65 @@ typedef struct UnkStripDraw {
     /* 0x20 */ char unk20[0x10];
     /* 0x30 */ HuCamera *cam;
 } UnkStripDraw;
+extern f32 D_800FA5BC_FB1BC[];
+extern f32 D_80101078_101C78;
+extern f32 D_800F8410_F9010;
+extern f32 D_800FC8F8_FD4F8[][6];
+extern f32 D_800F92E8_F9EE8[];
+extern f32 D_80100018_100C18[];
+void func_800209C4_215C4(s16, UnkStruct_800D6A78 *, f32 *);
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_80079E60_7AA60);
+void func_80079E60_7AA60(omObjData *object) {
+    Vec pos, at, up;
+    f32 rot_x = D_800FD474_FE074.x;
+    f32 rot_y = D_800FD474_FE074.y;
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_80079FF4_7ABF4);
+    pos.x = D_8010274C_10334C.x + func_800B83C0_B8FC0(rot_y) * func_800B7890_B8490(rot_x) * D_800FA610_FB210;
+    pos.y = D_8010274C_10334C.y + -func_800B83C0_B8FC0(rot_x) * D_800FA610_FB210;
+    pos.z = D_8010274C_10334C.z + func_800B7890_B8490(rot_y) * func_800B7890_B8490(rot_x) * D_800FA610_FB210;
+    at.x = D_8010274C_10334C.x;
+    at.y = D_8010274C_10334C.y;
+    at.z = D_8010274C_10334C.z;
+    up.x = func_800B83C0_B8FC0(rot_y) * func_800B83C0_B8FC0(rot_x);
+    up.y = func_800B7890_B8490(rot_x);
+    up.z = func_800B7890_B8490(rot_y) * func_800B83C0_B8FC0(rot_x);
+    D_800FA5BC_FB1BC[0] = pos.x;
+    D_800FA5BC_FB1BC[1] = pos.z;
+    D_800FA5BC_FB1BC[-1] = D_800FD474_FE074.y; // actually D_800CE178_main?
+    D_800FA5BC_FB1BC[2] = D_800C9B80_CA780->fov;
+    D_800FA5BC_FB1BC[3] = D_80101078_101C78;
+    D_800FA5BC_FB1BC[4] = D_800F8410_F9010;
+    func_80020260_20E60(0, &pos, &at, &up);
+    func_800203DC_20FDC(0);
+}
+
+void func_80079FF4_7ABF4(omObjData *object) {
+    u8 i;
+
+    for (i = 0; i < object->work[0]; i++) {
+        Vec pos, at, up;
+        f32 rot_x = D_80102770_103370[i].x;
+        f32 rot_y = D_80102770_103370[i].y;
+
+        pos.x = D_801013B0_101FB0[i].x + func_800B83C0_B8FC0(rot_y) * func_800B7890_B8490(rot_x) * D_800F94A8_FA0A8[i];
+        pos.y = D_801013B0_101FB0[i].y + -func_800B83C0_B8FC0(rot_x) * D_800F94A8_FA0A8[i];
+        pos.z = D_801013B0_101FB0[i].z + func_800B7890_B8490(rot_y) * func_800B7890_B8490(rot_x) * D_800F94A8_FA0A8[i];
+        at.x = D_801013B0_101FB0[i].x;
+        at.y = D_801013B0_101FB0[i].y;
+        at.z = D_801013B0_101FB0[i].z;
+        up.x = func_800B83C0_B8FC0(rot_y) * func_800B83C0_B8FC0(rot_x);
+        up.y = func_800B7890_B8490(rot_x);
+        up.z = func_800B7890_B8490(rot_y) * func_800B83C0_B8FC0(rot_x);
+        D_800FC8F8_FD4F8[i][1] = pos.x;
+        D_800FC8F8_FD4F8[i][2] = pos.z;
+        D_800FC8F8_FD4F8[i][0] = D_80102770_103370[i].y;
+        D_800FC8F8_FD4F8[i][3] = D_800C9B80_CA780[i].fov;
+        D_800FC8F8_FD4F8[i][4] = D_800F92E8_F9EE8[i];
+        D_800FC8F8_FD4F8[i][5] = D_80100018_100C18[i];
+        func_80020260_20E60(i, &pos, &at, &up);
+        func_800203DC_20FDC(i);
+    }
+}
 
 void func_8007A27C_7AE7C(s32 arg0, s16 arg1, s32 arg2, f32 arg3, Vec *arg4, Vec *arg5) {
     D_8010270C_10330C.unk0 = 0;
@@ -197,9 +252,96 @@ void func_8007A7FC_7B3FC(UnkStripDraw *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007AFDC_7BBDC);
+void func_8007AFDC_7BBDC(omObjData *object) {
+    UnkStruct_8004B7B0 *w = object->data;
+    Vec pos, at, up;
+    UnkStruct_800D6A78 hit;
+    f32 a[2];
+    f32 b[2];
+    f32 dist;
+    f32 rot_x = D_800FD474_FE074.x;
+    f32 rot_y = D_800FD474_FE074.y;
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007B284_7BE84);
+    pos.x = D_8010274C_10334C.x + D_800FA610_FB210 * (func_800B83C0_B8FC0(rot_y) * func_800B7890_B8490(rot_x));
+    pos.y = D_8010274C_10334C.y + -func_800B83C0_B8FC0(rot_x) * D_800FA610_FB210;
+    pos.z = D_8010274C_10334C.z + func_800B7890_B8490(rot_y) * func_800B7890_B8490(rot_x) * D_800FA610_FB210;
+    at.x = D_8010274C_10334C.x;
+    at.y = D_8010274C_10334C.y;
+    at.z = D_8010274C_10334C.z;
+    up.x = func_800B83C0_B8FC0(rot_y) * func_800B83C0_B8FC0(rot_x);
+    up.y = func_800B7890_B8490(rot_x);
+    up.z = func_800B7890_B8490(rot_y) * func_800B83C0_B8FC0(rot_x);
+    D_800FA5BC_FB1BC[0] = pos.x;
+    D_800FA5BC_FB1BC[1] = pos.z;
+    D_800FA5BC_FB1BC[-1] = D_800FD474_FE074.y;
+    D_800FA5BC_FB1BC[2] = D_800C9B80_CA780->fov;
+    D_800FA5BC_FB1BC[3] = D_80101078_101C78;
+    D_800FA5BC_FB1BC[4] = D_800F8410_F9010;
+    func_80020260_20E60(0, &pos, &at, &up);
+    func_800203DC_20FDC(0);
+    dist = func_800B1830_B2430((D_8010274C_10334C.x - pos.x) * (D_8010274C_10334C.x - pos.x) + (D_8010274C_10334C.y - pos.y) * (D_8010274C_10334C.y - pos.y) + (D_8010274C_10334C.z - pos.z) * (D_8010274C_10334C.z - pos.z));
+    w->unk04 = w->unk14 / dist * w->unk0C;
+    w->unk08 = w->unk14 / dist * w->unk10;
+    func_8007B658_7C258(&hit, &D_8010270C_10330C);
+    func_800209C4_215C4(0, &hit, a);
+    func_800209C4_215C4(0, &w->unk20, b);
+    w->unk18 = (a[0] - b[0]) * w->unk0C;
+    w->unk1C = (a[1] - b[1]) * w->unk10;
+    if (w->unk2C != 0) {
+        func_8007A718_7B318();
+        ((void (*)(UnkStruct_8004B7B0 *))w->unk2C)(w);
+        gSPEndDisplayList(D_800FDBCC_FE7CC++);
+    }
+}
+
+void func_8007B284_7BE84(omObjData *object) {
+    UnkStruct_8004B7B0 *w = object->data;
+    s32 i;
+
+    func_8007A718_7B318();
+    for (i = 0; i < object->work[0]; i++, w++) {
+        Vec pos, at, up;
+        UnkStruct_800D6A78 hit;
+        f32 a[2];
+        f32 b[2];
+        f32 dist;
+        f32 rot_x = D_80102770_103370[i].x;
+        f32 rot_y = D_80102770_103370[i].y;
+
+        pos.x = D_801013B0_101FB0[i].x + func_800B83C0_B8FC0(rot_y) * func_800B7890_B8490(rot_x) * D_800F94A8_FA0A8[i];
+        pos.y = D_801013B0_101FB0[i].y + -func_800B83C0_B8FC0(rot_x) * D_800F94A8_FA0A8[i];
+        pos.z = D_801013B0_101FB0[i].z + D_800F94A8_FA0A8[i] * (func_800B7890_B8490(rot_y) * func_800B7890_B8490(rot_x));
+        at.x = D_801013B0_101FB0[i].x;
+        at.y = D_801013B0_101FB0[i].y;
+        at.z = D_801013B0_101FB0[i].z;
+        up.x = func_800B83C0_B8FC0(rot_y) * func_800B83C0_B8FC0(rot_x);
+        up.y = func_800B7890_B8490(rot_x);
+        up.z = func_800B7890_B8490(rot_y) * func_800B83C0_B8FC0(rot_x);
+        D_800FC8F8_FD4F8[i][1] = pos.x;
+        D_800FC8F8_FD4F8[i][2] = pos.z;
+        D_800FC8F8_FD4F8[i][0] = D_80102770_103370[i].y;
+        D_800FC8F8_FD4F8[i][3] = D_800C9B80_CA780[i].fov;
+        D_800FC8F8_FD4F8[i][4] = D_800F92E8_F9EE8[i];
+        D_800FC8F8_FD4F8[i][5] = D_80100018_100C18[i];
+        func_80020260_20E60(i, &pos, &at, &up);
+        func_800203DC_20FDC(i);
+        dist = func_800B1830_B2430((D_801013B0_101FB0[i].x - pos.x) * (D_801013B0_101FB0[i].x - pos.x) + (D_801013B0_101FB0[i].y - pos.y) * (D_801013B0_101FB0[i].y - pos.y) + (D_801013B0_101FB0[i].z - pos.z) * (D_801013B0_101FB0[i].z - pos.z));
+        w->unk04 = w->unk14 / dist * w->unk0C;
+        w->unk08 = w->unk14 / dist * w->unk10;
+        func_8007B658_7C258(&hit, &D_800F9518_FA118[i]);
+        func_800209C4_215C4(0, &hit, a);
+        func_800209C4_215C4(0, &w->unk20, b);
+        w->unk18 = (a[0] - b[0]) * w->unk0C;
+        w->unk1C = (a[1] - b[1]) * w->unk10;
+        if (w->unk2C != 0) {
+            ((void (*)(UnkStruct_8004B7B0 *))w->unk2C)(w);
+            if (i != object->work[0] - 1) {
+                gDPPipeSync(D_800FDBCC_FE7CC++);
+            }
+        }
+    }
+    gSPEndDisplayList(D_800FDBCC_FE7CC++);
+}
 
 void func_8007B658_7C258(UnkStruct_800D6A78 *out, UnkStruct_800D6A78 *normal) {
     Vec eye;

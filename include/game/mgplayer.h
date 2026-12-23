@@ -77,6 +77,8 @@ typedef struct {
 extern s16 D_800F8FE0_F9BE0;
 extern omObjData *D_800FC7B0_FD3B0[];
 
+extern s32 D_800CD438_CE038[][6];
+
 extern u16 D_800FC87A_FD47A;
 extern omObjData *D_800FFFD8_100BD8[];
 

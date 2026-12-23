@@ -1,5 +1,7 @@
 #include "common.h"
 #include "game/board.h"
+#include "game/hmfman.h"
+#include "game/audio.h"
 
 typedef struct UnkSharedBoard {
     s32 playerNo;
@@ -14,6 +16,7 @@ typedef struct UnkCoinProc {
     /* 0x0C */ char unk_0C[4];
 } UnkCoinProc;
 
+extern u16 D_8010163C_10223C[4];
 extern u8 D_800DF646_E0246;
 extern UnkDiceRelated D_800DF4C0_E00C0[5];
 extern u8 D_800DF644_E0244;
@@ -41,8 +44,30 @@ void func_800479E4_485E4(s32 arg0);
 void func_80059120_59D20(Object* arg0, f32 arg1, f32 arg2);
 void func_80047BB8_487B8(s32 arg0);
 void func_8005DDEC_5E9EC(s32 playerNo, s16 arg1, s16 arg2, s16 arg3, u16 arg4) ;
+void func_800537F8_543F8(Vec* arg0, f32* arg1);
+void func_80046308_46F08(s32 arg0);
+s16 func_80062CCC_638CC(void);
+f32 func_80052E5C_53A5C(void);
+void func_80045B40_46740(omObjData *arg0);
+void func_80045F54_46B54(omObjData *arg0);
+extern u8 D_800DF647_E0247;
+extern s32 D_800CBC90_CC890[6];
+extern s32 D_800CBCA8_CC8A8[6];
+void func_800456BC_462BC(omObjData *arg0);
+typedef struct UnkDice2 {
+    s32 unk0;
+    s32 unk4;
+} UnkDice2;
+extern s16 D_800CBCC0_CC8C0[3][2];
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80045650_46250);
+void func_80045650_46250(s32 arg0) {
+    UnkDiceRelated* temp_s0;
+
+    temp_s0 = &D_800DF4C0_E00C0[arg0];
+    if ((temp_s0->unk28 == -1) && (temp_s0->dice->work[0] == 1)) {
+        temp_s0->unk28 = func_8007959C_7A19C(0x314);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_800456BC_462BC);
 
@@ -63,13 +88,107 @@ void func_800461C8_46DC8(void) {
     D_800DF646_E0246 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80046238_46E38);
+void func_80046238_46E38(void) {
+    UnkDiceRelated *entry;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 5; i++) {
+        entry = &D_800DF4C0_E00C0[i];
+
+        for (j = 0; j < DICE_TOTAL; j++) {
+            entry->sprites[j] = -1;
+            entry->predecidedRollValue[j] = 0;
+        }
+
+        entry->rollValueIdx = 0;
+        entry->unk_16 = -1;
+        entry->unk_18 = -1;
+        entry->unk_30 = NULL;
+        entry->unk_26 = -1;
+        entry->unk_14 = -1;
+        entry->unk_0C = 0;
+        entry->dice = NULL;
+        entry->unk_38 = NULL;
+        entry->omObj = NULL;
+        entry->unk_0B = 0;
+        entry->unk_00 = 0;
+        entry->unk28 = -1;
+        entry->unk2A = 0;
+        entry->unk_09 = -1;
+    }
+
+    D_800DF63D_E023D = 0;
+    D_800DF63E_E023E = 1;
+    D_800DF640_E0240 = 25.0f;
+    D_800DF644_E0244 = 1;
+    D_800DF645_E0245 = 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/46250", D_800D2528_D3128);
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80046308_46F08);
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_8004655C_4715C);
+void func_8004655C_4715C(s32 arg0) {
+    UnkDiceRelated *entry;
+    omObjData *obj;
+    Vec pos;
+    f32 pos2d[2];
+    s8 roll;
+
+    entry = &D_800DF4C0_E00C0[arg0];
+
+    if (entry->rollValue[entry->rollValueIdx] != 0 || entry->unk_00 != 0) {
+        if ((entry->dice == NULL) || (entry->dice->work[0] == 2)) {
+            pos.x = gPlayers[arg0].player_obj->coords.x;
+            pos.y = gPlayers[arg0].player_obj->coords.y + D_800DF640_E0240;
+            pos.z = gPlayers[arg0].player_obj->coords.z;
+            func_800537F8_543F8(&pos, pos2d);
+
+            if (entry->sprites[entry->rollValueIdx] == -1) {
+                func_80046308_46F08(arg0);
+                entry->unk_0B = 0;
+            } else {
+                roll = entry->rollValueIdx;
+                func_800822A8_82EA8(entry->sprites[roll], 0, entry->rollValue[roll], 0);
+                SprPrioSet(entry->sprites[entry->rollValueIdx], 0, 0x4000);
+                func_8008225C_82E5C(entry->sprites[entry->rollValueIdx], 0, 1);
+            }
+
+            if ((func_80062CCC_638CC() == 0) && (D_800DF63D_E023D == 0)) {
+                func_800495E4_4A1E4(arg0, entry->rollValueIdx, pos2d[0], pos2d[1] - 8.0f);
+            } else {
+                SprPosSet(entry->sprites[entry->rollValueIdx], 0, pos2d[0], pos2d[1]);
+            }
+
+            if ((pos2d[0] >= 0.0f) && (pos2d[0] <= 320.0f) &&
+                (pos2d[1] >= 0.0f) && (pos2d[1] <= 240.0f)) {
+                SprPosSet(entry->sprites[entry->rollValueIdx], 0, 160,
+                                    120 - (s32)(func_80052E5C_53A5C() * 24.0f));
+            }
+
+            SprAttrReset(entry->sprites[entry->rollValueIdx], 0, 0x8000);
+
+            if (entry->omObj == NULL) {
+                if ((func_80062CCC_638CC() == 0) && (D_800DF63D_E023D == 0)) {
+                    obj = omAddObj(-0x8000, 0, 0, -1, func_80045B40_46740);
+                    entry->omObj = obj;
+                    obj->scale.z = 3.0f;
+                    obj->work[1] = entry->rollValueIdx;
+                } else {
+                    obj = omAddObj(-0x8000, 0, 0, -1, func_80045F54_46B54);
+                    entry->omObj = obj;
+                    obj->scale.z = 1.0f;
+                }
+                obj->work[0] = 0;
+                obj->work[3] = arg0;
+                obj->scale.x = 0.0f;
+                obj->rot.x = 270.0f;
+                obj->trans.y = 0.0f;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80046918_47518);
 
@@ -82,7 +201,39 @@ void func_80046CD8_478D8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80046D2C_4792C);
+s32 func_80046D2C_4792C(s32 arg0) {
+    s32 count = 0;
+    UnkDiceRelated *entry = &D_800DF4C0_E00C0[arg0];
+    s32 i;
+
+    entry->unk_00 = 0;
+    for (i = 0; i < DICE_TOTAL; i++) {
+        if (entry->sprites[i] != -1) {
+            count++;
+            SprKill(entry->sprites[i]);
+            entry->sprites[i] = -1;
+        }
+    }
+
+    if (entry->unk_14 != -1) {
+        if (entry->unk_0C != 0) {
+            entry->unk_0C--;
+            if (entry->unk_0C == 0) {
+                SprAnimKill(entry->unk_14);
+                entry->unk_14 = -1;
+            }
+        }
+        count++;
+    }
+
+    if (entry->omObj != NULL) {
+        omDelObj(entry->omObj);
+        entry->omObj = NULL;
+        count++;
+    }
+
+    return count;
+}
 
 void func_80046E2C_47A2C(s32 arg0) {
     UnkDiceRelated* dice = &D_800DF4C0_E00C0[arg0];
@@ -121,9 +272,229 @@ void func_80046F74_47B74(s32 arg0, s8 arg1) {
     D_800DF4C0_E00C0[arg0].unk_09 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80046F98_47B98);
+s16 func_80046F98_47B98(s32 arg0) {
+    UnkDiceRelated *entry;
+    omObjData *dice;
+    f32 chance;
+    s8 mode;
+    s8 val;
+    s16 sound;
+    s32 rot;
+    s32 tile;
+    s32 i;
+    s16 ret;
+    s32* temp;
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047580_48180);
+    D_800DF647_E0247 = 0;
+    entry = &D_800DF4C0_E00C0[arg0];
+    
+    if (entry->unk_16 != -1) {
+        return -1;
+    }
+    
+    if (entry->rollValueIdx == 0) {
+        func_80046D2C_4792C(arg0);
+    }
+
+    if (entry->unk_09 != -1) {
+        entry->unk_0A = entry->unk_09;
+        entry->unk_09 = -1;
+    } else {
+        entry->unk_0A = 0;
+        if (_CheckFlag(0x3) != 0) {
+            entry->unk_0A = 3;
+            _ClearFlag(0x3);
+        }
+        if (D_800DF645_E0245 == 2) {
+            entry->unk_0A = 2;
+        } else if (D_800DF645_E0245 == 3) {
+            entry->unk_0A = 4;
+            if (entry->rollValueIdx == 0) {
+                if (arg0 != 4) {
+                    if (D_800DF646_E0246 != 0) {
+                        chance = 6.0f;
+                    } else {
+                        chance = 30.0f;
+                    }
+                    if (func_8005A358_5AF58(chance) == 0) {
+                        val = (rand8() % 10) + 1;
+                        entry->predecidedRollValue[1] = val;
+                        entry->predecidedRollValue[0] = val;
+                        D_800DF647_E0247 = 1;
+                    }
+                }
+            }
+        }
+        if (_CheckFlag(0x4) != 0) {
+            entry->unk_0A = 5;
+        }
+    }
+
+    entry->unk_16 = Hu3DModelCreate(DataRead(D_800CBC90_CC890[entry->unk_0A]), 0x6A9);
+    func_80029EDC_2AADC(entry->unk_16, 1);
+    func_800297E8_2A3E8(entry->unk_16, 0.0f, 0.0f, 0.0f);
+    HmfModelObjAttrSet(entry->unk_16, 0x20000, 0x20000);
+
+    if (entry->unk_0A != 5) {
+        entry->unk_2C = DataRead(D_800CBCA8_CC8A8[entry->unk_0A]);
+        entry->unk_1A[0] = func_8003D8F0_3E4F0(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_2C, 0, "tile01_DEF");
+        entry->unk_1A[1] = func_8003DBE8_3E7E8(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_1A[0], 0, "tile02_DEF");
+        entry->unk_1A[2] = func_8003DBE8_3E7E8(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_1A[0], 0, "tile03_DEF");
+        entry->unk_1A[3] = func_8003DBE8_3E7E8(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_1A[0], 0, "tile04_DEF");
+        entry->unk_1A[4] = func_8003DBE8_3E7E8(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_1A[0], 0, "tile06_DEF");
+        entry->unk_1A[5] = func_8003DBE8_3E7E8(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_1A[0], 0, "tile10_DEF");
+
+        tile = rand8() % 10;
+        rot = rand8() & 3;
+        for (i = 0; i < 6; i++) {
+            if ((entry->unk_0A < 3)) {
+                if ((entry->unk_0A >= 0)) {
+                    func_8003E52C_3F12C(entry->unk_1A[i], rot);
+                }
+            }
+            func_8003E560_3F160(entry->unk_1A[i], tile);
+        }
+    } else {
+        entry->unk_2C = NULL;
+        for (i = 0; i < 6; i++) {
+            entry->unk_1A[i] = -1;
+        }
+        func_80029E80_2AA80(entry->unk_16, 0, 2);
+    }
+
+    func_80029A8C_2A68C(entry->unk_16);
+    func_8002A00C_2AC0C(entry->unk_16);
+
+    dice = omAddObj(-0x8000, 1, 1, -1, func_800456BC_462BC);
+    entry->dice = dice;
+    *dice->model = entry->unk_16;
+    omSetStatBit(dice, 0xA0);
+
+    dice->trans.x = gPlayers[arg0].player_obj->coords.x;
+    dice->trans.y = gPlayers[arg0].player_obj->coords.y + D_800DF640_E0240;
+    dice->trans.z = gPlayers[arg0].player_obj->coords.z;
+
+    if (D_800DF647_E0247 == 0) {
+        dice->rot.y = -90.0f;
+    } else {
+        dice->rot.y = 90.0f;
+    }
+    dice->scale.z =
+    dice->scale.y =
+    dice->scale.x =
+    dice->rot.x =
+    dice->rot.z = 0.0f;
+    dice->work[0] = 0;
+    dice->work[1] = 0x87;
+    dice->work[2] = 0;
+    dice->work[3] = arg0;
+
+    entry->unk48 = 1.0f;
+    entry->unk40 = 0.0f;
+    entry->unk44 = 1.0f;
+
+    D_800DF63D_E023D = 0;
+    ret = -1;
+    switch (entry->unk_0A) {
+        case 0:
+            if (D_800DF63D_E023D != 4) {
+                ret = func_8007959C_7A19C(0x31A);
+            } else {
+                func_8007959C_7A19C(0x34B);
+            }
+            break;
+        case 1:
+            func_8007959C_7A19C(0x31A);
+            break;
+        case 2:
+            func_8007959C_7A19C(0x357);
+            break;
+        case 3:
+            func_8007959C_7A19C(0x31A);
+            break;
+        case 4:
+            func_8007959C_7A19C(0x358);
+            break;
+        case 5:
+            func_8007959C_7A19C(0x356);
+            break;
+        default:
+            func_8007959C_7A19C(0x34B);
+            break;
+    }
+
+    return ret;
+}
+
+void func_80047580_48180(s32 arg0, s32 arg1, s32 arg2, char *arg3[]) {
+    UnkDiceRelated *entry = &D_800DF4C0_E00C0[arg0];
+    omObjData *dice;
+    f32 height;
+    s32 i;
+
+    if (entry->unk_16 == -1) {
+        if (D_800DF63D_E023D == 1) {
+            D_800DF640_E0240 = 250.0f;
+        } else {
+            D_800DF640_E0240 = 25.0f;
+        }
+
+        func_80046D2C_4792C(arg0);
+        entry->unk_0A = 0;
+
+        entry->unk_16 = Hu3DModelCreate(DataRead(arg1), 0x6A9);
+        func_80029EDC_2AADC(entry->unk_16, 1);
+        func_800297E8_2A3E8(entry->unk_16, 0.0f, 0.0f, 0.0f);
+        HmfModelObjAttrSet(entry->unk_16, 0x20000, 0x20000);
+        
+        
+        if (arg2 != -1) {
+            entry->unk_2C = DataRead(arg2);
+        } else {
+            entry->unk_2C = NULL;
+        }
+
+        for (i = 0; i < 6; i++) {
+            if (arg3[i] != 0) {
+                if (i == 0) {
+                    entry->unk_1A[0] = func_8003D8F0_3E4F0(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_2C, 0, arg3[0]);
+                } else {
+                    entry->unk_1A[1] = func_8003DBE8_3E7E8(D_800FC834_FD434[entry->unk_16].hmf, entry->unk_1A[0], 0, arg3[i]);
+                }
+            } else {
+                entry->unk_1A[i] = -1;
+            }
+        }
+
+        func_80029A8C_2A68C(entry->unk_16);
+        func_8002A00C_2AC0C(entry->unk_16);
+        D_800DF647_E0247 = 0;
+
+        dice = omAddObj(-0x8000, 1, 1, -1, func_800456BC_462BC);
+        entry->dice = dice;
+        dice->model[0] = entry->unk_16;
+        omSetStatBit(dice, 0xA0);
+        dice->trans.x = gPlayers[arg0].player_obj->coords.x;
+        dice->trans.y = gPlayers[arg0].player_obj->coords.y + D_800DF640_E0240;
+        dice->trans.z = gPlayers[arg0].player_obj->coords.z;
+        dice->rot.y = -90.0f;
+        dice->scale.z =
+        dice->scale.y =
+        dice->scale.x =
+        dice->rot.x =
+        dice->rot.z = 0.0f;
+        dice->work[0] = 0;
+        dice->work[1] = 0x87;
+        dice->work[2] = 0;
+        dice->work[3] = arg0;
+
+        entry->unk48 = 1.0f;
+        entry->unk40 = 0.0f;
+        entry->unk44 = 1.0f;
+
+        func_8007959C_7A19C(0x34B);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/46250", D_800D25C8_D31C8);
 
@@ -209,7 +580,9 @@ void func_80047D78_48978(s32 arg0, s32 arg1) {
     D_800DF4C0_E00C0[arg0].rollValue[D_800DF4C0_E00C0[arg0].rollValueIdx] = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80047DB0_489B0);
+void func_80047DB0_489B0(s32 arg0, s32 arg1) {
+    D_800DF4C0_E00C0[arg0].predecidedRollValue[D_800DF4C0_E00C0[arg0].rollValueIdx] = arg1;
+}
 
 s32 func_80047DE8_489E8(s32 arg0) {
     return D_800DF4C0_E00C0[arg0].rollValue[D_800DF4C0_E00C0[arg0].rollValueIdx];
@@ -318,7 +691,29 @@ Process* func_80049028_49C28(s32 arg0) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80049090_49C90);
+void func_80049090_49C90(void) {
+    Object* temp_v0;
+    Object* temp_s0;
+    f32 var_f20;
+    s32 i;
+    
+    temp_s0 = HuPrcCurrentGet()->user_data;
+    temp_v0 = func_80043510_44110(0x18U, NULL);
+    func_800B3160_B3D60(&temp_v0->coords, temp_s0->coords.x, 0.0f, temp_s0->coords.z);
+    func_800B3160_B3D60(&temp_v0->scale, 2.0f, 2.0f, 2.0f);
+    temp_v0->velocity.x = 35.0f;
+    var_f20 = (f32) func_8005A358_5AF58(360.0f);
+
+    for (i = 0; i < 5; i++) {
+        HuPrcVSleep();
+        temp_v0->velocity.x += 3.0f;
+        var_f20 += 40.0f;
+        func_800B39F0_B45F0(D_800FC834_FD434[temp_v0->omObj1->model[0]].mtx, var_f20);
+    }
+
+    func_8004430C_44F0C(temp_v0);
+    omDelPrcObj(NULL);
+}
 
 static void func_800491B4_49DB4(void* arg0) {
     omAddPrcObj(func_80049090_49C90, 0x4800, 0, 0)->user_data = arg0;
@@ -367,7 +762,9 @@ void func_800495A8_4A1A8(s8 arg0) {
     D_800DF63D_E023D = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_800495B4_4A1B4);
+void func_800495B4_4A1B4(s32 arg0, s8 arg1) {
+    D_800DF4C0_E00C0[arg0].rollValueIdx = arg1;
+}
 
 void func_800495D8_4A1D8(s32 arg0, s32 arg1) {
     D_800DF645_E0245 = arg1;

@@ -147,12 +147,7 @@ typedef struct HuSprite {
     /* 0x134 */ void *unk_134[3];
     /* 0x140 */ Mtx unk_140[3];
     /* 0x200 */ s32 unk_200; // previous attr
-    /* 0x204 */ u16 unk_204;
-    /* 0x206 */ u16 unk_206;
-    /* 0x208 */ u16 unk_208;
-    /* 0x20A */ u16 unk_20A;
-    /* 0x20C */ char unk_20C_pad[0x4];
-} HuSprite; // Size 0x210
+} HuSprite; // Size 0x208
 
 typedef struct HuSprGrp {
     struct HuSprGrp *next;

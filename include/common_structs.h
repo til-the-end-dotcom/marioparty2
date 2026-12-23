@@ -158,7 +158,8 @@ typedef struct UnkomOvl {
 #define DICE_TOTAL 3
 
 typedef struct UnkDiceRelated {
-    /* 0x00 */ s16        unk_00;
+    /* 0x00 */ s8         unk_00;      // dice number is shown even when the value is 0
+    /* 0x01 */ s8         unk_01;
     /* 0x02 */ s8         predecidedRollValue[DICE_TOTAL];   // forced roll values, indexed by unk_08
     /* 0x05 */ s8         rollValue[DICE_TOTAL];   // rolled values, indexed by unk_08
     /* 0x08 */ s8         rollValueIdx;      // current roll index (0-2)

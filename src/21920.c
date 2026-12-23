@@ -138,6 +138,10 @@ extern s16 D_800FD470_FE070;
 void func_80023680_24280(HmfData *, s16, s16);
 void func_80025BA4_267A4(const f32 a[4][4], const f32 b[4][4], f32 dst[4][4]);
 void func_80030CD4_318D4(f32 (*dst)[4], f32 (*src)[4]);
+extern u8 D_801026FC_1032FC[];
+extern s16 D_800FFE00_100A00[][3][13];
+extern u8 D_80101658_102258[][3];
+extern char *D_800C9D64_CA964[];
 
 void func_80020D20_21920(s32 arg0) {
     s16 count = arg0;
@@ -695,7 +699,21 @@ void func_800247EC_253EC(BoardResultWork *arg0, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_800247FC_253FC);
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_8002480C_2540C);
+void func_8002480C_2540C(void) {
+    s16 i, j, k;
+
+    for (i = 0; i < 6; i++) {
+        D_801026FC_1032FC[i] = 0;
+        for (j = 0; j < 3; j++) {
+            for (k = 0; k < 13; k++) {
+                D_800FFE00_100A00[i][j][k] = -1;
+            }
+        }
+    }
+    for (k = 0; k < 13; k++) {
+        D_800FDCA0_FE8A0[k][0] = D_800FDCA0_FE8A0[k][1] = D_800FDCA0_FE8A0[k][2] = 0xFF;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_80024938_25538);
 
@@ -744,7 +762,25 @@ INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2194_D2D94);
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_800252C4_25EC4);
 
-INCLUDE_ASM("asm/nonmatchings/21920", func_80025384_25F84);
+s16 func_80025384_25F84(s16 model, s16 motion, s16 chr, s32 dataNum) {
+    void *data;
+    s32 anim;
+    u16 frame;
+
+    if (D_800FDCA0_FE8A0[chr][motion] != 0xFF) {
+        func_8003E888_3F488(D_800FDCA0_FE8A0[chr][motion]);
+        func_8003E888_3F488(D_80101658_102258[chr][motion]);
+    }
+    data = DataRead(dataNum);
+    anim = func_8003D8F0_3E4F0(D_800FC834_FD434[model].hmf, data, 0, D_800C9D64_CA964[chr + motion * 13]);
+    D_80101658_102258[chr][motion] = anim;
+    func_8003E4F4_3F0F4((s16)anim, 1, 1);
+    DataClose(data);
+    frame = D_800FD7F8_FE3F8[(s16)anim].unk0;
+    D_800FDCA0_FE8A0[chr][motion] = func_8003DBE8_3E7E8(D_800FC834_FD434[model].hmf, anim, 0, D_800C9D64_CA964[chr + motion * 13]);
+    func_80029A8C_2A68C(model);
+    return frame;
+}
 
 void func_80025554_26154(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     UnkStruct_800D1714 *p;

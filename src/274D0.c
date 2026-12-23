@@ -1,5 +1,7 @@
 #include "common.h"
 #include "types.h"
+#include "game/hmflight.h"
+#include "game/board.h"
 
 typedef struct {
     /* 0x00 */ s8 r;
@@ -15,7 +17,7 @@ typedef struct {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ UnkLightData_unk02 unk02[8];
     /* 0x3A */ char unk3A[6];
-    /* 0x40 */ Light unk40[3][8][8];
+    /* 0x40 */ Light unk40[4][8][8];
 } UnkLightData;
 
 #define PACK_FILL_COLOR(r, g, b, a) (GPACK_RGBA5551(r, g, b, a) << 0x10) | GPACK_RGBA5551(r, g, b, a)
@@ -68,8 +70,52 @@ void *func_8003CF84_3DB84(HmfData *, char *);
 f32 func_8003B628_3C228(HmfModelData_Unk64_Unk8C_Struct *arg0, u16 flags, f32 cur, f32 start, f32 speed);
 void func_8003E4F4_3F0F4(s16, u8, u8);
 void func_8003F57C_4017C(s16, s16);
+void func_8002F960_30560(void *arg0, void *arg1, u16 arg2, u16 arg3, u16 arg4, u8 arg5);
+void func_80038DD0_399D0(void);
+extern s32 D_800FD848_FE448;
+void func_8000D3AC_main(void);
+extern u16 D_8010106C_101C6C;
+extern s16 D_800FA1AA_FADAA;
+s32 func_80038F0C_39B0C(void *);
+void *func_8001EB18_1F718(void *);
+s32 func_8003BA2C_3C62C(void *, void *);
+void func_8001D190_1DD90(HmfData *, void *, s32);
+s32 func_8002D5B4_2E1B4(s32);
+s32 func_80038E38_39A38(void *, HmfData *);
+void func_8001D9D4_1E5D4(HmfData *);
+extern s32 D_800F64C4_F70C4;
+void func_8002FD38_30938(HmfData *);
+void func_800B37C0_B43C0(void *);
+void func_80025884_26484(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_800B2060_B2C60(f32 mf[4][4], f32 x, f32 y, f32 z);
+typedef struct {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ s16 unk02[5];
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} UnkHmfVtxGroup;
+u16 func_8001F4AC_200AC(char *name);
+extern HmfData_Unk84_Entry2 *D_800FD89C_FE49C;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_800268D0_274D0);
+void func_800268D0_274D0(void) {
+    s16 var_a1;
+
+    if (D_800FA620_FB220 == NULL) {
+        D_800FA620_FB220 = func_80027138_27D38(sizeof(UnkLightData));
+    }
+    for (var_a1 = 0; var_a1 < 8; var_a1++) {
+        D_800FA620_FB220->unk02[var_a1].stat = 0;
+        D_800FA620_FB220->unk02[var_a1].r =
+            D_800FA620_FB220->unk02[var_a1].g =
+                D_800FA620_FB220->unk02[var_a1].b = 0x40;
+        D_800FA620_FB220->unk02[var_a1].unk04 =
+            D_800FA620_FB220->unk02[var_a1].unk05 = 0;
+        D_800FA620_FB220->unk02[var_a1].unk06 = 100;
+    }
+    D_800FA620_FB220->unk00 = 1;
+}
 
 void func_80026994_27594(void) {
 }
@@ -420,15 +466,256 @@ s32 func_800275C4_281C4(void) {
     return size;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_800277B0_283B0);
+void func_800277B0_283B0(void *arg0, void *arg1, u16 arg2, u16 arg3, u16 arg4, u8 arg5) {
+    s16 modelId;
 
-INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D21FC_D2DFC);
+    func_8002F960_30560(arg0, arg1, arg2, arg3, arg4, arg5);
+    func_80038DD0_399D0();
+    D_800FC834_FD434 = func_80027138_27D38(HU3D_MODEL_MAX * sizeof(HmfModel));
+    for (modelId = 0; modelId < HU3D_MODEL_MAX; modelId++) {
+        D_800FC834_FD434[modelId].hmf = NULL;
+    }
+    func_8002FB6C_3076C();
+    D_800FDC98_FE898 = 0;
+    D_800FD848_FE448 = 0;
+    D_800FDCD0_FE8D0 = 1;
+    D_800FDC9C_FE89C = 0;
+    D_800F94A4_FA0A4 = 1;
+    D_800F8F80_F9B80[0] = D_800F8F80_F9B80[1] = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", Hu3DModelCreate);
+s16 Hu3DModelCreate(u8 *data, u32 arg1) {
+    HmfModel *modelP;
+    HmfData *hmf;
+    void *var_a1;
+    s16 modelId;
+    s16 var_a0;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80027D3C_2893C);
+    for (modelId = 0; modelId < HU3D_MODEL_MAX; modelId++) {
+        if (D_800FC834_FD434[modelId].hmf == NULL) {
+            break;
+        }
+    }
+    if (modelId == HU3D_MODEL_MAX) {
+        osSyncPrintf("Model Entry Over!\n");
+        return -1;
+    }
+    D_8010106C_101C6C = 10000 + modelId * 2;
+    D_800FA1AA_FADAA = 10001 + modelId * 2;
+    modelP = &D_800FC834_FD434[modelId];
+    modelP->unk08 = 0xFF;
+    hmf = modelP->hmf = func_80027138_27D38(sizeof(HmfData));
+    hmf->unk0E = D_8010106C_101C6C;
+    if (data[0] == 'M' && data[1] == 'T') {
+        hmf->unk14 = 0;
+        hmf->unk84 = 0;
+        hmf->unk38 = 0;
+        hmf->unkC8 = 0;
+        if (data[2] == 'N' && data[3] == 'X') {
+            modelP->unk02 = func_80038F0C_39B0C(data);
+            arg1 &= ~(0x10 | 0x1);
+        } else {
+            var_a1 = data + 8;
+            if (data[8] == 'M') {
+                if (data[9] == 'T' && data[10] == 'N' && data[11] == 'X') {
+                    modelP->unk02 = func_80038F0C_39B0C(var_a1);
+                    arg1 &= ~0x11;
+                    var_a1 = func_8001EB18_1F718(data + 12);
+                } else {
+                    modelP->unk02 = 0xFF;
+                }
+            } else {
+                modelP->unk02 = 0xFF;
+            }
+            modelP->unk08 = func_8003BA2C_3C62C(data, var_a1);
+        }
+    } else {
+        func_8001D190_1DD90(hmf, data, arg1);
+        if (hmf->unk38 != 0) {
+            func_80027580_28180(hmf->unk50, D_800FA1AA_FADAA);
+            modelP->unk10 = func_8002D5B4_2E1B4(modelId);
+        } else {
+            modelP->unk10 = -1;
+        }
+        hmf->unk00 = (arg1 >> 10) & 7;
+        modelP->unk18 = arg1;
+        modelP->unk02 = func_80038E38_39A38(data, hmf);
+        if (modelP->unk02 != 0xFF) {
+            if (hmf->unk14 == 0) {
+                func_8001D9D4_1E5D4(hmf);
+            } else {
+                goto skip;
+            }
+        }
+    }
+    if (hmf->unk14 == 0) {
+        arg1 |= 4;
+    }
+skip:
+    modelP->unk18 = arg1;
+    if (arg1 & 8) {
+        D_800FD440_FE040(data);
+    }
+    if (arg1 & 1) {
+        D_800F64C4_F70C4 = modelP->unk18;
+        func_8002FD38_30938(hmf);
+    }
+    hmf->unk0B = 1;
+    if (arg1 & 0x10) {
+        for (var_a0 = 0; var_a0 < hmf->unk10; var_a0++) {
+            if (hmf->unk60[var_a0].unk50 & 0x06000000) {
+                break;
+            }
+        }
+        if (var_a0 == hmf->unk10) {
+            func_80027274_27E74(D_8010106C_101C6C);
+        }
+    }
+    modelP->unk40 =
+        modelP->unk03 =
+            modelP->unk48 =
+                modelP->unk4C =
+                    modelP->unk05 =
+                        modelP->unk54 =
+                            modelP->unk58 =
+                                modelP->unk07 =
+                                    modelP->unk60 = 0;
+    modelP->unk5C = 1.0f;
+    modelP->unk50 = 1.0f;
+    modelP->unk44 = 1.0f;
+    modelP->unk06 = -1;
+    modelP->unk04 = -1;
+    modelP->unk09 = -1;
+    modelP->pos.x = modelP->pos.y = modelP->pos.z = 0.0f;
+    modelP->rot.x = modelP->rot.y = modelP->rot.z = 0.0f;
+    modelP->scale.x = modelP->scale.y = modelP->scale.z = 1.0f;
+    modelP->unk01 = -1;
+    modelP->unk00 = 0;
+    modelP->unkB4 = 0;
+    modelP->unkB8 = 0;
+    func_800B37C0_B43C0(modelP->mtx);
+    return modelId;
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80027FA4_28BA4);
+s32 func_80027D3C_2893C(s16 linkMdlId) {
+    HmfModel *modelP;
+    s16 modelId;
+
+    for (modelId = 0; modelId < HU3D_MODEL_MAX; modelId++) {
+        if (D_800FC834_FD434[modelId].hmf == NULL) {
+            break;
+        }
+    }
+    if (modelId == HU3D_MODEL_MAX) {
+        osSyncPrintf("Model Entry Over!\n");
+        return -1;
+    }
+    modelP = &D_800FC834_FD434[modelId];
+    modelP->hmf = D_800FC834_FD434[linkMdlId].hmf;
+    modelP->unk18 = D_800FC834_FD434[linkMdlId].unk18;
+    modelP->unk00 = D_800FC834_FD434[linkMdlId].unk00;
+    modelP->unk10 = D_800FC834_FD434[linkMdlId].unk10;
+    modelP->unk02 = D_800FC834_FD434[linkMdlId].unk02;
+    modelP->hmf->unk0B++;
+    modelP->unk40 =
+        modelP->unk03 =
+            modelP->unk48 =
+                modelP->unk4C =
+                    modelP->unk05 =
+                        modelP->unk54 =
+                            modelP->unk58 =
+                                modelP->unk07 =
+                                    modelP->unk60 = 0;
+    modelP->unk5C = 1.0f;
+    modelP->unk50 = 1.0f;
+    modelP->unk44 = 1.0f;
+    modelP->unk06 = -1;
+    modelP->unk04 = -1;
+    modelP->unk09 = -1;
+    modelP->unk08 = -1;
+    modelP->unkB4 = 0;
+    modelP->unkB8 = 0;
+    modelP->pos.x = modelP->pos.y = modelP->pos.z = 0.0f;
+    modelP->rot.x = modelP->rot.y = modelP->rot.z = 0.0f;
+    modelP->scale.x = modelP->scale.y = modelP->scale.z = 1.0f;
+    modelP->unk01 = -1;
+    func_800B37C0_B43C0(modelP->mtx);
+    return modelId;
+}
+
+s32 func_80027FA4_28BA4(s32 attr, void *dl, s32 mode) {
+    HmfModel *modelP;
+    HmfData *hmf;
+    s16 modelId;
+
+    for (modelId = 0; modelId < HU3D_MODEL_MAX; modelId++) {
+        if (D_800FC834_FD434[modelId].hmf == NULL) {
+            break;
+        }
+    }
+    if (modelId == HU3D_MODEL_MAX) {
+        osSyncPrintf("Model Entry Over!\n");
+        return -1;
+    }
+    D_8010106C_101C6C = 10000 + modelId * 2;
+    D_800FA1AA_FADAA = 10001 + modelId * 2;
+    modelP = &D_800FC834_FD434[modelId];
+    hmf = modelP->hmf = func_80027154_27D54(sizeof(HmfData), D_800FA1AA_FADAA);
+    hmf->unk0E = D_8010106C_101C6C;
+    hmf->unk3C = dl;
+    hmf->unk0B = 1;
+    hmf->unk00 = ((u32)attr >> 10) & 7;
+    modelP->unk70 = 0;
+    modelP->hmf->unk98 = NULL;
+    modelP->unk08 = 0xFF;
+    modelP->unk18 = attr | 1;
+    modelP->unk40 =
+        modelP->unk03 =
+            modelP->unk48 =
+                modelP->unk4C =
+                    modelP->unk05 =
+                        modelP->unk54 = 0;
+    modelP->unk50 = 1.0f;
+    modelP->unk44 = 1.0f;
+    modelP->unk04 = -1;
+    modelP->unk02 = -1;
+    modelP->unk09 = -1;
+    modelP->unkB4 = 0;
+    modelP->unkB8 = 0;
+    modelP->pos.x = modelP->pos.y = modelP->pos.z = 0.0f;
+    modelP->rot.x = modelP->rot.y = modelP->rot.z = 0.0f;
+    modelP->scale.x = modelP->scale.y = modelP->scale.z = 1.0f;
+    switch (mode & 6) {
+        case 4:
+            func_800B37C0_B43C0(modelP->mtx);
+            hmf->unk3C = func_80027154_27D54(4, D_800FA1AA_FADAA);
+            hmf->unk3C->unk00[0] = dl;
+            hmf->unk60 = func_80027154_27D54(0x68, D_800FA1AA_FADAA);
+            hmf->unk10 = 1;
+            hmf->unk14 = 1;
+            hmf->unk38 = 0;
+            hmf->unkC8 = NULL;
+            hmf->unk60->unk50 = 0;
+            hmf->unk60->unk20 = -1;
+            hmf->unk60->unk5C = -1;
+            hmf->unk60->unk60 = 0;
+            hmf->unkB4 = 0;
+            hmf->unk0A = 0;
+            hmf->unkD4 = func_80025884_26484;
+            hmf->unkD8 = func_800B2060_B2C60;
+            hmf->unk60->unk42 = hmf->unk60->unk44 = hmf->unk60->unk46 = -0x8000;
+            hmf->unk60->unk48 = hmf->unk60->unk4A = hmf->unk60->unk4C = -0x8000;
+        case 0:
+        case 2:
+            modelP->unk01 = -1;
+            break;
+        case 6:
+            modelP->unk01 = 0;
+            break;
+    }
+    modelP->unk00 = mode | 1;
+    return modelId;
+}
 
 s16 func_800282D4_28ED4(s16 arg0, s8 arg1) {
     s16 idx = func_80027D3C_2893C(arg0);
@@ -856,7 +1143,44 @@ void func_8002ACF0_2B8F0(s16 arg0, f32 arg1, f32 arg2, s32 name, s32 flags) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002AF2C_2BB2C);
+void func_8002AF2C_2BB2C(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
+    UnkHmfVtxGroup *grp = (UnkHmfVtxGroup *)hmf->unkB0 + (u16)arg3;
+    Vtx_t *src;
+    Vtx_t *dst;
+    f32 scale = 1.0f - arg1;
+    s16 cx;
+    s16 cy;
+    s16 cz;
+    s16 ox;
+    s16 oy;
+    s16 oz;
+    s16 n;
+    s16 idx;
+    s16 *p;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < arg4; i++) {
+        cx = grp->unk0C;
+        cy = grp->unk10;
+        cz = grp->unk14;
+        ox = cx * arg2;
+        oy = cy * arg2;
+        oz = cz * arg2;
+        n = grp->unk00 & 0x7F;
+        p = grp->unk02;
+        for (j = 0; j < n; j++) {
+            idx = *p;
+            src = (Vtx_t *)hmf->unk40 + idx;
+            dst = &hmf->unk44[D_800FDBE0_FE7E0][idx].v;
+            dst->ob[0] = (src->ob[0] - cx) * scale + ox;
+            dst->ob[1] = (src->ob[1] - cy) * scale + oy;
+            dst->ob[2] = (src->ob[2] - cz) * scale + oz;
+            p++;
+        }
+        grp++;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D2210_D2E10);
 
@@ -864,7 +1188,26 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B184_2BD84);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B4C4_2C0C4);
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002BB4C_2C74C);
+void func_8002BB4C_2C74C(s16 arg0, char *arg1, char *arg2) {
+    HmfData_Unk84_Entry2 *found = NULL;
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    u16 hash;
+    s16 i;
+
+    hash = func_8001F4AC_200AC(arg2);
+    for (i = 0; i < 128; i++) {
+        if (D_800FD89C_FE49C[i].unk_24 != 0 && D_800FD89C_FE49C[i].unk_24 == hash && func_800B0FD0_B1BD0(D_800FD89C_FE49C[i].unk_00, arg2) == 0) {
+            found = &D_800FD89C_FE49C[i];
+            break;
+        }
+    }
+    hash = func_8001F4AC_200AC(arg1);
+    for (i = 0; i < hmf->unk12; i++) {
+        if (hmf->unk84[i].unkC->unk_24 == hash) {
+            hmf->unk84[i].unkC = found;
+        }
+    }
+}
 
 void func_8002BCA8_2C8A8(s16 arg0, f32 du, f32 dv, s32 w, s32 h) {
     HmfData *hmf = D_800FC834_FD434[arg0].hmf;
@@ -1023,7 +1366,9 @@ void func_8002C524_2D124(s16 arg0, u8 arg1, s8 arg2) {
     model->unk5C = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C570_2D170);
+void func_8002C570_2D170(s16 arg0) {
+    D_800FC834_FD434[arg0].unk06 = 0xFF;
+}
 
 void func_8002C59C_2D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     D_800FA60C_FB20C = 1;
@@ -1219,7 +1564,23 @@ void func_8002D124_2DD24(s16 arg0) {
     func_80029A8C_2A68C(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D1EC_2DDEC);
+void func_8002D1EC_2DDEC(s16 arg0, u8 arg1) {
+    HmfModel *temp_s0;
+    HmfModel *temp_v0;
+
+    temp_s0 = &D_800FC834_FD434[arg0];
+    if (temp_s0->unkB4 == NULL) {
+        temp_v0 = func_80027154_27D54(0x48, D_800FA1AA_FADAA);
+        temp_s0->unkB4 = temp_v0;
+        temp_v0->unk03 = arg1;
+        temp_v0->unk02 = 0x40;
+        temp_v0->unk01 = 0x40;
+        temp_v0->unk00 = (s8)0x40U;
+        temp_v0->unk06 = 0x64;
+        temp_v0->unk05 = 0x64;
+        temp_v0->unk04 = 0x64;
+    }
+}
 
 void func_8002D274_2DE74(s16 arg0, s8 arg1, s8 arg2, s8 arg3) {
     HmfModel *other;

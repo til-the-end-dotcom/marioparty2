@@ -108,13 +108,79 @@ void RestoreAnimState(HuSprite *arg0);
 extern Gfx *D_800ED650_EE250;
 extern Vp D_800CD5A0_CE1A0;
 extern Mtx D_800ED610_EE210;
-f32 SprPos3DSet(s16, s16, s16, f32, f32, f32);
+void SprPos3DSet(s16, s16, s16, f32, f32, f32);
 extern f32 D_800ED654_EE254;
 extern s16 D_800FFFD6_100BD6;
+extern HuSprGrp *D_800F64B4_F70B4;
+extern HuSprGrp *D_800F8C40_F9840;
+extern u16 D_80101074_101C74;
+void func_800B3820_B4420(Mtx *);
+void SprBegin(void);
+void func_80053558_main(void);
+HuSprite *GetFirstSprite(void);
+extern void *D_800F9294_F9E94;
+void SprDisp(Gfx **, HuSprite *, s32);
+extern u16 D_800F841C_F901C;
+extern void func_800A43C0_A4FC0(Mtx *m, float l, float r, float b, float t,
+      float n, float f, float scale);
+extern s16 D_800FC89C_FD49C;
+extern s16 D_800FD2A6_FDEA6;
+extern void func_800A46C0_A52C0(Mtx *m, u16 *perspNorm, float fovy,
+     float aspect, float near, float far, float scale);
+extern void func_800A29A0_A35A0(Mtx *m,
+   float xEye, float yEye, float zEye,
+   float xAt, float yAt, float zAt,
+   float xUp, float yUp, float zUp);
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_8007F630_80230);
+void SprExec(Gfx **, s32, s32);
+void SprLayerHook(Gfx **, Mtx *, HuCamera *);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAlloc);
+void func_8007F630_80230(void) {
+    s16 i;
+    void **p;
+
+    D_80101074_101C74 = 0;
+    for (i = 0; i < HUSPR_GRP_MAX; i++) {
+        D_800FA1B0_FADB0[i] = NULL;
+    }
+    D_800F8C40_F9840 = NULL;
+    D_800F64B4_F70B4 = NULL;
+    D_800F841C_F901C = 0;
+    D_800FA5F8_FB1F8[0] =
+        D_800FA5F8_FB1F8[1] =
+            D_800FA5F8_FB1F8[2] =
+                D_801016C0_1022C0 = NULL;
+    D_800FD8BC_FE4BC = NULL;
+    func_800A43C0_A4FC0(&D_800ED610_EE210, -160.0f, 160.0f, -120.0f, 120.0f, 0.0f, 8000.0f, 2.0f);
+    D_800FC89C_FD49C = func_8002838C_28F8C(0, SprExec, 0);
+    func_80029EDC_2AADC(D_800FC89C_FD49C, 1);
+    D_800FD2A6_FDEA6 = func_8002838C_28F8C(0, SprLayerHook, 6);
+    SprAnimInit();
+    func_80083CC0_848C0();
+}
+
+HuSprGrp *SprAlloc(s16 arg0, u16 arg1) {
+    HuSprGrp *temp_v0;
+
+    // Allocation assumes 'members' is the last member of HuSprGrp.
+    temp_v0 = func_80027138_27D38(offsetof(HuSprGrp, members) + arg0 * sizeof(*temp_v0->members));
+    if (temp_v0 == NULL) {
+        return NULL;
+    }
+    temp_v0->unk_08 = arg1;
+    temp_v0->unk_0A = arg0;
+    if (D_800F64B4_F70B4 == NULL) {
+        D_800F64B4_F70B4 = temp_v0;
+    }
+    temp_v0->next = D_800F8C40_F9840;
+    if (temp_v0->next != NULL) {
+        temp_v0->next->prev = temp_v0;
+    }
+    temp_v0->prev = NULL;
+    D_800F8C40_F9840 = temp_v0;
+    D_80101074_101C74++;
+    return temp_v0;
+}
 
 void SprFree(HuSprite *arg0) {
     s16 i;
@@ -133,11 +199,78 @@ void SprFree(HuSprite *arg0) {
     func_80027340_27F40(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprKill);
+void SprKill(s16 arg0) {
+    HuSprGrp *group = D_800FA1B0_FADB0[arg0];
+    HuSprGrp *next = group->next;
+    HuSprGrp *prev = group->prev;
+
+    if (group->members[0] != NULL) {
+        s16 i;
+        HuSprite **mp = group->members;
+
+        for (i = 0; i < group->unk_0A; i++) {
+            SprFree(*mp++);
+        }
+    }
+    if (next != NULL) {
+        next->prev = prev;
+    }
+    if (prev != NULL) {
+        prev->next = next;
+    }
+    if (D_800F64B4_F70B4 == group) {
+        D_800F64B4_F70B4 = prev;
+        if (prev != NULL) {
+            prev->next = NULL;
+        }
+    }
+    if (D_800F8C40_F9840 == group) {
+        D_800F8C40_F9840 = next;
+        if (next != NULL) {
+            next->prev = NULL;
+        }
+    }
+    func_800271D8_27DD8(group);
+    D_800FA1B0_FADB0[arg0] = NULL;
+    D_80101074_101C74--;
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprClose);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprCreate);
+s16 SprCreate(u16 arg0, u16 arg1) {
+    HuSprGrp *temp_v0_2;
+    HuSprite **var_s2;
+    HuSprite *temp_v0_3;
+    s16 var_s4;
+    s16 i;
+
+    for (i = 0; i < HUSPR_GRP_MAX; i++) {
+        if (D_800FA1B0_FADB0[i] == NULL) {
+            break;
+        }
+    }
+    if (i == HUSPR_GRP_MAX) {
+        return -1;
+    }
+    var_s4 = i;
+    temp_v0_2 = SprAlloc(arg0, arg1);
+    if (temp_v0_2 == NULL) {
+        return -1;
+    }
+    D_800FA1B0_FADB0[var_s4] = temp_v0_2;
+    temp_v0_2->unk_0A = 0;
+    var_s2 = temp_v0_2->members;
+    for (i = 0; i < arg0; i++) {
+        *(var_s2++) = temp_v0_3 = func_80027138_27D38(sizeof(HuSprite));
+        if (temp_v0_3 == NULL) {
+            SprKill(var_s4);
+            return -1;
+        }
+        temp_v0_2->unk_0A++;
+    }
+    InitData(temp_v0_2, arg0);
+    return var_s4;
+}
 
 s32 func_8007FBB4_807B4(s16 group, s16 member, u16 count) {
     HuSprGrp *groupPtr = D_800FA1B0_FADB0[group];
@@ -168,7 +301,68 @@ s32 func_8007FBB4_807B4(s16 group, s16 member, u16 count) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_8007FD58_80958);
+s32 func_8007FD58_80958(s16 group, s16 member, u16 count) {
+    HuSprGrp *oldGroup = D_800FA1B0_FADB0[group];
+    HuSprGrp *newGroup;
+    HuSprite **mp;
+    HuSprite *sprite;
+    s16 newSlot;
+    s16 i;
+
+    for (i = 0; i < HUSPR_GRP_MAX; i++) {
+        if (D_800FA1B0_FADB0[i] == NULL) {
+            break;
+        }
+    }
+    if (i == HUSPR_GRP_MAX) {
+        return -1;
+    }
+    newSlot = i;
+    newGroup = SprAlloc(count + oldGroup->unk_0A, oldGroup->unk_08);
+    if (newGroup == NULL) {
+        return -1;
+    }
+    D_800FA1B0_FADB0[newSlot] = newGroup;
+    newGroup->unk_0A = 0;
+    mp = newGroup->members;
+    for (i = 0; i < count; i++) {
+        *(mp++) = sprite = func_80027138_27D38(sizeof(HuSprite));
+        if (sprite == NULL) {
+            SprKill(newSlot);
+            return -1;
+        }
+        newGroup->unk_0A++;
+    }
+    InitData(newGroup, count);
+    newGroup->members[0]->unk_2E = 0;
+    if (member >= 0) {
+        mp = newGroup->members + count - 1;
+        for (i = 0; i < count; i++) {
+            mp[member + 1] = *mp;
+            mp--;
+        }
+        mp = newGroup->members;
+        for (i = 0; i < member + 1; i++) {
+            *(mp++) = oldGroup->members[i];
+        }
+    }
+    mp = &newGroup->members[member] + count + 1;
+    for (i = 0; i < oldGroup->unk_0A - (member + 1); i++) {
+        *(mp++) = (oldGroup->members + member)[i + 1];
+    }
+    newGroup->unk_0A = count + oldGroup->unk_0A;
+    for (i = 0; i < newGroup->unk_0A; i++) {
+        HuSprite *member_sprite = newGroup->members[i];
+
+        member_sprite->unk_00 = i;
+        member_sprite->unk_02 = newGroup->unk_0A;
+    }
+    oldGroup->members[0] = NULL;
+    SprKill(group);
+    D_800FA1B0_FADB0[group] = newGroup;
+    D_800FA1B0_FADB0[newSlot] = NULL;
+    return 0;
+}
 
 void InitAnimState(HuSprAnm *arg0) {
     arg0->unk00 = NULL;
@@ -198,7 +392,69 @@ void RestoreAnimState(HuSprite *arg0) {
     arg0->unk_68.unk17 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", InitData);
+void InitData(HuSprGrp *group, u16 count) {
+    HuSprite *sprite;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < count; i++) {
+        sprite = group->members[i];
+        sprite->unk_04 = 0;
+        sprite->unk_08 = 0;
+        sprite->unk_18 = sprite->unk_1C = 1.0f;
+        sprite->prio = 0x8000;
+        sprite->unk_20 = 0;
+        sprite->unk_24 = 0;
+        sprite->unk_28[0] = sprite->unk_28[1] = sprite->unk_28[2] = 0;
+        sprite->unk_2C = 0x100;
+        if (i != 0) {
+            sprite->unk_2E = 0;
+        } else {
+            sprite->unk_2E = -1;
+        }
+        sprite->unk_30.f = sprite->unk_34.f = 1.0f;
+        sprite->unk_38 = sprite->unk_3A = 0;
+        sprite->unk_3C = sprite->unk_3E = sprite->unk_40 = sprite->unk_42 = 0;
+        sprite->unk_44 = 0;
+        sprite->unk_116 = sprite->unk_114 = -1;
+        sprite->unk_48 = 0.0f;
+        sprite->unk_4C = 0.0f;
+        sprite->unk_50 = sprite->unk_54 = 1.0f;
+        sprite->unk_58 = 0.0f;
+        sprite->unk_5C = 0;
+        sprite->unk_60 = sprite->unk_64 = 1.0f;
+        InitAnimState(&sprite->unk_68);
+        sprite->unk_84 = sprite->unk_68.unk00;
+        sprite->unk_88 = sprite->unk_68.unk04;
+        sprite->unk_0E = (u16)sprite->unk_68.unk06;
+        sprite->unk_0C = (u16)sprite->unk_68.unk08;
+        sprite->unk_8C = sprite->unk_68.unk0C;
+        sprite->unk_10 = sprite->unk_68.unk10;
+        sprite->unk_90 = (u16)sprite->unk_68.unk14;
+        sprite->unk_92 = sprite->unk_68.unk16;
+        sprite->unk_93 = sprite->unk_68.unk17;
+        sprite->unk_94 = sprite->unk_68.unk18;
+        sprite->unk_98 = NULL;
+        sprite->unk_FC.f = 1.0f;
+        for (j = 0; j < 0x10; j++) {
+            sprite->unk_9C[j] = 0xFFFF;
+            sprite->unk_BC[j] = 0;
+        }
+        sprite->unk_100 = 0;
+        sprite->unk_104 = 0;
+        sprite->unk_108[0] = sprite->unk_108[1] = sprite->unk_108[2] = NULL;
+        sprite->unk_00 = i;
+        sprite->unk_02 = count;
+        sprite->unk_118 = sprite->unk_11C = NULL;
+        sprite->unk_128[0] = sprite->unk_128[1] = sprite->unk_128[2] = NULL;
+        sprite->unk_134[0] = sprite->unk_134[1] = sprite->unk_134[2] = NULL;
+        func_800B3820_B4420(&sprite->unk_140[0]);
+        func_800B3820_B4420(&sprite->unk_140[1]);
+        func_800B3820_B4420(&sprite->unk_140[2]);
+        sprite->unk_120 = 0;
+        sprite->unk_124 = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", LinkSprite);
 
@@ -265,7 +521,75 @@ void func_80081378_81F78(void) {
     D_801016C0_1022C0 = D_800FA5F8_FB1F8[D_800FDBE0_FE7E0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprExec);
+void SprExec(Gfx **gfx, s32 arg1, s32 arg2) {
+    HuSprite *sprite;
+    HuSprite *next;
+    s8 flag;
+    Gfx *dlA;
+    Gfx *dlB;
+
+    flag = 0;
+    dlA = NULL;
+    dlB = NULL;
+    D_800FD8BC_FE4BC = NULL;
+    SprBegin();
+    sprite = GetFirstSprite();
+    func_80081378_81F78();
+    D_800F9294_F9E94 = func_80027138_27D38(0x4000);
+    gSPViewport((*gfx)++, &D_800CD5A0_CE1A0);
+    gSPPerspNormalize((*gfx)++, 0x8000);
+    gSPMatrix((*gfx)++, osVirtualToPhysical(&D_800ED610_EE210), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+    gDPPipeSync((*gfx)++);
+    gDPSetTexturePersp((*gfx)++, G_TP_NONE);
+    gSPTexture((*gfx)++, 0xFFFF, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gSPClearGeometryMode((*gfx)++, G_CULL_BOTH);
+    gSPSetGeometryMode((*gfx)++, G_ZBUFFER | G_TEXTURE_GEN_LINEAR);
+    gDPSetBlendColor((*gfx)++, 0, 0, 0, 1);
+    gDPSetAlphaCompare((*gfx)++, G_AC_THRESHOLD);
+    D_800ED650_EE250 = NULL;
+    while (sprite != NULL) {
+        if (sprite->unk_24 & 0x4000) {
+            if (flag) {
+                if (dlA != NULL) {
+                    gSPBranchList(dlA, *gfx + 1);
+                }
+                dlB = (*gfx)++;
+            }
+            flag = 0;
+        } else {
+            if (!flag) {
+                if (dlB != NULL) {
+                    gSPBranchList(dlB, *gfx + 1);
+                }
+                dlA = (*gfx)++;
+                if (D_800ED650_EE250 == NULL) {
+                    D_800ED650_EE250 = *gfx;
+                }
+            }
+            flag = 1;
+        }
+        SprDisp(gfx, sprite, arg2);
+        next = sprite->unk_118;
+        sprite->unk_11C = NULL;
+        sprite->unk_118 = NULL;
+        sprite = next;
+    }
+    if (flag) {
+        gSPEndDisplayList((*gfx)++);
+        if (dlA != NULL) {
+            gSPBranchList(dlA, *gfx);
+        }
+    } else if (D_800ED650_EE250 != NULL) {
+        gSPEndDisplayList(dlB);
+    }
+    gDPSetTextureLUT((*gfx)++, G_TT_NONE);
+    func_800271D8_27DD8(D_800F9294_F9E94);
+    gSPMatrix((*gfx)++, (Mtx *)arg1, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix((*gfx)++, (Mtx *)arg1 + 1, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, ((HuCamera *)arg2)->screenLeft, ((HuCamera *)arg2)->screenTop,
+                  ((HuCamera *)arg2)->screenRight, ((HuCamera *)arg2)->screenBottom);
+}
 
 void SprLayerHook(Gfx **gfx, Mtx *mtx, HuCamera *cam) {
     if (D_800ED650_EE250 != NULL) {
@@ -306,7 +630,40 @@ void TransformPoint(Mtx *m, f32 x, f32 y, f32 z, f32 w, f32 *ox, f32 *oy, f32 *o
     *ow = x * mf[0][3] + y * mf[1][3] + z * mf[2][3] + mf[3][3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprPos3DSet);
+void SprPos3DSet(s16 group, s16 member, s16 cam, f32 x, f32 y, f32 z) {
+    HuSprGrp *grp = D_800FA1B0_FADB0[group];
+    HuSprite *sprite = grp->members[member];
+    HuCamera *c = &D_800C9B80_CA780[cam];
+    Mtx persp;
+    Mtx lookat;
+    u16 perspNorm;
+    f32 x1, y1, z1, w1;
+    f32 x2, y2, z2, w2;
+    s32 depth;
+    f32 s;
+
+    func_800A46C0_A52C0(&persp, &perspNorm, c->fov, 4.0f / 3.0f, c->near, c->far, 1.0f);
+    func_800A29A0_A35A0(&lookat, c->pos.x, c->pos.y, c->pos.z, c->at.x, c->at.y, c->at.z, c->up.x, c->up.y, c->up.z);
+    TransformPoint(&lookat, x, y, z, 1.0f, &x1, &y1, &z1, &w1);
+    TransformPoint(&persp, x1, y1, z1, w1, &x2, &y2, &z2, &w2);
+    if (w2 != 0.0f) {
+        depth = (c->viewports[D_800FFFD6_100BD6].vp.vscale[2] << 5) * z2 / w2 + (c->viewports[D_800FFFD6_100BD6].vp.vtrans[2] << 5);
+    } else {
+        depth = c->viewports[D_800FFFD6_100BD6].vp.vtrans[2] << 5;
+    }
+    if (depth < 0) {
+        depth = 0;
+    } else if (depth > 0x7FC0) {
+        depth = 0x7FC0;
+    }
+    s = func_800B83C0_B8FC0(D_800C9B80_CA780[cam].fov * 0.5) * z1 / func_800B7890_B8490(D_800C9B80_CA780[cam].fov * 0.5);
+    D_800ED654_EE254 = (f32)__builtin_fabs(s);
+    if (D_800ED654_EE254 != 0.0) {
+        sprite->unk_48 = c->viewports[D_800FFFD6_100BD6].vp.vscale[0] / 4.0 * x1 / D_800ED654_EE254 / 1.33333337306976318 + c->viewports[D_800FFFD6_100BD6].vp.vtrans[0] / 4.0;
+        sprite->unk_4C = c->viewports[D_800FFFD6_100BD6].vp.vscale[1] / 4.0 * -y1 / D_800ED654_EE254 + c->viewports[D_800FFFD6_100BD6].vp.vtrans[1] / 4.0;
+    }
+    sprite->unk_44 = depth;
+}
 
 void SprPosPerspectiveSet(s16 group, s16 member, s16 cam, f32 arg3, f32 arg4, f32 arg5) {
     HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
@@ -374,9 +731,15 @@ u8 func_80082314_82F14(s16 group, s16 member) {
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprScaleSet);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprPrioSet);
+void SprPrioSet(s16 group, s16 member, u16 arg2) {
+    HuSprite *sprite_ptr = D_800FA1B0_FADB0[group]->members[member];
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprRotSet);
+    sprite_ptr->prio = arg2;
+}
+
+void SprRotSet(s16 group, s16 member, f32 arg2) {
+    D_800FA1B0_FADB0[group]->members[member]->unk_58 = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprAttrReset);
 

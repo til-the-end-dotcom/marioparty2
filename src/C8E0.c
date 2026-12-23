@@ -158,6 +158,17 @@ typedef struct MinigameE2E98Work {
     /* 0x150 */ s32 (*releaseFunc)(omObjData *, omObjData *);
 } MinigameE2E98Work;
 void func_8002C628_2D228(s16, s16, char *);
+void func_8003C8E0_3D4E0(s16);
+void func_80007790_8390(omObjData *);
+void func_8000BEB0_CAB0(omObjData *arg0, f32 arg1);
+void func_8000BEBC_CABC(omObjData *arg0, f32 arg1);
+void func_8000BEC8_CAC8(omObjData *arg0, f32 arg1);
+void func_8000BED4_CAD4(omObjData *arg0, f32 arg1);
+void func_8000BEE0_CAE0(omObjData *arg0, f32 arg1);
+void func_8000BEEC_CAEC(omObjData *arg0, f32 arg1);
+void func_8000BE74_CA74(omObjData *arg0, f32 arg1);
+extern s16 D_800BF7E4_C03E4[][14];
+s32 func_80025718_26318(s16, s16, s16);
 
 void func_8000BCE0_C8E0(omObjData *obj, u16 index, u16 player, s32 dataNum, s32 attr, f32 speed) {
     s32 base = D_800BF860_C0460[gPlayers[player].character];
@@ -425,9 +436,99 @@ void func_8000C690_D290(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C6FC_D2FC);
+void func_8000C6FC_D2FC(omObjData *arg0, u32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5) {
+    MgPlayerData *temp_s0;
+    s32 var_a0;
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CC74_D874);
+    for (var_a0 = 0; var_a0 < arg0->mdlcnt; var_a0++) {
+        arg0->model[var_a0] = 0;
+    }
+    arg0->data = func_80027154_27D54(sizeof(MgPlayerData), 31000);
+    func_800B0EF0_B1AF0(arg0->data, 0, sizeof(MgPlayerData));
+    temp_s0 = arg0->data;
+    temp_s0->unkE8 = func_80027154_27D54(arg0->mtncnt * sizeof(MgPlayerMotion), 31000);
+    if (D_800BF79A_C039A == 1) {
+        func_8000BCE0_C8E0(arg0, 0, arg3, arg1 | arg2, arg4, 750.0f);
+    } else {
+        arg0->model[0] = func_80018A98_19698(arg1 | arg2, arg4);
+    }
+    arg0->model[1] = func_80018A64_19664((D_800BF799_C0399 != 0) ? 0xD : 1, arg5);
+    func_8003C8E0_3D4E0(arg0->model[1]);
+    for (var_a0 = 0; var_a0 < arg0->mtncnt; var_a0++) {
+        arg0->motion[var_a0] = -1;
+    }
+    for (var_a0 = 0; var_a0 < 21; var_a0++) {
+        temp_s0->unk104[var_a0] = 0;
+    }
+    for (var_a0 = 0; var_a0 < arg0->mtncnt; var_a0++) {
+        temp_s0->unkE8[var_a0].unk00 = 0;
+        temp_s0->unkE8[var_a0].unk02 = 0;
+        temp_s0->unkE8[var_a0].unk04 = -1;
+        temp_s0->unkE8[var_a0].unk08 = -1;
+    }
+    temp_s0->unk57 = gPlayers[arg3].port;
+    arg0->func = func_80007790_8390;
+    temp_s0->unk52 = 0;
+    temp_s0->unkB4 = 1.0f;
+    temp_s0->unk8C = 65536.0f;
+    temp_s0->unkD0 = 0xFFFF;
+    temp_s0->unk4C = 0.5f;
+    temp_s0->unkCC = 1.0f;
+    temp_s0->unk60 = 0;
+    func_8000BEB0_CAB0(arg0, 60.0f);
+    func_8000BEBC_CABC(arg0, 150.0f);
+    func_8000BEC8_CAC8(arg0, 20.0f);
+    func_8000BED4_CAD4(arg0, 30.0f);
+    func_8000BEE0_CAE0(arg0, 50.0f);
+    func_8000BEEC_CAEC(arg0, 40.0f);
+    func_8000BE74_CA74(arg0, 1000.0f);
+    temp_s0->unk9C = temp_s0->unkA0 = temp_s0->unkA4 = 0.0f;
+    temp_s0->unk59 = (s8)arg3;
+    temp_s0->unkC3 = -1;
+    temp_s0->unkC4 = -1;
+    temp_s0->unkB0 = 1.0f;
+    switch (arg1 >> 16) {
+        case 6:
+            temp_s0->unkAC = 0.7f;
+            break;
+        case 4:
+            temp_s0->unkAC = 0.9f;
+            break;
+        case 5:
+            temp_s0->unkAC = 0.8f;
+            break;
+        default:
+            temp_s0->unkAC = 1.0f;
+            break;
+    }
+    var_a0 = gPlayers[arg3].character + 1;
+    D_800BF7E4_C03E4[temp_s0->unk59][0] = var_a0 + 0x33;
+    D_800BF7E4_C03E4[temp_s0->unk59][1] = var_a0 + 0x3A;
+    D_800BF7E4_C03E4[temp_s0->unk59][2] = var_a0 + 0x48;
+    D_800BF7E4_C03E4[temp_s0->unk59][3] = var_a0 + 0x41;
+    D_800BF7E4_C03E4[temp_s0->unk59][4] = var_a0 + 0x4F;
+    D_800BF7E4_C03E4[temp_s0->unk59][5] = var_a0 + 0x56;
+    D_800BF7E4_C03E4[temp_s0->unk59][6] = var_a0 + 0x5D;
+    D_800BF7E4_C03E4[temp_s0->unk59][7] = 0xA4;
+    D_800BF7E4_C03E4[temp_s0->unk59][8] = 0xA5;
+    D_800BF7E4_C03E4[temp_s0->unk59][9] = 0xA6;
+    D_800BF7E4_C03E4[temp_s0->unk59][10] = var_a0 + 0x64;
+    D_800BF7E4_C03E4[temp_s0->unk59][11] = var_a0 + 0x6B;
+    D_800BF7E4_C03E4[temp_s0->unk59][12] = 0xAA;
+    D_800BF7E4_C03E4[temp_s0->unk59][13] = 0xAC;
+}
+
+void func_8000CC74_D874(omObjData *obj, s32 model, s32 motion) {
+    MgPlayerData *work = obj->data;
+    s32 chr;
+    s32 base;
+
+    work->unk5A = model;
+    work->unk5B = motion;
+    chr = gPlayers[work->unk59].character;
+    base = D_800CD438_CE038[chr][1];
+    func_80025384_25F84(model, motion, chr, base | func_80025718_26318(chr, motion, 0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CD28_D928);
 

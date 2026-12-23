@@ -6,4 +6,6 @@
 
 unsigned int func_800A5610_A6210(const char *);
 
+int func_800B0FD0_B1BD0(const char *,const char *);
+
 #endif
