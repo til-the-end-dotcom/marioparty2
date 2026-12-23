@@ -2,6 +2,20 @@
 #include "game/board.h"
 #include "game/duel.h"
 
+typedef struct BobWork {
+    /* 0x00 */ f32 speed;
+    /* 0x04 */ f32 accel;
+    /* 0x08 */ s32 index;
+} BobWork;
+
+typedef struct WinnerWork {
+    /* 0x00 */ f32 modelScale;
+    /* 0x04 */ f32 effectScale;
+    /* 0x08 */ s32 time;
+    /* 0x0C */ s32 index;
+    /* 0x10 */ f32 objScale;
+} WinnerWork;
+
 extern s32 D_80108248_2F7178_name_46;
 extern s32 D_80108238_2F7168_name_46[2];
 extern s32 D_801081F4_2F7124_name_46;
@@ -47,6 +61,16 @@ extern s32 D_80108298_2F71C8_name_46;
 extern s32 D_801081E4_2F7114_name_46;
 extern s32 D_801081D8_2F7108_name_46;
 extern s32 D_801081DC_2F710C_name_46;
+extern s16 D_8010827C_2F71AC_name_46;
+extern s16 D_8010827E_2F71AE_name_46[];
+extern s16 D_80108288_2F71B8_name_46;
+extern s16 D_8010828A_2F71BA_name_46;
+extern s16 D_8010828C_2F71BC_name_46;
+extern Object *D_80108250_2F7180_name_46[];
+extern s32 D_80108230_2F7160_name_46;
+extern f32 D_800CA02C_CAC2C;
+extern s32 D_8010824C_2F717C_name_46;
+extern s16 D_80108270_2F71A0_name_46;
 
 s32 func_80059FD0_5ABD0(s32);
 void func_80106038_2F4F68_name_46(omObjData *obj);
@@ -78,6 +102,9 @@ void func_801073EC_2F631C_name_46(s16 group);
 void func_8005FE10_60A10(void);
 void func_80060034_60C34(u32 playerNo, s32 spaceType);
 void func_800601A0_60DA0(s32 playerNo, s32 arg1);
+void *DataRead(s32 dirAndFile);
+void func_80107D00_2F6C30_name_46(omObjData *obj);
+void func_80107978_2F68A8_name_46(omObjData *obj);
 
 void func_80102800_2F1730_name_46(void) {
     s32 i;
@@ -838,13 +865,47 @@ s32 func_80106F2C_2F5E5C_name_46(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80106F38_2F5E68_name_46);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_801070C8_2F5FF8_name_46);
+void func_801070C8_2F5FF8_name_46(void) {
+    void *data;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_name/2F1730", D_80108198_2F70C8_name_46);
+    data = DataRead(0x3A);
+    D_8010827C_2F71AC_name_46 = SprAnimRead(data);
+    DataClose(data);
+    data = DataRead(0x38);
+    D_8010828C_2F71BC_name_46 = SprAnimRead(data);
+    DataClose(data);
+    data = DataRead(0x3C);
+    D_8010828A_2F71BA_name_46 = SprAnimRead(data);
+    DataClose(data);
+    D_80108288_2F71B8_name_46 = 0;
+}
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_name/2F1730", D_801081AC_2F70DC_name_46);
+s16 func_80107158_2F6088_name_46(s16 x, s16 y) {
+    s32 offsetX[5] = { -36, -16, 4, 8, 22 };
+    s32 offsetY[5] = { 0, 0, 0, 4, 4 };
+    s32 anims[5] = { D_8010827C_2F71AC_name_46, D_8010827C_2F71AC_name_46, D_8010828A_2F71BA_name_46, D_8010828C_2F71BC_name_46, D_8010828C_2F71BC_name_46 };
+    s16 group;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107158_2F6088_name_46);
+    group = D_8010827E_2F71AE_name_46[D_80108288_2F71B8_name_46] = SprCreate(6, 5);
+    func_800824F4_830F4(group, 1, 0);
+    func_800824F4_830F4(group, 2, 0);
+    func_800824F4_830F4(group, 3, 0);
+    func_800824F4_830F4(group, 4, 0);
+    func_800824F4_830F4(group, 5, 0);
+    SprAnimSet(group, 0, D_8010827C_2F71AC_name_46, 0);
+    SprAttrReset(group, 0, 0xFFFF);
+    SprAttrSet(group, 0, 0x8000);
+    SprPosSet(group, 0, x, y);
+    for (i = 1; i < 6; i++) {
+        SprAnimSet(group, i, anims[i - 1], 0);
+        SprAttrReset(group, i, 0xFFFF);
+        SprAttrSet(group, i, 0x8000);
+        SprPosSet(group, i, offsetX[i - 1], offsetY[i - 1]);
+    }
+    D_80108288_2F71B8_name_46++;
+    return group;
+}
 
 void func_801073EC_2F631C_name_46(s16 group) {
     s16 i;
@@ -854,16 +915,162 @@ void func_801073EC_2F631C_name_46(s16 group) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107448_2F6378_name_46);
+void func_80107448_2F6378_name_46(s16 group, f32 time) {
+    s32 value;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107644_2F6574_name_46);
+    value = time * 100.0f;
+    SprAttrReset(group, 5, 0x8000);
+    func_800822A8_82EA8(group, 5, value % 10, 0);
+    func_8008225C_82E5C(group, 5, 1);
+    value /= 10;
+    SprAttrReset(group, 4, 0x8000);
+    func_800822A8_82EA8(group, 4, value % 10, 0);
+    func_8008225C_82E5C(group, 4, 1);
+    SprAttrReset(group, 3, 0x8000);
+    func_800822A8_82EA8(group, 3, 7, 0);
+    func_8008225C_82E5C(group, 3, 1);
+    value /= 10;
+    SprAttrReset(group, 2, 0x8000);
+    func_800822A8_82EA8(group, 2, value % 10, 0);
+    func_8008225C_82E5C(group, 2, 1);
+    value /= 10;
+    if (value != 0) {
+        SprAttrReset(group, 1, 0x8000);
+        func_800822A8_82EA8(group, 1, value, 0);
+        func_8008225C_82E5C(group, 1, 1);
+    } else {
+        SprAttrSet(group, 1, 0x8000);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_801076B4_2F65E4_name_46);
+void func_80107644_2F6574_name_46(s16 group, f32 scale) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107850_2F6780_name_46);
+    for (i = 0; i < 6; i++) {
+        SprScaleSet(group, i, scale, scale);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107978_2F68A8_name_46);
+void func_801076B4_2F65E4_name_46(void) {
+    f32 speed;
+    f32 scale;
+    s32 time;
+    s32 index;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107C44_2F6B74_name_46);
+    scale = 1.0f;
+    index = 0;
+    if (D_80108230_2F7160_name_46 == 2) {
+        index = 0;
+    }
+    if (D_80108230_2F7160_name_46 == 3) {
+        index = 1;
+    }
+    if (D_80108230_2F7160_name_46 == 1) {
+        omDelPrcObj(NULL);
+    }
+    speed = -0.05f;
+    time = 0;
+    do {
+        scale += speed;
+        if ((speed < 0.0f & scale < 0.8f) || (speed > 0.0f & scale > 1.2f)) {
+            speed = -speed;
+        }
+        time++;
+        func_80107644_2F6574_name_46(D_80108268_2F7198_name_46[index], scale);
+        HuPrcVSleep();
+    } while (((time >= 30) & (scale == 1.0f)) == 0);
+    omDelPrcObj(NULL);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80107D00_2F6C30_name_46);
+void func_80107850_2F6780_name_46(void) {
+    omObjData *obj;
+    WinnerWork *work;
+    s32 index;
+
+    index = 0;
+    if (D_80108230_2F7160_name_46 == 2) {
+        index = 1;
+    }
+    if (D_80108230_2F7160_name_46 == 3) {
+        index = 0;
+    }
+    if (D_80108230_2F7160_name_46 != 1) {
+        obj = omAddObj(16, 0, 0, -1, func_80107978_2F68A8_name_46);
+        work = obj->data = func_80027154_27D54(sizeof(WinnerWork), 0x7918);
+        work->modelScale = 0.0f;
+        work->effectScale = 0.0f;
+        work->time = 0;
+        work->index = index;
+        work->objScale = 1.0f;
+        HmfModelObjAttrSet(*D_80108250_2F7180_name_46[work->index]->omObj1->model, 0x20000, 0x20000);
+        func_80029A8C_2A68C(*D_80108250_2F7180_name_46[work->index]->omObj1->model);
+        func_8002A00C_2AC0C(*D_80108250_2F7180_name_46[work->index]->omObj1->model);
+        D_800CA02C_CAC2C = 0.0f;
+    }
+}
+
+void func_80107978_2F68A8_name_46(omObjData *obj) {
+    WinnerWork *work = obj->data;
+
+    work->objScale += 0.01f;
+    if (work->objScale < 1.3f) {
+        D_80108250_2F7180_name_46[work->index]->scale.x = work->objScale;
+        D_80108250_2F7180_name_46[work->index]->scale.y = work->objScale;
+        D_80108250_2F7180_name_46[work->index]->scale.z = work->objScale;
+        return;
+    }
+    if (work->modelScale == 0.0f) {
+        func_800298A4_2A4A4(D_8010824C_2F717C_name_46, 4, 0);
+        func_80029714_2A314(D_8010824C_2F717C_name_46, D_80108250_2F7180_name_46[work->index]->coords.x, D_80108250_2F7180_name_46[work->index]->coords.y + 250.0f, D_80108250_2F7180_name_46[work->index]->coords.z);
+        func_800297E8_2A3E8(D_8010824C_2F717C_name_46, 5.0f, 5.0f, 5.0f);
+        func_80029E80_2AA80(D_8010824C_2F717C_name_46, 1, 0);
+        func_80029FE4_2ABE4(D_8010824C_2F717C_name_46, 2.5f);
+        func_80079D10_7A910(D_800F8C58_F9858[1], 20, 0, 20);
+        func_800794A8_7A0A8(45);
+        func_8007959C_7A19C(0x3C7);
+        D_80108270_2F71A0_name_46 = func_8007959C_7A19C(0x4B5);
+    }
+    func_8002AC10_2B810(*D_80108250_2F7180_name_46[work->index]->omObj1->model, work->modelScale, work->effectScale, 2);
+    D_800CA02C_CAC2C += 20.0f;
+    if (work->modelScale < 1.0f) {
+        work->modelScale += 0.02f;
+    }
+    func_800297E8_2A3E8(*D_80108250_2F7180_name_46[work->index]->omObj1->model, work->effectScale, work->effectScale, work->effectScale);
+    work->effectScale += 0.4f;
+    work->time++;
+    if (work->time == 2) {
+        D_801081D0_2F7100_name_46 = 1;
+    }
+    if (work->effectScale >= 16.0f) {
+        func_800442DC_44EDC(D_80108250_2F7180_name_46[work->index]);
+        omDelObj(obj);
+    }
+}
+
+void func_80107C44_2F6B74_name_46(s32 index) {
+    f32 speeds[2] = { 2.5f, -2.5f };
+    f32 accels[2] = { 1.0f, -1.0f };
+    omObjData *obj;
+    BobWork *work;
+
+    obj = omAddObj(16, 0, 0, -1, func_80107D00_2F6C30_name_46);
+    work = obj->data = func_80027154_27D54(sizeof(BobWork), 0x7918);
+    work->speed = speeds[index];
+    work->accel = accels[index];
+    work->index = index;
+}
+
+void func_80107D00_2F6C30_name_46(omObjData *obj) {
+    BobWork *work = obj->data;
+
+    D_80108250_2F7180_name_46[work->index]->coords.y += work->speed;
+    work->speed += work->accel * 0.1f;
+    if (work->speed >= 1.0) {
+        work->speed = 1.0f;
+        work->accel = -work->accel;
+    }
+    if (work->speed <= -1.0) {
+        work->speed = -1.0f;
+        work->accel = -work->accel;
+    }
+}

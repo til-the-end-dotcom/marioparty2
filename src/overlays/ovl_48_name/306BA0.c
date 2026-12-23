@@ -44,6 +44,14 @@ extern s32 D_8010892C_30CCCC_name_48;
 extern s32 D_80108924_30CCC4_name_48;
 extern s32 D_80108918_30CCB8_name_48;
 extern s32 D_8010891C_30CCBC_name_48;
+extern const char D_801088E4_30CC84_name_48[];
+extern const char D_801088E8_30CC88_name_48[];
+extern const char D_801088EC_30CC8C_name_48[];
+extern const char D_801088F0_30CC90_name_48[];
+extern const char D_801088F4_30CC94_name_48[];
+extern const char D_801088F8_30CC98_name_48[];
+
+void func_80054040_54C40(s16 arg0, s16 arg1);
 
 s32 func_80059FD0_5ABD0(s32);
 void func_80050E1C_51A1C(void);
@@ -69,10 +77,10 @@ void func_801029A0_306D40_name_48(void);
 void func_80102BD4_306F74_name_48(omObjData *obj);
 s16 func_8010571C_309ABC_name_48(s16 x, s16 y, s16 w, s16 h, s16 arg4, s16 arg5, s32 arg6);
 s32 func_80105884_309C24_name_48(void);
-
 void func_8005FE10_60A10(void);
 void func_80060034_60C34(u32 playerNo, s32 spaceType);
 void func_800601A0_60DA0(s32 playerNo, s32 arg1);
+void func_800695D8_6A1D8(s16 arg0, s16 arg1);
 
 void func_80102800_306BA0_name_48(void) {
     RectF scissor = { 8.0f, 8.0f, 312.0f, 232.0f };
@@ -823,9 +831,37 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_48_name/306BA0", D_801088F4_30CC94
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_48_name/306BA0", D_801088F8_30CC98_name_48);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_48_name/306BA0", func_80107FC8_30C368_name_48);
+void func_80107FC8_30C368_name_48(void) {
+    func_800695D8_6A1D8(func_800691FC_69DFC(9, D_801088E4_30CC84_name_48, 160, 56, 1.0, 1.0, 1), 25);
+    HuPrcSleep(30);
+    func_800695D8_6A1D8(func_800691FC_69DFC(9, D_801088E8_30CC88_name_48, 160, 56, 1.0, 1.0, 1), 25);
+    HuPrcSleep(30);
+    func_800695D8_6A1D8(func_800691FC_69DFC(9, D_801088EC_30CC8C_name_48, 160, 56, 1.0, 1.0, 1), 25);
+    HuPrcSleep(30);
+    func_800695D8_6A1D8(func_800691FC_69DFC(9, D_801088F0_30CC90_name_48, 160, 56, 1.0, 1.0, 1), 25);
+    HuPrcSleep(30);
+    func_800695D8_6A1D8(func_800691FC_69DFC(9, D_801088F4_30CC94_name_48, 160, 56, 1.0, 1.0, 1), 25);
+    HuPrcSleep(30);
+    func_800695D8_6A1D8(func_800691FC_69DFC(9, D_801088F8_30CC98_name_48, 160, 56, 1.0, 1.0, 1), 30);
+    D_80108910_30CCB0_name_48 = 1;
+    omDelPrcObj(NULL);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_48_name/306BA0", func_80108168_30C508_name_48);
+void func_80108168_30C508_name_48(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        func_80054040_54C40(0, 8 - i * 2);
+        HuPrcVSleep();
+        func_80054040_54C40(0, i * 2 - 8);
+        HuPrcVSleep();
+        func_80054040_54C40(8 - i, 0);
+        HuPrcVSleep();
+        func_80054040_54C40(i - 8, 0);
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_48_name/306BA0", func_80108220_30C5C0_name_48);
 
