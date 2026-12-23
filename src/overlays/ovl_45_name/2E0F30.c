@@ -1,4 +1,39 @@
 #include "common.h"
+#include "game/board.h"
+
+typedef struct WarpBlockSwapWork {
+    /* 0x00 */ s16 startX;
+    /* 0x02 */ s16 startY;
+    /* 0x04 */ s16 endX;
+    /* 0x06 */ s16 endY;
+    /* 0x08 */ s16 duration;
+    /* 0x0A */ s16 spriteGroup;
+} WarpBlockSwapWork;
+
+extern s16 D_80110D24_2EF454_name_45[];
+extern s16 D_80110D34_2EF464_name_45[];
+extern Object *D_8011304C_2F177C_name_45;
+extern Object *D_80113050_2F1780_name_45[];
+extern s16 D_80110E04_2EF534_name_45[];
+extern Object *D_800F64C8_F70C8;
+extern s32 D_80110E14_2EF544_name_45;
+extern s32 D_80110EF0_2EF620_name_45[];
+extern s32 D_80110ECC_2EF5FC_name_45[];
+extern Object *D_801130AC_2F17DC_name_45[];
+extern s32 D_80110EA8_2EF5D8_name_45[];
+extern s16 D_80110F3C_2EF66C_name_45;
+extern s16 D_80110DE0_2EF510_name_45[][2];
+extern u8 *D_801130C8_2F17F8_name_45;
+extern s8 D_80111610_2EFD40_name_45[][5];
+extern s32 D_801130C4_2F17F4_name_45;
+extern s32 D_80112DE8_2F1518_name_45;
+extern u8 D_801134A0_2A8770_name_3E[];
+extern u8 D_80112DC4_2F14F4_name_45[];
+
+void func_8005B338_5BF38(Object **arg0);
+void func_80105D38_2E4468_name_45(s16 arg0);
+void func_80106600_2E4D30_name_45(void);
+void func_8010B9AC_2EA0DC_name_45(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102800_2E0F30_name_45);
 
@@ -10,13 +45,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102A44_2E1174
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102AB0_2E11E0_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102B54_2E1284_name_45);
+void func_80102B54_2E1284_name_45(void) {
+    GW_SYSTEM *system = &GwSystem;
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        _SetFlag(D_80110D24_2EF454_name_45[i]);
+    }
+    func_8005521C_55E1C(D_80110D34_2EF464_name_45[system->star_spawn_indices[system->unk_0A]], 14);
+    _ClearFlag(D_80110D24_2EF454_name_45[system->star_spawn_indices[system->unk_0A]]);
+    if (system->unk_1C != -1) {
+        func_8005521C_55E1C(D_80110D34_2EF464_name_45[system->unk_1C], 15);
+        func_800509C4_515C4(D_80110D34_2EF464_name_45[system->unk_1C]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102C3C_2E136C_name_45);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102D28_2E1458_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102F4C_2E167C_name_45);
+void func_80102F4C_2E167C_name_45(Object **arg0) {
+    Object *obj = *arg0;
+
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.6f;
+    HuPrcSleep(3);
+    while (obj->velocity.z != 0.0f) {
+        HuPrcVSleep();
+    }
+    func_80044494_45094(*arg0, 0, 2);
+    func_8005B338_5BF38(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102FFC_2E172C_name_45);
 
@@ -26,9 +85,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80103968_2E2098
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_801039E4_2E2114_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80103A64_2E2194_name_45);
+void func_80103A64_2E2194_name_45(void) {
+    D_800FA198_FAD98 = 1;
+    D_800FC734_FD334 = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    func_80067C6C_6886C(gPlayers[GwSystem.current_player_index].port);
+    omPrcResetStatBit(HuPrcCurrentGet(), 0x80);
+    D_800FA198_FAD98 = 0;
+    D_800FC734_FD334 = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80103AF4_2E2224_name_45);
+void func_80103AF4_2E2224_name_45(void) {
+    D_800FA198_FAD98 = 1;
+    D_800FC734_FD334 = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    func_80067C6C_6886C(gPlayers[GwSystem.current_player_index].port);
+    D_800FA198_FAD98 = 0;
+    D_800FC734_FD334 = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80103B70_2E22A0_name_45);
 
@@ -66,11 +140,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80105D0C_2E443C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80105D38_2E4468_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80105E3C_2E456C_name_45);
+void func_80105E3C_2E456C_name_45(void) {
+    s32 i;
+
+    D_8011304C_2F177C_name_45 = NULL;
+    for (i = 0; i < 7; i++) {
+        D_80113050_2F1780_name_45[i] = NULL;
+        if (_CheckFlag(D_80110E04_2EF534_name_45[i]) == 0) {
+            func_80105D38_2E4468_name_45(i);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80105EC4_2E45F4_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80105FAC_2E46DC_name_45);
+void func_80105FAC_2E46DC_name_45(void) {
+    if (D_800F64C8_F70C8 != NULL) {
+        func_8004430C_44F0C(D_800F64C8_F70C8);
+    }
+    if (D_80110E14_2EF544_name_45 != -1) {
+        func_80041B40_42740(D_80110E14_2EF544_name_45);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80105FF4_2E4724_name_45);
 
@@ -86,15 +177,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80106444_2E4B74
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_801065A0_2E4CD0_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80106600_2E4D30_name_45);
+void func_80106600_2E4D30_name_45(void) {
+    HuPrcSleep(D_80110EF0_2EF620_name_45[GwSystem.current_board_index]);
+    func_8007959C_7A19C(D_80110ECC_2EF5FC_name_45[GwSystem.current_board_index]);
+    omDelPrcObj(NULL);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010665C_2E4D8C_name_45);
+void func_8010665C_2E4D8C_name_45(s32 arg0) {
+    func_80029E80_2AA80(D_801130AC_2F17DC_name_45[arg0]->omObj1->model[0], 5, 0);
+    if (D_80110EA8_2EF5D8_name_45[GwSystem.current_board_index] != -1) {
+        func_8007959C_7A19C(D_80110EA8_2EF5D8_name_45[GwSystem.current_board_index]);
+    }
+    if (D_80110ECC_2EF5FC_name_45[GwSystem.current_board_index] != -1) {
+        omAddPrcObj(func_80106600_2E4D30_name_45, 0x1000, 0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80106700_2E4E30_name_45);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010676C_2E4E9C_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_801067E4_2E4F14_name_45);
+void func_801067E4_2E4F14_name_45(void) {
+    func_80041B60_42760(9, &GetSpaceData(D_80110F3C_2EF66C_name_45)->coords, D_80110DE0_2EF510_name_45[0][0], D_80110DE0_2EF510_name_45[0][1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80106820_2E4F50_name_45);
 
@@ -152,7 +257,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80107AE0_2E6210
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80108320_2E6A50_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80108754_2E6E84_name_45);
+s32 func_80108754_2E6E84_name_45(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        if (D_801130C8_2F17F8_name_45[i] != 0) {
+            if (D_80111610_2EFD40_name_45[D_801130C4_2F17F4_name_45][i] == arg0) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_801087C0_2E6EF0_name_45);
 
@@ -184,13 +300,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010B29C_2E99CC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010B3B4_2E9AE4_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010B750_2E9E80_name_45);
+void func_8010B750_2E9E80_name_45(void) {
+    GW_SYSTEM *system = &GwSystem;
+
+    D_800CCC16 = 1;
+    func_800556F4_562F4(D_80110D34_2EF464_name_45[system->star_spawn_indices[system->unk_0A]], 1);
+    D_800CCC16 = 0;
+    if (func_800670B0_67CB0() >= 0) {
+        HuPrcSleep(-1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010B7C0_2E9EF0_name_45);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010B9AC_2EA0DC_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010BBF8_2EA328_name_45);
+Process *func_8010BBF8_2EA328_name_45(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY, s16 duration) {
+    Process *process;
+    WarpBlockSwapWork *work;
+
+    process = omAddPrcObj(func_8010B9AC_2EA0DC_name_45, 0x4001, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    work->startX = startX;
+    work->startY = startY;
+    work->endX = endX;
+    work->endY = endY;
+    work->duration = duration;
+    work->spriteGroup = spriteGroup;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010BCA4_2EA3D4_name_45);
 
@@ -244,4 +383,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_801106E4_2EEE14
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80110908_2EF038_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80110C84_2EF3B4_name_45);
+s32 func_80110C84_2EF3B4_name_45(void) {
+    if (D_80112DE8_2F1518_name_45 != 0) {
+        D_80112DE8_2F1518_name_45 = 0;
+        return 2;
+    }
+    return func_80044800_45400(D_80112DC4_2F14F4_name_45) + 1;
+}

@@ -1,0 +1,136 @@
+#ifndef _GAME_BOARD_H
+#define _GAME_BOARD_H
+
+#include "common.h"
+
+#define CUR_PLAYER -1
+
+/* a model placed on the board */
+typedef struct Object {
+/* 0x00 */ struct Object *prev;
+/* 0x04 */ struct Object *next;
+/* 0x08 */ u8 unk8;
+/* 0x09 */ s8 unk9;
+/* 0x0A */ u16 flags;
+/* 0x0C */ Vec coords;
+/* 0x18 */ Vec rot;
+/* 0x24 */ Vec scale;
+/* 0x30 */ Vec velocity;
+/* 0x3C */ omObjData *omObj1;
+/* 0x40 */ omObjData *omObj2;
+/* 0x44 */ s16 unk44;
+/* 0x46 */ s16 unk46;
+} Object; // sizeof 0x48
+
+typedef struct event_list_entry {
+    s16 activation_type;
+    s16 execution_type;
+    void (*event_fn)();
+} event_list_entry;
+
+typedef struct event_table_entry {
+    s16 space_index;
+    event_list_entry *event_list;
+} event_table_entry;
+
+typedef struct UnkVibrateProcess {
+    s16 playerNo;
+    s16 vibrateStrength;
+    s16 sleepTime;
+    Process *proc;
+} UnkVibrateProcess;
+
+/* a player's item window */
+typedef struct Unk3 {
+    u8 unk_00;
+    u8 unk_01;
+    s16 unk_02;
+    omObjData *unk_04;
+    s16 winID;
+    char unk_0A[2];
+    char *unk_0C;
+} Unk3; // sizeof 0x10
+
+extern s8 D_800CCC16;
+extern s16 D_800FA198_FAD98;
+extern s16 D_800FC734_FD334;
+
+SpaceData *GetSpaceData(s16 spaceIdx);
+GW_PLAYER *BoardPlayerGet(s32 playerNo);
+s16 GetCurrentPlayerIndex(void);
+
+void func_80041B40_42740(s32 arg0);
+void func_80041B60_42760(s8 arg0, Vec *arg1, s16 arg2, s16 arg3);
+s32 func_80041AEC_426EC(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
+f32 func_80042BE0_437E0(Vec *arg0);
+void func_80043DAC_449AC(Object *arg0);
+Object *func_80043F7C_44B7C(Object *src);
+void func_80044258_44E58(Object *arg0);
+void func_800442DC_44EDC(Object *arg0);
+void func_8004430C_44F0C(Object *arg0);
+void func_80044494_45094(Object *arg0, s16 arg1, u16 arg2);
+void func_80044530_45130(Object *arg0, s16 arg1, s32 arg2, s32 arg3, u16 arg4);
+s16 func_80044800_45400(void *arg0);
+void func_8004B224_4BE24(u8 *output, s32 count);
+void func_8004CA14_4D614(s32 playerNo, s32 coins);
+void func_8004CA34_4D634(s32 playerNo, s32 coins);
+void func_8004D60C_4E20C(s32 idx, void (*func)());
+void func_80050860_51460(void);
+void func_800508E4_514E4(s16 arg0, s32 arg1);
+void func_800509C4_515C4(s16 arg0);
+Process *func_80052F70_53B70(f32 arg0);
+void func_80053608_54208(f32 arg0);
+f32 func_80053614_54214(void);
+u16 func_80053620_54220(Vec *arg0);
+void func_80053980_54580(f32 arg0);
+f32 func_8005398C_5458C(void);
+s32 func_80053998_54598(void);
+void func_80054268_54E68(f32 arg0);
+void func_800542B8_54EB8(s16 arg0);
+void func_800542E8_54EE8(s32 arg0, s16 arg1);
+s16 func_80054BB0_557B0(u16 linkIdx, u16 spaceIdx);
+void func_8005521C_55E1C(s16 spaceIdx, s32 newSpaceType);
+void func_8005568C_5628C(event_table_entry *arg0);
+void func_800556F4_562F4(s16 spaceIdx, s16 arg1);
+void func_80055928_56528(s16 *arg0);
+void func_8005600C_56C0C(s32 arg0, s32 arg1);
+void func_800560A4_56CA4(s32 arg0, s32 arg1);
+void func_80056124_56D24(void);
+void func_80056144_56D44(void);
+void func_80056658_57258(Vec *arg0, Vec *arg1, Vec *arg2);
+void func_8005670C_5730C(Vec *out);
+s16 func_8005694C_5754C(s8 arg0);
+void func_800572E0_57EE0(s16 playerNo, s16 link, s16 idx);
+s32 func_8005A358_5AF58(f32 arg0);
+void func_800614B4_620B4(s32 playerNo, s32 arg1);
+void func_80062824_63424(s32 arg0);
+void func_800632F0_63EF0(s32 arg0);
+void func_80066C34_67834(u32 arg0);
+void func_80066F6C_67B6C(board_overlay_entrypoint *arg0, s16 arg1);
+s16 func_800670B0_67CB0(void);
+void func_80067170_67D70(s16 playerIndex, s16 vibrationStrength);
+UnkVibrateProcess *func_800672BC_67EBC(s16 playerNo, s16 vibrateStrength, s32 sleepTime);
+void func_8006735C_67F5C(UnkVibrateProcess *arg0);
+void func_80067C6C_6886C(s32 pad);
+
+void omPrcSetStatBit(Process *prc, s32 stat);
+void omPrcResetStatBit(Process *prc, s32 stat);
+void omDelObj(omObjData *obj);
+s16 func_8007959C_7A19C(s16 seId);
+void func_80079848_7A448(s32 seNo);
+void *HuMemMemoryAlloc(void *heap, s32 size);
+void *DataRead(s32 dirAndFile);
+void DataClose(void *data);
+
+void func_800B3160_B3D60(Vec *out, f32 x, f32 y, f32 z);
+void func_800B3170_B3D70(Vec *out, Vec *a);
+void func_800B31C0_B3DC0(Vec *out, Vec *a, Vec *b);
+void func_800B3200_B3E00(Vec *out, Vec *a, Vec *b);
+void func_800B3240_B3E40(Vec *out, f32 scalar, Vec *a);
+f32 func_800B34B0_B40B0(Vec *a, Vec *b);
+f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
+f32 func_800B7890_B8490(f32 angle);
+f32 func_800B83C0_B8FC0(f32 angle);
+f32 func_800A4FA0_A5BA0(f32 x);
+
+#endif
