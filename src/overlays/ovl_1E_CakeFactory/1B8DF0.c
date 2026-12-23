@@ -2,6 +2,8 @@
 #include "types.h"
 
 extern omObjData *D_80107DB4_1BE3A4_CakeFactory[2];
+extern f32 D_800FC8F8_FD4F8[][6];
+extern f32 D_80100018_100C18[];
 
 void func_80025830_26430(f32 (*)[4], f32, f32, f32);
 void func_80025884_26484(f32 (*)[4], f32, f32, f32);
@@ -22,7 +24,33 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C10
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102978_1B8F68_CakeFactory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102CF8_1B92E8_CakeFactory);
+void func_80102CF8_1B92E8_CakeFactory(void) {
+    s16 i;
+
+    for (i = 0; i < 1; i++) {
+        Vec pos, at, up;
+        f32 rotX = D_80102770_103370[i].x;
+        f32 rotY = D_80102770_103370[i].y;
+
+        pos.x = D_801013B0_101FB0[i].x + func_800B83C0_B8FC0(rotY) * func_800B7890_B8490(rotX) * D_800F94A8_FA0A8[i];
+        pos.y = D_801013B0_101FB0[i].y + -func_800B83C0_B8FC0(rotX) * D_800F94A8_FA0A8[i];
+        pos.z = D_801013B0_101FB0[i].z + func_800B7890_B8490(rotY) * func_800B7890_B8490(rotX) * D_800F94A8_FA0A8[i];
+        at.x = D_801013B0_101FB0[i].x;
+        at.y = D_801013B0_101FB0[i].y;
+        at.z = D_801013B0_101FB0[i].z;
+        up.x = func_800B83C0_B8FC0(rotY) * func_800B83C0_B8FC0(rotX);
+        up.y = func_800B7890_B8490(rotX);
+        up.z = func_800B7890_B8490(rotY) * func_800B83C0_B8FC0(rotX);
+        D_800FC8F8_FD4F8[i][1] = pos.x;
+        D_800FC8F8_FD4F8[i][2] = pos.z;
+        D_800FC8F8_FD4F8[i][0] = D_80102770_103370[i].y;
+        D_800FC8F8_FD4F8[i][3] = D_800C9B80_CA780[i].fov;
+        D_800FC8F8_FD4F8[i][4] = 2.0f;
+        D_800FC8F8_FD4F8[i][5] = D_80100018_100C18[i];
+        func_80020260_20E60(i, &pos, &at, &up);
+        func_800203DC_20FDC(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102F64_1B9554_CakeFactory);
 

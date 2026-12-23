@@ -16,6 +16,14 @@ typedef struct UnkRopeEffect {
     /* 0x2C */ Vec unk2C;
 } UnkRopeEffect;
 
+typedef union UnkMtxParts {
+    Mtx m;
+    struct {
+        u16 i[4][4];
+        u16 f[4][4];
+    } part;
+} UnkMtxParts;
+
 extern void *D_801113A4_13CF94_HotRopeJump;
 extern void *D_801113A0_13CF90_HotRopeJump;
 extern s16 D_8011139C_13CF8C_HotRopeJump;
@@ -26,10 +34,13 @@ extern UnkRopeEffect *D_80111394_13CF84_HotRopeJump;
 extern void *D_801113BC_13CFAC_HotRopeJump[3];
 extern void *D_801113C8_13CFB8_HotRopeJump[3];
 extern void *D_801113AC_13CF9C_HotRopeJump[3];
+extern s16 D_800FFFD6_100BD6;
 
 void func_80105694_131284_HotRopeJump(s16, s16, UnkStruct_80016784 *, s16);
 void func_80039B54_3A754(HmfData *, f32, D_800CCF58_main_Struct *, s32);
 void func_801057B4_1313A4_HotRopeJump(HmfData *, s16, s16);
+void func_800B1FA0_B2BA0(Mtx *, f32, f32, f32);
+void func_800A3F10_A4B10(Mtx *, Mtx *, Mtx *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80102800_12E3F0_HotRopeJump);
 
@@ -159,6 +170,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107AE8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107B4C_13373C_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107CA4_133894_HotRopeJump);
+void func_80107CA4_133894_HotRopeJump(s32 index, Vec *in, f32 *out) {
+    HuCamera *camera = &D_800C9B80_CA780[index];
+    Mtx *lookAt = &camera->mtxs[D_800FFFD6_100BD6].lookAtMtx;
+    UnkMtxParts mtx;
+    f32 viewX;
+    f32 viewY;
+    f32 viewZ;
+    f32 depth;
+    Mtx *m = &mtx.m;
+
+    func_800B1FA0_B2BA0(m, in->x, in->y, in->z);
+    func_800A3F10_A4B10(m, lookAt, m);
+    viewX = (s32)((mtx.part.i[3][0] << 16) | mtx.part.f[3][0]) >> 16;
+    viewY = (s32)((mtx.part.i[3][1] << 16) | mtx.part.f[3][1]) >> 16;
+    viewZ = (s32)((mtx.part.i[3][2] << 16) | mtx.part.f[3][2]) >> 16;
+    viewZ = viewZ * sinf(D_800C9B80_CA780[index].fov * (3.14 / 180.0) / 2.0) / cosf(D_800C9B80_CA780[index].fov * (3.14 / 180.0) / 2.0);
+    depth = fabs(viewZ);
+    if (depth != 0.0) {
+        out[0] = (s16)(camera->viewports[D_800FFFD6_100BD6].vp.vscale[0] / 4.0 * viewX / depth / 1.3333333730697632) + camera->viewports[D_800FFFD6_100BD6].vp.vtrans[0] / 4.0;
+        out[1] = (s16)(camera->viewports[D_800FFFD6_100BD6].vp.vscale[1] / 4.0 * -viewY / depth) + camera->viewports[D_800FFFD6_100BD6].vp.vtrans[1] / 4.0;
+        out[2] = depth;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107F54_133B44_HotRopeJump);

@@ -1,6 +1,10 @@
 #include "common.h"
 #include "types.h"
 
+extern f32 D_800FC8F8_FD4F8[][6];
+
+void func_8002DA3C_2E63C(s16 *, s16 *, s16 *, Vec *);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", D_8010B1F0_1A3F80_HandcarHavoc);
 
 typedef struct UnkSeqPlayParams {
@@ -92,9 +96,57 @@ void func_80108398_1A1128_HandcarHavoc(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_801083B4_1A1144_HandcarHavoc);
+void func_801083B4_1A1144_HandcarHavoc(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_801085F8_1A1388_HandcarHavoc);
+    for (i = 0; i < 2; i++) {
+        Vec pos, at, up;
+        f32 rotX = D_80102770_103370[i].x;
+        f32 rotY = D_80102770_103370[i].y;
+
+        pos.x = D_801013B0_101FB0[i].x + func_800B83C0_B8FC0(rotY) * func_800B7890_B8490(rotX) * D_800F94A8_FA0A8[i];
+        pos.y = D_801013B0_101FB0[i].y + -func_800B83C0_B8FC0(rotX) * D_800F94A8_FA0A8[i];
+        pos.z = D_801013B0_101FB0[i].z + func_800B7890_B8490(rotY) * func_800B7890_B8490(rotX) * D_800F94A8_FA0A8[i];
+        at.x = D_801013B0_101FB0[i].x;
+        at.y = D_801013B0_101FB0[i].y;
+        at.z = D_801013B0_101FB0[i].z;
+        up.x = func_800B83C0_B8FC0(rotY) * func_800B83C0_B8FC0(rotX);
+        up.y = func_800B7890_B8490(rotX);
+        up.z = func_800B7890_B8490(rotY) * func_800B83C0_B8FC0(rotX);
+        D_800FC8F8_FD4F8[i][1] = pos.x;
+        D_800FC8F8_FD4F8[i][2] = pos.z;
+        D_800FC8F8_FD4F8[i][0] = D_80102770_103370[i].y;
+        D_800FC8F8_FD4F8[i][3] = 40.0f;
+        D_800FC8F8_FD4F8[i][4] = 12000.0f;
+        D_800FC8F8_FD4F8[i][5] = 4400.0f;
+        func_80020260_20E60(i, &pos, &at, &up);
+        func_800203DC_20FDC(i);
+    }
+}
+
+f32 func_801085F8_1A1388_HandcarHavoc(f32 x, f32 y, f32 z, s16 verts[][3], s16 *face) {
+    Vec n;
+    Vec p;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 height;
+    s16 *v = verts[face[1]];
+
+    p.x = v[0];
+    p.y = v[1];
+    p.z = v[2];
+    func_8002DA3C_2E63C(verts[face[1]], verts[face[2]], verts[face[3]], &n);
+    nx = n.x;
+    ny = n.y;
+    nz = n.z;
+    if (ny != 0.0f) {
+        height = y + (nx * (p.x - x) + ny * (p.y - y) + nz * (p.z - z)) / ny;
+    } else {
+        height = -100000.0f;
+    }
+    return height;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80108730_1A14C0_HandcarHavoc);
 

@@ -1,6 +1,11 @@
 #include "common.h"
 
+#define IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
 extern s16 D_80109A92_1E8EE2_CrazyCutters;
+extern f32 D_80109570_1E89C0_CrazyCutters;
+extern f32 D_80109574_1E89C4_CrazyCutters;
 
 void func_80107DFC_1E724C_CrazyCutters(omObjData *);
 void func_80106B94_1E5FE4_CrazyCutters(omObjData *);
@@ -149,11 +154,126 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106D2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106D44_1E6194_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106D84_1E61D4_CrazyCutters);
+f32 func_80106D84_1E61D4_CrazyCutters(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106EB0_1E6300_CrazyCutters);
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (region > 0) {
+        return 1.5707963267948966 - x / (t + 1.0f);
+    }
+    if (region < 0) {
+        return -1.5707963267948966 - x / (t + 1.0f);
+    }
+    return x / (t + 1.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80107204_1E6654_CrazyCutters);
+f32 func_80106EB0_1E6300_CrazyCutters(s16 *from, s16 *to, s32 mode) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from[0];
+    a.y = 0.0f;
+    a.z = from[1];
+    b.x = to[0];
+    b.y = 0.0f;
+    b.z = to[1];
+    d.x = b.x - a.x;
+    d.y = a.y;
+    d.z = b.z - a.z;
+    len = sqrtf(d.x * d.x + d.z * d.z);
+    if (IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        yaw = func_80106D84_1E61D4_CrazyCutters(d.x / d.z) * 57.29577951308232;
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        pitch = func_80106D84_1E61D4_CrazyCutters(d.y / len) * 57.29577951308232;
+        yaw = WRAP360(yaw);
+        pitch = WRAP360(pitch + 90.0f);
+    }
+    if (IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = sqrtf(d.y * d.y + len * len);
+    if (mode == 0) {
+        D_80109570_1E89C0_CrazyCutters = yaw;
+    } else {
+        D_80109570_1E89C0_CrazyCutters = len;
+    }
+    return D_80109570_1E89C0_CrazyCutters;
+}
+
+f32 func_80107204_1E6654_CrazyCutters(Vec *from, Vec *to, s32 mode) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = sqrtf(d.x * d.x + d.z * d.z);
+    if (IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        yaw = func_80106D84_1E61D4_CrazyCutters(d.x / d.z) * 57.29577951308232;
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        pitch = func_80106D84_1E61D4_CrazyCutters(d.y / len) * 57.29577951308232;
+        yaw = WRAP360(yaw);
+        pitch = WRAP360(pitch + 90.0f);
+    }
+    if (IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = sqrtf(d.y * d.y + len * len);
+    if (mode == 0) {
+        D_80109574_1E89C4_CrazyCutters = yaw;
+    } else {
+        D_80109574_1E89C4_CrazyCutters = len;
+    }
+    return D_80109574_1E89C4_CrazyCutters;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80107530_1E6980_CrazyCutters);
 

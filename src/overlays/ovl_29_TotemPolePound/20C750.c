@@ -12,6 +12,8 @@ typedef struct UnkActor {
 extern omObjData *D_80108100_212050_TotemPolePound;
 extern omObjData *D_80107410_211360_TotemPolePound;
 extern UnkActor D_801072F0_211240_TotemPolePound[];
+extern u16 D_800FA606_FB206;
+extern const s16 D_80107244_211194_TotemPolePound[];
 
 void func_801069A0_2108F0_TotemPolePound(void);
 void func_801066EC_21063C_TotemPolePound(void);
@@ -21,6 +23,8 @@ void func_8010289C_20C7EC_TotemPolePound(omObjData *, s32);
 void func_80105558_20F4A8_TotemPolePound(omObjData *);
 void func_8000C018_CC18(u16);
 void func_801034A4_20D3F4_TotemPolePound(omObjData *);
+s32 func_80018F58_19B58(s32);
+void func_801068B0_210800_TotemPolePound(omObjData *);
 
 void func_80102800_20C750_TotemPolePound(void) {
     func_801069A0_2108F0_TotemPolePound();
@@ -249,4 +253,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80106
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", D_80107244_211194_TotemPolePound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801069A0_2108F0_TotemPolePound);
+void func_801069A0_2108F0_TotemPolePound(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(50);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80026DAC_279AC(1, 64, 64, 96);
+    func_80026E00_27A00(1, -20.0f, 64.0f, 99.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(2);
+    func_80018F58_19B58(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 22.386f, 80.0f, 8000.0f);
+    ScissorSet(1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(1, 22.386f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_801068B0_210800_TotemPolePound);
+    omAddObj(1000, 0, 0, -1, func_80106748_210698_TotemPolePound);
+    func_8007273C_7333C(D_80107244_211194_TotemPolePound, 0);
+    func_8007273C_7333C(D_80107244_211194_TotemPolePound, 1);
+}

@@ -12,6 +12,10 @@ typedef struct UnkBlastHit {
 extern u16 D_8010163C_10223C[];
 extern UnkBlastHit D_80107D50_284A40_BowsersBigBlast;
 extern omObjData *D_80107D28_284A18_BowsersBigBlast;
+extern u16 D_800FA606_FB206;
+extern const s16 D_80107CF0_2849E0_BowsersBigBlast[];
+extern const s16 D_80107CFC_2849EC_BowsersBigBlast[];
+extern const s16 D_80107D0C_2849FC_BowsersBigBlast[];
 
 void func_80107840_284530_BowsersBigBlast(void);
 void func_80104F04_281BF4_BowsersBigBlast(s32 arg0);
@@ -29,6 +33,11 @@ void func_80106A50_283740_BowsersBigBlast(omObjData *);
 void func_80106EC4_283BB4_BowsersBigBlast(omObjData *);
 void func_8000C460_D060(void);
 void func_801065CC_2832BC_BowsersBigBlast(omObjData *);
+void func_8000C018_CC18(u16);
+void func_8010290C_27F5FC_BowsersBigBlast(omObjData *);
+void func_80102974_27F664_BowsersBigBlast(omObjData *);
+void func_80102AA8_27F798_BowsersBigBlast(omObjData *);
+s32 func_80018F58_19B58(s32);
 
 void func_80102800_27F4F0_BowsersBigBlast(void) {
     func_80107840_284530_BowsersBigBlast();
@@ -47,7 +56,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80102AA8_27F798_BowsersBigBlast);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80102B74_27F864_BowsersBigBlast);
+void func_80102B74_27F864_BowsersBigBlast(void) {
+    u8 i;
+
+    func_8000C018_CC18(D_800F8FE0_F9BE0);
+    D_800FC7B0_FD3B0[(u16)D_800F8FE0_F9BE0++] = omAddObj(100, 0, 0, -1, func_8010290C_27F5FC_BowsersBigBlast);
+    D_800FC7B0_FD3B0[(u16)D_800F8FE0_F9BE0++] = omAddObj(100, 2, 0, -1, func_80102974_27F664_BowsersBigBlast);
+    for (i = 0; i < 4; i++) {
+        D_800FC7B0_FD3B0[(u16)D_800F8FE0_F9BE0++] = omAddObj(100, 1, 0, -1, func_80102AA8_27F798_BowsersBigBlast);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80102C94_27F984_BowsersBigBlast);
 
@@ -211,7 +229,33 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", D_8010
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", D_80107D0C_2849FC_BowsersBigBlast);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80107840_284530_BowsersBigBlast);
+void func_80107840_284530_BowsersBigBlast(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(32);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80026DAC_279AC(0, 64, 64, 64);
+    func_80026DAC_279AC(1, 64, 64, 96);
+    func_80026E00_27A00(1, 0.0f, 100.0f, 100.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(1);
+    func_80018F58_19B58(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 26.2f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_801071B0_283EA0_BowsersBigBlast);
+    omAddObj(1000, 0, 0, -1, func_80107278_283F68_BowsersBigBlast);
+    func_8007273C_7333C(D_80107CF0_2849E0_BowsersBigBlast, 1);
+    func_8007273C_7333C(D_80107CFC_2849EC_BowsersBigBlast, 1);
+    func_8007273C_7333C(D_80107D0C_2849FC_BowsersBigBlast, 1);
+}
 
 u8 func_80107A08_2846F8_BowsersBigBlast(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
     f32 t = *timer / duration;

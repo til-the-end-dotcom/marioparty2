@@ -1,6 +1,13 @@
 #include "common.h"
+#include "game/mgplayer.h"
+
+typedef struct UnkSphere {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 radius;
+} UnkSphere;
 
 void func_80102EF8_224428_TipsyTourney(void);
+void func_80009684_A284(f32, f32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102800_223D30_TipsyTourney);
 
@@ -90,6 +97,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80106F9
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80107048_228578_TipsyTourney);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_801078DC_228E0C_TipsyTourney);
+void func_801078DC_228E0C_TipsyTourney(UnkSphere *sphere) {
+    MgPlayerData *work;
+    omObjData *obj;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    s32 i;
+
+    for (i = 0; i < D_800FC87A_FD47A; i++) {
+        obj = D_800FFFD8_100BD8[i];
+        work = obj->data;
+        dx = obj->trans.x - sphere->pos.x;
+        dy = obj->trans.y - sphere->pos.y;
+        dz = obj->trans.z - sphere->pos.z;
+        dist = func_800B1830_B2430(dx * dx + dy * dy + dz * dz) - (sphere->radius + work->unk48);
+        if (dist < 0.0f && work->unk38 == 1000.0f) {
+            func_80009684_A284(dx, dz, dist);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80107A0C_228F3C_TipsyTourney);

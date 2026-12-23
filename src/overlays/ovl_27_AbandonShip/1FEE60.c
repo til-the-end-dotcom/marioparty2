@@ -5,7 +5,22 @@ void func_80102F5C_1FF5BC_AbandonShip(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80102800_1FEE60_AbandonShip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_8010292C_1FEF8C_AbandonShip);
+void func_8010292C_1FEF8C_AbandonShip(void) {
+    s32 camIndex;
+
+    D_8010274C_10334C.x = 0.0f;
+    D_8010274C_10334C.y = 200.0f;
+    D_8010274C_10334C.z = -250.0f;
+    D_800FD474_FE074.x = -10.0f;
+    D_800FD474_FE074.y = 0.0f;
+    D_800FD474_FE074.z = 0.0f;
+    D_800FA610_FB210 = 2500.0f;
+    func_80018E30_19A30(1);
+    camIndex = func_80018E78_19A78();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(camIndex, 30.0f, 80.0f, 8000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80102A50_1FF0B0_AbandonShip);
 

@@ -86,7 +86,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80105988_1D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_801059EC_1D2D4C_FaceLift);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80105DB0_1D3110_FaceLift);
+void func_80105DB0_1D3110_FaceLift(void) {
+    Vec pos, at, up;
+    f32 rotX = D_800FD474_FE074.x;
+    f32 rotY = D_800FD474_FE074.y;
+    s16 i;
+
+    pos.x = D_8010274C_10334C.x + func_800B83C0_B8FC0(rotY) * func_800B7890_B8490(rotX) * D_800FA610_FB210;
+    pos.y = D_8010274C_10334C.y + -func_800B83C0_B8FC0(rotX) * D_800FA610_FB210;
+    pos.z = D_8010274C_10334C.z + func_800B7890_B8490(rotY) * func_800B7890_B8490(rotX) * D_800FA610_FB210;
+    at.x = D_8010274C_10334C.x;
+    at.y = D_8010274C_10334C.y;
+    at.z = D_8010274C_10334C.z;
+    up.x = func_800B83C0_B8FC0(rotY) * func_800B83C0_B8FC0(rotX);
+    up.y = func_800B7890_B8490(rotX);
+    up.z = func_800B7890_B8490(rotY) * func_800B83C0_B8FC0(rotX);
+    for (i = 0; i < 5; i++) {
+        func_80020260_20E60(i, &pos, &at, &up);
+        func_800203DC_20FDC(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80105F24_1D3284_FaceLift);
 

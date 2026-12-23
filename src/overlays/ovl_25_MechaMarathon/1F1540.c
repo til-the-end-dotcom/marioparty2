@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 
 typedef struct UnkActor {
@@ -15,6 +16,8 @@ extern void *D_80108578_1F72B8_MechaMarathon[2];
 extern s16 D_80108580_1F72C0_MechaMarathon;
 extern char *D_801081A0_1F6EE0_MechaMarathon[];
 extern UnkActor D_80108878_1F75B8_MechaMarathon[];
+extern u16 D_800FA606_FB206;
+extern const s16 D_80108450_1F7190_MechaMarathon[];
 
 void func_80107D0C_1F6A4C_MechaMarathon(void);
 void func_801032B8_1F1FF8_MechaMarathon(omObjData *);
@@ -23,6 +26,8 @@ void func_801076A4_1F63E4_MechaMarathon(omObjData *);
 void func_801052C0_1F4000_MechaMarathon(omObjData *);
 void func_80107808_1F6548_MechaMarathon(omObjData *);
 void func_801068A8_1F55E8_MechaMarathon(omObjData *);
+s32 func_80018F58_19B58(s32);
+void func_80107C1C_1F695C_MechaMarathon(omObjData *);
 
 void func_80102800_1F1540_MechaMarathon(void) {
     func_80107D0C_1F6A4C_MechaMarathon();
@@ -191,4 +196,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108450_1F7190_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107D0C_1F6A4C_MechaMarathon);
+void func_80107D0C_1F6A4C_MechaMarathon(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(30);
+    func_80020D20_21920(20);
+    omInitObjMan(30, 0);
+    func_80079128_79D28();
+    func_80026D28_27928(1);
+    func_80026E00_27A00(0, -100.0f, 60.0f, 100.0f);
+    func_80026DAC_279AC(0, 144, 144, 144);
+    func_80026E00_27A00(1, -100.0f, 60.0f, 100.0f);
+    func_80026DAC_279AC(1, 255, 255, 255);
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(2);
+    func_80018F58_19B58(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 22.386f, 80.0f, 8000.0f);
+    ScissorSet(1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(1, 22.386f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(900, 0, 0, -1, func_80107C1C_1F695C_MechaMarathon);
+    omAddObj(900, 0, 0, -1, func_8010789C_1F65DC_MechaMarathon);
+    func_8007273C_7333C(D_80108450_1F7190_MechaMarathon, 0);
+    func_8007273C_7333C(D_80108450_1F7190_MechaMarathon, 1);
+}

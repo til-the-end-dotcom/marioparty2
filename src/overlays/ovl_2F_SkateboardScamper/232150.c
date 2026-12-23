@@ -1,10 +1,39 @@
 #include "common.h"
 
+typedef struct UnkTiltWork {
+    /* 0x00 */ char unk00[0x9C];
+    /* 0x9C */ Vec tilt;
+} UnkTiltWork;
+
+extern f32 D_800FA5BC_FB1BC[];
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108CB0_238600_SkateboardScamper);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80102800_232150_SkateboardScamper);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80102F64_2328B4_SkateboardScamper);
+void func_80102F64_2328B4_SkateboardScamper(void) {
+    Vec pos, at, up;
+    f32 rotX = D_800FD474_FE074.x;
+    f32 rotY = D_800FD474_FE074.y;
+
+    pos.x = D_8010274C_10334C.x + func_800B83C0_B8FC0(rotY) * func_800B7890_B8490(rotX) * D_800FA610_FB210;
+    pos.y = D_8010274C_10334C.y + -func_800B83C0_B8FC0(rotX) * D_800FA610_FB210;
+    pos.z = D_8010274C_10334C.z + func_800B7890_B8490(rotY) * func_800B7890_B8490(rotX) * D_800FA610_FB210;
+    at.x = D_8010274C_10334C.x;
+    at.y = D_8010274C_10334C.y;
+    at.z = D_8010274C_10334C.z;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    D_800FA5BC_FB1BC[0] = pos.x;
+    D_800FA5BC_FB1BC[1] = pos.z;
+    D_800FA5BC_FB1BC[-1] = D_800FD474_FE074.y;
+    D_800FA5BC_FB1BC[2] = 50.0f;
+    D_800FA5BC_FB1BC[3] = 20000.0f;
+    D_800FA5BC_FB1BC[4] = 10000.0f;
+    func_80020260_20E60(0, &pos, &at, &up);
+    func_800203DC_20FDC(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_801030D8_232A28_SkateboardScamper);
 
@@ -66,7 +95,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80106010_235960_SkateboardScamper);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_8010618C_235ADC_SkateboardScamper);
+void func_8010618C_235ADC_SkateboardScamper(omObjData *obj, Vec *vel) {
+    UnkTiltWork *work = obj->data;
+    f32 rotX = -(func_800B75A8_B81A8(vel->y, vel->z) - 90.0f);
+    f32 rotZ = func_800B75A8_B81A8(vel->y, vel->x) - 90.0f;
+    f32 curX = work->tilt.x;
+    f32 curZ = work->tilt.z;
+
+    if (curX < rotX) {
+        work->tilt.x += 6.0f;
+        if (work->tilt.x > rotX) {
+            work->tilt.x = rotX;
+        }
+    } else if (curX > rotX) {
+        work->tilt.x -= 6.0f;
+        if (work->tilt.x < rotX) {
+            work->tilt.x = rotX;
+        }
+    }
+    if (curZ < rotZ) {
+        work->tilt.z += 6.0f;
+        if (work->tilt.z > rotZ) {
+            work->tilt.z = rotZ;
+        }
+    } else if (curZ > rotZ) {
+        work->tilt.z -= 6.0f;
+        if (work->tilt.z < rotZ) {
+            work->tilt.z = rotZ;
+        }
+    }
+    obj->rot.x = work->tilt.x;
+    obj->rot.z = work->tilt.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80106300_235C50_SkateboardScamper);
 

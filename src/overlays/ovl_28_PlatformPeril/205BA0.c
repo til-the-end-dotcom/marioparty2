@@ -6,6 +6,11 @@
 extern omObjData *D_800F9CE0_FA8E0[];
 extern u16 D_800FA606_FB206;
 extern s8 D_800BF795_C0395;
+extern const s16 D_80109378_20C718_PlatformPeril[];
+extern const s16 D_80109384_20C724_PlatformPeril[];
+extern const s16 D_80109394_20C734_PlatformPeril[];
+extern s16 D_80109126_20C4C6_PlatformPeril;
+extern s16 D_80109128_20C4C8_PlatformPeril;
 
 void func_80107EEC_20B28C_PlatformPeril(void);
 void func_8010762C_20A9CC_PlatformPeril(void);
@@ -20,6 +25,8 @@ void func_8010707C_20A41C_PlatformPeril(omObjData *);
 void func_80106040_2093E0_PlatformPeril(omObjData *);
 void func_8000C460_D060(void);
 void func_80106CBC_20A05C_PlatformPeril(omObjData *);
+s32 func_80018F58_19B58(s32);
+void func_80107DA0_20B140_PlatformPeril(void);
 
 void func_80102800_205BA0_PlatformPeril(void) {
     func_80107EEC_20B28C_PlatformPeril();
@@ -186,4 +193,40 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801093
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109394_20C734_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80107EEC_20B28C_PlatformPeril);
+void func_80107EEC_20B28C_PlatformPeril(void) {
+    omObjData *obj;
+    u8 i = 0;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(32);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80026DAC_279AC(0, 64, 64, 64);
+    func_80026DAC_279AC(1, 64, 64, 96);
+    func_80026E00_27A00(1, 0.0f, 100.0f, 100.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(1);
+    func_80018F58_19B58(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 26.2f, 80.0f, 8000.0f);
+    if (_CheckFlag(12) != 0) {
+        D_80109126_20C4C6_PlatformPeril = 1;
+        for (; i < 4; i++) {
+            if (!(gPlayers[i].flags & 1)) {
+                D_80109128_20C4C8_PlatformPeril = i;
+            }
+        }
+    }
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    func_80107DA0_20B140_PlatformPeril();
+    omAddObj(1000, 0, 0, -1, func_801075D0_20A970_PlatformPeril);
+    omAddObj(1000, 0, 0, -1, func_80107688_20AA28_PlatformPeril);
+    func_8007273C_7333C(D_80109378_20C718_PlatformPeril, 1);
+    func_8007273C_7333C(D_80109384_20C724_PlatformPeril, 1);
+    func_8007273C_7333C(D_80109394_20C734_PlatformPeril, 1);
+}

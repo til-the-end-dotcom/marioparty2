@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "types.h"
 
 extern Vec D_8010DB60_223F50_BombsAway;
@@ -63,7 +64,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_801040A0_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80104198_21A588_BombsAway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80104284_21A674_BombsAway);
+void func_80104284_21A674_BombsAway(void) {
+    D_800FFFD8_100BD8[D_800FC87A_FD47A++] = omAddObj(4, 9, 60, -1, func_801043A8_21A798_BombsAway);
+    D_800FFFD8_100BD8[D_800FC87A_FD47A++] = omAddObj(5, 9, 60, -1, func_801043C4_21A7B4_BombsAway);
+    D_800FFFD8_100BD8[D_800FC87A_FD47A++] = omAddObj(6, 9, 60, -1, func_801043E0_21A7D0_BombsAway);
+    D_800FFFD8_100BD8[D_800FC87A_FD47A++] = omAddObj(7, 9, 60, -1, func_801043FC_21A7EC_BombsAway);
+}
 
 s32 func_801043A8_21A798_BombsAway(s32 arg0) {
     return func_8010488C_21AC7C_BombsAway(arg0, 0);
