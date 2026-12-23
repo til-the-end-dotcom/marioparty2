@@ -39,7 +39,7 @@ typedef struct GMesStr6 {
     char str[6];
 } GMesStr6;
 
-extern const GMesStr6 D_800D330C_D3F0C; // "WON\xC4 ", also used by functions that are still assembly
+extern const GMesStr6 D_800D330C_D3F0C; // "WON\xC4 "
 extern GAMEMES D_800F9570_FA170[];
 extern s8 D_8010002D_100C2D;
 extern u8 D_800FD432_FE032;
@@ -2091,9 +2091,300 @@ s32 func_8006F924_70524(GAMEMES *gMes, Gfx **gfx) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/69950", func_8006FCE4_708E4);
+s32 func_8006FCE4_708E4(GAMEMES *gMes, Gfx **gfx) {
+    GMesStr6 won = D_800D330C_D3F0C;
+    f32 len1;
+    f32 len2;
+    f32 len3;
+    f32 len4;
+    f32 i;
+    s32 ret;
 
-INCLUDE_ASM("asm/nonmatchings/69950", func_800708AC_714AC);
+    len1 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk0A]);
+    len2 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk0C]);
+    len3 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk0E]);
+    len4 = func_800A5610_A6210(won.str);
+    if (D_800FD432_FE032 || gMes->stat == 4) {
+        gMes->unk08 = 5;
+    }
+    ret = 1;
+    switch (gMes->unk08) {
+        case 0:
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk0A], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk0C], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk0E], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, won.str, 1, -1, -1);
+            gMes->unk60 = 95.0f;
+            gMes->unk64 = 80.0f;
+            gMes->unk68 = gMes->unk6C = 0.5f;
+            gMes->unk03 = 0;
+            SprPosSet(gMes->strGId[0], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len1; i++) {
+                SprScaleSet(gMes->strGId[0], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[0], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 210.0f;
+            gMes->unk64 = 80.0f;
+            SprPosSet(gMes->strGId[1], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len2; i++) {
+                SprScaleSet(gMes->strGId[1], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[1], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 155.0f;
+            gMes->unk64 = 140.0f;
+            SprPosSet(gMes->strGId[2], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len3; i++) {
+                SprScaleSet(gMes->strGId[2], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[2], i + 1, gMes->unk03);
+            }
+            for (i = 0.0f; i < len4; i++) {
+                SprAttrSet(gMes->strGId[3], i + 1, 0x8000);
+            }
+            gMes->unk08 = 1;
+            gMes->unk10 = 0.0f;
+            break;
+        case 1:
+            gMes->unk60 = 95.0f + gMes->unk10 / 30.0f * 137.0f;
+            gMes->unk64 = 80.0f + gMes->unk10 / 30.0f * 37.0f;
+            gMes->unk68 = gMes->unk6C = gMes->unk10 / 30.0f * 0.5f + 0.5f;
+            gMes->unk03 += 8;
+            SprPosSet(gMes->strGId[0], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len1; i++) {
+                SprScaleSet(gMes->strGId[0], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[0], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 210.0f - gMes->unk10 / 30.0f * 127.0f;
+            gMes->unk64 = 80.0f + gMes->unk10 / 30.0f * 37.0f;
+            SprPosSet(gMes->strGId[1], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len2; i++) {
+                SprScaleSet(gMes->strGId[1], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[1], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 155.0f;
+            gMes->unk64 = 140.0f - gMes->unk10 / 30.0f * 60.0f;
+            SprPosSet(gMes->strGId[2], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len3; i++) {
+                SprScaleSet(gMes->strGId[2], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[2], i + 1, gMes->unk03);
+            }
+            gMes->unk10 += 1.0f;
+            if (gMes->unk04 >= 30) {
+                for (i = 0.0f; i < len1; i++) {
+                    func_80082488_83088(gMes->strGId[0], i + 1, 0xFF);
+                }
+                for (i = 0.0f; i < len2; i++) {
+                    func_80082488_83088(gMes->strGId[1], i + 1, 0xFF);
+                }
+                for (i = 0.0f; i < len3; i++) {
+                    func_80082488_83088(gMes->strGId[2], i + 1, 0xFF);
+                }
+                gMes->unk08 = 2;
+            }
+            break;
+        case 2:
+            gMes->unk60 = 170.0f;
+            gMes->unk64 = 145.0f;
+            gMes->unk68 = gMes->unk6C = 1.0f;
+            SprPosSet(gMes->strGId[3], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len4; i++) {
+                SprScaleSet(gMes->strGId[3], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[3], i + 1, 0xFF);
+                SprAttrReset(gMes->strGId[3], i + 1, 0x8000);
+            }
+            gMes->unk08 = 3;
+            gMes->unk10 = 0.0f;
+            gMes->unk14 = 0.0f;
+            break;
+        case 3:
+            gMes->unk60 = func_800B83C0_B8FC0(gMes->unk10) + 170.0f;
+            gMes->unk64 = func_800B83C0_B8FC0(gMes->unk14) + 145.0f;
+            SprPosSet(gMes->strGId[3], 0, gMes->unk60, gMes->unk64);
+            gMes->unk10 += 90.0f;
+            gMes->unk14 += 45.0f;
+            if (gMes->unk10 >= 360.0f) {
+                gMes->unk10 = 0.0f;
+            }
+            if (gMes->unk14 >= 360.0f) {
+                gMes->unk14 = 0.0f;
+            }
+            break;
+        case 5:
+            func_8006985C_6A45C(gMes);
+            ret = 0;
+            break;
+    }
+    if (gMes->unk04 >= 51) {
+        gMes->stat = 2;
+    }
+    return ret;
+}
+
+s32 func_800708AC_714AC(GAMEMES *gMes, Gfx **gfx) {
+    GMesStr6 won = D_800D330C_D3F0C;
+    f32 len1;
+    f32 len2;
+    f32 len3;
+    f32 len4;
+    f32 len5;
+    f32 i;
+    s32 ret;
+
+    len1 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk08]);
+    len2 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk0A]);
+    len3 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk0C]);
+    len4 = func_800A5610_A6210(D_800CD028_CDC28[gMes->unk0E]);
+    len5 = func_800A5610_A6210(won.str);
+    if (D_800FD432_FE032 || gMes->stat == 4) {
+        gMes->unk10 = 5.0f;
+    }
+    ret = 1;
+    switch ((s32)gMes->unk10) {
+        case 0:
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk08], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk0A], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk0C], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, D_800CD028_CDC28[gMes->unk0E], 1, -1, -1);
+            func_8006A67C_6B27C(gMes, won.str, 1, -1, -1);
+            gMes->unk60 = 50.0f;
+            gMes->unk64 = 45.0f;
+            gMes->unk68 = gMes->unk6C = 0.5f;
+            gMes->unk03 = 0;
+            SprPosSet(gMes->strGId[0], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len1; i++) {
+                SprScaleSet(gMes->strGId[0], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[0], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 260.0f;
+            gMes->unk64 = 45.0f;
+            SprPosSet(gMes->strGId[1], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len2; i++) {
+                SprScaleSet(gMes->strGId[1], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[1], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 50.0f;
+            gMes->unk64 = 200.0f;
+            SprPosSet(gMes->strGId[2], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len3; i++) {
+                SprScaleSet(gMes->strGId[2], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[2], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 260.0f;
+            gMes->unk64 = 200.0f;
+            SprPosSet(gMes->strGId[3], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len4; i++) {
+                SprScaleSet(gMes->strGId[3], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[3], i + 1, gMes->unk03);
+            }
+            for (i = 0.0f; i < len5; i++) {
+                SprAttrSet(gMes->strGId[4], i + 1, 0x8000);
+            }
+            gMes->unk10 = 1.0f;
+            gMes->unk14 = 0.0f;
+            break;
+        case 1:
+            gMes->unk60 = 50.0f + gMes->unk14 / 30.0f * 45.0f;
+            gMes->unk64 = 45.0f + gMes->unk14 / 30.0f * 50.0f;
+            gMes->unk68 = gMes->unk6C = gMes->unk14 / 30.0f * 0.5f + 0.5f;
+            gMes->unk03 += 8;
+            SprPosSet(gMes->strGId[0], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len1; i++) {
+                SprScaleSet(gMes->strGId[0], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[0], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 260.0f - gMes->unk14 / 30.0f * 45.0f;
+            gMes->unk64 = 45.0f + gMes->unk14 / 30.0f * 50.0f;
+            SprPosSet(gMes->strGId[1], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len2; i++) {
+                SprScaleSet(gMes->strGId[1], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[1], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 50.0f + gMes->unk14 / 30.0f * 45.0f;
+            gMes->unk64 = 200.0f - gMes->unk14 / 30.0f * 50.0f;
+            SprPosSet(gMes->strGId[2], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len3; i++) {
+                SprScaleSet(gMes->strGId[2], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[2], i + 1, gMes->unk03);
+            }
+            gMes->unk60 = 260.0f - gMes->unk14 / 30.0f * 45.0f;
+            gMes->unk64 = 200.0f - gMes->unk14 / 30.0f * 50.0f;
+            SprPosSet(gMes->strGId[3], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len4; i++) {
+                SprScaleSet(gMes->strGId[3], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[3], i + 1, gMes->unk03);
+            }
+            gMes->unk14 += 1.0f;
+            if (gMes->unk04 >= 30) {
+                for (i = 0.0f; i < len1; i++) {
+                    func_80082488_83088(gMes->strGId[0], i + 1, 0xFF);
+                }
+                for (i = 0.0f; i < len2; i++) {
+                    func_80082488_83088(gMes->strGId[1], i + 1, 0xFF);
+                }
+                for (i = 0.0f; i < len3; i++) {
+                    func_80082488_83088(gMes->strGId[2], i + 1, 0xFF);
+                }
+                for (i = 0.0f; i < len4; i++) {
+                    func_80082488_83088(gMes->strGId[3], i + 1, 0xFF);
+                }
+                gMes->unk10 = 2.0f;
+            }
+            break;
+        case 2:
+            gMes->unk60 = 160.0f;
+            gMes->unk64 = 120.0f;
+            gMes->unk68 = gMes->unk6C = 1.0f;
+            SprPosSet(gMes->strGId[4], 0, gMes->unk60, gMes->unk64);
+            for (i = 0.0f; i < len5; i++) {
+                SprScaleSet(gMes->strGId[4], i + 1, gMes->unk68, gMes->unk6C);
+                func_80082488_83088(gMes->strGId[4], i + 1, 0xFF);
+                SprAttrReset(gMes->strGId[4], i + 1, 0x8000);
+            }
+            gMes->unk10 = 3.0f;
+            gMes->unk14 = 0.0f;
+            break;
+        case 3:
+            gMes->unk60 = 95.0f - gMes->unk14 / 10.0f * 15.0f;
+            gMes->unk64 = 95.0f - gMes->unk14 / 10.0f * 10.0f;
+            SprPosSet(gMes->strGId[0], 0, gMes->unk60, gMes->unk64);
+            gMes->unk60 = 215.0f + gMes->unk14 / 10.0f * 15.0f;
+            gMes->unk64 = 95.0f - gMes->unk14 / 10.0f * 10.0f;
+            SprPosSet(gMes->strGId[1], 0, gMes->unk60, gMes->unk64);
+            gMes->unk60 = 95.0f - gMes->unk14 / 10.0f * 15.0f;
+            gMes->unk64 = 150.0f + gMes->unk14 / 10.0f * 10.0f;
+            SprPosSet(gMes->strGId[2], 0, gMes->unk60, gMes->unk64);
+            gMes->unk60 = 215.0f + gMes->unk14 / 10.0f * 15.0f;
+            gMes->unk64 = 150.0f + gMes->unk14 / 10.0f * 10.0f;
+            SprPosSet(gMes->strGId[3], 0, gMes->unk60, gMes->unk64);
+            gMes->unk14 += 1.0f;
+            if (gMes->unk04 >= 40) {
+                gMes->unk10 = 4.0f;
+                gMes->unk14 = 0.0f;
+                gMes->unk18 = 0.0f;
+            }
+            break;
+        case 4:
+            gMes->unk60 = func_800B83C0_B8FC0(gMes->unk14) + 160.0f;
+            gMes->unk64 = func_800B83C0_B8FC0(gMes->unk18) + 120.0f;
+            SprPosSet(gMes->strGId[4], 0, gMes->unk60, gMes->unk64);
+            gMes->unk14 += 90.0f;
+            gMes->unk18 += 45.0f;
+            if (gMes->unk14 >= 360.0f) {
+                gMes->unk14 = 0.0f;
+            }
+            if (gMes->unk18 >= 360.0f) {
+                gMes->unk18 = 0.0f;
+            }
+            break;
+        case 5:
+            func_8006985C_6A45C(gMes);
+            ret = 0;
+            break;
+    }
+    if (gMes->unk04 >= 51) {
+        gMes->stat = 2;
+    }
+    return ret;
+}
 
 s32 func_80071928_72528(GAMEMES *gMes, Gfx **arg1) {
     s32 i;
