@@ -199,6 +199,7 @@ void func_80044258_44E58(Object *arg0);
 void func_800442DC_44EDC(Object *arg0);
 void func_8004430C_44F0C(Object *arg0);
 void func_80044494_45094(Object *arg0, s16 arg1, u16 arg2);
+void func_800505C4_511C4(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
 void func_80044530_45130(Object *arg0, s16 arg1, s32 arg2, s32 arg3, u16 arg4);
 s16 func_80044800_45400(DecisionTreeNonLeafNode *tree);
 void func_8004B224_4BE24(u8 *output, s32 count);

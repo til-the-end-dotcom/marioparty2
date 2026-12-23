@@ -425,7 +425,29 @@ void func_801039B4_326D74_name_4C(Object **objp) {
     func_80044494_45094(*objp, -1, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4C_name/325BC0", func_80103A48_326E08_name_4C);
+void func_80103A48_326E08_name_4C(UnkMBGuideData *arg0, s16 arg1) {
+    s32 i;
+    Object *obj;
+    s16 step;
+    s16 pos = arg0->spriteGroup;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.5f;
+    func_80044494_45094(arg0->obj, 0, 0);
+    step = (arg1 - pos) / 14;
+
+    for (i = 0; i < 14; i++) {
+        pos = arg0->spriteGroup;
+        func_800505C4_511C4(arg0, pos + step, 8);
+        HuPrcVSleep();
+    }
+    func_800505C4_511C4(arg0, arg1, 8);
+    while (func_800445B8_451B8(arg0->obj) == 0) {
+        HuPrcVSleep();
+    }
+    func_80044494_45094(arg0->obj, -1, 2);
+}
 
 void func_80103B74_326F34_name_4C(void) {
     Object **objp = HuPrcCurrentGet()->user_data;
@@ -503,7 +525,59 @@ void func_80104CC4_328084_name_4C(W10Window *win) {
     HuPrcSleep(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4C_name/325BC0", func_80104E50_328210_name_4C);
+s16 func_80104E50_328210_name_4C(s32 player) {
+    UnkBoard8 *back;
+    UnkBoard8 *frame;
+    void *data;
+    s16 size[2];
+    s16 win;
+    s16 choice;
+
+    func_800794F0_7A0F0(0x60);
+    back = func_8005E688_5F288(1, 0);
+    data = DataRead(0xA00D6);
+    back->model[0] = SprAnimRead(data);
+    SprAnimSet(back->spriteGroup, 0, back->model[0], 0);
+    SprPrioSet(back->spriteGroup, 0, 9);
+    SprAttrSet(back->spriteGroup, 0, 0x1000);
+    SprPosSet(back->spriteGroup, 0, 0xA0, 0x78);
+    SprScaleSet(back->spriteGroup, 0, 40.0f, 30.0f);
+    func_800824B4_830B4(back->spriteGroup, 0, 0, 0, 0, 0xC0);
+    DataClose(data);
+    frame = func_8005E688_5F288(2, 0);
+    data = DataRead(0xA01E0);
+    frame->model[0] = SprAnimRead(data);
+    DataClose(data);
+    SprAnimSet(frame->spriteGroup, 0, frame->model[0], 0);
+    SprPrioSet(frame->spriteGroup, 0, 8);
+    SprAttrSet(frame->spriteGroup, 0, 0x1000);
+    SprPosSet(frame->spriteGroup, 0, 0x9E, 0x78);
+    func_80082450_83050(frame->spriteGroup, 0, 0x0, 0x0, 0xFF);
+    data = DataRead(0xA01E1);
+    frame->model[1] = SprAnimRead(data);
+    DataClose(data);
+    SprAnimSet(frame->spriteGroup, 1, frame->model[1], 0);
+    SprPrioSet(frame->spriteGroup, 1, 7);
+    SprAttrSet(frame->spriteGroup, 1, 0x1000);
+    SprPosSet(frame->spriteGroup, 1, 0x9E, 0x78);
+    func_8008DACC_8E6CC(1, size, 0x649);
+    win = func_800888A8_894A8(0x49, 0x4B, size[0], size[1], 0, 2);
+    func_80089A7C_8A67C(win, 5);
+    func_80089B2C_8A72C(win, 0);
+    func_8008D88C_8E48C(win);
+    func_800890CC_89CCC(win, 0x649, -1, -1);
+    func_80089A48_8A648(win, 0);
+    while (func_8008BA30_8C630(win) != 0) {
+        HuPrcVSleep();
+    }
+    func_8008D59C_8E19C(win, 1 << player);
+    choice = func_8008BB48_8C748(win, 0, 0);
+    func_8008CCA8_8D8A8(win);
+    func_800794F0_7A0F0(0x7F);
+    func_8005E6E4_5F2E4(back);
+    func_8005E6E4_5F2E4(frame);
+    return choice == 1;
+}
 
 void func_80105164_328524_name_4C(void) {
     Vec2f pos;

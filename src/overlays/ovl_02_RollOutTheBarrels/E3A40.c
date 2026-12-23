@@ -1,22 +1,49 @@
 #include "common.h"
 #include "types.h"
 #include "game/mgplayer.h"
+#include "game/mgobj.h"
 
 extern u16 D_8010163C_10223C[4];
+void func_80102B2C_E3D6C_RollOutTheBarrels(omObjData *);
+void func_80103094_E42D4_RollOutTheBarrels(void);
+void *func_80111448_F2688_RollOutTheBarrels(s32 size);
+s32 func_8010FC44_F0E84_RollOutTheBarrels(HuSprite_Unk84_Struct *anim, HmfData *hmf, f32 scale, u16 x, u16 y);
+extern Gfx D_801123D0_F3610_RollOutTheBarrels[];
+extern s16 D_800FA1AA_FADAA;
+extern u8 D_800FDBE0_FE7E0;
+s32 func_80027FA4_28BA4(s32, void *, s32);
+extern s16 D_80112D78_F3FB8_RollOutTheBarrels;
+extern s16 D_80112D7A_F3FBA_RollOutTheBarrels;
+extern u8 D_80112D7C_F3FBC_RollOutTheBarrels;
+extern s32 D_80112D80_F3FC0_RollOutTheBarrels;
+extern s32 D_80112D8C_F3FCC_RollOutTheBarrels;
+extern s32 D_80112D90_F3FD0_RollOutTheBarrels;
+extern s32 D_80112D94_F3FD4_RollOutTheBarrels;
+extern s32 D_80112D98_F3FD8_RollOutTheBarrels;
+extern s32 D_80112D9C_F3FDC_RollOutTheBarrels;
+extern s32 D_80112DA0_F3FE0_RollOutTheBarrels;
+extern s32 D_80112DA4_F3FE4_RollOutTheBarrels;
+extern s16 D_80112DBE_F3FFE_RollOutTheBarrels;
+extern s32 D_80112DD0_F4010_RollOutTheBarrels;
+extern s32 D_80112E28_F4068_RollOutTheBarrels;
+extern void *D_80112D60_F3FA0_RollOutTheBarrels;
+extern void *D_80112D64_F3FA4_RollOutTheBarrels;
+extern void *D_80112D68_F3FA8_RollOutTheBarrels;
+extern void *D_80112D6C_F3FAC_RollOutTheBarrels;
+extern void *D_80112D70_F3FB0_RollOutTheBarrels;
+extern void *D_80112D84_F3FC4_RollOutTheBarrels;
+extern void *D_80112D74_F3FB4_RollOutTheBarrels;
+extern void *D_80112D88_F3FC8_RollOutTheBarrels;
+extern omObjData *D_80112D38_F3F78_RollOutTheBarrels;
+extern const s16 D_80112440_F3680_RollOutTheBarrels[];
+extern const s16 D_8011244C_F368C_RollOutTheBarrels[];
+extern const s16 D_8011245C_F369C_RollOutTheBarrels[];
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", D_80112440_F3680_RollOutTheBarrels);
+const s16 D_80112440_F3680_RollOutTheBarrels[] = {0x8272, 0x8273, 0x8260, 0x8271, 0x8273, 0};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", D_8011244C_F368C_RollOutTheBarrels);
+const s16 D_8011244C_F368C_RollOutTheBarrels[] = {0x8265, 0x8268, 0x826D, 0x8268, 0x8272, 0x8267, 0};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", D_8011245C_F369C_RollOutTheBarrels);
-
-typedef struct LogJamCamSave {
-    /* 0x00 */ Vec center;
-    /* 0x0C */ Vec rot;
-    /* 0x18 */ f32 zoom;
-    /* 0x1C */ f32 unk1C;
-    /* 0x20 */ f32 unk20;
-} LogJamCamSave;
+const s16 D_8011245C_F369C_RollOutTheBarrels[] = {0x8268, 0x8273, 0x8264, 0x826C, 0x8266, 0x8264, 0x8273, 0x8149, 0x8148, 0};
 
 extern LogJamCamSave D_80112DD8_F4018_RollOutTheBarrels[];
 extern s32 D_80112E20_F4060_RollOutTheBarrels;
@@ -42,9 +69,6 @@ typedef union RockinRacewayColor {
 } RockinRacewayColor;
 extern s32 D_80112158_F3398_RollOutTheBarrels;
 void func_80102FB8_E41F8_RollOutTheBarrels(void);
-void func_8010BF6C_slot_synch(s32 camIndex);
-f32 func_8010C384_slot_synch(f32, f32, f32);
-f32 func_8010C39C_slot_synch(f32 a, f32 b, f32 c);
 extern s32 D_8011215C_F339C_RollOutTheBarrels;
 extern s32 D_80112160_F33A0_RollOutTheBarrels;
 extern s32 D_80112164_F33A4_RollOutTheBarrels;
@@ -75,10 +99,61 @@ typedef struct RrSave30 {
 } RrSave30;
 extern omObjData *D_80112D48_F3F88_RollOutTheBarrels;
 void func_8010E390_EF5D0_RollOutTheBarrels(omObjData *obj);
-extern RrSave30 *D_80111B50_rockin_raceway;
-extern s16 D_80111B54_rockin_raceway;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80102800_E3A40_RollOutTheBarrels);
+void func_80102800_E3A40_RollOutTheBarrels(void) {
+    s16 camIndex;
+
+    func_8002D4D0_2E0D0(50);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80020D20_21920(0x40);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, func_80079E60_7AA60), 0xA0);
+    func_80026DAC_279AC(0, 0xFF, 0xFF, 0xFF);
+    func_80026DAC_279AC(1, 0xFF, 0xFF, 0xFF);
+    func_80026E00_27A00(1, -56.0f, 50.0f, 56.0f);
+    func_80018E30_19A30(1);
+    camIndex = func_80018E78_19A78();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 30.0f, 80.0f, 5000.0f);
+    func_80103094_E42D4_RollOutTheBarrels();
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    D_800FA606_FB206 = 0;
+    D_80112D78_F3FB8_RollOutTheBarrels = 0;
+    D_80112D7A_F3FBA_RollOutTheBarrels = 329;
+    D_80112D7C_F3FBC_RollOutTheBarrels = 0;
+    D_80112D80_F3FC0_RollOutTheBarrels = -1;
+    D_80112D8C_F3FCC_RollOutTheBarrels = -1;
+    D_80112D90_F3FD0_RollOutTheBarrels = -1;
+    D_80112D94_F3FD4_RollOutTheBarrels = -1;
+    D_80112D98_F3FD8_RollOutTheBarrels = 0;
+    D_80112D9C_F3FDC_RollOutTheBarrels = 30;
+    D_80112DA0_F3FE0_RollOutTheBarrels = 0;
+    D_80112DA4_F3FE4_RollOutTheBarrels = 0;
+    D_80112DBC_F3FFC_RollOutTheBarrels = 0;
+    D_80112DBE_F3FFE_RollOutTheBarrels = 0;
+    D_80112DD0_F4010_RollOutTheBarrels = -1;
+    D_80112E28_F4068_RollOutTheBarrels = 0;
+    D_80112D60_F3FA0_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x38);
+    D_80112D64_F3FA4_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x150);
+    D_80112D68_F3FA8_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x240);
+    D_80112D6C_F3FAC_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x300);
+    D_80112D70_F3FB0_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x480);
+    D_80112D84_F3FC4_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x78);
+    D_80112D74_F3FB4_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x80);
+    D_80112D88_F3FC8_RollOutTheBarrels = func_80111448_F2688_RollOutTheBarrels(0x14);
+    D_80112D38_F3F78_RollOutTheBarrels = omAddObj(0x20, 0, 0, -1, func_80102B2C_E3D6C_RollOutTheBarrels);
+    func_8007273C_7333C(D_80112440_F3680_RollOutTheBarrels, 1);
+    func_8007273C_7333C(D_8011244C_F368C_RollOutTheBarrels, 1);
+    func_8007273C_7333C(D_8011245C_F369C_RollOutTheBarrels, 1);
+    func_80026D28_27928(2);
+    func_80026DAC_279AC(0, 0x40, 0x40, 0x40);
+    func_80026DAC_279AC(1, 0x40, 0x40, 0x60);
+    func_80026E00_27A00(1, -64.0f, 47.0f, 89.0f);
+    func_80026DAC_279AC(2, 0xFF, 0xFF, 0xFF);
+    func_80026E00_27A00(2, 0.0f, 104.0f, -58.0f);
+}
 
 void func_80102B2C_E3D6C_RollOutTheBarrels(omObjData *obj) {
     obj->func = func_80102BB0_E3DF0_RollOutTheBarrels;
@@ -248,7 +323,68 @@ void func_801031B4_E43F4_RollOutTheBarrels(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801039F0_E4C30_RollOutTheBarrels);
+void func_801039F0_E4C30_RollOutTheBarrels(void) {
+    f32 t;
+    Vec unused; // not used, but the original stack frame has room for it
+
+    if (D_80112E24_F4064_RollOutTheBarrels <= 0) {
+        return;
+    }
+    if (D_80112E20_F4060_RollOutTheBarrels == 0) {
+        D_8010274C_10334C.x = D_80112DD8_F4018_RollOutTheBarrels[0].center.x;
+        D_8010274C_10334C.y = D_80112DD8_F4018_RollOutTheBarrels[0].center.y;
+        D_8010274C_10334C.z = D_80112DD8_F4018_RollOutTheBarrels[0].center.z;
+        D_800FD474_FE074.x = D_80112DD8_F4018_RollOutTheBarrels[0].rot.x;
+        D_800FD474_FE074.y = D_80112DD8_F4018_RollOutTheBarrels[0].rot.y;
+        D_800FD474_FE074.z = D_80112DD8_F4018_RollOutTheBarrels[0].rot.z;
+        D_800FA610_FB210 = D_80112DD8_F4018_RollOutTheBarrels[0].zoom;
+        if (D_800FD474_FE074.x >= 360.0) {
+            D_800FD474_FE074.x -= 360.0;
+        } else if (D_800FD474_FE074.x < 0.0) {
+            D_800FD474_FE074.x += 360.0;
+        }
+        if (D_800FD474_FE074.y >= 360.0) {
+            D_800FD474_FE074.y -= 360.0;
+        } else if (D_800FD474_FE074.y < 0.0) {
+            D_800FD474_FE074.y += 360.0;
+        }
+        if (D_800FD474_FE074.z >= 360.0) {
+            D_800FD474_FE074.z -= 360.0;
+        } else if (D_800FD474_FE074.z < 0.0) {
+            D_800FD474_FE074.z += 360.0;
+        }
+        D_80112E24_F4064_RollOutTheBarrels = 0;
+    } else {
+        t = (f32)D_80112E20_F4060_RollOutTheBarrels / (f32)D_80112E24_F4064_RollOutTheBarrels;
+        D_8010274C_10334C.x = D_80112DD8_F4018_RollOutTheBarrels[1].center.x + t * (D_80112DD8_F4018_RollOutTheBarrels[0].center.x - D_80112DD8_F4018_RollOutTheBarrels[1].center.x);
+        D_8010274C_10334C.y = D_80112DD8_F4018_RollOutTheBarrels[1].center.y + t * (D_80112DD8_F4018_RollOutTheBarrels[0].center.y - D_80112DD8_F4018_RollOutTheBarrels[1].center.y);
+        D_8010274C_10334C.z = D_80112DD8_F4018_RollOutTheBarrels[1].center.z + t * (D_80112DD8_F4018_RollOutTheBarrels[0].center.z - D_80112DD8_F4018_RollOutTheBarrels[1].center.z);
+        D_800FD474_FE074.x = D_80112DD8_F4018_RollOutTheBarrels[1].rot.x + t * (D_80112DD8_F4018_RollOutTheBarrels[0].rot.x - D_80112DD8_F4018_RollOutTheBarrels[1].rot.x);
+        D_800FD474_FE074.y = D_80112DD8_F4018_RollOutTheBarrels[1].rot.y + t * (D_80112DD8_F4018_RollOutTheBarrels[0].rot.y - D_80112DD8_F4018_RollOutTheBarrels[1].rot.y);
+        D_800FD474_FE074.z = D_80112DD8_F4018_RollOutTheBarrels[1].rot.z + t * (D_80112DD8_F4018_RollOutTheBarrels[0].rot.z - D_80112DD8_F4018_RollOutTheBarrels[1].rot.z);
+        D_800FA610_FB210 = D_80112DD8_F4018_RollOutTheBarrels[1].zoom + t * (D_80112DD8_F4018_RollOutTheBarrels[0].zoom - D_80112DD8_F4018_RollOutTheBarrels[1].zoom);
+        if (D_800FD474_FE074.x >= 360.0) {
+            D_800FD474_FE074.x -= 360.0;
+        } else if (D_800FD474_FE074.x < 0.0) {
+            D_800FD474_FE074.x += 360.0;
+        }
+        if (D_800FD474_FE074.y >= 360.0) {
+            D_800FD474_FE074.y -= 360.0;
+        } else if (D_800FD474_FE074.y < 0.0) {
+            D_800FD474_FE074.y += 360.0;
+        }
+        if (D_800FD474_FE074.z >= 360.0) {
+            D_800FD474_FE074.z -= 360.0;
+        } else if (D_800FD474_FE074.z < 0.0) {
+            D_800FD474_FE074.z += 360.0;
+        }
+        if (D_80112E20_F4060_RollOutTheBarrels > 0) {
+            D_80112E20_F4060_RollOutTheBarrels--;
+        } else {
+            D_80112E20_F4060_RollOutTheBarrels++;
+        }
+    }
+}
 
 void func_80103DF4_E5034_RollOutTheBarrels(s32 i) {
     if (D_800FD474_FE074.x >= 360.0) {
@@ -523,13 +659,198 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010E944_EFB84_RollOutTheBarrels);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010EBE8_EFE28_RollOutTheBarrels);
+s32 func_8010EBE8_EFE28_RollOutTheBarrels(HuSprite_Unk84_Struct *anim, f32 alpha) {
+    HmfData *hmf;
+    Gfx *start;
+    Gfx *gfx;
+    s32 size;
+    s32 model;
+    s32 fmt;
+    s32 i;
+
+    start = gfx = func_80027138_27D38(0x10000);
+    model = func_80027FA4_28BA4(0x4C1, start, 4);
+    hmf = D_800FC834_FD434[model].hmf;
+    hmf->unk60->unk50 |= 0x71010000;
+    func_800271D8_27DD8(hmf->unk3C);
+    hmf->unk3C = func_80027154_27D54(0x18, D_800FA1AA_FADAA);
+    func_8010FC44_F0E84_RollOutTheBarrels(anim, hmf, 1.0f, 0, 30);
+    gSPDisplayList(gfx++, osVirtualToPhysical(D_801123D0_F3610_RollOutTheBarrels));
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gDPPipeSync(gfx++);
+    gSPClearGeometryMode(gfx++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(gfx++, G_ZBUFFER | G_TEXTURE_GEN_LINEAR);
+    gDPSetColorDither(gfx++, G_CD_NOISE);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetTextureFilter(gfx++, G_TF_BILERP);
+    gDPSetTextureConvert(gfx++, G_TC_FILT);
+    gDPSetAlphaDither(gfx++, G_AD_PATTERN);
+    gDPSetAlphaCompare(gfx++, G_AC_NONE);
+    gDPSetBlendColor(gfx++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(gfx++);
+    gDPSetRenderMode(gfx++, G_RM_ZB_XLU_SURF, G_RM_NOOP2);
+    if (anim->unk18 & 0x8000) {
+        gDPSetCombineLERP(gfx++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
+    } else {
+        gDPSetCombineLERP(gfx++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+    }
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    size = (u32)gfx - (u32)start;
+    hmf->unk3C->unk10 = func_80027154_27D54(size, hmf->unk0E);
+    bcopy(start, hmf->unk3C->unk10, size);
+    func_800271D8_27DD8(start);
+    start = gfx = func_80027138_27D38(0x10000);
+    gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(gfx++, G_TP_PERSP);
+    if (anim->unk1A >= 2) {
+        gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+        if (anim->unk18 == 4) {
+            gDPLoadTLUT_pal16(gfx++, 0, anim->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(gfx++, anim->unk0C);
+        }
+        gDPPipeSync(gfx++);
+        fmt = 2;
+    } else {
+        gDPSetTextureLUT(gfx++, G_TT_NONE);
+        gDPPipeSync(gfx++);
+        fmt = (anim->unk18 & 0x8000) ? 4 : 0;
+    }
+    switch (anim->unk18 & 0xFFF) {
+        case 4:
+            gDPLoadTextureBlock_4b(gfx++, 0x04000000, fmt,
+                                   anim->unk00->unk04, anim->unk00->unk06, 0,
+                                   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 8:
+            gDPLoadTextureBlock(gfx++, 0x04000000, fmt, G_IM_SIZ_8b,
+                                anim->unk00->unk04, anim->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 16:
+            gDPLoadTextureBlock(gfx++, 0x04000000, fmt, G_IM_SIZ_16b,
+                                anim->unk00->unk04, anim->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+    }
+    gDPPipeSync(gfx++);
+    gSPSegment(gfx++, 0x01, osVirtualToPhysical(hmf->unk44[0]));
+    gSPVertex(gfx++, 0x01000000, 4, 0);
+    gSP2Triangles(gfx++, 0, 1, 2, 0, 1, 3, 2, 0);
+    gSPClearGeometryMode(gfx++, 0xFFFFFF);
+    gSPSetGeometryMode(gfx++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    size = (u32)gfx - (u32)start;
+    hmf->unk3C->unk14 = func_80027154_27D54(size, hmf->unk0E);
+    bcopy(start, hmf->unk3C->unk14, size);
+    func_800271D8_27DD8(start);
+    for (i = 0; i < D_800FDBCA_FE7CA; i++) {
+        gfx = hmf->unk3C->unk00[i + 1] = func_80027154_27D54(0x100, hmf->unk0E);
+        gDPPipeSync(gfx++);
+        gSPSegment(gfx++, 0x04, osVirtualToPhysical(anim->unk00->unk00));
+        gSPDisplayList(gfx++, osVirtualToPhysical(hmf->unk3C->unk10));
+        gDPSetPrimColor(gfx++, 0, 0, 0xFF, 0xFF, 0xFF, alpha * 255.0f);
+        gDPPipeSync(gfx++);
+        gSPDisplayList(gfx++, osVirtualToPhysical(hmf->unk3C->unk14));
+        gDPPipeSync(gfx++);
+        gSPEndDisplayList(gfx++);
+    }
+    hmf->unk3C->unk00[0] = hmf->unk3C->unk00[D_800FDBE0_FE7E0 + 1];
+    return model;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010F81C_F0A5C_RollOutTheBarrels);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010FA9C_F0CDC_RollOutTheBarrels);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010FC44_F0E84_RollOutTheBarrels);
+s32 func_8010FC44_F0E84_RollOutTheBarrels(HuSprite_Unk84_Struct *anim, HmfData *hmf, f32 scale, u16 x, u16 y) {
+    Vtx *verts;
+    Vtx *vtx;
+    Vtx *dst;
+    Vtx *src;
+    s32 tmem;
+    s32 w;
+    s32 h;
+    s32 width;
+    s32 height;
+    s32 size;
+    s32 bpp;
+    s32 num;
+    s32 rows;
+    s32 step;
+    s32 vtxNum;
+    s32 i;
+    s32 j;
+
+    if (anim->unk1A >= 2) {
+        tmem = 0x800;
+    } else {
+        tmem = 0x1000;
+    }
+    w = anim->unk00->unk04;
+    h = anim->unk00->unk06;
+    width = w * 100.0 * scale / 32.0;
+    height = h * 100.0 * scale / 32.0;
+    bpp = anim->unk18 & 0x7FFF;
+    if ((anim->unk18 & 0xFFF) == 4) {
+        size = ((w + 1) & 0xFFFE) * h * bpp;
+    } else {
+        size = w * h * anim->unk18;
+    }
+    size /= 8;
+    num = size / tmem;
+    if (num <= 0) {
+        num = 1;
+    }
+    rows = h / num;
+    step = height / num;
+    vtxNum = num * 4;
+    verts = vtx = HuMemMemoryAllocPerm(vtxNum * sizeof(Vtx));
+    func_800B0EF0_B1AF0(verts, 0, vtxNum * sizeof(Vtx));
+    for (i = 0; i < num; i++, vtx += 4) {
+        vtx[0].v.ob[0] = (s32)(width * 0.5);
+        vtx[0].v.ob[1] = (s32)(height * 0.5 - step * i);
+        vtx[0].v.tc[0] = (w - 1) * 64;
+        vtx[0].v.tc[1] = 0;
+        vtx[1].v.ob[0] = (s32)(width * 0.5);
+        vtx[1].v.ob[1] = (s32)(height * 0.5 - step * (i + 1));
+        vtx[1].v.tc[0] = (w - 1) * 64;
+        vtx[1].v.tc[1] = (rows - 1) * 64;
+        vtx[2].v.ob[0] = (s32) - (width * 0.5);
+        vtx[2].v.ob[1] = (s32)(height * 0.5 - step * i);
+        vtx[2].v.tc[0] = 0;
+        vtx[2].v.tc[1] = 0;
+        vtx[3].v.ob[0] = (s32) - (width * 0.5);
+        vtx[3].v.ob[1] = (s32)(height * 0.5 - step * (i + 1));
+        vtx[3].v.tc[0] = 0;
+        vtx[3].v.tc[1] = (rows - 1) * 64;
+        for (j = 0; j < 4; j++) {
+            vtx[j].v.ob[0] += x;
+            vtx[j].v.ob[1] += y;
+            vtx[j].v.ob[2] = 0;
+            vtx[j].v.flag = 0;
+            vtx[j].v.cn[3] = 0xFF;
+            vtx[j].v.cn[0] = vtx[j].v.cn[1] = vtx[j].v.cn[2] = 0;
+        }
+    }
+    vtx = verts;
+    for (i = 0; i < D_800FDBCA_FE7CA; i++) {
+        hmf->unk44[i] = func_80027154_27D54(vtxNum * sizeof(Vtx), hmf->unk0E);
+        dst = hmf->unk44[i];
+        src = vtx;
+        for (j = 0; j < vtxNum; j++) {
+            (dst++)->v = (src++)->v;
+        }
+    }
+    HuMemMemoryFreePerm(verts);
+    return num;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8011005C_F129C_RollOutTheBarrels);
 

@@ -25,6 +25,15 @@ typedef struct MgObjWork {
     /* 0xB0 */ char unkB0[4];
 } MgObjWork; // sizeof 0xB4
 
+/* camera position of a move; a table holds the start and the target */
+typedef struct LogJamCamSave {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} LogJamCamSave;
+
 void func_8000BE8C_CA8C(omObjData *, f32);
 void func_8000BEA4_CAA4(omObjData *, f32);
 void func_8000BF24_CB24(omObjData *, f32, f32, f32, f32, f32);
