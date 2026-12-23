@@ -44,7 +44,7 @@ extern Vec D_800E2114_E2D14;
 extern u8 D_800FD8AD_FE4AD[];
 extern u8 D_800FD425_FE025[];
 extern s16 D_800E20D0_E2CD0;
-extern void (*D_800CD2C0_CDEC0)(void);
+extern s32 D_800CD2C0_CDEC0;
 extern s16 D_800FD2A2_FDEA2;
 extern s16 D_800FD840_FE440;
 extern s16 D_800E2104_E2D04;
@@ -141,7 +141,7 @@ void func_80074FDC_75BDC(s16 arg0, s16 arg1) {
     func_800740AC_74CAC();
 }
 
-void func_80075010_75C10(void (*arg0)(void)) {
+void func_80075010_75C10(s32 arg0) {
     D_800CD2C0_CDEC0 = arg0;
 }
 
