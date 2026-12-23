@@ -1,32 +1,6 @@
 #include "common.h"
 #include "game/board.h"
 
-typedef struct UnkStruct_800CBB60 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ u16 unk02;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-    /* 0x16 */ u8 unk16;
-    /* 0x17 */ u8 unk17;
-    /* 0x18 */ u8 unk18;
-    /* 0x19 */ u8 unk19;
-    /* 0x1A */ u8 unk1A;
-    /* 0x1B */ u8 unk1B;
-    /* 0x1C */ u8 unk1C;
-    /* 0x1D */ u8 unk1D;
-    /* 0x1E */ char unk1E[2];
-    /* 0x20 */ s32 unk20;
-} UnkStruct_800CBB60;
-
 typedef struct UnkMtxAnim {
     /* 0x00 */ s16 count;
     /* 0x02 */ s16 step;
@@ -61,8 +35,8 @@ typedef struct UnkStruct_800D1714 {
     /* 0x0B */ u8 unkB;
 } UnkStruct_800D1714;
 
-extern u8 D_800C9C50_CA850;
 extern UnkStruct_800CBB60 *D_800F86D8_F92D8;
+extern u8 D_800C9C50_CA850;
 extern void *D_800F8C20_F9820[];
 extern u16 D_800FA18C_FAD8C;
 extern UnkOvl81 D_800FD448_FE048;
