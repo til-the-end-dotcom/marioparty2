@@ -288,7 +288,7 @@ void func_80073410_74010(s32 arg0);
 void func_80074DB8_759B8(s32 arg0);
 void func_80074FAC_75BAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80075010_75C10(s32 arg0);
-void func_80062E10_63A10(s16 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_80062E10_63A10(s32 bgNo, s16 mapNo, s32 arg2, s32 unused);
 void func_80055980_56580(s16 *arg0);
 void func_80044D98_45998(void *arg0);
 
