@@ -97,6 +97,15 @@ extern event_table_entry D_8011181C_2EFF4C_name_45[];
 extern s16 D_80110D44_2EF474_name_45[];
 extern s16 D_80110D90_2EF4C0_name_45[];
 extern s16 D_80110DA4_2EF4D4_name_45[];
+// buttons pressed this frame, per pad
+extern ScreenPos D_8011166C_2EFD9C_name_45[];
+extern s32 D_801116AC_2EFDDC_name_45[];
+extern ScreenPos D_8011168C_2EFDBC_name_45[];
+extern const f64 D_80112F10_2F1640_name_45;
+extern const f64 D_80112F18_2F1648_name_45;
+extern u16 D_800F6098_F6C98[];
+extern u8 D_801116C4_2EFDF4_name_45[6][3];
+extern u8 D_801116D8_2EFE08_name_45[14][3];
 
 void func_8005B338_5BF38(Object **arg0);
 void func_80105D38_2E4468_name_45(s16 arg0);
@@ -140,6 +149,8 @@ void func_8010DED4_2EC604_name_45(void);
 void func_8010E108_2EC838_name_45(void);
 void func_8010E618_2ECD48_name_45(void);
 void func_801106E4_2EEE14_name_45(void);
+f32 sinf(f32 x);
+void func_80109834_2E7F64_name_45(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80102800_2E0F30_name_45);
 
@@ -809,7 +820,7 @@ void func_801078E0_2E6010_name_45(void) {
     angle = 0.0f;
     for (scale = 1.0f; scale < 10.0f; scale += D_80112EE8_2F1618_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -821,7 +832,7 @@ void func_801078E0_2E6010_name_45(void) {
 
     for (; scale >= 1.0f; scale -= D_80112EF0_2F1620_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -858,7 +869,185 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80108F58_2E7688
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80109834_2E7F64_name_45);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_80109858_2E7F88_name_45);
+s32 func_80109858_2E7F88_name_45(s32 playerIndex) {
+    char name[16];
+    s16 booGrp;
+    s16 booAnim;
+    s16 playerGrp;
+    s16 playerAnim;
+    void *data;
+    s32 i;
+    s32 state;
+    s32 playerShown;
+    s16 delay;
+    s32 angle;
+    s32 presses;
+    UnkVibrateProcess *vib;
+
+    booGrp = SprCreate(1, 5);
+    data = DataRead(0xA000B);
+    booAnim = SprAnimRead(data);
+    DataClose(data);
+    SprAnimSet(booGrp, 0, booAnim, 0);
+    SprPrioSet(booGrp, 0, 10);
+    func_8008225C_82E5C(booGrp, 0, 0);
+    SprAttrSet(booGrp, 0, 0x1000);
+    SprPosSet(booGrp, 0, D_8011166C_2EFD9C_name_45[playerIndex].x, D_8011166C_2EFD9C_name_45[playerIndex].y);
+    func_80082488_83088(booGrp, 0, 0);
+
+    playerGrp = SprCreate(1, 5);
+    playerShown = 0;
+    data = DataRead(D_801116AC_2EFDDC_name_45[gPlayers[playerIndex].character]);
+    playerAnim = SprAnimRead(data);
+    DataClose(data);
+    SprAnimSet(playerGrp, 0, playerAnim, 0);
+    SprPrioSet(playerGrp, 0, 10);
+    func_8008225C_82E5C(playerGrp, 0, 1);
+    if (playerIndex & 1) {
+        SprAttrSet(playerGrp, 0, 0x1001);
+    } else {
+        SprAttrSet(playerGrp, 0, 0x1000);
+    }
+    SprPosSet(playerGrp, 0,
+              D_8011166C_2EFD9C_name_45[playerIndex].x - (D_8011168C_2EFDBC_name_45[playerIndex].x * 16.0f) - 8.0f,
+              D_8011166C_2EFD9C_name_45[playerIndex].y + (D_8011168C_2EFDBC_name_45[playerIndex].y * 16.0f));
+    func_80082488_83088(playerGrp, 0, 0);
+
+    for (i = 0; i < 17; i++) {
+        SprPosSet(booGrp, 0, (i * D_8011168C_2EFDBC_name_45[playerIndex].x) + D_8011166C_2EFD9C_name_45[playerIndex].x,
+                  (i * D_8011168C_2EFDBC_name_45[playerIndex].y) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+        func_80082488_83088(booGrp, 0, i << 4);
+        func_80082488_83088(playerGrp, 0, i << 4);
+        HuPrcVSleep();
+    }
+    func_80082488_83088(booGrp, 0, 255);
+    func_80082488_83088(playerGrp, 0, 255);
+
+    name[0] = 24;
+    name[1] = gPlayers[playerIndex].character;
+    name[2] = 0;
+    func_80055C88_56888(0x6BA, name, 0, 0, 0, 0);
+    func_80067170_67D70(playerIndex, 2);
+    func_80055E3C_56A3C(playerIndex);
+
+    presses = 0;
+    state = 0;
+    func_8007959C_7A19C(0x376);
+    vib = func_800672BC_67EBC(playerIndex, 3, 5);
+    delay = func_8005A358_5AF58(10.0f) + 1;
+    i = 0;
+    angle = 0;
+
+    for (; i < 150; i++, delay--) {
+        if (delay == 0) {
+            func_8007959C_7A19C(0xE4);
+            delay = func_8005A358_5AF58(15.0f) + 30;
+        }
+        state -= !(state < 2);
+        if (state == 0) {
+            SprPosSet(booGrp, 0,
+                      (D_8011168C_2EFDBC_name_45[playerIndex].x * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].x,
+                      (D_8011168C_2EFDBC_name_45[playerIndex].y * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].y +
+                          (sinf((i * 90) * D_80112F10_2F1640_name_45) * 2.0f));
+        } else if (state == 9) {
+            SprPosSet(booGrp, 0,
+                      (D_8011168C_2EFDBC_name_45[playerIndex].x * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].x +
+                          (sinf((angle * 90) * D_80112F18_2F1648_name_45) * 2.0f),
+                      (D_8011168C_2EFDBC_name_45[playerIndex].y * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+            SprPosSet(playerGrp, 0,
+                      D_8011166C_2EFD9C_name_45[playerIndex].x - 8.0f +
+                          (sinf((angle * 90) * D_80112F18_2F1648_name_45) * 2.0f),
+                      (D_8011168C_2EFDBC_name_45[playerIndex].y * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+            angle++;
+        }
+
+        if (gPlayers[playerIndex].flags & 1) {
+            if (state == 0) {
+                goto press;
+            } else if (gPlayers[playerIndex].cpu_difficulty2 == 0) {
+                if (state < 7) {
+                    goto press;
+                }
+            } else if (gPlayers[playerIndex].cpu_difficulty2 == 1) {
+                if (state < 8) {
+                    goto press;
+                }
+            } else if (state < 10) {
+                goto press;
+            }
+        } else if (D_800F6098_F6C98[gPlayers[playerIndex].port] & 0x8000) {
+        press:
+            presses++;
+            state = 10;
+            if (!playerShown) {
+                func_800822A8_82EA8(playerGrp, 0, 1, 0);
+                func_8008225C_82E5C(playerGrp, 0, 1);
+                playerShown = 1;
+                SprPosSet(playerGrp, 0, D_8011166C_2EFD9C_name_45[playerIndex].x - 8.0f,
+                          (D_8011168C_2EFDBC_name_45[playerIndex].y * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+            }
+        }
+        if ((state == 0) && (playerShown == 1)) {
+            func_800822A8_82EA8(playerGrp, 0, 0, 0);
+            func_8008225C_82E5C(playerGrp, 0, 1);
+            playerShown = 0;
+            SprPosSet(playerGrp, 0,
+                      D_8011166C_2EFD9C_name_45[playerIndex].x - (D_8011168C_2EFDBC_name_45[playerIndex].x * 16.0f) - 8.0f,
+                      (D_8011168C_2EFDBC_name_45[playerIndex].y * 16.0f) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+        }
+        HuPrcVSleep();
+    }
+
+    func_8006735C_67F5C(vib);
+    omAddPrcObj(func_80109834_2E7F64_name_45, 0x1000, 0, 0);
+
+    if (presses == 0) {
+        for (i = 16; i >= 0; i -= 2) {
+            SprPosSet(booGrp, 0, (i * D_8011168C_2EFDBC_name_45[playerIndex].x) + D_8011166C_2EFD9C_name_45[playerIndex].x,
+                      (i * D_8011168C_2EFDBC_name_45[playerIndex].y) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+            func_80082488_83088(booGrp, 0, i << 4);
+            func_80082488_83088(playerGrp, 0, i << 4);
+            HuPrcVSleep();
+        }
+    } else {
+        for (i = 16; i >= -16; i -= 2) {
+            SprPosSet(booGrp, 0, (i * D_8011168C_2EFDBC_name_45[playerIndex].x) + D_8011166C_2EFD9C_name_45[playerIndex].x,
+                      (i * D_8011168C_2EFDBC_name_45[playerIndex].y) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+            SprPosSet(playerGrp, 0,
+                      ((i - 16) * D_8011168C_2EFDBC_name_45[playerIndex].x) + D_8011166C_2EFD9C_name_45[playerIndex].x - 8.0f,
+                      (i * D_8011168C_2EFDBC_name_45[playerIndex].y) + D_8011166C_2EFD9C_name_45[playerIndex].y);
+            HuPrcVSleep();
+        }
+        func_800822A8_82EA8(playerGrp, 0, 0, 0);
+        func_8008225C_82E5C(playerGrp, 0, 1);
+        for (i = 16; i >= 0; i -= 2) {
+            func_80082488_83088(booGrp, 0, i << 4);
+            HuPrcVSleep();
+        }
+    }
+
+    SprKill(booGrp);
+    SprAnimKill(booAnim);
+    SprKill(playerGrp);
+    SprAnimKill(playerAnim);
+
+    for (i = 0; i < 6U; i++) {
+        if ((GwSystem.current_turn >= D_801116C4_2EFDF4_name_45[i][0]) && (GwSystem.current_turn <= D_801116C4_2EFDF4_name_45[i][1])) {
+            break;
+        }
+    }
+    playerShown = D_801116C4_2EFDF4_name_45[i][2];
+    for (i = 0; i < 14U; i++) {
+        if ((presses >= D_801116D8_2EFE08_name_45[i][0]) && (presses <= D_801116D8_2EFE08_name_45[i][1])) {
+            break;
+        }
+    }
+    playerShown -= D_801116D8_2EFE08_name_45[i][2];
+    if (playerShown >= gPlayers[playerIndex].coins) {
+        playerShown = -1;
+    }
+    return playerShown;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_name/2E0F30", func_8010A594_2E8CC4_name_45);
 
@@ -1057,7 +1246,7 @@ void func_8010D0A8_2EB7D8_name_45(void) {
     angle = 0.0f;
     for (scale = 1.0f; scale < 10.0f; scale += D_80112F88_2F16B8_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -1067,7 +1256,7 @@ void func_8010D0A8_2EB7D8_name_45(void) {
 
     for (; scale >= 1.0f; scale -= D_80112F90_2F16C0_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -1102,7 +1291,7 @@ void func_8010D318_2EBA48_name_45(void) {
     angle = 0.0f;
     for (scale = 1.0f; scale < 10.0f; scale += D_80112F98_2F16C8_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -1112,7 +1301,7 @@ void func_8010D318_2EBA48_name_45(void) {
 
     for (; scale >= 1.0f; scale -= D_80112FA0_2F16D0_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -1139,7 +1328,7 @@ void func_8010DED4_2EC604_name_45(void) {
     angle = 0.0f;
     for (scale = 1.0f; scale < 10.0f; scale += D_80112FB8_2F16E8_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
@@ -1149,7 +1338,7 @@ void func_8010DED4_2EC604_name_45(void) {
 
     for (; scale >= 1.0f; scale -= D_80112FC0_2F16F0_name_45) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
-        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
         HuPrcVSleep();
     }
