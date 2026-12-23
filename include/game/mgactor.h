@@ -13,10 +13,16 @@ typedef struct UnkActor {
     /* 0x14 */ f32 unk14;
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
-    /* 0x20 */ s16 unk20[7];
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ u16 unk22;
+    /* 0x24 */ u16 unk24;
+    /* 0x26 */ u16 unk26;
+    /* 0x28 */ u16 unk28;
+    /* 0x2A */ u16 unk2A;
+    /* 0x2C */ u16 unk2C;
     /* 0x2E */ s16 unk2E;
     /* 0x30 */ s16 unk30[4];
-    /* 0x38 */ s32 unk38[4];
+    /* 0x38 */ f32 unk38[4];
 } UnkActor; // sizeof 0x48
 
 /* the longer entry used by Bumper Balloon Cars, Magnet Carta and Driver's Ed */

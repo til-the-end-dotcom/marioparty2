@@ -18,22 +18,22 @@ void func_80106640_16B3E0_LookAway(void) {
         actor->unk14 = 0.0f;
         actor->unk18 = 0.0f;
         actor->unk1C = 0.0f;
-        actor->unk20[0] = 0;
-        actor->unk20[1] = 0;
-        actor->unk20[2] = 0;
-        actor->unk20[3] = 0;
-        actor->unk20[4] = 0;
-        actor->unk20[5] = 0;
-        actor->unk20[6] = 0;
+        actor->unk20 = 0;
+        actor->unk22 = 0;
+        actor->unk24 = 0;
+        actor->unk26 = 0;
+        actor->unk28 = 0;
+        actor->unk2A = 0;
+        actor->unk2C = 0;
         actor->unk2E = 0;
         actor->unk30[0] = 0;
         actor->unk30[1] = 0;
         actor->unk30[2] = 0;
         actor->unk30[3] = 0;
-        actor->unk38[0] = 0;
-        actor->unk38[1] = 0;
-        actor->unk38[2] = 0;
-        actor->unk38[3] = 0;
+        actor->unk38[0] = 0.0f;
+        actor->unk38[1] = 0.0f;
+        actor->unk38[2] = 0.0f;
+        actor->unk38[3] = 0.0f;
     }
 }
 
