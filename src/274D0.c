@@ -1096,7 +1096,7 @@ void func_80029EDC_2AADC(s16 modelId, s16 layer) {
     D_800FC834_FD434[modelId].unk01 = layer;
 }
 
-u8 func_80029F04_2AB04(s16 modelId) {
+s16 func_80029F04_2AB04(s16 modelId) {
     return D_800FC834_FD434[modelId].unk01;
 }
 
