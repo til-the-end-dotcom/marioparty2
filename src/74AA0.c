@@ -114,7 +114,12 @@ void func_80074614_75214(Vec *arg0) {
     D_800E2114_E2D14 = *arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074638_75238);
+void func_80074638_75238(void) {
+    while (1) {
+        func_80053620_54220(&gPlayers[GwSystem.current_player_index].player_obj->coords);
+        HuPrcVSleep();        
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/74AA0", func_8007468C_7528C);
 

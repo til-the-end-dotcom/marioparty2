@@ -4,11 +4,21 @@
 void func_80055A38_56638(s32 arg0, s32 arg1);
 s16 func_80055A88_56688(s16 arg0, s16 *arg1, s16 arg2);
 void func_800559E0_565E0(s16 arg0);
+void func_80057DA4_589A4(s32 arg0);
+void func_80057730_58330(s32 arg0, s32 arg1);
+void func_80057DC0_589C0(s32 arg0);
+void func_8005774C_5834C(s32 arg0, s32 arg1);
 
 extern s16 D_800CC590_CD190;
 extern s16 D_800CC592_CD192;
 
-INCLUDE_ASM("asm/nonmatchings/565E0", func_800559E0_565E0);
+void func_800559E0_565E0(s16 arg0) {
+    if ((GwSystem.current_player_index == 4) || (D_800CC592_CD192 != 0)) {
+        func_80057DA4_589A4(arg0);
+        return;
+    }
+    func_80057730_58330(arg0, GwSystem.current_player_index);
+}
 
 void func_80055A38_56638(s32 arg0, s32 arg1) {
     if (GwSystem.current_player_index == 4 || D_800CC592_CD192 != 0) {

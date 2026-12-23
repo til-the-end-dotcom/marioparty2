@@ -1,5 +1,7 @@
 #include "common.h"
 #include "game/audio.h"
+#include "game/gamework_data.h"
+#include "game/vibrator.h"
 
 typedef struct {
     /* 0x00 */ f32 *unk00;
@@ -219,7 +221,11 @@ void func_80079C60_7A860(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/79F90", func_80079D10_7A910);
+void func_80079D10_7A910(s16 player, s16 duration, s16 off, s16 on) {
+    if (!(gPlayers[player].flags & PLAYER_IS_CPU)) {
+        func_80088604_89204(gPlayers[player].port, duration, off, on);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/79F90", func_80079D7C_7A97C);
 

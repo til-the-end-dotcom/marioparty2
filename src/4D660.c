@@ -325,7 +325,13 @@ void func_8004E484_4F084(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004E4FC_4F0FC);
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004E89C_4F49C);
+void func_8004E89C_4F49C(void) {
+    s32 curPlayerIndex = GwSystem.current_player_index;
+    if (gPlayers[curPlayerIndex].turn_status) {
+        D_800DF718_E0318[5]();
+        gPlayers[curPlayerIndex].turn_status = 0;
+    }
+}
 
 void func_8004E904_4F504(void) {
     D_800DF718_E0318[8]();

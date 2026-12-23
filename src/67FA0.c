@@ -68,7 +68,12 @@ INCLUDE_ASM("asm/nonmatchings/67FA0", func_80067820_68420);
 
 INCLUDE_ASM("asm/nonmatchings/67FA0", func_8006784C_6844C);
 
-INCLUDE_ASM("asm/nonmatchings/67FA0", func_80067C18_68818);
+void func_80067C18_68818(void) {
+    while (1) {
+        func_80053620_54220(&gPlayers[GwSystem.current_player_index].player_obj->coords);
+        HuPrcVSleep();        
+    }
+}
 
 void func_80067C6C_6886C(s32 arg0) {
     Process* temp_s0;

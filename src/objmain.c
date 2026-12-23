@@ -1,14 +1,5 @@
 #include "common.h"
 
-void func_80079338_79F38(s32);
-void func_8007935C_79F5C(s16 arg0, s16 arg1, s16 arg2);
-void func_8001A4C0_1B0C0(void);
-void func_80023124_23D24(void);
-void func_8002864C_2924C(void);
-void func_80029708_2A308(s32);
-void func_8002F1A4_2FDA4(void);
-void func_80069698_6A298(void);
-
 typedef struct unkProcessStruct {
     u16 stat;
     s16 unk2;
@@ -24,26 +15,290 @@ typedef struct {
     omObjData **objs;
 } omObjGroup;
 
+void func_80079338_79F38(s32);
+void func_8007935C_79F5C(s16 arg0, s16 arg1, s16 arg2);
+void func_8001A4C0_1B0C0(void);
+void func_80023124_23D24(void);
+void func_8002864C_2924C(void);
+void func_80029708_2A308(s32);
+void func_8002F1A4_2FDA4(void);
+void func_80069698_6A298(void);
+void func_80076CA0_778A0(u16 group, omObjData *obj);
+void func_80076D10_77910(omObjData *obj);
+void omDestroyPrcObj(void);
+void omInsertObj(omObjData *obj);
+void func_80078A08_79608(omObjData *);
+
 extern unkProcessStruct *D_800CD42C_CE02C;
 extern omObjGroup D_800F9400_FA000[];
 extern s16 D_800CD424_CE024;
 extern s16 D_800CD426_CE026;
 extern s16 D_800CD428_CE028;
 extern s8 D_800FD7F5_FE3F5;
+extern s16 D_800F92B0_F9EB0;
+extern s16 D_800F92E4_F9EE4;
+extern s16 D_801027DA_1033DA;
+extern s16 D_800F8FD4_F9BD4;
+extern s16 D_80101644_102244;
+extern omObjData *D_800FDD98_FE998;
+extern u8 D_80102720_103320;
+extern omObjData *D_800CD420_CE020;
+extern f32 D_80101078_101C78;
+extern f32 D_800F8410_F9010;
+extern f32 D_800F92E8_F9EE8[];
+extern f32 D_80100018_100C18[];
+extern s32 D_801026F0_1032F0;
 
-void func_80076CA0_778A0(u16 group, omObjData *obj);
-void func_80076D10_77910(omObjData *obj);
-void omDestroyPrcObj(void);
+void omInitObjMan(s16 numOfObjs, s32 numOfPrcs) {
+    s16 prcCount;
+    s32 i;
+    omObjData *obj;
+    unkProcessStruct *prcInfo;
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omInitObjMan);
+    D_800F92B0_F9EB0 = numOfObjs + 1;
+    D_800F92E4_F9EE4 = 0;
+    D_801027DA_1033DA = 0;
+    D_800F8FD4_F9BD4 = -1;
+    D_80101644_102244 = -1;
+    D_800FDD98_FE998 = NULL;
+    D_801011FC_101DFC = 0;
+    D_80102720_103320 = 0;
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omDestroyObjMan);
+    if (D_800CD420_CE020 != NULL) {
+        HuMemMemoryFreeTemp((void *)D_800CD420_CE020);
+    }
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omAddObj);
+    D_800CD420_CE020 = (omObjData *)HuMemMemoryAllocTemp(D_800F92B0_F9EB0 * sizeof(omObjData));
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omSetObjPrio);
+    for (i = 0; i < D_800F92B0_F9EB0; ++i) {
+        obj = &D_800CD420_CE020[i];
+        obj->stat = 1;
+        obj->next = -1;
+        obj->prev = -1;
+        obj->prio = -1;
+        obj->unk10 = 0;
+        obj->rot.x =
+            obj->rot.y =
+                obj->rot.z = 0.0f;
+        obj->trans.x =
+            obj->trans.y =
+                obj->trans.z = 0.0f;
+        obj->scale.x =
+            obj->scale.y =
+                obj->scale.z = 1.0f;
+        obj->motion = NULL;
+        obj->model = NULL;
+        obj->data = NULL;
+        obj->func = NULL;
+        obj->next_idx = i + 1;
+        obj->mtncnt = 0;
+        obj->motion = NULL;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omInsertObj);
+    for (i = 0; i < 10; ++i) {
+        D_800F9400_FA000[i].max_objs = 0;
+        D_800F9400_FA000[i].num_objs = 0;
+        D_800F9400_FA000[i].next_idx = 0;
+        D_800F9400_FA000[i].objs = NULL;
+        D_800F9400_FA000[i].next = 0;
+    }
+
+    prcCount = numOfPrcs + 2;
+    D_800CD424_CE024 = prcCount;
+    D_800CD426_CE026 = 0;
+    D_800CD428_CE028 = 0;
+    D_800CD42C_CE02C = (unkProcessStruct *)HuMemMemoryAllocTemp(prcCount * sizeof(unkProcessStruct));
+
+    for (i = 0; i < D_800CD424_CE024; ++i) {
+        prcInfo = &D_800CD42C_CE02C[i];
+        prcInfo->stat = 1;
+        prcInfo->unk2 = i + 1;
+        prcInfo->processInstance = NULL;
+        prcInfo->destructor = NULL;
+    }
+
+    D_80101078_101C78 = 20000.0f;
+    D_800F8410_F9010 = 10000.0f;
+
+    for (i = 0; i < 4; ++i) {
+        D_800F92E8_F9EE8[i] = 20000.0f;
+        D_80100018_100C18[i] = 10000.0f;
+    }
+
+    D_801026F0_1032F0 = 0;
+    D_800F93A0_F9FA0 = 0x5A;
+}
+
+void omDestroyObjMan(void) {
+    omObjData *obj;
+    omObjGroup *group;
+    unkProcessStruct *prcInfo;
+    s32 i;
+
+    D_800F8FD4_F9BD4 = -1;
+
+    for (i = 0; i < D_800F92B0_F9EB0; i++) {
+        obj = &D_800CD420_CE020[i];
+        if (obj->stat == 1) {
+            continue;
+        }
+        if (obj->model != NULL) {
+            HuMemMemoryFreeTemp(obj->model);
+        }
+        if (obj->motion != NULL) {
+            HuMemMemoryFreeTemp(obj->motion);
+        }
+        if (obj->data != NULL) {
+            func_800271D8_27DD8(obj->data);
+        }
+    }
+
+    HuMemMemoryFreeTemp(D_800CD420_CE020);
+    D_800CD420_CE020 = NULL;
+    D_800F92B0_F9EB0 = 0;
+
+    for (i = 0; i < 10; i++) {
+        if (D_800F9400_FA000[i].max_objs != 0) {
+            if (D_800F9400_FA000[i].objs != NULL) {
+                HuMemMemoryFreeTemp(D_800F9400_FA000[i].objs);
+                D_800F9400_FA000[i].objs = NULL;
+            }
+            if (D_800F9400_FA000[i].next != NULL) {
+                HuMemMemoryFreeTemp(D_800F9400_FA000[i].next);
+                D_800F9400_FA000[i].next = NULL;
+            }
+            D_800F9400_FA000[i].max_objs = 0;
+        }
+    }
+
+    for (i = 0; i < D_800CD424_CE024; i++) {
+        prcInfo = &D_800CD42C_CE02C[i];
+        if (prcInfo->stat != 1) {
+            HuPrcDestructorSet2(prcInfo->processInstance, prcInfo->destructor);
+            HuPrcKill(prcInfo->processInstance);
+        }
+    }
+
+    D_800CD424_CE024 = 0;
+    D_800CD426_CE026 = 0;
+    HuMemMemoryFreeTemp(D_800CD42C_CE02C);
+    D_800CD42C_CE02C = NULL;
+    func_80027274_27E74(0x7918);
+    D_801026F0_1032F0 = 0;
+}
+
+omObjData *omAddObj(s16 prio, u16 mdlcnt, u16 mtncnt, s16 group, omObjFunc func) {
+    omObjData *object;
+    s32 i;
+
+    if (D_800F92E4_F9EE4 == D_800F92B0_F9EB0) {
+        return NULL;
+    }
+
+    object = &D_800CD420_CE020[D_801027DA_1033DA];
+    object->next_idx_alloc = D_801027DA_1033DA;
+    object->prio = prio;
+
+    omInsertObj(object);
+
+    if (mdlcnt != 0) {
+        object->model = HuMemMemoryAllocTemp(mdlcnt * sizeof(s16));
+        object->mdlcnt = mdlcnt;
+        for (i = 0; i < mdlcnt; ++i) {
+            object->model[i] = -1;
+        }
+    } else {
+        object->model = NULL;
+        object->mdlcnt = 0;
+    }
+
+    if (mtncnt != 0) {
+        object->motion = HuMemMemoryAllocTemp(mtncnt * sizeof(s16));
+        object->mtncnt = mtncnt;
+    } else {
+        object->motion = NULL;
+        object->mtncnt = 0;
+    }
+
+    if (group >= 0) {
+        func_80076CA0_778A0(group, object);
+    } else {
+        object->group = group;
+        object->group_idx = 0;
+    }
+
+    object->stat = 4;
+    object->unk10 = 0;
+    object->func = func;
+    object->work[0] = object->work[1] = object->work[2] = object->work[3] = 0;
+    D_801027DA_1033DA = object->next_idx;
+    ++D_800F92E4_F9EE4;
+
+    return object;
+}
+
+void omSetObjPrio(omObjData *obj, s16 prio) {
+    obj->prio = prio;
+
+    if (D_800F8FD4_F9BD4 != D_80101644_102244) {
+        if (obj->next >= 0) {
+            D_800CD420_CE020[obj->next].prev = obj->prev;
+        }
+        if (obj->prev >= 0) {
+            D_800CD420_CE020[obj->prev].next = obj->next;
+        }
+
+        if (obj->prev < 0) {
+            D_80101644_102244 = D_800CD420_CE020[obj->next].next_idx_alloc;
+        }
+        if (obj->next < 0) {
+            D_800F8FD4_F9BD4 = D_800CD420_CE020[obj->prev].next_idx_alloc;
+        }
+
+        omInsertObj(obj);
+    }
+}
+
+void omInsertObj(omObjData *obj) {
+    s16 next_idx_alloc;
+    s16 prio;
+    s16 obj_idx;
+    omObjData *obj_new;
+    s16 prev_idx;
+
+    next_idx_alloc = obj->next_idx_alloc;
+    prio = obj->prio;
+
+    if (D_80101644_102244 == -1) {
+        obj->prev = -1;
+        obj->next = -1;
+        D_80101644_102244 = next_idx_alloc;
+        D_800F8FD4_F9BD4 = next_idx_alloc;
+        return;
+    }
+    for (obj_idx = D_80101644_102244; obj_idx != -1; obj_idx = obj_new->next) {
+        obj_new = &D_800CD420_CE020[obj_idx];
+        if (obj_new->prio <= prio) {
+            break;
+        }
+        prev_idx = obj_idx;
+    }
+    if (obj_idx != -1) {
+        obj->prev = obj_new->prev;
+        obj->next = obj_idx;
+        if (obj_new->prev != -1) {
+            D_800CD420_CE020[obj_new->prev].next = next_idx_alloc;
+        } else {
+            D_80101644_102244 = next_idx_alloc;
+        }
+        obj_new->prev = next_idx_alloc;
+    } else {
+        obj->next = -1;
+        obj->prev = prev_idx;
+        obj_new->next = next_idx_alloc;
+        D_800F8FD4_F9BD4 = next_idx_alloc;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omDelObj);
 
@@ -386,7 +641,16 @@ void omOvlKill(void) {
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omMain);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80077EF0_78AF0);
+void func_80077EF0_78AF0(void) {
+    omObjData *temp_v0;
+
+    temp_v0 = omAddObj(0x7FD9, 0, 0, -1, func_80078A08_79608);
+    D_800FDD98_FE998 = temp_v0;
+    omSetStatBit(temp_v0, 0xA0);
+    temp_v0->work[0] = 0;
+    temp_v0->work[1] = 0;
+    temp_v0->work[2] = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/objmain", D_800D359C_D419C);
 
@@ -408,7 +672,27 @@ INCLUDE_ASM("asm/nonmatchings/objmain", func_80078EA8_79AA8);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80078EC8_79AC8);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80078FF8_79BF8);
+void func_80078FF8_79BF8(void) {
+    s32 i;
+
+    D_80102720_103320 = 0;
+    for (i = 0; i < D_800F92B0_F9EB0; i++) {
+        if (!(D_800CD420_CE020[i].stat & 0x81)) {
+            omResetStatBit(&D_800CD420_CE020[i], 0x40);
+        }
+    }
+    for (i = 0; i < D_800CD424_CE024; i++) {
+        if (!(D_800CD42C_CE02C[i].stat & 0x81)) {
+            omPrcResetStatBit(D_800CD42C_CE02C[i].processInstance, 0x40);
+            if (!(D_800CD42C_CE02C[i].stat & 0x10)) {
+                D_800CD42C_CE02C[i].processInstance->stat &= ~1;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        func_800884AC_890AC(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80079128_79D28);
 

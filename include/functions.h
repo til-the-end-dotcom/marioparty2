@@ -141,4 +141,6 @@ void func_80062294_62E94(void);
 
 void func_80011128_11D28(s32);
 
+s16 func_80025384_25F84(s16 model, s16 arg1, s16 arg2, s32 arg3);
+
 #endif
