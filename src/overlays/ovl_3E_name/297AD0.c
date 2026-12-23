@@ -167,6 +167,9 @@ extern s32 D_8011378C_2A8A5C_name_3E;
 extern Vec D_80113790_2A8A60_name_3E[];
 extern Vec D_80113820_2A8AF0_name_3E[];
 extern s32 D_801138B0_2A8B80_name_3E;
+extern DecisionTreeNonLeafNode D_80112780_2A7A50_name_3E[];
+extern DecisionTreeNonLeafNode D_801127A4_2A7A74_name_3E[];
+extern DecisionTreeNonLeafNode D_801127C8_2A7A98_name_3E[];
 
 void func_80105C50_29AF20_name_3E(s16 arg0);
 void func_80106518_29B7E8_name_3E(void);
@@ -3673,7 +3676,58 @@ void func_8010FB50_2A4E20_name_3E(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_8010FD84_2A5054_name_3E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_801104E0_2A57B0_name_3E);
+void func_801104E0_2A57B0_name_3E(void) {
+    s32 steps = 0;
+    s16 keys[MAX_PLAYERS];
+    PadMaskTbl masks = { { 1, 2, 4, 8 } };
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (gPlayers[i].flags & 1) {
+                steps = 2;
+                if (gPlayers[i].coins >= 25) {
+                    switch (D_800F8CE4_F98E4.data[0]) {
+                        case 0:
+                            steps = func_80044800_45400(D_80112780_2A7A50_name_3E) + 1;
+                            break;
+                        case 1:
+                            steps = func_80044800_45400(D_801127A4_2A7A74_name_3E) + 1;
+                            break;
+                        case 2:
+                            steps = func_80044800_45400(D_801127C8_2A7A98_name_3E) + 1;
+                            break;
+                    }
+                }
+                keys[gPlayers[i].port] = 0x400;
+            } else {
+                func_8008D59C_8E19C(D_800F9052_F9C52, masks.mask[gPlayers[i].port]);
+                keys[gPlayers[i].port] = -1;
+            }
+        } else {
+            keys[gPlayers[i].port] = 0;
+        }
+    }
+
+    if (steps != 0) {
+        func_80089284_89E84(D_800F9052_F9C52, 2, 2);
+        for (j = 0; steps != 0; j++) {
+            if (--steps == 0) {
+                keys[gPlayers[GwSystem.current_player_index].port] = -0x8000;
+            }
+            if (j == 0) {
+                func_8008CFD0_8DBD0(keys[0], keys[1], keys[2], keys[3], func_80057718_58318());
+            } else {
+                func_8008CFD0_8DBD0(keys[0], keys[1], keys[2], keys[3], 0x10);
+            }
+        }
+    } else {
+        func_8008D07C_8DC7C(keys[0], keys[1], keys[2], keys[3]);
+    }
+
+    func_8008BB48_8C748(D_800F9052_F9C52, 0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_80110794_2A5A64_name_3E);
 
