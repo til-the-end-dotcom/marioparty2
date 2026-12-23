@@ -133,9 +133,15 @@ extern s16 D_80114E3A_3BDFDA_name_5F;
 extern u16 D_800F9208_F9E08;
 extern s16 D_800CAFEE;
 extern u8 D_800FA656;
+extern s16 D_80102758_103358[];
+extern u16 D_80113B24_3BCCC4_name_5F[][3];
+extern u16 D_80113B38_3BCCD8_name_5F[][3];
+extern u16 D_80113B50_3BCCF0_name_5F[][5];
+
+s32 func_8004E94C_4F54C(void);
+s32 func_80059FD0_5ABD0(s32 player);
 
 void func_8010A45C_3B35FC_name_5F(void);
-
 void func_8001A708_1B308(u16 arg0, u16 arg1);
 void func_8010881C_3B19BC_name_5F(s32 playerNo);
 void func_80089544_8A144(s16 arg0, s16 arg1);
@@ -1239,7 +1245,74 @@ void func_8010879C_3B193C_name_5F(s32 playerNo, s32 set) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010881C_3B19BC_name_5F);
+void func_8010881C_3B19BC_name_5F(s32 playerNo) {
+    s32 set;
+    s32 i;
+
+    set = 0;
+    if (_CheckFlag(23) == 0) {
+        if (_CheckFlag(21)) {
+            set = D_80102758_103358[8];
+        } else {
+            set = rand8() & 3;
+            D_80102758_103358[8] = set;
+        }
+    } else {
+        if (_CheckFlag(21)) {
+            set = D_80102758_103358[8];
+        } else {
+            switch (GwSystem.current_game_length) {
+                case 0:
+                    set = 0;
+                    break;
+                case 1:
+                    set = 1;
+                    break;
+                case 2:
+                    set = 2;
+                    break;
+            }
+            for (i = 0; i < 3; i++) {
+                if (D_80113B24_3BCCC4_name_5F[set][i] >= GwSystem.current_turn) {
+                    break;
+                }
+            }
+            if (i >= 3) {
+                osSyncPrintf("instmain.c : minigameitemset error");
+                while (TRUE) {
+                }
+            }
+            set = D_80113B38_3BCCD8_name_5F[func_80059FD0_5ABD0(playerNo)][i];
+            if (set == 4) {
+                set = (rand8() % 10 < 6) ? 0 : 1;
+            }
+            if (set >= 4) {
+                osSyncPrintf("instmain.c : minigameitemset error2");
+                while (TRUE) {
+                }
+            }
+            D_80102758_103358[8] = set;
+        }
+        if (func_8004E94C_4F54C() == 1) {
+            for (i = 0; i < 5; i++) {
+                if (D_80113B50_3BCCF0_name_5F[set][i] == 3) {
+                    break;
+                }
+            }
+            if (i < 5) {
+                if (set == 1) {
+                    D_80113B50_3BCCF0_name_5F[1][i] = 0;
+                } else {
+                    D_80113B50_3BCCF0_name_5F[set][i] = 8;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        D_800CAFD8[i] = D_80113B50_3BCCF0_name_5F[set][i];
+    }
+    func_8010879C_3B193C_name_5F(playerNo, set);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80108AEC_3B1C8C_name_5F);
 

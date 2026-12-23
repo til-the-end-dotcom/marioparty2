@@ -123,9 +123,12 @@ extern s32 D_8011351C_3CEC7C_name_60[];
 extern s16 D_800CAFD8[];
 extern MoveWork *D_800FC88C_FD48C[];
 extern s32 D_80114A80_3D01E0_name_60;
+extern s16 D_80102758_103358[];
+extern u16 D_801136C4_3CEE24_name_60[][3];
+extern u16 D_801136D8_3CEE38_name_60[][3];
+extern u16 D_801136F0_3CEE50_name_60[][5];
 
 void func_8010A45C_3C5BBC_name_60(void);
-
 void func_80104E98_3C05F8_name_60(s32 arg0);
 void func_80102A14_3BE174_name_60(void);
 void func_80102AF0_3BE250_name_60(void);
@@ -155,6 +158,8 @@ void func_80108458_3C3BB8_name_60(void);
 void func_8010881C_3C3F7C_name_60(s32 playerNo);
 void func_801046A4_3BFE04_name_60(void);
 void func_8001A708_1B308(u16 arg0, u16 arg1);
+s32 func_80059FD0_5ABD0(s32 player);
+s32 func_8004E94C_4F54C(void);
 
 void func_80102830_3BDF90_name_60(void) {
     s32 temp_s0;
@@ -1235,7 +1240,74 @@ void func_8010879C_3C3EFC_name_60(s32 playerNo, s32 set) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_8010881C_3C3F7C_name_60);
+void func_8010881C_3C3F7C_name_60(s32 playerNo) {
+    s32 set;
+    s32 i;
+
+    set = 0;
+    if (_CheckFlag(23) == 0) {
+        if (_CheckFlag(21)) {
+            set = D_80102758_103358[8];
+        } else {
+            set = rand8() & 3;
+            D_80102758_103358[8] = set;
+        }
+    } else {
+        if (_CheckFlag(21)) {
+            set = D_80102758_103358[8];
+        } else {
+            switch (GwSystem.current_game_length) {
+                case 0:
+                    set = 0;
+                    break;
+                case 1:
+                    set = 1;
+                    break;
+                case 2:
+                    set = 2;
+                    break;
+            }
+            for (i = 0; i < 3; i++) {
+                if (D_801136C4_3CEE24_name_60[set][i] >= GwSystem.current_turn) {
+                    break;
+                }
+            }
+            if (i >= 3) {
+                osSyncPrintf("instmain.c : minigameitemset error");
+                while (TRUE) {
+                }
+            }
+            set = D_801136D8_3CEE38_name_60[func_80059FD0_5ABD0(playerNo)][i];
+            if (set == 4) {
+                set = (rand8() % 10 < 6) ? 0 : 1;
+            }
+            if (set >= 4) {
+                osSyncPrintf("instmain.c : minigameitemset error2");
+                while (TRUE) {
+                }
+            }
+            D_80102758_103358[8] = set;
+        }
+        if (func_8004E94C_4F54C() == 1) {
+            for (i = 0; i < 5; i++) {
+                if (D_801136F0_3CEE50_name_60[set][i] == 3) {
+                    break;
+                }
+            }
+            if (i < 5) {
+                if (set == 1) {
+                    D_801136F0_3CEE50_name_60[1][i] = 0;
+                } else {
+                    D_801136F0_3CEE50_name_60[set][i] = 8;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        D_800CAFD8[i] = D_801136F0_3CEE50_name_60[set][i];
+    }
+    func_8010879C_3C3EFC_name_60(playerNo, set);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_60_name/3BDF60", func_80108AEC_3C424C_name_60);
 
