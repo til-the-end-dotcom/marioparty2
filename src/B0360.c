@@ -1,28 +1,15 @@
 #include "common.h"
 #include "gcc/string.h"
+#include "stdlib.h"
 #include "xstdio.h"
 
 #define BUFF_LEN 0x18
 
 #define NDIG 8
 
-typedef struct lldiv_t
-{
-    long long quot;
-    long long rem;
-} lldiv_t;
-
 extern char D_800CF530_D0130[];
 extern char D_800CF544_D0144[];
 
-typedef struct ldiv_t
-{
-    long quot;
-    long rem;
-} ldiv_t;
-
-lldiv_t lldiv(long long num, long long denom);
-ldiv_t ldiv(long num, long denom);
 short func_800AFF0C_B0B0C(short *pex, void *px);
 
 INCLUDE_ASM("asm/nonmatchings/B0360", bcmp);
