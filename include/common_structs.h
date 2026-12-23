@@ -58,8 +58,6 @@ typedef struct omOvlHisData { //Object Manager History Data
 /* 0x06 */ u16 stat;
 } omOvlHisData; //sizeof 0x08
 
-struct Object;
-
 typedef struct GW_PLAYER {
 /* 0x00 */ u8 group; //for which group you belong to in a minigame
 /* 0x01 */ u8 cpu_difficulty;
@@ -80,9 +78,10 @@ typedef struct GW_PLAYER {
 /* 0x19 */ s8 item;
 /* 0x1A */ s8 turn_status;
 /* 0x1B */ s8 player_space_color; //(color for minigame dividing)
-/* 0x1C */ char unk_1C[4];
+/* 0x1C */ u8 turn; //player index
+/* 0x1D */ char unk_1D[3];
 /* 0x20 */ void* unk_20;
-/* 0x24 */ struct Object *player_obj; // the player's model on the board
+/* 0x24 */ struct Object_s* player_obj;
 /* 0x28 */ s16 coins_total;
 /* 0x2A */ s16 coins_max; //used for coin star
 /* 0x2C */ u8 happening_spaces_landed_on;
@@ -119,6 +118,22 @@ typedef struct omObjData {
 /* 0x4C */ u8 work[4];
 /* 0x50 */ void* unk_50;
 } omObjData; //sizeof 0x54
+
+typedef struct Object_s {
+/* 0x00 */ struct Object_s* prev;
+/* 0x04 */ struct Object_s* next;
+/* 0x08 */ u8 unk8;
+/* 0x09 */ s8 unk9;
+/* 0x0A */ u16 flags;
+/* 0x0C */ Vec coords;
+/* 0x18 */ Vec rot;
+/* 0x24 */ Vec scale;
+/* 0x30 */ Vec velocity;
+/* 0x3C */ omObjData* omObj1;
+/* 0x40 */ omObjData* omObj2;
+/* 0x44 */ s16 unk44;
+/* 0x46 */ s16 unk46;
+} Object; //sizeof 0x48
 
 typedef struct SpriteStuff {
     /* 0x00 */ s8 unk_00;

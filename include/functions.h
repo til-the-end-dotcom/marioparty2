@@ -72,4 +72,14 @@ void func_800202DC_20EDC(s32, f32, f32, f32);
 void func_80079E60_7AA60(void);
 void omSetStatBit(omObjData *obj, u16 stat);
 
+void func_8008D07C_8DC7C(s16, s16, s16, s16);
+s16 func_8008BA30_8C630(s16);
+
+void func_80089284_89E84(s16, s32, s32);
+
+void func_8008CFD0_8DBD0(s16, s16, s16, s16, u8);
+s32 func_800892D8_89ED8(s16);
+
+s32 HuGetPadInserted(s16 padNum);
+
 #endif

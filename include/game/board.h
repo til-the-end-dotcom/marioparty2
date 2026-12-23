@@ -2,25 +2,7 @@
 #define _GAME_BOARD_H
 
 #include "common.h"
-
-#define CUR_PLAYER -1
-
-/* a model placed on the board */
-typedef struct Object {
-/* 0x00 */ struct Object *prev;
-/* 0x04 */ struct Object *next;
-/* 0x08 */ u8 unk8;
-/* 0x09 */ s8 unk9;
-/* 0x0A */ u16 flags;
-/* 0x0C */ Vec coords;
-/* 0x18 */ Vec rot;
-/* 0x24 */ Vec scale;
-/* 0x30 */ Vec velocity;
-/* 0x3C */ omObjData *omObj1;
-/* 0x40 */ omObjData *omObj2;
-/* 0x44 */ s16 unk44;
-/* 0x46 */ s16 unk46;
-} Object; // sizeof 0x48
+#include "game/malloc.h"
 
 typedef struct event_list_entry {
     s16 activation_type;
@@ -78,7 +60,27 @@ typedef struct HmfModelData {
 
 extern HmfModelData *D_800FC834_FD434;
 extern Object *D_800CC1F0_CCDF0; // Bowser suit model
+typedef struct UnkBoard {
+/* 0x00 */ s16 unk_00;
+/* 0x02 */ s16 unk_02;
+/* 0x04 */ Object* unk_04;
+/* 0x08 */ omObjData* unk_08;
+} UnkBoard;
+
+typedef struct UnkBoard8 {
+    struct UnkBoard8* unk_00; //double check this
+    struct UnkBoard8* unk_04; //?
+    s16 amount; //number of entries for model, rot, scale, x/y positions
+    s16 spriteGroup;
+    s16* model;
+    f32* unk_10; //rot?
+    f32* unk_14; //scale?
+    s16* xPositions;
+    s16* yPositions;
+} UnkBoard8;
+
 extern s8 D_800CCC16;
+extern s8 D_800FDC9C_FE89C;
 extern s16 D_800FA198_FAD98;
 extern s16 D_800FC734_FD334;
 
@@ -186,7 +188,6 @@ void func_8008D854_8E454(s16 winId, s16 choice);
 s32 func_80057718_58318(void);
 s16 func_8007959C_7A19C(s16 seId);
 void func_80079848_7A448(s32 seNo);
-void *HuMemMemoryAlloc(void *heap, s32 size);
 void *DataRead(s32 dirAndFile);
 void DataClose(void *data);
 
