@@ -52,6 +52,20 @@ extern f32 D_800FC8F8_FD4F8[][6];
 extern f32 D_800F92E8_F9EE8[];
 extern f32 D_80100018_100C18[];
 void func_800209C4_215C4(s16, UnkStruct_800D6A78 *, f32 *);
+typedef struct UnkStruct_8004CF30 {
+    /* 0x00 */ f32 *unk00;
+    /* 0x04 */ f32 *unk04;
+    /* 0x08 */ f32 *unk08;
+    /* 0x0C */ f32 *unk0C;
+    /* 0x10 */ u8 *unk10;
+} UnkStruct_8004CF30;
+extern omObjData *D_801026F0_1032F0;
+void func_8007BB74_7C774(omObjData *);
+extern str800D5298 D_800FD480_FE080;
+extern s16 D_800CD530_CE130;
+s32 func_80015388_15F88(s16);
+void func_800155B8_161B8(s16, s16);
+void func_80015868_16468(s16);
 
 void func_80079E60_7AA60(omObjData *object) {
     Vec pos, at, up;
@@ -413,6 +427,64 @@ void func_8007BA14_7C614(omObjData *arg0) {
     *timer -= 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007BA44_7C644);
+void func_8007BA44_7C644(void) {
+    UnkStruct_8004CF30 *w;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007BB74_7C774);
+    D_801026F0_1032F0 = omAddObj(0x7FD8, 0, 0, -1, func_8007BB74_7C774);
+    D_801026F0_1032F0->data = func_80027154_27D54(sizeof(UnkStruct_8004CF30), 0x7918);
+    w = D_801026F0_1032F0->data;
+    func_8000E9E8_F5E8(&D_800FD480_FE080);
+    D_800CD530_CE130 = D_800FD480_FE080.unk56;
+    w->unk00 = func_80027154_27D54(D_800CD530_CE130 * 4, 0x7918);
+    w->unk04 = func_80027154_27D54(D_800CD530_CE130 * 4, 0x7918);
+    w->unk08 = func_80027154_27D54(D_800CD530_CE130 * 4, 0x7918);
+    w->unk0C = func_80027154_27D54(D_800CD530_CE130 * 4, 0x7918);
+    w->unk10 = func_80027154_27D54(D_800CD530_CE130, 0x7918);
+    omSetStatBit(D_801026F0_1032F0, 0xA0);
+    for (i = 0; i < D_800CD530_CE130; i++) {
+        w->unk10[i] = 0;
+    }
+}
+
+void func_8007BB74_7C774(omObjData *obj) {
+    UnkStruct_8004CF30 *w;
+    s16 i;
+    u8 flags;
+    s32 playing;
+
+    w = D_801026F0_1032F0->data;
+    for (i = 0; i < D_800CD530_CE130; i++) {
+        flags = w->unk10[i];
+        playing = func_80015388_15F88(i);
+        if (flags & 2) {
+            if (playing == 0) {
+                w->unk10[i] &= ~1;
+                w->unk10[i] &= ~4;
+            } else if (flags & 4) {
+                w->unk08[i] -= w->unk0C[i];
+                if (w->unk08[i] <= 0.0f) {
+                    w->unk08[i] = 0.0f;
+                    func_800155B8_161B8(i, 0);
+                    w->unk10[i] &= ~4;
+                } else {
+                    func_800155B8_161B8(i, w->unk08[i]);
+                }
+            }
+        } else if (w->unk10[i] & 1) {
+            if (playing == 0) {
+                w->unk10[i] &= ~1;
+            } else {
+                w->unk00[i] -= w->unk04[i];
+                if (w->unk00[i] <= 0.0f) {
+                    w->unk00[i] = 0.0f;
+                    func_800155B8_161B8(i, 0);
+                    func_80015868_16468(i);
+                    w->unk10[i] &= ~1;
+                } else {
+                    func_800155B8_161B8(i, w->unk00[i]);
+                }
+            }
+        }
+    }
+}

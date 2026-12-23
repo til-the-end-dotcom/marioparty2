@@ -4,8 +4,7 @@
 
 typedef struct
 {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
+    /* 0x00 */ OSTime unk0;
     /* 0x08 */ s16 sampleCount;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ s32 colors[PROF_MAX_SAMPLES];
@@ -55,6 +54,9 @@ extern s32 D_800E2418_E3018;
 extern s32 *D_800FCE7C_FDA7C;
 extern s32 D_800E2420_E3020;
 extern void *D_800E23F8_E2FF8;
+extern OSTime D_800E23D8_E2FD8;
+extern s16 D_800E2230_E2E30;
+extern s16 D_800E2308_E2F08;
 
 void func_8007BDA0_7C9A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
     D_800E2232_E2E32.unk0 = arg1;
@@ -78,7 +80,11 @@ void func_8007BDA0_7C9A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
     osCreateMesgQueue(&D_800E23E0_E2FE0, &D_800E23F8_E2FF8, 3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BEC4_7CAC4);
+void func_8007BEC4_7CAC4(void) {
+    D_800E23D8_E2FD8 = osGetTime();
+    while (osRecvMesg(&D_800E23E0_E2FE0, NULL, 0) == 0)
+        ;
+}
 
 s16 func_8007BF0C_7CB0C(ProfSampleBuff *buffer, s32 red, s32 green, u32 blue) {
 
@@ -92,7 +98,14 @@ s16 func_8007BF0C_7CB0C(ProfSampleBuff *buffer, s32 red, s32 green, u32 blue) {
     return buffer->sampleCount++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BFD4_7CBD4);
+OSTime func_8007BFD4_7CBD4(ProfSampleBuff *buffer, s16 sampleIdx) {
+
+    if (sampleIdx >= 0) {
+        buffer->endTimes[sampleIdx] = osGetTime();
+    }
+
+    return buffer->endTimes[sampleIdx] - buffer->startTimes[sampleIdx];
+}
 
 s16 func_8007C058_7CC58(u8 red, u8 green, u8 blue) {
     return func_8007BF0C_7CB0C(&D_800E2228_E2E28, red, green, blue);
@@ -120,7 +133,14 @@ void func_8007C134_7CD34(s16 sampleIdx) {
     osSetIntMask(temp_s1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C184_7CD84);
+void func_8007C184_7CD84(void) {
+    u32 temp_v0;
+
+    D_800E2230_E2E30 = 0;
+    temp_v0 = osSetIntMask(1U);
+    D_800E2228_E2E28.unk0 = D_800E23D8_E2FD8;
+    osSetIntMask(temp_v0);
+}
 
 void func_8007C1D0_7CDD0(void) {
     u32 temp_s0;
@@ -130,7 +150,10 @@ void func_8007C1D0_7CDD0(void) {
     osSetIntMask(temp_s0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C218_7CE18);
+void func_8007C218_7CE18(void) {
+    D_800E2308_E2F08 = 0;
+    D_800E2300_E2F00.unk0 = D_800E23D8_E2FD8;
+}
 
 void func_8007C244_7CE44(void) {
 }

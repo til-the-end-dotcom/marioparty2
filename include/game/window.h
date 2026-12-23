@@ -124,4 +124,7 @@ extern TextWindow* D_800F920C_F9E0C;
 void func_8008D88C_8E48C(s16 obj);
 void func_8008AD44_8B944(s16);
 
+void func_8008B6F4_8C2F4(void);
+void func_8008D530_8E130(s16 win, u8 r, u8 g, u8 b);
+
 #endif

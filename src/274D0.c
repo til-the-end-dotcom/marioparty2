@@ -920,7 +920,7 @@ void func_800295D4_2A1D4(u32 arg0, u32 arg1) {
     }
 }
 
-void func_80029708_2A308(s8 arg0) {
+void func_80029708_2A308(u8 arg0) {
     D_800F94A4_FA0A4 = arg0;
 }
 
