@@ -18,7 +18,7 @@ typedef struct {
     /* 0x01 */ u8 unk01;
     /* 0x02 */ u8 unk02;
     /* 0x03 */ u8 unk03;
-    /* 0x04 */ u16 unk04[4];
+    /* 0x04 */ s16 unk04[4];
     /* 0x0C */ f32 unk0C[4];
     /* 0x1C */ f32 unk1C[4];
     /* 0x2C */ u8 unk2C[4];
@@ -167,7 +167,7 @@ typedef struct {
     /* 0x44 */ Vtx* unk44[4];
     /* 0x54 */ void* unk50;
     /* 0x58 */ void *unk54;
-    /* 0x5C */ char unk58[4];
+    /* 0x5C */ void *unk58;
     /* 0x60 */ u16 *unk5C;
     /* 0x64 */ HmfModelData_Unk64_Unk60_Struct* unk60;
     /* 0x68 */ s16 unk64;
