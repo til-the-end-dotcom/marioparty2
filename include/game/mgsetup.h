@@ -33,4 +33,18 @@ typedef struct LightSetup {
     /* 0x04 */ f32 color[3];
 } LightSetup;
 
+/* one node of the sprite list drawn once per frame */
+typedef struct MgSprite {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ s16 id;
+    /* 0x04 */ void (*func)(struct MgSprite *);
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec speed;
+    /* 0x20 */ Vec accel;
+    /* 0x2C */ f32 scale;
+    /* 0x30 */ u8 alpha;
+    /* 0x34 */ struct MgSprite *next;
+    /* 0x38 */ struct MgSprite *prev;
+} MgSprite; // sizeof 0x3C
+
 #endif
