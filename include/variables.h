@@ -60,4 +60,6 @@ extern s16 D_800FA1A4_FADA4;
 
 extern u16 D_8010163C_10223C[];
 
+extern u8 D_800F94A4_FA0A4;
+
 #endif //_TYPES_H_

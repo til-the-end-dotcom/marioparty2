@@ -7,8 +7,23 @@ extern s32 D_800F8420_F9020;
 
 void func_80102B78_37F1F8_name_59(omObjData *);
 void func_80102BA4_37F224_name_59(s16 arg0);
+extern RectF D_80102BC0_37F240_name_59;
+void func_80102ACC_37F14C_name_59(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_59_name/37EE80", func_80102830_37EEB0_name_59);
+void func_80102830_37EEB0_name_59(void) {
+    omInitObjMan(10, 10);
+    func_80079128_79D28();
+    func_80020070_20C70(1);
+    CameraScissorSet(0, &D_80102BC0_37F240_name_59);
+    func_80026D28_27928(1);
+    func_80026DAC_279AC(0, 120, 120, 120);
+    func_80026DAC_279AC(1, 64, 64, 96);
+    func_80026E00_27A00(1, -100.0f, 100.0f, 100.0f);
+    omAddPrcObj(func_80102ACC_37F14C_name_59, 0xE000, 0, 0);
+    omAddObj(0x4001, 0, 0, -1, func_80102BA4_37F224_name_59);
+    omAddObj(0x500, 0, 0, -1, func_80102B78_37F1F8_name_59);
+    InitFadeIn(0, 0);
+}
 
 void func_80102918_37EF98_name_59(void) {
     s32 var_s2;

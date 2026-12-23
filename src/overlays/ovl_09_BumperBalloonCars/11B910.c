@@ -43,6 +43,11 @@ extern omObjData *D_8010A598_1236A8_BumperBalloonCars;
 extern omObjData *D_80108CD0_121DE0_BumperBalloonCars;
 extern s16 D_80108652_121762_BumperBalloonCars;
 
+extern s16 D_801085F0_121700_BumperBalloonCars[];
+
+void func_80107BB8_120CC8_BumperBalloonCars(omObjData *);
+void func_80106CEC_11FDFC_BumperBalloonCars(omObjData *);
+
 void func_80102800_11B910_BumperBalloonCars(void) {
     func_80107CCC_120DDC_BumperBalloonCars();
 }
@@ -183,7 +188,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_801085F0_121700_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107CCC_120DDC_BumperBalloonCars);
+void func_80107CCC_120DDC_BumperBalloonCars(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(70);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(2);
+    func_80018F58_19B58(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 22.386f, 80.0f, 8000.0f);
+    ScissorSet(1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(1, 22.386f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_80107BB8_120CC8_BumperBalloonCars);
+    omAddObj(1000, 0, 0, -1, func_80106CEC_11FDFC_BumperBalloonCars);
+    func_8007273C_7333C(D_801085F0_121700_BumperBalloonCars, 0);
+    func_8007273C_7333C(D_801085F0_121700_BumperBalloonCars, 1);
+}
 
 f32 func_80107EBC_120FCC_BumperBalloonCars(f32 x, f32 z) {
     f32 angle = func_800B75A8_B81A8(x, z);

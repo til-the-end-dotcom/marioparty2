@@ -56,6 +56,14 @@ extern CoconutConkWork D_8010D1D4_17AB64_LightsOut[50];
 extern s16 D_8010CD08_17A698_LightsOut;
 extern omObjData *D_8010D30C_17AC9C_LightsOut;
 
+extern s16 D_8010CB90_17A520_LightsOut[];
+
+void func_8010B0CC_178A5C_LightsOut(omObjData *);
+void func_8010AE00_178790_LightsOut(omObjData *);
+
+#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
 void func_80102800_170190_LightsOut(void) {
     func_8010B1C8_178B58_LightsOut();
 }
@@ -145,7 +153,56 @@ f32 func_80103678_171008_LightsOut(f32 x) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_801037C8_171158_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103968_1712F8_LightsOut);
+void func_80103968_1712F8_LightsOut(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = func_800B1830_B2430(d.x * d.x + d.z * d.z);
+    if (ST_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_80103678_171008_LightsOut(d.x / d.z) * 57.29577951308232;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_80103678_171008_LightsOut(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = ST_WRAP360(yaw);
+        pitch = ST_WRAP360(pitch + 90.0f);
+    }
+    if (ST_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = func_800B1830_B2430(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103CA8_171638_LightsOut);
 
@@ -272,7 +329,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B0CC_1
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", D_8010CB90_17A520_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B1C8_178B58_LightsOut);
+void func_8010B1C8_178B58_LightsOut(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(32);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(2);
+    func_80018F58_19B58(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 26.2f, 80.0f, 8000.0f);
+    ScissorSet(1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(1, 26.2f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_8010B0CC_178A5C_LightsOut);
+    omAddObj(1000, 0, 0, -1, func_8010AE00_178790_LightsOut);
+    func_8007273C_7333C(D_8010CB90_17A520_LightsOut, 0);
+    func_8007273C_7333C(D_8010CB90_17A520_LightsOut, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010B3B8_178D48_LightsOut);
 

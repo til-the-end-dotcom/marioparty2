@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
 
@@ -40,6 +41,15 @@ extern omObjData *D_80107A68_275148_DizzyDancing;
 extern s16 D_80108682_275D62_DizzyDancing;
 extern HuSprite_Unk84_Struct *D_80107868_274F48_DizzyDancing;
 extern DizzyPlayerWork D_80107AB0_275190_DizzyDancing[4];
+
+#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+
+extern s16 D_80107848_274F28_DizzyDancing[];
+
+void func_80107230_274910_DizzyDancing(omObjData *);
+void func_80106F68_274648_DizzyDancing(omObjData *);
 
 void func_80102800_26FEE0_DizzyDancing(void) {
     func_801072F0_2749D0_DizzyDancing();
@@ -84,7 +94,57 @@ f32 func_801029F0_2700D0_DizzyDancing(f32 x) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80102B40_270220_DizzyDancing);
+void func_80102B40_270220_DizzyDancing(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = func_800B1820_B2420(d.x * d.x + d.z * d.z);
+    if (ST_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f || d.z != 0.0f) {
+            yaw = func_801029F0_2700D0_DizzyDancing(d.x / d.z) * 57.29577951308232;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f || d.y != 0.0f) {
+            pitch = func_801029F0_2700D0_DizzyDancing(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = ST_WRAP360(yaw);
+        pitch = ST_WRAP360(pitch + 90.0f);
+    }
+    if (ST_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = func_800B1820_B2420(d.y * d.y + len * len);
+    out->x = len;
+    out->y = pitch;
+    out->z = yaw;
+}
 
 f32 func_80102EB4_270594_DizzyDancing(f32 angle, f32 add) {
     angle += add;
@@ -238,4 +298,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_8010723
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", D_80107848_274F28_DizzyDancing);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_801072F0_2749D0_DizzyDancing);
+void func_801072F0_2749D0_DizzyDancing(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(30);
+    func_80020D20_21920(20);
+    omInitObjMan(30, 0);
+    func_80079128_79D28();
+    func_80026DAC_279AC(0, 0, 0, 0);
+    func_80026DAC_279AC(1, 0x40, 0x40, 0x60);
+    func_80026E00_27A00(1, 0.0f, 20.0f, 100.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(2);
+    func_80018F58_19B58(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 26.2f, 80.0f, 8000.0f);
+    ScissorSet(1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(1, 26.2f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_80107230_274910_DizzyDancing);
+    omAddObj(1000, 0, 0, -1, func_80106F68_274648_DizzyDancing);
+    func_8007273C_7333C(D_80107848_274F28_DizzyDancing, 0);
+    func_8007273C_7333C(D_80107848_274F28_DizzyDancing, 1);
+}

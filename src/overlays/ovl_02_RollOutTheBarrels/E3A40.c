@@ -65,6 +65,18 @@ extern omObjData *D_80112D3C_F3F7C_RollOutTheBarrels;
 extern s16 D_80112DBC_F3FFC_RollOutTheBarrels;
 
 void func_8002CA48_2D648(s32, s32, s32);
+typedef struct RrSave30 {
+    s32 attr;
+    f32 unk4;
+    f32 unk8;
+    Vec pos;
+    Vec rot;
+    Vec scale;
+} RrSave30;
+extern omObjData *D_80112D48_F3F88_RollOutTheBarrels;
+void func_8010E390_EF5D0_RollOutTheBarrels(omObjData *obj);
+extern RrSave30 *D_80111B50_rockin_raceway;
+extern s16 D_80111B54_rockin_raceway;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80102800_E3A40_RollOutTheBarrels);
 
@@ -485,7 +497,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010E080_EF2C0_RollOutTheBarrels);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010E260_EF4A0_RollOutTheBarrels);
+void func_8010E260_EF4A0_RollOutTheBarrels(void) {
+    omObjData *obj;
+    HmfModel *hmf;
+    s32 i;
+
+    D_80112D48_F3F88_RollOutTheBarrels = obj = omAddObj(29, 13, 0, -1, func_8010E390_EF5D0_RollOutTheBarrels);
+    obj->model[0] = -1;
+    for (i = 1; i < 13; i++) {
+        obj->model[i] = func_80018A98_19698(0x1001F, 0x899);
+        HmfModelObjAttrSet(obj->model[i], 0x600, 0x400);
+        func_800297E8_2A3E8(obj->model[i], 1.0f, 1.0f, 0.0f);
+        hmf = &D_800FC834_FD434[obj->model[i]];
+        hmf->unk40 = 0.0f;
+        hmf->unk44 = 1.0f;
+        func_800298A4_2A4A4(obj->model[i], 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_8010E390_EF5D0_RollOutTheBarrels);
 

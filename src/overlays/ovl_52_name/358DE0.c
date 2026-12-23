@@ -16,6 +16,12 @@ extern omObjData *D_801067FC_35CDDC_name_52[];
 extern BoardResultSprSlot D_80106B60_35D140_name_52[];
 extern s16 D_80106B72_35D152_name_52;
 extern s32 D_80106B70_35D150_name_52;
+typedef struct ObjBobArgs {
+    /* 0x00 */ Object *obj;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 amplitude;
+    /* 0x0C */ f32 base;
+} ObjBobArgs;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_80102800_358DE0_name_52);
 
@@ -229,4 +235,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_80105C48_35C228
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_8010604C_35C62C_name_52);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_52_name/358DE0", func_8010670C_35CCEC_name_52);
+void func_8010670C_35CCEC_name_52(void) {
+    Object *obj = HuPrcCurrentGet()->user_data;
+    f32 angle = 180.0f;
+
+    while (TRUE) {
+        obj->scale.y += 4.0f;
+        if (obj->scale.y >= 360.0f) {
+            obj->scale.y -= 360.0f;
+        }
+        obj->rot.y = func_800B83C0_B8FC0(angle) * 10.0f + 230.0f;
+        angle += 10.0f;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        HuPrcVSleep();
+    }
+}
