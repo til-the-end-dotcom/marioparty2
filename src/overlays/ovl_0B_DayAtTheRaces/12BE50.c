@@ -10,6 +10,9 @@ Process* func_80109B20_12D300_DayAtTheRaces();
 s32 func_80109DA0_12D580_DayAtTheRaces(void);
 s16 func_8010A018_12D7F8_DayAtTheRaces(s32 arg0);
 void func_80109FC4_12D7A4_DayAtTheRaces(void);
+void func_8010909C_12C87C_DayAtTheRaces(s32);
+void func_80108670_12BE50_DayAtTheRaces(void);
+extern u16 D_8010AE78_12E658_DayAtTheRaces;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80108670_12BE50_DayAtTheRaces);
 
@@ -63,7 +66,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_801095
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_801095A4_12CD84_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_801095F0_12CDD0_DayAtTheRaces);
+void func_801095F0_12CDD0_DayAtTheRaces(void) {
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80108670_12BE50_DayAtTheRaces();
+    func_8010909C_12C87C_DayAtTheRaces(30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109628_12CE08_DayAtTheRaces);
 
@@ -104,7 +112,9 @@ s32 func_80109DA0_12D580_DayAtTheRaces(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109DAC_12D58C_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109DD8_12D5B8_DayAtTheRaces);
+u16 func_80109DD8_12D5B8_DayAtTheRaces(void) {
+    return D_8010AE78_12E658_DayAtTheRaces;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109DE4_12D5C4_DayAtTheRaces);
 

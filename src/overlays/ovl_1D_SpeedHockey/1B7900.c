@@ -7,6 +7,7 @@ extern s16 D_80106EC2_1B9012_SpeedHockey;
 s32 func_80106548_1B8698_SpeedHockey(void);
 s16 func_8010658C_1B86DC_SpeedHockey(void);
 void func_80105934_1B7A84_SpeedHockey(void);
+void func_801057B0_1B7900_SpeedHockey(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_801057B0_1B7900_SpeedHockey);
 
@@ -38,7 +39,12 @@ void func_80106044_1B8194_SpeedHockey(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_80106074_1B81C4_SpeedHockey);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_801060C0_1B8210_SpeedHockey);
+void func_801060C0_1B8210_SpeedHockey(void) {
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_801057B0_1B7900_SpeedHockey();
+    func_80020D20_21920(30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_801060F8_1B8248_SpeedHockey);
 

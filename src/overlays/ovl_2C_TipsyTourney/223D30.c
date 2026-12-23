@@ -11,7 +11,9 @@ void func_80009684_A284(f32, f32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102800_223D30_TipsyTourney);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102ED0_224400_TipsyTourney);
+void func_80102ED0_224400_TipsyTourney(void) {
+    func_800691FC_69DFC(10, 30, 160, 24);
+}
 
 void func_80102EF8_224428_TipsyTourney(void) {
     if (func_8008F618_90218() == 0) {

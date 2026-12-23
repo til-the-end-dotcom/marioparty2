@@ -45,7 +45,7 @@ extern OpUnkTask D_80112678_3E4B98_TitleScreenAndIntro;
 extern OpUnkTask D_80112660_3E4B80_TitleScreenAndIntro;
 extern OpeningSprSlot D_800FDCA0_FE8A0[];
 extern OpeningSprSlot D_80101658_102258[];
-extern omObjData *D_8011265C_3E4B7C_TitleScreenAndIntro;
+extern Process *D_8011265C_3E4B7C_TitleScreenAndIntro;
 extern omObjData *D_80112668_3E4B88_TitleScreenAndIntro;
 extern s32 D_80111D50_3E4270_TitleScreenAndIntro;
 extern UnkColor D_80111D5C_3E427C_TitleScreenAndIntro;
@@ -62,10 +62,10 @@ void func_8010DEA0_3E03C0_TitleScreenAndIntro();
 void func_8010DF30_3E0450_TitleScreenAndIntro();
 void func_8010F5AC_3E1ACC_TitleScreenAndIntro(void);
 void func_8010F988_3E1EA8_TitleScreenAndIntro(void);
-omObjData *func_801059F0_3D7F10_TitleScreenAndIntro(void);
+Process *func_801059F0_3D7F10_TitleScreenAndIntro(void);
 omObjData *func_80102A68_3D4F88_TitleScreenAndIntro(void);
 omObjData *func_80102AF8_3D5018_TitleScreenAndIntro(void);
-omObjData *func_8010D3C0_3DF8E0_TitleScreenAndIntro(void);
+Process *func_8010D3C0_3DF8E0_TitleScreenAndIntro(void);
 void func_801038DC_3D5DFC_TitleScreenAndIntro(void);
 void func_80110A7C_3E2F9C_TitleScreenAndIntro(omObjData *);
 void func_80103498_3D59B8_TitleScreenAndIntro(void);
@@ -74,6 +74,8 @@ void func_80102C28_3D5148_TitleScreenAndIntro(omObjData *);
 void func_80102DC0_3D52E0_TitleScreenAndIntro(omObjData *);
 void func_80102AB4_3D4FD4_TitleScreenAndIntro(omObjData *obj);
 void func_80102B44_3D5064_TitleScreenAndIntro(omObjData *obj);
+void func_80105A1C_3D7F3C_TitleScreenAndIntro(void);
+void func_8010D3EC_3DF90C_TitleScreenAndIntro(void);
 
 s32 func_80102A00_3D4F20_TitleScreenAndIntro(s32 arg0) {
     return 0;
@@ -300,7 +302,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_80105880_3D7DA0_TitleScreenAndIntro);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_801059F0_3D7F10_TitleScreenAndIntro);
+Process *func_801059F0_3D7F10_TitleScreenAndIntro(void) {
+    return omAddPrcObj(func_80105A1C_3D7F3C_TitleScreenAndIntro, 0x5000, 0x2000, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_80105A1C_3D7F3C_TitleScreenAndIntro);
 
@@ -346,7 +350,9 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", D_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_80105AB8_3D7FD8_TitleScreenAndIntro);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_8010D3C0_3DF8E0_TitleScreenAndIntro);
+Process *func_8010D3C0_3DF8E0_TitleScreenAndIntro(void) {
+    return omAddPrcObj(func_8010D3EC_3DF90C_TitleScreenAndIntro, 0x5000, 0x2000, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_8010D3EC_3DF90C_TitleScreenAndIntro);
 

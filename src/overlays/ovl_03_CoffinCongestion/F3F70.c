@@ -179,7 +179,9 @@ void func_80106534_F7C44_CoffinCongestion(s32 port, s8 stickX, s8 stickY, u16 ar
     D_8010163C_10223C[port] = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_80106570_F7C80_CoffinCongestion);
+u16 func_80106570_F7C80_CoffinCongestion(void) {
+    return D_80106DF0_F8500_CoffinCongestion;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_8010657C_F7C8C_CoffinCongestion);
 
