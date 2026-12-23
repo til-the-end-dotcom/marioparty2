@@ -1,4 +1,10 @@
 #include "common.h"
+#include "types.h"
+
+extern u16 D_80103EC0_36CAE0_name_56;
+
+void func_80103E34_36CA54_name_56(omObjData *);
+void func_80103E90_36CAB0_name_56(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80102800_36B420_name_56);
 
@@ -432,6 +438,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_801038D4_36C4F4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80103DB8_36C9D8_name_56);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80103E34_36CA54_name_56);
+void func_80103E34_36CA54_name_56(omObjData *obj) {
+    if (D_80103EC0_36CAE0_name_56 != 0 || D_801011FC_101DFC != 0) {
+        InitFadeOut(0, 8);
+        obj->func = (void *)func_80103E90_36CAB0_name_56;
+        func_800794A8_7A0A8(60);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80103E90_36CAB0_name_56);
+void func_80103E90_36CAB0_name_56(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}

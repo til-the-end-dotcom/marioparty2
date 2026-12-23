@@ -1,6 +1,20 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102800_1F71A0_RollCall);
+#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+
+#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+void func_80109660_1FE000_RollCall(void);
+void func_80108D10_1FD6B0_RollCall(void);
+void func_80108D34_1FD6D4_RollCall(omObjData *obj);
+f32 func_80109844_1FE1E4_RollCall(f32 x);
+void func_80109994_1FE334_RollCall(Vec *from, Vec *to, Vec *out);
+
+void func_80102800_1F71A0_RollCall(void) {
+    func_80109660_1FE000_RollCall();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010281C_1F71BC_RollCall);
 
@@ -130,9 +144,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108478_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108C04_1FD5A4_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108D10_1FD6B0_RollCall);
+void func_80108D10_1FD6B0_RollCall(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108D34_1FD6D4_RollCall);
+void func_80108D34_1FD6D4_RollCall(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = func_80108D10_1FD6B0_RollCall;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108D6C_1FD70C_RollCall);
 
@@ -154,9 +175,88 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", D_8010A490_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109660_1FE000_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109844_1FE1E4_RollCall);
+f32 func_80109844_1FE1E4_RollCall(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109994_1FE334_RollCall);
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
+
+void func_80109994_1FE334_RollCall(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = func_800B1830_B2430(d.x * d.x + d.z * d.z);
+    if (ST_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_80109844_1FE1E4_RollCall(d.x / d.z) * 57.29577951308232;
+        } else if (d.z == 0.0f) {
+            yaw = (d.x >= 0.0f) ? 90.0f : 270.0f;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_80109844_1FE1E4_RollCall(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = ST_WRAP360(yaw);
+        pitch = ST_WRAP360(pitch + 90.0f);
+    }
+    if (ST_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = func_800B1830_B2430(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109D10_1FE6B0_RollCall);
 

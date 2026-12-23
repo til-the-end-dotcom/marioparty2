@@ -2,9 +2,15 @@
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", D_801093D0_28B5E0_TorpedoTargets);
 
+void func_80102BC4_284DD4_TorpedoTargets(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102800_284A10_TorpedoTargets);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102BC4_284DD4_TorpedoTargets);
+void func_80102BC4_284DD4_TorpedoTargets(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102BF0_284E00_TorpedoTargets);
 

@@ -1,8 +1,23 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", D_80109E30_1AB6D0_BallonBurst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", D_80109E68_1AB708_BallonBurst);
+
+typedef struct UnkSeqPlayParams {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 slot;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} UnkSeqPlayParams;
+
+s32 func_801064A4_1A7D44_BallonBurst(s32 arg0);
+s32 func_80106514_1A7DB4_BallonBurst(s32, UnkSeqPlayParams *);
+void func_801064C0_1A7D60_BallonBurst(s32 arg0);
+void func_801064DC_1A7D7C_BallonBurst(s32 arg0);
+void func_801064F8_1A7D98_BallonBurst(s32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_80102800_1A40A0_BallonBurst);
 
@@ -53,13 +68,21 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", D_8010A158
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_80106454_1A7CF4_BallonBurst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_801064A4_1A7D44_BallonBurst);
+s32 func_801064A4_1A7D44_BallonBurst(s32 arg0) {
+    return func_80106514_1A7DB4_BallonBurst(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_801064C0_1A7D60_BallonBurst);
+void func_801064C0_1A7D60_BallonBurst(s32 arg0) {
+    func_80106514_1A7DB4_BallonBurst(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_801064DC_1A7D7C_BallonBurst);
+void func_801064DC_1A7D7C_BallonBurst(s32 arg0) {
+    func_80106514_1A7DB4_BallonBurst(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_801064F8_1A7D98_BallonBurst);
+void func_801064F8_1A7D98_BallonBurst(s32 arg0) {
+    func_80106514_1A7DB4_BallonBurst(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_BallonBurst/1A40A0", func_80106514_1A7DB4_BallonBurst);
 

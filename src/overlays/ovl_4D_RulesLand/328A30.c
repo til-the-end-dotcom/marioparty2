@@ -20,13 +20,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_80103330_3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_801033E4_329614_RulesLand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_80103438_329668_RulesLand);
+void func_80103438_329668_RulesLand(void) {
+    func_800433D8_43FD8();
+    func_8005E2B8_5EEB8();
+    func_800593C0_59FC0();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_80103464_329694_RulesLand);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_80103590_3297C0_RulesLand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_8010364C_32987C_RulesLand);
+void func_8010364C_32987C_RulesLand() {
+    func_80050E1C_51A1C();
+    func_80050AE0_516E0();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4D_RulesLand/328A30", func_80103670_3298A0_RulesLand);
 

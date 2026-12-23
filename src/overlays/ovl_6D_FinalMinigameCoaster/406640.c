@@ -25,6 +25,9 @@ void func_80106054_409E94_FinalMinigameCoaster(void);
 extern s32 D_801062A0_40A0E0_FinalMinigameCoaster;
 extern s32 D_801062A4_40A0E4_FinalMinigameCoaster;
 
+void func_80050AE0_516E0(void);
+void func_80050E1C_51A1C(void);
+
 void func_80102800_406640_FinalMinigameCoaster(void) {
     GwSystem.current_board_index = 7;
     omInitObjMan(50, 20);
@@ -117,10 +120,19 @@ void func_80105EC0_409D00_FinalMinigameCoaster(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80105FBC_409DFC_FinalMinigameCoaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80106018_409E58_FinalMinigameCoaster);
+void func_80106018_409E58_FinalMinigameCoaster(void) {
+    func_800433D8_43FD8();
+    func_8005E2B8_5EEB8();
+    func_800593C0_59FC0();
+    func_8005965C_5A25C();
+    func_800581A0_58DA0();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80106054_409E94_FinalMinigameCoaster);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80106160_409FA0_FinalMinigameCoaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80106214_40A054_FinalMinigameCoaster);
+void func_80106214_40A054_FinalMinigameCoaster(void) {
+    func_80050E1C_51A1C();
+    func_80050AE0_516E0();
+}

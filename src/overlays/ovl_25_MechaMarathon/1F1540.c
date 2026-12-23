@@ -1,6 +1,11 @@
 #include "common.h"
+#include "engine/graphics.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80102800_1F1540_MechaMarathon);
+void func_80107D0C_1F6A4C_MechaMarathon(void);
+
+void func_80102800_1F1540_MechaMarathon(void) {
+    func_80107D0C_1F6A4C_MechaMarathon();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_8010281C_1F155C_MechaMarathon);
 
@@ -94,7 +99,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801077
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107770_1F64B0_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801077E4_1F6524_MechaMarathon);
+void func_801077E4_1F6524_MechaMarathon(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107808_1F6548_MechaMarathon);
 

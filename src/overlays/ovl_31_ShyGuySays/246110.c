@@ -1,6 +1,10 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", D_8010A200_24DB10_ShyGuySays);
+
+f32 func_801038B8_2471C8_ShyGuySays(f32 x, f32 z);
+s32 func_80106258_249B68_ShyGuySays(s32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102800_246110_ShyGuySays);
 
@@ -38,7 +42,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_8010372C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80103750_247060_ShyGuySays);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_801038B8_2471C8_ShyGuySays);
+f32 func_801038B8_2471C8_ShyGuySays(f32 x, f32 z) {
+    f32 angle = func_800B75A8_B81A8(x, z);
+
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80103930_247240_ShyGuySays);
 
@@ -105,7 +118,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80106130_
 void func_80106250_249B60_ShyGuySays(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80106258_249B68_ShyGuySays);
+s32 func_80106258_249B68_ShyGuySays(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_8010629C_249BAC_ShyGuySays);
 

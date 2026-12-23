@@ -1,4 +1,7 @@
 #include "common.h"
+#include "types.h"
+
+void func_8010622C_3D3A7C_name_61(s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80102800_3D0050_name_61);
 
@@ -81,7 +84,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80106208_3D3A58
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_8010621C_3D3A6C_name_61);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_8010622C_3D3A7C_name_61);
+void func_8010622C_3D3A7C_name_61(s16 arg0) {
+    func_8008D5D8_8E1D8(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_8010624C_3D3A9C_name_61);
 

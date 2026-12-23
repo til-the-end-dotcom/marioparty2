@@ -2,6 +2,13 @@
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", D_80108430_291250_DestructionDuet);
 
+void func_80104684_28D4A4_DestructionDuet(s32);
+void func_801046D8_28D4F8_DestructionDuet(s32, s32);
+void func_801046A0_28D4C0_DestructionDuet(s32 arg0);
+void func_801046BC_28D4DC_DestructionDuet(s32 arg0);
+void func_80104A2C_28D84C_DestructionDuet(omObjData *);
+void func_80104A3C_28D85C_DestructionDuet(omObjData *object);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80102800_28B620_DestructionDuet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80102D40_28BB60_DestructionDuet);
@@ -14,15 +21,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80104668_28D488_DestructionDuet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80104684_28D4A4_DestructionDuet);
+void func_80104684_28D4A4_DestructionDuet(s32 arg0) {
+    func_801046D8_28D4F8_DestructionDuet(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_801046A0_28D4C0_DestructionDuet);
+void func_801046A0_28D4C0_DestructionDuet(s32 arg0) {
+    func_801046D8_28D4F8_DestructionDuet(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_801046BC_28D4DC_DestructionDuet);
+void func_801046BC_28D4DC_DestructionDuet(s32 arg0) {
+    func_801046D8_28D4F8_DestructionDuet(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_801046D8_28D4F8_DestructionDuet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80104A2C_28D84C_DestructionDuet);
+void func_80104A2C_28D84C_DestructionDuet(omObjData *arg0) {
+    arg0->func = func_80104A3C_28D85C_DestructionDuet;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80104A3C_28D85C_DestructionDuet);
 

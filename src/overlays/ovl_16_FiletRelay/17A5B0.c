@@ -1,4 +1,16 @@
 #include "common.h"
+#include "types.h"
+
+extern u8 func_80102CD8_17AA88_FiletRelay[];
+extern u8 func_80102CEC_17AA9C_FiletRelay[];
+extern u8 D_801096A0_181450_FiletRelay;
+extern s16 D_801096B4_181464_FiletRelay;
+
+s32 func_80102CFC_17AAAC_FiletRelay(u8 *sourceData, u8 *encodingScheme);
+s32 func_80108990_180740_FiletRelay(void);
+s16 func_801089D4_180784_FiletRelay(void);
+s16 func_80108C20_1809D0_FiletRelay(s32 arg0);
+s16 func_8003DF08_3EB08(void *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80102800_17A5B0_FiletRelay);
 
@@ -42,9 +54,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80103EE0_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80103FF8_17BDA8_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80104034_17BDE4_FiletRelay);
+s32 func_80104034_17BDE4_FiletRelay(u8 *sourceData) {
+    return func_80102CFC_17AAAC_FiletRelay(sourceData, func_80102CD8_17AA88_FiletRelay);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80104054_17BE04_FiletRelay);
+s32 func_80104054_17BE04_FiletRelay(u8 *sourceData) {
+    return func_80102CFC_17AAAC_FiletRelay(sourceData, func_80102CEC_17AA9C_FiletRelay);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80104074_17BE24_FiletRelay);
 
@@ -166,13 +182,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80108770_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_801088A4_180654_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80108990_180740_FiletRelay);
+s32 func_80108990_180740_FiletRelay(void) {
+    return D_801096A0_181450_FiletRelay;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_8010899C_18074C_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_801089C8_180778_FiletRelay);
+void func_801089C8_180778_FiletRelay(s16 arg0) {
+    D_801096B4_181464_FiletRelay = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_801089D4_180784_FiletRelay);
+s16 func_801089D4_180784_FiletRelay(void) {
+    return D_801096B4_181464_FiletRelay;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_801089E0_180790_FiletRelay);
 
@@ -182,4 +204,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80108B6C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80108BCC_18097C_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17A5B0", func_80108C20_1809D0_FiletRelay);
+s16 func_80108C20_1809D0_FiletRelay(s32 arg0) {
+    void *temp_v0;
+    s16 temp_s0;
+
+    temp_v0 = DataReadTemp(arg0);
+    temp_s0 = func_8003DF08_3EB08(temp_v0);
+    DataCloseTemp(temp_v0);
+    return temp_s0;
+}

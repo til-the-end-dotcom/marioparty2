@@ -1,4 +1,7 @@
 #include "common.h"
+#include "game/board.h"
+
+void func_801028DC_32539C_name_4B(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102830_3252F0_name_4B);
 
@@ -8,7 +11,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_801028DC_32539C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102950_325410_name_4B);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102990_325450_name_4B);
+void func_80102990_325450_name_4B(void) {
+    func_80020070_20C70(1U);
+    func_801028DC_32539C_name_4B();
+    func_80066C34_67834(1U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_801029BC_32547C_name_4B);
 

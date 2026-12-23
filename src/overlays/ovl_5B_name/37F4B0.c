@@ -1,4 +1,26 @@
 #include "common.h"
+#include "types.h"
+
+typedef struct MgmodePair {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} MgmodePair;
+
+extern s16 D_801148A0_391550_name_5B;
+extern s16 D_8011473C_3913EC_name_5B;
+extern u16 D_80113A1C_3906CC_name_5B;
+extern u16 D_80113A1E_3906CE_name_5B;
+extern s16 D_80113A22_3906D2_name_5B;
+extern MgmodePair *D_80113A14_3906C4_name_5B;
+extern s16 D_80113A20_3906D0_name_5B;
+
+void func_8001A6BC_1B2BC(u16, s16);
+void func_801091EC_385E9C_name_5B(void);
+void func_80109374_386024_name_5B(s32*);
+void func_80025830_26430(f32 (*)[4], f32, f32, f32);
+void func_80025884_26484(f32 (*)[4], f32, f32, f32);
+void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102830_37F4E0_name_5B);
 
@@ -46,15 +68,51 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80108788_385438
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80108F18_385BC8_name_5B);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_801091EC_385E9C_name_5B);
+void func_801091EC_385E9C_name_5B(void) {
+    s16 prev;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010933C_385FEC_name_5B);
+    prev = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (prev == D_8011473C_3913EC_name_5B) {
+            continue;
+        }
+        if (D_8011473C_3913EC_name_5B != 0) {
+            espDispOn(D_801148A0_391550_name_5B);
+            for (i = 0; i < 5; i++) {
+                func_8001A6BC_1B2BC(D_801148A0_391550_name_5B, i * 63.75f);
+                HuPrcVSleep();
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                func_8001A6BC_1B2BC(D_801148A0_391550_name_5B, 255.0f - i * 63.75f);
+                HuPrcVSleep();
+            }
+            espDispOff(D_801148A0_391550_name_5B);
+        }
+        prev = D_8011473C_3913EC_name_5B;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80109374_386024_name_5B);
+void func_8010933C_385FEC_name_5B(s16 index) {
+    D_80113A1C_3906CC_name_5B = D_80113A14_3906C4_name_5B[index].unk00;
+    D_80113A1E_3906CE_name_5B = D_80113A14_3906C4_name_5B[index].unk02;
+    D_80113A22_3906D2_name_5B = index;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80109380_386030_name_5B);
+/* Set pointer to swapchain task's ucode addresses */
+void func_80109374_386024_name_5B(s32 *uCodeAdresses) {
+    D_80113A14_3906C4_name_5B = uCodeAdresses;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010938C_38603C_name_5B);
+void func_80109380_386030_name_5B(s16 arg0) {
+    D_80113A20_3906D0_name_5B = arg0;
+}
+
+void func_8010938C_38603C_name_5B(s16 arg0) {
+    D_80113A22_3906D2_name_5B = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80109398_386048_name_5B);
 
@@ -70,7 +128,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010A1E4_386E94
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010A53C_3871EC_name_5B);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010A7F4_3874A4_name_5B);
+void func_8010A7F4_3874A4_name_5B(s16 mdl, Vec *out, f32 (*hook)[4]) {
+    f32 mtx[4][4];
+    f32 res[4][4];
+    HmfModel *m;
+
+    m = &D_800FC834_FD434[mdl];
+    func_800B1F50_B2B50(mtx, m->pos.x, m->pos.y, m->pos.z);
+    func_80025884_26484(mtx, m->rot.x, m->rot.y, m->rot.z);
+    func_80025830_26430(mtx, m->scale.x, m->scale.y, m->scale.z);
+    func_80025BA4_267A4(hook, mtx, res);
+    out->x = res[0][0] + res[1][0] + res[2][0] + res[3][0];
+    out->y = res[0][1] + res[1][1] + res[2][1] + res[3][1];
+    out->z = res[0][2] + res[1][2] + res[2][2] + res[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010A8F4_3875A4_name_5B);
 

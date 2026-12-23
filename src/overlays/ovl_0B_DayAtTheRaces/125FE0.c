@@ -1,4 +1,14 @@
 #include "common.h"
+#include "types.h"
+
+extern Process *D_8010AEC0_12E6A0_DayAtTheRaces;
+extern u8 D_8010AE70_12E650_DayAtTheRaces;
+
+void func_801058B4_129094_DayAtTheRaces(s32 arg0);
+Process* func_80109B20_12D300_DayAtTheRaces();
+s32 func_80109DA0_12D580_DayAtTheRaces(void);
+s16 func_8010A018_12D7F8_DayAtTheRaces(s32 arg0);
+s16 func_8003DF08_3EB08(void *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80102800_125FE0_DayAtTheRaces);
 
@@ -122,7 +132,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_801076
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80107788_12AF68_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80107894_12B074_DayAtTheRaces);
+void func_80107894_12B074_DayAtTheRaces(s32 arg0) {
+    func_801058B4_129094_DayAtTheRaces(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_801078B0_12B090_DayAtTheRaces);
 
@@ -210,7 +222,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109AFC_12D2DC_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109B20_12D300_DayAtTheRaces);
+Process *func_80109B20_12D300_DayAtTheRaces() {
+    return D_8010AEC0_12E6A0_DayAtTheRaces;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109B2C_12D30C_DayAtTheRaces);
 
@@ -228,7 +242,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109D7C_12D55C_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109DA0_12D580_DayAtTheRaces);
+s32 func_80109DA0_12D580_DayAtTheRaces(void) {
+    return D_8010AE70_12E650_DayAtTheRaces;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109DAC_12D58C_DayAtTheRaces);
 
@@ -244,4 +260,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80109FC4_12D7A4_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_8010A018_12D7F8_DayAtTheRaces);
+s16 func_8010A018_12D7F8_DayAtTheRaces(s32 arg0) {
+    void *temp_v0;
+    s16 temp_s0;
+
+    temp_v0 = DataReadTemp(arg0);
+    temp_s0 = func_8003DF08_3EB08(temp_v0);
+    DataCloseTemp(temp_v0);
+    return temp_s0;
+}

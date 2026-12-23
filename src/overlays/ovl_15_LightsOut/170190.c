@@ -1,6 +1,16 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102800_170190_LightsOut);
+void func_8010B1C8_178B58_LightsOut(void);
+f32 func_80103DFC_17178C_LightsOut(f32 x, f32 z);
+s32 func_80105AF8_173488_LightsOut(void);
+void func_8010ADA4_178734_LightsOut(void);
+void func_8010ADC8_178758_LightsOut(omObjData *obj);
+
+void func_80102800_170190_LightsOut(void) {
+    func_8010B1C8_178B58_LightsOut();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010281C_1701AC_LightsOut);
 
@@ -34,7 +44,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103648_1
 void func_80103670_171000_LightsOut(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103678_171008_LightsOut);
+f32 func_80103678_171008_LightsOut(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_801037C8_171158_LightsOut);
 
@@ -42,7 +80,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103968_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103CA8_171638_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103DFC_17178C_LightsOut);
+f32 func_80103DFC_17178C_LightsOut(f32 x, f32 z) {
+    f32 angle = func_800B75A8_B81A8(x, z);
+
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80103E74_171804_LightsOut);
 
@@ -62,7 +109,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80105340_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80105438_172DC8_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80105AF8_173488_LightsOut);
+s32 func_80105AF8_173488_LightsOut(void) {
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80105B00_173490_LightsOut);
 
@@ -120,9 +169,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010ACD0_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010AD1C_1786AC_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010ADA4_178734_LightsOut);
+void func_8010ADA4_178734_LightsOut(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010ADC8_178758_LightsOut);
+void func_8010ADC8_178758_LightsOut(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = func_8010ADA4_178734_LightsOut;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010AE00_178790_LightsOut);
 

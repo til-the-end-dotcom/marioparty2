@@ -14,6 +14,8 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B48_1D
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B54_1D6EB4_FaceLift);
 
+void func_8010731C_1D467C_FaceLift(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80102800_1CFB60_FaceLift);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80102B90_1CFEF0_FaceLift);
@@ -82,7 +84,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80106E24_1D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_801072C0_1D4620_FaceLift);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_8010731C_1D467C_FaceLift);
+void func_8010731C_1D467C_FaceLift(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80107348_1D46A8_FaceLift);
 

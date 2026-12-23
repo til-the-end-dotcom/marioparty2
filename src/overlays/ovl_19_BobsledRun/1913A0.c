@@ -1,10 +1,20 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", D_8010C960_19B500_BobsledRun);
 
+extern u16 D_8010C9FA_19B59A_BobsledRun[];
+
+void func_80102D4C_1918EC_BobsledRun(void);
+void func_801059F8_194598_BobsledRun(s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80102800_1913A0_BobsledRun);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80102D4C_1918EC_BobsledRun);
+void func_80102D4C_1918EC_BobsledRun(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80102D78_191918_BobsledRun);
 
@@ -50,7 +60,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105720_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105770_194310_BobsledRun);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_801059F8_194598_BobsledRun);
+void func_801059F8_194598_BobsledRun(s16 index, s16 time) {
+    s16 grp = D_8010C9FA_19B59A_BobsledRun[index];
+    s16 digit;
+    s16 rem;
+
+    SprAttrReset(grp, 0, 0x8000);
+    digit = time / 3600;
+    func_800822A8_82EA8(grp, 0, digit, 0);
+    func_8008225C_82E5C(grp, 0, 1);
+    time = time - digit * 3600;
+    SprAttrReset(grp, 1, 0x8000);
+    func_800822A8_82EA8(grp, 1, 10, 0);
+    func_8008225C_82E5C(grp, 1, 1);
+    SprAttrReset(grp, 2, 0x8000);
+    digit = time / 600;
+    func_800822A8_82EA8(grp, 2, digit, 0);
+    func_8008225C_82E5C(grp, 2, 1);
+    time -= digit * 600;
+    digit = time / 60;
+    rem = digit;
+    SprAttrReset(grp, 3, 0x8000);
+    func_800822A8_82EA8(grp, 3, rem, 0);
+    func_8008225C_82E5C(grp, 3, 1);
+    rem = time * 100 / 60 - digit * 100;
+    SprAttrReset(grp, 4, 0x8000);
+    func_800822A8_82EA8(grp, 4, 11, 0);
+    func_8008225C_82E5C(grp, 4, 1);
+    SprAttrReset(grp, 5, 0x8000);
+    digit = rem / 10;
+    func_800822A8_82EA8(grp, 5, digit, 0);
+    func_8008225C_82E5C(grp, 5, 1);
+    digit = rem % 10;
+    SprAttrReset(grp, 6, 0x8000);
+    func_800822A8_82EA8(grp, 6, digit, 0);
+    func_8008225C_82E5C(grp, 6, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105CF0_194890_BobsledRun);
 

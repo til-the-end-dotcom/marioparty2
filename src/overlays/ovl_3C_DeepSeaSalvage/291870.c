@@ -1,4 +1,11 @@
 #include "common.h"
+#include "types.h"
+
+extern HuSprite_Unk84_Struct *D_8010A7F0_299860_DeepSeaSalvage[];
+extern u16 D_80108E90_297F00_DeepSeaSalvage;
+
+void func_801081EC_29725C_DeepSeaSalvage(void);
+void func_80105F14_294F84_DeepSeaSalvage(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80102800_291870_DeepSeaSalvage);
 
@@ -14,7 +21,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80102
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80102FBC_29202C_DeepSeaSalvage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103164_2921D4_DeepSeaSalvage);
+void func_80103164_2921D4_DeepSeaSalvage(void) {
+    func_801081EC_29725C_DeepSeaSalvage();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103180_2921F0_DeepSeaSalvage);
 
@@ -70,7 +79,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80105EB0_294F20_DeepSeaSalvage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80105F14_294F84_DeepSeaSalvage);
+void func_80105F14_294F84_DeepSeaSalvage(void) {
+    s16 i;
+
+    D_80108E90_297F00_DeepSeaSalvage = 0;
+    for (i = 0; i < 0x100; i++) {
+        D_8010A7F0_299860_DeepSeaSalvage[i] = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80105F5C_294FCC_DeepSeaSalvage);
 

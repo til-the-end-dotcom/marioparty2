@@ -1,4 +1,32 @@
 #include "common.h"
+#include "types.h"
+
+typedef struct MgmodePair {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} MgmodePair;
+
+extern s16 D_8010DB60_335520_name_4E;
+extern s16 D_8010DB62_335522_name_4E;
+extern s32 D_8010D79C_33515C_name_4E;
+extern s16 D_8010DC78_335638_name_4E;
+extern u16 D_8010DC84_335644_name_4E;
+extern u16 D_8010DC86_335646_name_4E;
+extern s16 D_8010DC8A_33564A_name_4E;
+extern MgmodePair *D_8010DC80_335640_name_4E;
+extern s16 D_8010DC88_335648_name_4E;
+
+void func_8010760C_32EFCC_name_4E(s32);
+s32 func_80107638_32EFF8_name_4E();
+void func_801076E4_32F0A4_name_4E(void);
+void func_8008D904_8E504(s16 win_id, u32 arg1, s8 arg2);
+s32 func_80109840_331200_name_4E(u32 seed);
+s16 func_8010AB58_332518_name_4E(void);
+void func_8010C5F4_333FB4_name_4E(s32*);
+void func_80025830_26430(f32 (*)[4], f32, f32, f32);
+void func_80025884_26484(f32 (*)[4], f32, f32, f32);
+void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80102800_32A1C0_name_4E);
 
@@ -68,17 +96,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010732C_32ECEC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107554_32EF14_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010760C_32EFCC_name_4E);
+void func_8010760C_32EFCC_name_4E(s32 arg0) {
+    func_800890CC_89CCC(D_8010DB60_335520_name_4E, arg0, -1, -1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107638_32EFF8_name_4E);
+s32 func_80107638_32EFF8_name_4E(void) {
+    while (func_8008BA30_8C630(D_8010DB60_335520_name_4E) != 0) {
+        HuPrcVSleep();
+    }
+    if (D_800F920C_F9E0C[D_8010DB60_335520_name_4E].unk_30 != 0) {
+        return func_8008BB48_8C748(D_8010DB60_335520_name_4E, 0, 0);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801076C0_32F080_name_4E);
+void func_801076C0_32F080_name_4E(void) {
+    func_8008E2DC_8EEDC(D_8010DB60_335520_name_4E, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801076E4_32F0A4_name_4E);
+void func_801076E4_32F0A4_name_4E(void) {
+    D_8010DB62_335522_name_4E = TRUE;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801076F4_32F0B4_name_4E);
+void func_801076F4_32F0B4_name_4E(void) {
+    func_8008E4D0_8F0D0(D_8010DB60_335520_name_4E, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107718_32F0D8_name_4E);
+void func_80107718_32F0D8_name_4E(u32 arg0, s8 arg1) {
+    func_8008D904_8E504(D_8010DB60_335520_name_4E, arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107748_32F108_name_4E);
 
@@ -114,9 +160,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80109750_331110
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80109778_331138_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80109840_331200_name_4E);
+s32 func_80109840_331200_name_4E(u32 seed) {
+    u32 hi;
+    u32 lo;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80109914_3312D4_name_4E);
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
+
+void func_80109914_3312D4_name_4E(void) {
+    D_8010D79C_33515C_name_4E = func_80109840_331200_name_4E(D_8010D79C_33515C_name_4E);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010993C_3312FC_name_4E);
 
@@ -138,7 +199,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010A660_332020
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010AB48_332508_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010AB58_332518_name_4E);
+s16 func_8010AB58_332518_name_4E(void) {
+    return D_8010DC78_335638_name_4E;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010AB64_332524_name_4E);
 
@@ -154,13 +217,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C218_333BD8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C4AC_333E6C_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C5BC_333F7C_name_4E);
+void func_8010C5BC_333F7C_name_4E(s16 index) {
+    D_8010DC84_335644_name_4E = D_8010DC80_335640_name_4E[index].unk00;
+    D_8010DC86_335646_name_4E = D_8010DC80_335640_name_4E[index].unk02;
+    D_8010DC8A_33564A_name_4E = index;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C5F4_333FB4_name_4E);
+/* Set pointer to swapchain task's ucode addresses */
+void func_8010C5F4_333FB4_name_4E(s32 *uCodeAdresses) {
+    D_8010DC80_335640_name_4E = uCodeAdresses;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C600_333FC0_name_4E);
+void func_8010C600_333FC0_name_4E(s16 arg0) {
+    D_8010DC88_335648_name_4E = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C60C_333FCC_name_4E);
+void func_8010C60C_333FCC_name_4E(s16 arg0) {
+    D_8010DC8A_33564A_name_4E = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C618_333FD8_name_4E);
 
@@ -168,7 +242,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C708_3340C8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C7AC_33416C_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C86C_33422C_name_4E);
+void func_8010C86C_33422C_name_4E(s16 mdl, Vec *out, f32 (*hook)[4]) {
+    f32 mtx[4][4];
+    f32 res[4][4];
+    HmfModel *m;
+
+    m = &D_800FC834_FD434[mdl];
+    func_800B1F50_B2B50(mtx, m->pos.x, m->pos.y, m->pos.z);
+    func_80025884_26484(mtx, m->rot.x, m->rot.y, m->rot.z);
+    func_80025830_26430(mtx, m->scale.x, m->scale.y, m->scale.z);
+    func_80025BA4_267A4(hook, mtx, res);
+    out->x = res[0][0] + res[1][0] + res[2][0] + res[3][0];
+    out->y = res[0][1] + res[1][1] + res[2][1] + res[3][1];
+    out->z = res[0][2] + res[1][2] + res[2][2] + res[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010C96C_33432C_name_4E);
 

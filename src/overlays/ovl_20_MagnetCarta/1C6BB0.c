@@ -1,6 +1,15 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102800_1C6BB0_MagnetCarta);
+void func_8010ACB4_1CF064_MagnetCarta(void);
+void func_80108A10_1CCDC0_MagnetCarta(void);
+void func_80108A34_1CCDE4_MagnetCarta(omObjData *obj);
+f32 func_8010AEE0_1CF290_MagnetCarta(f32 x, f32 z);
+
+void func_80102800_1C6BB0_MagnetCarta(void) {
+    func_8010ACB4_1CF064_MagnetCarta();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010281C_1C6BCC_MagnetCarta);
 
@@ -99,9 +108,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108364
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108888_1CCC38_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108A10_1CCDC0_MagnetCarta);
+void func_80108A10_1CCDC0_MagnetCarta(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108A34_1CCDE4_MagnetCarta);
+void func_80108A34_1CCDE4_MagnetCarta(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = func_80108A10_1CCDC0_MagnetCarta;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108A6C_1CCE1C_MagnetCarta);
 
@@ -125,9 +141,46 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", D_8010B770
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010ACB4_1CF064_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010AEE0_1CF290_MagnetCarta);
+f32 func_8010AEE0_1CF290_MagnetCarta(f32 x, f32 z) {
+    f32 angle = func_800B75A8_B81A8(x, z);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010AF58_1CF308_MagnetCarta);
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
+
+f32 func_8010AF58_1CF308_MagnetCarta(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010B0A8_1CF458_MagnetCarta);
 

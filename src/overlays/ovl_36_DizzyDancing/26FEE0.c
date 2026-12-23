@@ -1,12 +1,48 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80102800_26FEE0_DizzyDancing);
+void func_801072F0_2749D0_DizzyDancing(void);
+void func_80106F0C_2745EC_DizzyDancing(void);
+void func_80106F30_274610_DizzyDancing(omObjData *obj);
+
+void func_80102800_26FEE0_DizzyDancing(void) {
+    func_801072F0_2749D0_DizzyDancing();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_8010281C_26FEFC_DizzyDancing);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_801028A0_26FF80_DizzyDancing);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_801029F0_2700D0_DizzyDancing);
+f32 func_801029F0_2700D0_DizzyDancing(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80102B40_270220_DizzyDancing);
 
@@ -103,9 +139,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80106E5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80106E98_274578_DizzyDancing);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80106F0C_2745EC_DizzyDancing);
+void func_80106F0C_2745EC_DizzyDancing(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80106F30_274610_DizzyDancing);
+void func_80106F30_274610_DizzyDancing(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = func_80106F0C_2745EC_DizzyDancing;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_DizzyDancing/26FEE0", func_80106F68_274648_DizzyDancing);
 

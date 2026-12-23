@@ -1,6 +1,19 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80102800_27F4F0_BowsersBigBlast);
+extern u16 D_8010163C_10223C[];
+
+void func_80107840_284530_BowsersBigBlast(void);
+void func_80104F04_281BF4_BowsersBigBlast(s32 arg0);
+void func_8010721C_283F0C_BowsersBigBlast(void);
+void func_80107240_283F30_BowsersBigBlast(omObjData *obj);
+void func_80107278_283F68_BowsersBigBlast(omObjData *obj);
+u8 func_80107A08_2846F8_BowsersBigBlast(f32 *out, u8 *timer, f32 start, f32 end, f32 duration);
+
+void func_80102800_27F4F0_BowsersBigBlast(void) {
+    func_80107840_284530_BowsersBigBlast();
+}
 
 void func_8010281C_27F50C_BowsersBigBlast(void) {
 }
@@ -69,7 +82,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80104E98_281B88_BowsersBigBlast);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80104F04_281BF4_BowsersBigBlast);
+void func_80104F04_281BF4_BowsersBigBlast(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = arg0 & 0xFF;
+    D_800F870C_F930C[temp_a0] = 0;
+    D_800FDC94_FE894[temp_a0] = 0;
+    D_800F9D24_FA924[temp_a0] = 0;
+    D_8010163C_10223C[temp_a0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80104F40_281C30_BowsersBigBlast);
 
@@ -109,11 +130,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_801071B0_283EA0_BowsersBigBlast);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_8010721C_283F0C_BowsersBigBlast);
+void func_8010721C_283F0C_BowsersBigBlast(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80107240_283F30_BowsersBigBlast);
+void func_80107240_283F30_BowsersBigBlast(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = (void *)func_8010721C_283F0C_BowsersBigBlast;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80107278_283F68_BowsersBigBlast);
+void func_80107278_283F68_BowsersBigBlast(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_80107240_283F30_BowsersBigBlast;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_801072C0_283FB0_BowsersBigBlast);
 
@@ -129,6 +162,24 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80107840_284530_BowsersBigBlast);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80107A08_2846F8_BowsersBigBlast);
+u8 func_80107A08_2846F8_BowsersBigBlast(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
+    f32 t = *timer / duration;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_39_BowsersBigBlast/27F4F0", func_80107A80_284770_BowsersBigBlast);
+    *out = start + (end - start) * t;
+    if (++(*timer) > duration) {
+        *timer = 0;
+        *out = end;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+f32 func_80107A80_284770_BowsersBigBlast(f32 t, f32 p0, f32 p1, f32 p2) {
+    f32 u = 1.0f - t;
+    f32 ret;
+
+    ret = u * u * p0;
+    ret += 2.0f * u * t * p1;
+    ret += u * u * p2; // Bug? Should be t * t * p2.
+    return ret;
+}

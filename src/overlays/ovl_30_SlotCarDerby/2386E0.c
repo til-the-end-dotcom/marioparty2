@@ -1,6 +1,29 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC50_245B30_SlotCarDerby);
+
+typedef struct UnkSeqPlayParams {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 slot;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} UnkSeqPlayParams;
+
+void func_80103874_239754_SlotCarDerby(s16, f32);
+s32 func_8010389C_23977C_SlotCarDerby(s32 arg0);
+s32 func_8010390C_2397EC_SlotCarDerby(s32, UnkSeqPlayParams *);
+void func_801038B8_239798_SlotCarDerby(s32 arg0);
+void func_801038D4_2397B4_SlotCarDerby(s32 arg0);
+void func_801038F0_2397D0_SlotCarDerby(s32 arg0);
+f32 func_8010640C_23C2EC_SlotCarDerby(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+void func_8010646C_23C34C_SlotCarDerby(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *out);
+f32 func_801066D0_23C5B0_SlotCarDerby(f32 x, f32 y);
+void func_80106750_23C630_SlotCarDerby(Vec *, f32 *);
+void func_8010ADB0_240C90_SlotCarDerby(void *ptr);
+void func_8010AD94_240C74_SlotCarDerby(void *ptr);
+s16 func_8010D644_243524_SlotCarDerby(s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80102800_2386E0_SlotCarDerby);
 
@@ -30,15 +53,27 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80103650_239530_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80103874_239754_SlotCarDerby);
+void func_80103874_239754_SlotCarDerby(s16 model, f32 arg1) {
+    HmfModel *temp = &D_800FC834_FD434[model];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010389C_23977C_SlotCarDerby);
+    temp->unk44 = arg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801038B8_239798_SlotCarDerby);
+s32 func_8010389C_23977C_SlotCarDerby(s32 arg0) {
+    return func_8010390C_2397EC_SlotCarDerby(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801038D4_2397B4_SlotCarDerby);
+void func_801038B8_239798_SlotCarDerby(s32 arg0) {
+    func_8010390C_2397EC_SlotCarDerby(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801038F0_2397D0_SlotCarDerby);
+void func_801038D4_2397B4_SlotCarDerby(s32 arg0) {
+    func_8010390C_2397EC_SlotCarDerby(arg0, 2);
+}
+
+void func_801038F0_2397D0_SlotCarDerby(s32 arg0) {
+    func_8010390C_2397EC_SlotCarDerby(arg0, 3);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCA0_245B80_SlotCarDerby);
 
@@ -84,7 +119,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801062B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010640C_23C2EC_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010646C_23C34C_SlotCarDerby);
+void func_8010646C_23C34C_SlotCarDerby(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *out) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        *out++ = func_8010640C_23C2EC_SlotCarDerby(t, *p0++, *p1++, *p2++);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106508_23C3E8_SlotCarDerby);
 
@@ -92,7 +133,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010656
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801066D0_23C5B0_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106750_23C630_SlotCarDerby);
+void func_80106750_23C630_SlotCarDerby(Vec *dir, f32 *out) {
+    f32 xz = sqrtf(dir->x * dir->x + dir->z * dir->z);
+
+    *out++ = func_801066D0_23C5B0_SlotCarDerby(xz, -dir->y);
+    *out++ = func_801066D0_23C5B0_SlotCarDerby(dir->z, dir->x);
+    *out = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801067D8_23C6B8_SlotCarDerby);
 
@@ -154,7 +201,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010A8C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010AC5C_240B3C_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010AD94_240C74_SlotCarDerby);
+void func_8010AD94_240C74_SlotCarDerby(void *ptr) {
+    func_8010ADB0_240C90_SlotCarDerby(ptr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010ADB0_240C90_SlotCarDerby);
 
@@ -192,7 +241,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D0B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D590_243470_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D644_243524_SlotCarDerby);
+s16 func_8010D644_243524_SlotCarDerby(s32 arg0) {
+    s16 temp_s0;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s0 = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+    return temp_s0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D68C_24356C_SlotCarDerby);
 

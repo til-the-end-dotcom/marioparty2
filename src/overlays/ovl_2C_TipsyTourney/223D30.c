@@ -1,10 +1,16 @@
 #include "common.h"
 
+void func_80102EF8_224428_TipsyTourney(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102800_223D30_TipsyTourney);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102ED0_224400_TipsyTourney);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102EF8_224428_TipsyTourney);
+void func_80102EF8_224428_TipsyTourney(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_TipsyTourney/223D30", func_80102F24_224454_TipsyTourney);
 

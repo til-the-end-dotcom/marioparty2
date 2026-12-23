@@ -1,6 +1,14 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80102800_274F30_TileDriver);
+void func_80107168_279898_TileDriver(void);
+void func_80106B7C_2792AC_TileDriver(void);
+void func_80106BA0_2792D0_TileDriver(omObjData *obj);
+
+void func_80102800_274F30_TileDriver(void) {
+    func_80107168_279898_TileDriver();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_8010281C_274F4C_TileDriver);
 
@@ -68,9 +76,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106AC0_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106B08_279238_TileDriver);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106B7C_2792AC_TileDriver);
+void func_80106B7C_2792AC_TileDriver(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106BA0_2792D0_TileDriver);
+void func_80106BA0_2792D0_TileDriver(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = func_80106B7C_2792AC_TileDriver;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106BD8_279308_TileDriver);
 
@@ -88,7 +103,35 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", D_80107BD0_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80107168_279898_TileDriver);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_801073BC_279AEC_TileDriver);
+f32 func_801073BC_279AEC_TileDriver(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_8010750C_279C3C_TileDriver);
 

@@ -1,10 +1,20 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", D_8010B230_1B48C0_SkyPilots);
 
+extern u16 D_8010B34C_1B49DC_SkyPilots[];
+
+void func_80102D3C_1AC3CC_SkyPilots(void);
+void func_8010608C_1AF71C_SkyPilots(s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80102800_1ABE90_SkyPilots);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80102D3C_1AC3CC_SkyPilots);
+void func_80102D3C_1AC3CC_SkyPilots(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80102D68_1AC3F8_SkyPilots);
 
@@ -60,7 +70,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80105890_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_801058EC_1AEF7C_SkyPilots);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_8010608C_1AF71C_SkyPilots);
+void func_8010608C_1AF71C_SkyPilots(s16 index, s16 time) {
+    s16 grp = D_8010B34C_1B49DC_SkyPilots[index];
+    s16 digit;
+    s16 rem;
+
+    SprAttrReset(grp, 0, 0x8000);
+    digit = time / 3600;
+    func_800822A8_82EA8(grp, 0, digit, 0);
+    func_8008225C_82E5C(grp, 0, 1);
+    time = time - digit * 3600;
+    SprAttrReset(grp, 1, 0x8000);
+    func_800822A8_82EA8(grp, 1, 10, 0);
+    func_8008225C_82E5C(grp, 1, 1);
+    SprAttrReset(grp, 2, 0x8000);
+    digit = time / 600;
+    func_800822A8_82EA8(grp, 2, digit, 0);
+    func_8008225C_82E5C(grp, 2, 1);
+    time -= digit * 600;
+    digit = time / 60;
+    rem = digit;
+    SprAttrReset(grp, 3, 0x8000);
+    func_800822A8_82EA8(grp, 3, rem, 0);
+    func_8008225C_82E5C(grp, 3, 1);
+    rem = time * 100 / 60 - digit * 100;
+    SprAttrReset(grp, 4, 0x8000);
+    func_800822A8_82EA8(grp, 4, 11, 0);
+    func_8008225C_82E5C(grp, 4, 1);
+    SprAttrReset(grp, 5, 0x8000);
+    digit = rem / 10;
+    func_800822A8_82EA8(grp, 5, digit, 0);
+    func_8008225C_82E5C(grp, 5, 1);
+    digit = rem % 10;
+    SprAttrReset(grp, 6, 0x8000);
+    func_800822A8_82EA8(grp, 6, digit, 0);
+    func_8008225C_82E5C(grp, 6, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80106384_1AFA14_SkyPilots);
 

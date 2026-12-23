@@ -2,6 +2,13 @@
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109450_1E88A0_CrazyCutters);
 
+void func_80105648_1E4A98_CrazyCutters(s32);
+void func_80103508_1E2958_CrazyCutters(s32, s32);
+void func_80105664_1E4AB4_CrazyCutters(s32);
+void func_80105680_1E4AD0_CrazyCutters(s32);
+void func_8010569C_1E4AEC_CrazyCutters(s32);
+void func_80105830_1E4C80_CrazyCutters(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102800_1E1C50_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102A44_1E1E94_CrazyCutters);
@@ -48,19 +55,31 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105254_1E46A4_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105648_1E4A98_CrazyCutters);
+void func_80105648_1E4A98_CrazyCutters(s32 arg0) {
+    func_80103508_1E2958_CrazyCutters(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105664_1E4AB4_CrazyCutters);
+void func_80105664_1E4AB4_CrazyCutters(s32 arg0) {
+    func_80103508_1E2958_CrazyCutters(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105680_1E4AD0_CrazyCutters);
+void func_80105680_1E4AD0_CrazyCutters(s32 arg0) {
+    func_80103508_1E2958_CrazyCutters(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_8010569C_1E4AEC_CrazyCutters);
+void func_8010569C_1E4AEC_CrazyCutters(s32 arg0) {
+    func_80103508_1E2958_CrazyCutters(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801056B8_1E4B08_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801057D8_1E4C28_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105830_1E4C80_CrazyCutters);
+void func_80105830_1E4C80_CrazyCutters(void) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_8010585C_1E4CAC_CrazyCutters);
 

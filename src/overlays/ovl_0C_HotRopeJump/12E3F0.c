@@ -1,4 +1,11 @@
 #include "common.h"
+#include "types.h"
+
+extern s16 D_8011182C_13D41C_HotRopeJump;
+extern f32 D_80111830_13D420_HotRopeJump;
+
+void func_8010BF70_137B60_HotRopeJump(void);
+void func_8010BF8C_137B7C_HotRopeJump(f32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80102800_12E3F0_HotRopeJump);
 
@@ -176,11 +183,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010BB48
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010BF04_137AF4_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010BF70_137B60_HotRopeJump);
+void func_8010BF70_137B60_HotRopeJump(void) {
+    D_8011182C_13D41C_HotRopeJump = TRUE;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010BF80_137B70_HotRopeJump);
+void func_8010BF80_137B70_HotRopeJump(void) {
+    D_8011182C_13D41C_HotRopeJump = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010BF8C_137B7C_HotRopeJump);
+void func_8010BF8C_137B7C_HotRopeJump(f32 arg0) {
+    D_80111830_13D420_HotRopeJump = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010BF98_137B88_HotRopeJump);
 

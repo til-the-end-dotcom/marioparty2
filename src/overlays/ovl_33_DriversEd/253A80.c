@@ -1,6 +1,11 @@
 #include "common.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_80102800_253A80_DriversEd);
+void func_801075F0_258870_DriversEd(void);
+
+void func_80102800_253A80_DriversEd(void) {
+    func_801075F0_258870_DriversEd();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_801085C0_259840_DriversEd);
 
@@ -104,7 +109,35 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_80108650_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_801075F0_258870_DriversEd);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_80107780_258A00_DriversEd);
+f32 func_80107780_258A00_DriversEd(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_801078D0_258B50_DriversEd);
 

@@ -1,4 +1,28 @@
 #include "common.h"
+#include "types.h"
+
+typedef struct LogJamCamSave {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} LogJamCamSave;
+
+extern LogJamCamSave D_8010AFC0_26FF70_LooneyLumberjacks[];
+extern s32 D_8010B008_26FFB8_LooneyLumberjacks;
+extern s32 D_8010B00C_26FFBC_LooneyLumberjacks;
+
+void func_80103054_268004_LooneyLumberjacks(void);
+void func_80103ED8_268E88_LooneyLumberjacks(s32);
+void func_801040C4_269074_LooneyLumberjacks(f32, f32, f32, f32, f32, f32, f32, s32);
+void func_8000C460_D060(void);
+void func_80106C0C_26BBBC_LooneyLumberjacks(omObjData *object);
+void func_8000C578_D178(s8 groupId);
+s32 func_80107D50_26CD00_LooneyLumberjacks(s32 arg0);
+void func_801088FC_26D8AC_LooneyLumberjacks(f32 *from, f32 *to, f32 *out, f32 t);
+f64 func_800B0D98_B1998(f64, f64);
+f32 func_801089C0_26D970_LooneyLumberjacks(f32, f32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80102800_2677B0_LooneyLumberjacks);
 
@@ -10,7 +34,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80102AF4_267AA4_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103054_268004_LooneyLumberjacks);
+void func_80103054_268004_LooneyLumberjacks(void) {
+    func_80079464_7A064();
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103078_268028_LooneyLumberjacks);
 
@@ -24,7 +51,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103ED8_268E88_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_801040C4_269074_LooneyLumberjacks);
+void func_801040C4_269074_LooneyLumberjacks(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
+    if (time > 0) {
+        D_8010B008_26FFB8_LooneyLumberjacks = time - 1;
+        D_8010B00C_26FFBC_LooneyLumberjacks = time;
+        if (x != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].center.x = x;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].center.x = D_8010274C_10334C.x;
+        }
+        if (y != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].center.y = y;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].center.y = D_8010274C_10334C.y;
+        }
+        if (z != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].center.z = z;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].center.z = D_8010274C_10334C.z;
+        }
+        if (rx != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].rot.x = rx;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].rot.x = D_800FD474_FE074.x;
+        }
+        if (ry != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].rot.y = ry;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].rot.y = D_800FD474_FE074.y;
+        }
+        if (rz != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].rot.z = rz;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].rot.z = D_800FD474_FE074.z;
+        }
+        if (zoom != 65535.0f) {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].zoom = zoom;
+        } else {
+            D_8010AFC0_26FF70_LooneyLumberjacks[0].zoom = D_800FA610_FB210;
+        }
+        func_80103ED8_268E88_LooneyLumberjacks(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_801042B4_269264_LooneyLumberjacks);
 
@@ -50,7 +118,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80106288_26B238_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80106C0C_26BBBC_LooneyLumberjacks);
+void func_80106C0C_26BBBC_LooneyLumberjacks(omObjData *object) {
+    func_8000C578_D178(1);
+    func_8000C460_D060();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80106C30_26BBE0_LooneyLumberjacks);
 
@@ -87,7 +158,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 void func_80107D48_26CCF8_LooneyLumberjacks(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80107D50_26CD00_LooneyLumberjacks);
+s32 func_80107D50_26CD00_LooneyLumberjacks(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80107D94_26CD44_LooneyLumberjacks);
 
@@ -105,11 +184,54 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80108728_26D6D8_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_801088FC_26D8AC_LooneyLumberjacks);
+void func_801088FC_26D8AC_LooneyLumberjacks(f32 *from, f32 *to, f32 *out, f32 t) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        out[i] = from[i] + t * (to[i] - from[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80108944_26D8F4_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_801089C0_26D970_LooneyLumberjacks);
+f32 func_801089C0_26D970_LooneyLumberjacks(f32 a, f32 b, f32 step) {
+    f32 d;
+    f32 r;
+    f64 t;
+
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    d = func_800B0D98_B1998(a - b + 360.0, 360.0);
+    if (d < 180.0) {
+        if (d <= step) {
+            r = d;
+        } else {
+            r = step;
+        }
+    } else {
+        t = 360.0 - d;
+        if (t <= step) {
+            r = -t;
+        } else {
+            r = -step;
+        }
+    }
+    r += b;
+    if (r >= 360.0) {
+        r -= 360.0;
+    } else if (r < 0.0) {
+        r += 360.0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80108B80_26DB30_LooneyLumberjacks);
 

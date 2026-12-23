@@ -1,4 +1,8 @@
 #include "common.h"
+#include "types.h"
+
+void func_801060DC_1C1C5C_DungeonDash(void);
+void func_801030CC_1BEC4C_DungeonDash(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80102800_1BE380_DungeonDash);
 
@@ -6,7 +10,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80102CF8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80102D94_1BE914_DungeonDash);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801030CC_1BEC4C_DungeonDash);
+void func_801030CC_1BEC4C_DungeonDash(void) {
+    if (func_8008F618_90218() == 0) {
+        func_801060DC_1C1C5C_DungeonDash();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80103100_1BEC80_DungeonDash);
 
@@ -89,7 +98,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80107584
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801075A8_1C3128_DungeonDash);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80107608_1C3188_DungeonDash);
+s32 func_80107608_1C3188_DungeonDash(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_8010764C_1C31CC_DungeonDash);
 

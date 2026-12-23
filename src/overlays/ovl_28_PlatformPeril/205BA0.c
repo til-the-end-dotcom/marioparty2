@@ -1,6 +1,18 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102800_205BA0_PlatformPeril);
+extern u16 D_8010163C_10223C[];
+
+void func_80107EEC_20B28C_PlatformPeril(void);
+void func_8010762C_20A9CC_PlatformPeril(void);
+void func_80107650_20A9F0_PlatformPeril(omObjData *obj);
+void func_80107688_20AA28_PlatformPeril(omObjData *obj);
+void func_80108130_20B4D0_PlatformPeril(s32 arg0);
+
+void func_80102800_205BA0_PlatformPeril(void) {
+    func_80107EEC_20B28C_PlatformPeril();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801091E0_20C580_PlatformPeril);
 
@@ -106,11 +118,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801070
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801075D0_20A970_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_8010762C_20A9CC_PlatformPeril);
+void func_8010762C_20A9CC_PlatformPeril(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80107650_20A9F0_PlatformPeril);
+void func_80107650_20A9F0_PlatformPeril(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = (void *)func_8010762C_20A9CC_PlatformPeril;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80107688_20AA28_PlatformPeril);
+void func_80107688_20AA28_PlatformPeril(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_80107650_20A9F0_PlatformPeril;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801076D0_20AA70_PlatformPeril);
 
@@ -128,7 +152,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801093
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80107EEC_20B28C_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80108130_20B4D0_PlatformPeril);
+void func_80108130_20B4D0_PlatformPeril(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = arg0 & 0xFF;
+    D_800F870C_F930C[temp_a0] = 0;
+    D_800FDC94_FE894[temp_a0] = 0;
+    D_800F9D24_FA924[temp_a0] = 0;
+    D_8010163C_10223C[temp_a0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_8010816C_20B50C_PlatformPeril);
 

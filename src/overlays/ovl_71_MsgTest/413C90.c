@@ -1,4 +1,10 @@
 #include "common.h"
+#include "types.h"
+
+extern u16 D_80103670_414B00_MsgTest;
+
+extern void func_8010340C_41489C_MsgTest(omObjData *data);
+extern void func_80103468_4148F8_MsgTest(omObjData *data);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80102800_413C90_MsgTest);
 
@@ -10,9 +16,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80102B68_413
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80102D58_4141E8_MsgTest);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_8010340C_41489C_MsgTest);
+void func_8010340C_41489C_MsgTest(omObjData *arg0) {
+    if ((D_80103670_414B00_MsgTest != 0) || (D_801011FC_101DFC != 0)) {
+        InitFadeOut(0, 8);
+        arg0->func = &func_80103468_4148F8_MsgTest;
+        func_800794A8_7A0A8(0x3C);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80103468_4148F8_MsgTest);
+void func_80103468_4148F8_MsgTest(omObjData *arg0) {
+    if (func_8008F618_90218() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_71_MsgTest/413C90", func_80103494_414924_MsgTest);
 

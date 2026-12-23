@@ -1,12 +1,48 @@
 #include "common.h"
+#include "engine/graphics.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80102800_121740_RakinEmIn);
+void func_801069D8_125918_RakinEmIn(void);
+void func_801065BC_1254FC_RakinEmIn(void);
+void func_801065E0_125520_RakinEmIn(omObjData *obj);
+
+void func_80102800_121740_RakinEmIn(void) {
+    func_801069D8_125918_RakinEmIn();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_8010281C_12175C_RakinEmIn);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801028A0_1217E0_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801029F0_121930_RakinEmIn);
+f32 func_801029F0_121930_RakinEmIn(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80102B40_121A80_RakinEmIn);
 
@@ -82,9 +118,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801062CC_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801064C8_125408_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801065BC_1254FC_RakinEmIn);
+void func_801065BC_1254FC_RakinEmIn(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801065E0_125520_RakinEmIn);
+void func_801065E0_125520_RakinEmIn(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        obj->func = func_801065BC_1254FC_RakinEmIn;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106618_125558_RakinEmIn);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", D_8010BA80_E3510_BowserSlots);
 
@@ -6,13 +7,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", D_8010BA8C_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", D_8010BA9C_E352C_BowserSlots);
 
+void func_80102F34_DA9C4_BowserSlots(void);
+s32 func_8010A074_E1B04_BowserSlots(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80102800_DA290_BowserSlots);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80102A70_DA500_BowserSlots);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80102ACC_DA55C_BowserSlots);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80102F34_DA9C4_BowserSlots);
+void func_80102F34_DA9C4_BowserSlots(void) {
+    func_80079464_7A064();
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80102F58_DA9E8_BowserSlots);
 
@@ -118,7 +125,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80109BC8_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_80109C5C_E16EC_BowserSlots);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_8010A074_E1B04_BowserSlots);
+s32 func_8010A074_E1B04_BowserSlots(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_BowserSlots/DA290", func_8010A0B8_E1B48_BowserSlots);
 

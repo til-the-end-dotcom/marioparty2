@@ -1,6 +1,19 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", D_8010B1F0_1A3F80_HandcarHavoc);
+
+typedef struct UnkSeqPlayParams {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 slot;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} UnkSeqPlayParams;
+
+s32 func_80109B88_1A2918_HandcarHavoc(s32 arg0);
+s32 func_80109BC0_1A2950_HandcarHavoc(s32, UnkSeqPlayParams *);
+void func_80109BA4_1A2934_HandcarHavoc(s32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80102800_19B590_HandcarHavoc);
 
@@ -75,7 +88,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80107C6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80108360_1A10F0_HandcarHavoc);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80108398_1A1128_HandcarHavoc);
+void func_80108398_1A1128_HandcarHavoc(void) {
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_801083B4_1A1144_HandcarHavoc);
 
@@ -97,9 +112,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_8010948
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_8010986C_1A25FC_HandcarHavoc);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80109B88_1A2918_HandcarHavoc);
+s32 func_80109B88_1A2918_HandcarHavoc(s32 arg0) {
+    return func_80109BC0_1A2950_HandcarHavoc(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80109BA4_1A2934_HandcarHavoc);
+void func_80109BA4_1A2934_HandcarHavoc(s32 arg0) {
+    func_80109BC0_1A2950_HandcarHavoc(arg0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_HandcarHavoc/19B590", func_80109BC0_1A2950_HandcarHavoc);
 

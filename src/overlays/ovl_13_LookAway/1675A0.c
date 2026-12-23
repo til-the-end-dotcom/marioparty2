@@ -1,6 +1,11 @@
 #include "common.h"
+#include "engine/graphics.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80102800_1675A0_LookAway);
+void func_8010640C_16B1AC_LookAway(void);
+
+void func_80102800_1675A0_LookAway(void) {
+    func_8010640C_16B1AC_LookAway();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_8010281C_1675BC_LookAway);
 
@@ -111,7 +116,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80105DBC_16
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80105E30_16ABD0_LookAway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80105F28_16ACC8_LookAway);
+void func_80105F28_16ACC8_LookAway(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_LookAway/1675A0", func_80105F4C_16ACEC_LookAway);
 

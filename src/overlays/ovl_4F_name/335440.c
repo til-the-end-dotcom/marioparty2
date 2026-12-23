@@ -1,4 +1,7 @@
 #include "common.h"
+#include "types.h"
+
+s16 func_8003DF08_3EB08(void *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4F_name/335440", func_80102800_335440_name_4F);
 
@@ -119,7 +122,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4F_name/335440", func_8010CA90_33F6D0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4F_name/335440", func_8010CC2C_33F86C_name_4F);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4F_name/335440", func_8010CDD4_33FA14_name_4F);
+s16 func_8010CDD4_33FA14_name_4F(s32 id) {
+    void *data = DataRead(id);
+    s16 ret = func_8003DF08_3EB08(data);
+
+    HuMemMemoryFreePerm(data);
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4F_name/335440", func_8010CE1C_33FA5C_name_4F);
 

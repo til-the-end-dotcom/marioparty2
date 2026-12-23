@@ -1,6 +1,13 @@
 #include "common.h"
+#include "types.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108510_10BCD0_MalletGoRound);
+
+extern s32 D_801084A8_10BC68_MalletGoRound;
+extern s8 D_801084BC_10BC7C_MalletGoRound;
+
+s32 func_801054D4_108C94_MalletGoRound(u32 seed);
+void func_801083F8_10BBB8_MalletGoRound(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80102800_105FC0_MalletGoRound);
 
@@ -38,9 +45,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801052
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105308_108AC8_MalletGoRound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801054D4_108C94_MalletGoRound);
+s32 func_801054D4_108C94_MalletGoRound(u32 seed) {
+    u32 hi;
+    u32 lo;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801055A8_108D68_MalletGoRound);
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= func_800A4890_A5490();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
+
+void func_801055A8_108D68_MalletGoRound(void) {
+    D_801084A8_10BC68_MalletGoRound = func_801054D4_108C94_MalletGoRound(D_801084A8_10BC68_MalletGoRound);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801055D0_108D90_MalletGoRound);
 
@@ -64,6 +86,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801082
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801083D8_10BB98_MalletGoRound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801083F8_10BBB8_MalletGoRound);
+void func_801083F8_10BBB8_MalletGoRound(void) {
+    D_801084BC_10BC7C_MalletGoRound = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80108404_10BBC4_MalletGoRound);

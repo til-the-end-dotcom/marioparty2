@@ -1,4 +1,15 @@
 #include "common.h"
+#include "types.h"
+
+extern Process *D_80106E00_F8510_CoffinCongestion;
+extern s16 D_80106DF8_F8508_CoffinCongestion;
+extern s16 D_80106DFC_F850C_CoffinCongestion;
+
+void func_80105A98_F71A8_CoffinCongestion(void);
+void func_8010657C_F7C8C_CoffinCongestion(s8 groupId);
+Process* func_801065A8_F7CB8_CoffinCongestion();
+s16 func_801065B4_F7CC4_CoffinCongestion(void);
+s16 func_801065EC_F7CFC_CoffinCongestion(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_80102800_F3F10_CoffinCongestion);
 
@@ -122,7 +133,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_801059A8_F70B8_CoffinCongestion);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_80105A98_F71A8_CoffinCongestion);
+void func_80105A98_F71A8_CoffinCongestion(void) {
+    func_8010657C_F7C8C_CoffinCongestion(3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_80105AB4_F71C4_CoffinCongestion);
 
@@ -156,10 +169,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_8010657C_F7C8C_CoffinCongestion);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_801065A8_F7CB8_CoffinCongestion);
+Process *func_801065A8_F7CB8_CoffinCongestion() {
+    return D_80106E00_F8510_CoffinCongestion;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_801065B4_F7CC4_CoffinCongestion);
+s16 func_801065B4_F7CC4_CoffinCongestion(void) {
+    return D_80106DF8_F8508_CoffinCongestion;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_801065C0_F7CD0_CoffinCongestion);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_801065EC_F7CFC_CoffinCongestion);
+s16 func_801065EC_F7CFC_CoffinCongestion(void) {
+    return D_80106DFC_F850C_CoffinCongestion;
+}

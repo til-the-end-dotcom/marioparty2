@@ -1,4 +1,24 @@
 #include "common.h"
+#include "types.h"
+
+typedef struct UnkSeqPlayParams {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 slot;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} UnkSeqPlayParams;
+
+s32 func_80104AD8_1EAC88_ToadInTheBox(s32 arg0);
+s32 func_80104B48_1EACF8_ToadInTheBox(s32, UnkSeqPlayParams *);
+void func_80104AF4_1EACA4_ToadInTheBox(s32 arg0);
+void func_80104B10_1EACC0_ToadInTheBox(s32 arg0);
+void func_80104B2C_1EACDC_ToadInTheBox(s32 arg0);
+s32 func_80104CF4_1EAEA4_ToadInTheBox(s32 arg0);
+s32 func_80104D64_1EAF14_ToadInTheBox(s32, UnkSeqPlayParams *);
+void func_80104D10_1EAEC0_ToadInTheBox(s32 arg0);
+void func_80104D2C_1EAEDC_ToadInTheBox(s32 arg0);
+void func_80104D48_1EAEF8_ToadInTheBox(s32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80102800_1E89B0_ToadInTheBox);
 
@@ -18,23 +38,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_8010377
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_801049AC_1EAB5C_ToadInTheBox);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104AD8_1EAC88_ToadInTheBox);
+s32 func_80104AD8_1EAC88_ToadInTheBox(s32 arg0) {
+    return func_80104B48_1EACF8_ToadInTheBox(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104AF4_1EACA4_ToadInTheBox);
+void func_80104AF4_1EACA4_ToadInTheBox(s32 arg0) {
+    func_80104B48_1EACF8_ToadInTheBox(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104B10_1EACC0_ToadInTheBox);
+void func_80104B10_1EACC0_ToadInTheBox(s32 arg0) {
+    func_80104B48_1EACF8_ToadInTheBox(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104B2C_1EACDC_ToadInTheBox);
+void func_80104B2C_1EACDC_ToadInTheBox(s32 arg0) {
+    func_80104B48_1EACF8_ToadInTheBox(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104B48_1EACF8_ToadInTheBox);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104CF4_1EAEA4_ToadInTheBox);
+s32 func_80104CF4_1EAEA4_ToadInTheBox(s32 arg0) {
+    return func_80104D64_1EAF14_ToadInTheBox(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104D10_1EAEC0_ToadInTheBox);
+void func_80104D10_1EAEC0_ToadInTheBox(s32 arg0) {
+    func_80104D64_1EAF14_ToadInTheBox(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104D2C_1EAEDC_ToadInTheBox);
+void func_80104D2C_1EAEDC_ToadInTheBox(s32 arg0) {
+    func_80104D64_1EAF14_ToadInTheBox(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104D48_1EAEF8_ToadInTheBox);
+void func_80104D48_1EAEF8_ToadInTheBox(s32 arg0) {
+    func_80104D64_1EAF14_ToadInTheBox(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80104D64_1EAF14_ToadInTheBox);
 
