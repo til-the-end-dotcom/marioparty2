@@ -205,7 +205,7 @@ INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008D808_8E408);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008D854_8E454);
 
-void func_8008D88C_8E48C(void) {
+void func_8008D88C_8E48C(s16 winId) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008D894_8E494);
@@ -214,7 +214,7 @@ INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008D8BC_8E4BC);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008D904_8E504);
 
-void func_8008D974_8E574(s32 arg0, s16 arg1) {
+void func_8008D974_8E574(u32 arg0, s16 arg1) {
     D_800ED8E6_EE4E6 = 1;
     D_800ED8EA_EE4EA = 0;
     D_800ED8E8_EE4E8 = 0;

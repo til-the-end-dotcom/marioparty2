@@ -1,4 +1,5 @@
 #include "common.h"
+#include "engine/pad.h"
 
 #define PAGES_MAX 7
 #define ROWS 10
@@ -15,7 +16,7 @@ typedef struct UnkDebug0 {
 
 typedef struct UnkDebug1 {
     char pad[3];
-    u8 unk3;
+    u8 unk03;
     char unk4[0xBC];
 } UnkDebug1;
 
@@ -53,21 +54,10 @@ typedef struct UnkDebug6 {
 } UnkDebug6;
 
 extern char* D_801069B4_D99A4_Debug[];
-extern s16 gNumOfControllers;
-extern s16 D_800F9D24_FA924[];
 extern s16 D_800FD7FE;
-void func_80029714_2A314(s16, f32, f32, f32);              /* extern */
-void func_8002979C_2A39C(s16, f32, f32, f32);              /* extern */
-void func_800297E8_2A3E8(s16, f32, f32, f32);                /* extern */
-void func_800298A4_2A4A4(s16, s32, s32);                   /* extern */
-void func_80029B80_2A780(s16, s16);                    /* extern */
-void func_8008F624_90224(s32, s32, s32);                     /* extern */
 void func_80105C50_D8C40_Debug(void);                      /* extern */
 
 void func_8001A7C8_1B3C8(u16, f32);
-void DrawDebugText(u16, u16, char*);
-s32 HuGetPadInserted(s16);
-void espDispOn(u16);
 void func_8001CA48_1D648(void);
 void func_80067D90_68990(void);
 void func_80068964_69564(void);
@@ -78,36 +68,22 @@ void func_80105B5C_D8B4C_Debug(u16, u16, char*, u16, u16);
 void func_80105BDC_D8BCC_Debug(void);
 void func_80104FB4_D7FA4_Debug(omObjData* obj);
 void func_80102D54_D5D44_Debug(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
-void func_80026D28_27928(s32);
-void func_80026DAC_279AC(s32, s32, s32, s32);
-void func_80026E00_27A00(s32, f32, f32, f32);
 void func_80076BD0_777D0(s32, s32);
-s16 func_80018A98_19698(s32, s32);
 void func_80018CCC_198CC(omObjData*, s32, s32);
-void omDelObj(omObjData*);
-s16 func_8001A2F8_1AEF8(s32);
 void func_8001A340_1AF40(s16, f32, f32, f32);
-u16 func_8001AAAC_1B6AC(s16, s16, u16);
-void func_8001A788_1B388(u16, u16);
 void func_8001A708_1B308(u16, s16);
 void func_8001A6BC_1B2BC(u16, u8);
-void espPosSet(u16, s16, s16);
 void func_8001A91C_1B51C(u16, f32, f32);
 void func_80103594_D6584_Debug(omObjData* arg0);
-void func_80079E60_7AA60(void);
 void func_80102DEC_D5DDC_Debug(void);
-s32 HuGetPadInserted(s16);
 void func_80105A2C_D8A1C_Debug(s32);
 void func_80105BDC_D8BCC_Debug(void);
-s16 func_8007959C_7A19C(s16);
 void func_800795D8_7A1D8(s16, s8);
 s32 func_8001A8DC_1B4DC(u16);
 void func_8001A96C_1B56C(u16, u8, u8, u8);
-void func_8001AC44_1B844(u16);
 s32 func_800A5610_A6210(char*);
 void func_80103C4C_D6C3C_Debug(omObjData* arg0);
 void func_80104FA4_D7F94_Debug(omObjData* obj);
-void espDispOff(u16);
 void func_80105964_D8954_Debug(u16 arg0);
 void func_801059B0_D89A0_Debug(s16 arg0);
 void func_80103E50_D6E40_Debug(void);
@@ -115,18 +91,13 @@ void func_80104ADC_D7ACC_Debug(void);
 
 extern GW_PLAYER debug_gPlayers[4];
 extern s32 D_800F8420_F9020;
-extern f32 D_800FA610_FB210;
-extern Vec D_800FD474_FE074;
-extern Vec D_8010274C_10334C;
 extern char D_80101080_101C80[];
 extern char D_8010720C_DA1FC_Debug[];
 extern char D_80107220_DA210_Debug[];
 extern char D_80107228_DA218_Debug[];
 extern u8 D_80107470_DA460_Debug[];
 extern u16 D_80107406_DA3F6_Debug;
-extern u32 D_800CD408_CE008;
 extern UnkDebug0 D_800CD438_CE038[];
-extern UnkDebug1* D_800FC834_FD434;
 extern s16 D_801073C6_DA3B6_Debug[];
 extern s16 D_801073D8_DA3C8_Debug[];
 extern s16 D_801073E4_DA3D4_Debug[];
@@ -149,7 +120,6 @@ extern f32 D_80107460_DA450_Debug[];
 extern GW_PLAYER debug_gPlayers[4];
 extern u8 D_801073BC_DA3AC_Debug[];
 extern DebugOverlayData debug_ovl_table[];
-extern u32 D_800CD408_CE008;
 extern UnkDebug2 debug_unkTable[4];
 extern UnkDebug3 D_80106920_D9910_Debug[];
 extern s32 D_801069E8_D99D8_Debug;
@@ -165,7 +135,6 @@ extern char D_80107204_DA1F4_Debug[];
 extern s16 D_801072B2_DA2A2_Debug;
 extern s16 D_801072B4_DA2A4_Debug;
 extern s16 D_801072B6_DA2A6_Debug;
-void PlayMusic(s16);
 
 void func_80102800_D57F0_Debug(void) {
     omObjData* temp_s3;
@@ -205,7 +174,7 @@ void func_80102800_D57F0_Debug(void) {
     for (i = 0; i < 6; i++) {
         s16 temp = func_80018A98_19698(D_800CD438_CE038[i].unk4 | D_800CD438_CE038[i].unk8, 0x69D);
         D_801073C6_DA3B6_Debug[i] = temp;
-        D_800FC834_FD434[temp].unk3 = (D_800FC834_FD434[temp].unk3 | 2);
+        D_800FC834_FD434[temp].unk03 = (D_800FC834_FD434[temp].unk03 | 2);
 
         func_80018CCC_198CC(temp_s3, 0, D_800CD438_CE038[i].unk4);
         D_801073D8_DA3C8_Debug[i] = temp_s3->motion[0];
@@ -227,7 +196,7 @@ void func_80102800_D57F0_Debug(void) {
     for (i = 0; i < 0x23; i++) {
         temp_s0_2 = func_8001AAAC_1B6AC(D_80107402_DA3F2_Debug, i % 6, 1);
         espDispOn(temp_s0_2);
-        func_8001A788_1B388(temp_s0_2, -1);
+        func_8001A788_1B388(temp_s0_2, 0xFFFF);
         func_8001A708_1B308(temp_s0_2, 0x4000);
         func_8001A6BC_1B2BC(temp_s0_2, -1);
         espPosSet(temp_s0_2, ((i % 7) * 0x30), ((i / 7) * 0x30));
@@ -323,7 +292,7 @@ void func_80103594_D6584_Debug(omObjData* arg0) {
     }
 
     func_80105BDC_D8BCC_Debug();
-    arg0->func_ptr = &func_80103838_D6828_Debug;
+    arg0->func = &func_80103838_D6828_Debug;
 }
 
 #ifdef NON_MATCHING
@@ -363,7 +332,7 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
                     omAddObj(2, 0U, 0U, -1, &func_80104FA4_D7F94_Debug);
                     D_801069D8_D99C8_Debug = 1;
                     espDispOff(D_80107406_DA3F6_Debug);
-                    arg0->func_ptr = &func_80104ADC_D7ACC_Debug;
+                    arg0->func = &func_80104ADC_D7ACC_Debug;
                     func_80105964_D8954_Debug(1);
                 }
             } else {
@@ -390,7 +359,7 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
                             D_801072B2_DA2A2_Debug = 0;
                             D_801072B4_DA2A4_Debug = 0;
                             D_801072B6_DA2A6_Debug = 0;
-                            arg0->func_ptr = &func_80103E50_D6E40_Debug;
+                            arg0->func = &func_80103E50_D6E40_Debug;
                         }
                         else if (D_8010163C_10223C[i] & 0x10) {
                             if (++D_800CD40E >= 3U) {
@@ -399,7 +368,7 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
                         } else {
                             if (D_80107470_DA460_Debug[i] & 0x20) {
                                 espDispOff(D_80107406_DA3F6_Debug);
-                                arg0->func_ptr = &func_80103C4C_D6C3C_Debug;
+                                arg0->func = &func_80103C4C_D6C3C_Debug;
                             }
                         }
                     }
@@ -429,7 +398,7 @@ void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
         
         if (D_80107470_DA460_Debug[i] & 0x20) {
             espDispOn(D_80107406_DA3F6_Debug);
-            arg0->func_ptr = &func_80103838_D6828_Debug;
+            arg0->func = &func_80103838_D6828_Debug;
             continue;
         }
         
@@ -444,7 +413,7 @@ void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
                 debug_gPlayers[i] = gPlayers[i];
             }
             func_80105BDC_D8BCC_Debug();
-            arg0->func_ptr = &func_80103838_D6828_Debug;
+            arg0->func = &func_80103838_D6828_Debug;
         }
     }
 }
@@ -519,7 +488,7 @@ void func_80104ADC_D7ACC_Debug(void) {
 }
 
 void func_80104FA4_D7F94_Debug(omObjData* obj) {
-    obj->func_ptr = func_80104FB4_D7FA4_Debug;
+    obj->func = func_80104FB4_D7FA4_Debug;
 }
 
 //used after minigame is selected, character select is on screen

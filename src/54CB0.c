@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 extern u16 D_800E18D0_E24D0; //total current board spaces
 extern u8 D_800CC570_CD170[];
@@ -6,8 +7,6 @@ extern s16 D_800E1B66_E2766;
 extern s16 D_800E1B88_E2788; //total blue spaces hidden blocks cannot spawn on
 extern s16 D_800E1B68_E2768[];
 extern s16 D_800E1968_E2568[];
-SpaceData* GetSpaceData(s16);
-s32 func_8005A358_5AF58(f32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/54CB0", func_800540B0_54CB0);
 

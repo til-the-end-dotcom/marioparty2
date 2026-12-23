@@ -1,20 +1,9 @@
 #include "common.h"
 
-void func_80020070_20C70(s32);
-void func_80068410_69010(void);
 void func_80102950_36DAF0_BootLogos(omObjData* arg0);
 void func_80102A6C_36DC0C_BootLogos(void);
 void func_80102AD8_36DC78_BootLogos(void);
-void func_8008F624_90224(s32, s32, s32);
 void func_80102A04_36DBA4_BootLogos(void);
-s32 func_80068448_69048(void);
-void SprAnimKill(s16);
-s16 func_8001A2F8_1AEF8(s32);
-void espDispOn(s32);
-void espPosSet(s32, s32, s32);
-void func_8001A788_1B388(s32, u16);
-s32 func_8001AAAC_1B6AC(s16, s32, s32);
-void func_8001AC44_1B844(u16);
 
 extern s8 D_80102708_103308;
 extern s32 D_80102D50_36DEF0_BootLogos;
@@ -55,11 +44,11 @@ void func_80102950_36DAF0_BootLogos(omObjData* arg0) {
     if (((D_801011FC_101DFC != 0) || (D_80102D54_36DEF4_BootLogos != 0)) && (func_8008F618_90218() == 0)) {
         func_8008F624_90224(0, 0, 0);
         InitFadeOut(0, 9);
-        arg0->func_ptr = &func_80102A04_36DBA4_BootLogos;
+        arg0->func = &func_80102A04_36DBA4_BootLogos;
         if ((D_801011FC_101DFC != 0) && (func_8008F618_90218() == 0)) {
             func_8008F624_90224(0, 0, 0);
             InitFadeOut(0, 9);
-            arg0->func_ptr = &func_80102A04_36DBA4_BootLogos;
+            arg0->func = &func_80102A04_36DBA4_BootLogos;
         }
     }
 }
@@ -113,7 +102,7 @@ void func_80102AD8_36DC78_BootLogos(void) {
     temp_s0 = func_8001AAAC_1B6AC(temp_v0, 0, 1);
     espPosSet(temp_s0, 0xA0, 0x78);
     espDispOn(temp_s0);
-    func_8001A788_1B388(temp_s0, -1);
+    func_8001A788_1B388(temp_s0, 0xFFFF);
     InitFadeIn(0, 9);
     
     while (func_8008F618_90218() != 0) {
@@ -132,7 +121,7 @@ void func_80102AD8_36DC78_BootLogos(void) {
     temp_s0 = func_8001AAAC_1B6AC(func_8001A2F8_1AEF8(0x90002), 0, 1);
     espPosSet(temp_s0, 0xA0, 0x78);
     espDispOn(temp_s0);
-    func_8001A788_1B388(temp_s0, -1);
+    func_8001A788_1B388(temp_s0, 0xFFFF);
     InitFadeIn(0, 9);
     
     while (func_8008F618_90218() != 0) {

@@ -2,11 +2,10 @@
 #define _GAME_BOARD_H
 
 #include "common.h"
-#include "game/object.h"
-#include "functions.h"
-#include "math.h"
-#include "game/data.h"
-#include "game/malloc.h"
+
+#include "game/hvq.h"
+
+#define CUR_PLAYER -1
 
 typedef struct event_list_entry {
     s16 activation_type;
@@ -44,47 +43,29 @@ typedef struct UnkVibrateProcess {
     Process *proc;
 } UnkVibrateProcess;
 
-/* a player's item window */
-typedef struct Unk3 {
+#define STARS_MAX 99
+
+#define COINS_MAX 999
+
+#define MINIGAME_ID(id) ((id) + 1)
+
+typedef struct LinkData {
+/* 0x00 */ s16 chainIndicies;
+/* 0x02 */ s16 unk2;
+/* 0x04 */ s16* spaces;
+} LinkData;
+
+typedef struct Unk800CD2A0 {
     u8 unk_00;
-    u8 unk_01;
     s16 unk_02;
-    omObjData *unk_04;
-    s16 winID;
-    char unk_0A[2];
-    char *unk_0C;
-} Unk3; // sizeof 0x10
+} Unk800CD2A0;
 
-/* per-board progress, cleared when a board starts */
-typedef struct BoardData {
-    /* 0x00 - 800F8CE4 */ s16 data[23]; // meaning depends on the board
-    /* 0x2E - 800F8D12 */ s16 unk_2E;
-    /* 0x30 - 800F8D14 */ s16 unk_30;
-    /* 0x32 - 800F8D16 */ s16 unk_32;
-    /* 0x34 - 800F8D18 */ s16 unk_34;
-    /* 0x36 - 800F8D1A */ s16 unk_36;
-    /* 0x38 - 800F8D1C */ s16 unk_38;
-    /* 0x3A - 800F8D1E */ s16 unk_3A;
-    /* 0x3C - 800F8D20 */ s16 unk_3C;
-} BoardData;
-
-extern BoardData D_800F8CE4_F98E4;
-
-/* a loaded HMF model, indexed by omObjData model id */
-typedef struct HmfModelData {
-    /* 0x00 */ char unk_00[0x74];
-    /* 0x74 */ f32 mtx[4][4];
-    /* 0xB4 */ char unk_B4[0xC];
-} HmfModelData; // sizeof 0xC0
-
-extern HmfModelData *D_800FC834_FD434;
-extern Object *D_800CC1F0_CCDF0; // Bowser suit model
-typedef struct UnkBoard {
-/* 0x00 */ s16 unk_00;
-/* 0x02 */ s16 unk_02;
-/* 0x04 */ Object* unk_04;
-/* 0x08 */ omObjData* unk_08;
-} UnkBoard;
+typedef struct UnkMBGuideData {
+    Object* obj;
+    Process* unk_04;
+    s16 amount;
+    s16 spriteGroup;
+} UnkMBGuideData;
 
 typedef struct UnkBoard8 {
     struct UnkBoard8* unk_00; //double check this
@@ -98,8 +79,98 @@ typedef struct UnkBoard8 {
     s16* yPositions;
 } UnkBoard8;
 
-extern s8 D_800CCC16;
+typedef struct UnkBoard {
+/* 0x00 */ s16 unk_00;
+/* 0x02 */ s16 unk_02;
+/* 0x04 */ Object* unk_04;
+/* 0x08 */ omObjData* unk_08;
+} UnkBoard;
+
+typedef struct UnkBoard2 {
+/* 0x00 */ s16 unk_00;
+/* 0x04 */ Object* obj;
+} UnkBoard2;
+
+typedef struct UnkEA790Struct {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ UnkBoard2** unk_04;
+    /* 0x08 */ Process* proc;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unkE;                            /* inferred */
+    /* 0x10 */ OSMesgQueue unk10;                   /* inferred */
+    /* 0x28 */ void* unk28;                         /* inferred */
+    /* 0x2C */ char pad2C[0x3C];                    /* maybe part of unk28[0x10]? */
+    /* 0x68 */ GW_PLAYER* player;
+} UnkEA790Struct;
+
+typedef struct BoardStatus {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ u8 unk2[2];
+    /* 0x04 */ s8 unk4[2];
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ char pad7[1];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ char padA[2];
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char padE[2];
+    /* 0x10 */ f32 xPos;
+    /* 0x14 */ f32 yPos;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ s32 unk30;                           /* inferred */
+    /* 0x34 */ char pad34[2];
+    /* 0x36 */ s16 unk_36;
+    /* 0x38 */ u8 unk_38[12];
+    /* 0x44 */ s16 unk_44[2];
+} BoardStatus;
+
+typedef struct HvqHeader {
+    u32 magic;
+    /* The compressed payload follows the tag inline. */
+    union {
+        HvqImageHeader image;
+        /* SLIDE metadata word; the compressed byte stream follows it. */
+        u8 slide[4];
+    } data;
+} HvqHeader;
+
+typedef struct OverlayBgEntry {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ u16 *pixels;
+    /* 0x08 */ HvqHeader *compressedData;
+    /* 0x0C */ s32 compressedSize;
+    /* 0x10 */ u32 romAddr;
+} OverlayBgEntry;
+
+typedef struct UnkBoard7 {
+    /* 0x00 */ s8  unk_00;
+    /* 0x01 */ s8  unk_01;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec vel;
+} UnkBoard7;
+
+extern Unk800CD2A0 D_800F94C0_FA0C0;
+extern s16 D_800F9052_F9C52;
+extern s16 D_800E1F52_E2B52;
+extern s32 D_800E1F8C_E2B8C;
+extern s16 D_800FD80A_FE40A;
+extern omOvlHisData D_800E1F58_E2B58[5];
+extern Object* D_800CC1F0_CCDF0;
 extern s8 D_800FDC9C_FE89C;
+extern s16 coinBlockSpaceIndex;
+extern s16 starBlockSpaceIndex;
+extern s8 D_800CCC16;
 extern s16 D_800FA198_FAD98;
 extern s16 D_800FC734_FD334;
 
@@ -114,10 +185,7 @@ f32 func_80042BE0_437E0(Vec *arg0);
 Object *func_80043510_44110(s32 modelId, s32 *motions);
 Object *MBModelFileCreate(s32 dirAndFile, s32 arg1, f32 arg2, f32 arg3, s32 arg4);
 void func_80056754_57354(Object *arg0);
-void func_800297E8_2A3E8(s16 model, f32 x, f32 y, f32 z);
-void func_8002D0A0_2DCA0(s16 model, u8 alpha);
-void func_8002D124_2DD24(s16 model);
-void *func_80027154_27D54(s32 size, s16 tag);
+
 void func_80043DAC_449AC(Object *arg0);
 Object *func_80043F7C_44B7C(Object *src);
 void func_80044258_44E58(Object *arg0);
@@ -161,7 +229,7 @@ void func_800614B4_620B4(s32 playerNo, s32 arg1);
 void func_80062824_63424(s32 arg0);
 void func_800632F0_63EF0(s32 arg0);
 void func_80066C34_67834(u32 arg0);
-void func_80066F6C_67B6C(board_overlay_entrypoint *arg0, s16 arg1);
+
 s16 func_800670B0_67CB0(void);
 void func_80067170_67D70(s16 playerIndex, s16 vibrationStrength);
 UnkVibrateProcess *func_800672BC_67EBC(s16 playerNo, s16 vibrateStrength, s32 sleepTime);
@@ -170,11 +238,13 @@ void func_80067C6C_6886C(s32 pad);
 
 void func_80054C78_55878(s16 spaceIdx, s16 *link, s16 *index);
 void func_800650BC_65CBC(void);
-void func_80078FF8_79BF8(void);
-void func_8008F624_90224(u8 r, u8 g, u8 b);
+
 void func_800115B4_121B4(s32 arg0);
 
-void func_800B3B80_B4780(f32 mtx[4][4], f32 angle);
+s32 func_80057718_58318(void);
+
+f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
+
 void func_8005070C_5130C(void);
 void func_80055E90_56A90(s32 messageId);
 void func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s16 arg3);
@@ -183,19 +253,18 @@ void func_800629AC_635AC(s16 playerNo, s16 x, s16 y);
 void func_800636F8_642F8(s32 arg0);
 s16 func_800632FC_63EFC(void);
 
-s16 SprCreate(u16 count, u16 prio);
-s16 SprAnimRead(void *data);
-void SprAnimSet(s16 group, s16 member, s16 anim, u16 arg3);
-void SprPrioSet(s16 group, s16 member, u16 prio);
-void SprAttrSet(s16 group, s16 member, s32 attr);
-void SprKill(s16 group);
-void SprAnimKill(s16 anim);
-void SprPosSet(s16 group, s16 member, s16 x, s16 y);
-void SprScaleSet(s16 group, s16 member, f32 x, f32 y);
-void func_8008225C_82E5C(s16 group, s16 member, s32 arg2);
-void func_800822A8_82EA8(s16 group, s16 member, u16 arg2, s32 arg3);
-void func_80082488_83088(s16 group, s16 member, u16 alpha);
-
+typedef struct BoardData {
+    /* 0x00 - 800F8CE4 */ s16 data[23]; // meaning depends on the board
+    /* 0x2E - 800F8D12 */ s16 unk_2E;
+    /* 0x30 - 800F8D14 */ s16 unk_30;
+    /* 0x32 - 800F8D16 */ s16 unk_32;
+    /* 0x34 - 800F8D18 */ s16 unk_34;
+    /* 0x36 - 800F8D1A */ s16 unk_36;
+    /* 0x38 - 800F8D1C */ s16 unk_38;
+    /* 0x3A - 800F8D1E */ s16 unk_3A;
+    /* 0x3C - 800F8D20 */ s16 unk_3C;
+} BoardData;
+extern BoardData D_800F8CE4_F98E4;
 void *func_80041A74_42674(s16 playerNo, s16 *links);
 void func_800417EC_423EC(void *arg0, s16 arg1, s16 arg2);
 s32 func_80041610_42210(void *arg0, s32 arg1);
@@ -205,23 +274,5 @@ void func_80053AA0_546A0(s32 arg0);
 void func_8005734C_57F4C(s16 playerNo, s16 link, s16 idx);
 s32 func_8005DCA0_5E8A0(s16 playerNo);
 void func_8005DD68_5E968(s32 playerNo, s16 motion, u16 arg2);
-void func_80020070_20C70(u32 camNum);
-
-void omPrcSetStatBit(Process *prc, s32 stat);
-void omPrcResetStatBit(Process *prc, s32 stat);
-void omDelObj(omObjData *obj);
-void func_80089284_89E84(s16 winId, s32 mask, s32 flags);
-s32 func_8008BB48_8C748(s16 winId, s16 arg1, s32 arg2);
-void func_8008CFD0_8DBD0(s16 key0, s16 key1, s16 key2, s16 key3, u8 arg4);
-void func_8008D07C_8DC7C(s16 key0, s16 key1, s16 key2, s16 key3);
-void func_8008D854_8E454(s16 winId, s16 choice);
-s32 func_80057718_58318(void);
-s16 func_8007959C_7A19C(s16 seId);
-void func_80079848_7A448(s32 seNo);
-void func_800B31C0_B3DC0(Vec *out, Vec *a, Vec *b);
-void func_800B3200_B3E00(Vec *out, Vec *a, Vec *b);
-void func_800B3240_B3E40(Vec *out, f32 scalar, Vec *a);
-f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
-f32 func_800A4FA0_A5BA0(f32 x);
 
 #endif

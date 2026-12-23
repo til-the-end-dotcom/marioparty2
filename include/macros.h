@@ -4,8 +4,6 @@
 #include "include_asm.h"
 
 #define MAX_PLAYERS 4
-#define MB_MAX_PLAYERS 4
-#define CUR_PLAYER -1
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
 #define ALIGN_16(size) (((size) + 0x1F) & ~0xF)
@@ -15,5 +13,7 @@
     if (!(condition)) { \
         IS_DEBUG_PANIC("Assertion failed: " #condition, __FILE__, __LINE__); \
     }
+
+#define MB_MAX_PLAYERS 4
 
 #endif

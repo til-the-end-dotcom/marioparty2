@@ -47,7 +47,6 @@ extern s32 D_801138B4_2A8B84_name_3E;
 extern u8 *D_801138B8_2A8B88_name_3E;
 extern Object *D_800F64C8_F70C8;
 extern PadMaskTbl D_80113590_2A8860_name_3E;
-extern s16 D_800F9052_F9C52;
 extern s32 D_80113710_2A89E0_name_3E;
 extern DecisionTreeNonLeafNode D_80112178_2A7448_name_3E[];
 extern DecisionTreeNonLeafNode D_801126BC_2A798C_name_3E[];
@@ -787,7 +786,7 @@ omObjData *func_8010C484_2A1754_name_3E(Vec *pos, f32 scaleSpeed, f32 speed, s16
     Object *obj;
 
     omObj = omAddObj(0x1F4, 0, 0, -1, func_8010C5C4_2A1894_name_3E);
-    work = omObj->unk_50 = func_80027154_27D54(sizeof(SparkleWork), 0x7918);
+    work = omObj->data = func_80027154_27D54(sizeof(SparkleWork), 0x7918);
     work->alpha = 255.0f;
     work->scaleSpeed = scaleSpeed;
     work->speed = speed;

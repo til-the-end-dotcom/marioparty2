@@ -8,7 +8,6 @@ void func_8002864C_2924C(void);
 void func_80029708_2A308(s32);
 void func_8002F1A4_2FDA4(void);
 void func_80069698_6A298(void);
-void omDestroyObjMan(void);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omInitObjMan);
 
@@ -66,7 +65,7 @@ INCLUDE_ASM("asm/nonmatchings/objmain", omDestroyPrcObj);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omPrcSetDestructor);
 
-s32 omOvlCallEx(s32 overlayID, s16 event, s16 stat) {
+s32 omOvlCallEx(s32 overlayID, s16 event, u16 stat) {
     omOvlHisData* history;
     s32 result;
 

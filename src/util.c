@@ -1,4 +1,5 @@
 #include "common.h"
+#include "engine/pad.h"
 
 
 typedef struct OverlayTable {
@@ -24,17 +25,9 @@ extern u32 rnd_seed;
 extern RectF D_800C9954_CA554[];
 extern Vec D_800C98C4_CA4C4[];
 extern Vec D_800C990C_CA50C[];
-extern s16 gNumOfControllers;
 
 s16 func_80018ACC_196CC(s32);
 void HuRomDmaCodeRead(u8* src, u8* dest, s32 size);
-s16 Hu3DModelCreate(void*, s32);
-void* DataRead(s32 dirAndFile);
-void CameraScissorSet(s16, void*);
-void CameraViewportSet(s16, Vec*, Vec*);
-void HuMemMemoryFreePerm(void*);
-s32 func_80020EBC_21ABC(void*, s32, u8);
-s32 func_8003D8F0_3E4F0(s32, void*, s32, s32);
 
 u16 func_80018A30_19630(s32 arg0, s32 arg1) {
     return Hu3DModelCreate(DataRead(arg0), arg1);

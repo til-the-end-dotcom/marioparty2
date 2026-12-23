@@ -2,19 +2,11 @@
 #define _GAME_WINDOW_H
 
 #include "ultra64.h"
-#include "common_structs.h"
 
-void func_8008D23C_8DE3C(void);
+#define WINDOWS_MAX 16
 
-s16 func_800888A8_894A8(s16, s16, s16, s16, s32, s16);
-void func_80089B2C_8A72C(s16, s16);
-void func_8008D88C_8E48C(s16 obj);
-void func_80089A48_8A648(s16, s32);
-
-void func_8008DACC_8E6CC(s16, s16*, ...);
-void func_800890CC_89CCC(s16, s32, s16, s16);
-
-void func_8008AD44_8B944(s16);
+#define MAKE_MESSID(bank, mess) (((bank) << 16)+(mess))
+#define MAKE_MESSID_PTR(ptr) ((u32)(ptr))
 
 typedef struct TextWindowUnkF4 {
     /* 0x00 */ u8 unk00;
@@ -24,7 +16,8 @@ typedef struct TextWindowUnkF4 {
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
     /* 0x0A */ char unk0A[6];
-} TextWindowUnkF4;
+} TextWindowUnkF4; // size: 0x10
+
 typedef struct TextWindow {
     /* 0x000 */ u16 unk_00[16]; /* palette */
     /* 0x020 */ u8 unk20;
@@ -43,13 +36,13 @@ typedef struct TextWindow {
     /* 0x02D */ u8 unk2D;
     /* 0x02E */ u8 unk2E;
     /* 0x02F */ u8 unk2F;
-    /* 0x030 */ s8 unk_30; /* maybe part of unk_2E[3]? */
+    /* 0x030 */ s8 unk_30;                      /* maybe part of unk_2E[3]? */
     /* 0x031 */ s8 unk_31;
     /* 0x032 */ u8 unk_32;
     /* 0x033 */ u8 unk_33;
     /* 0x034 */ u8 unk_34;
     /* 0x035 */ u8 unk_35;
-    /* 0x036 */ char pad36[2]; /* maybe part of unk_34[4]? */
+    /* 0x036 */ char pad36[2];                      /* maybe part of unk_34[4]? */
     /* 0x038 */ u32 unk_38;
     /* 0x03C */ u16 unk3C;
     /* 0x03E */ u16 unk3E;
@@ -96,8 +89,39 @@ typedef struct TextWindow {
     /* 0x0F4 */ TextWindowUnkF4 unkF4[0x18];
     /* 0x274 */ s16 unk274;
     /* 0x276 */ s16 unk276;
-    /* 0x278 */ char pad278[4]; /* maybe part of unk276[3]? */
-} TextWindow;
+    /* 0x278 */ char pad278[4];                     /* maybe part of unk276[3]? */
+} TextWindow;                                       /* size = 0x27C */
+
+s16 func_800888A8_894A8(s16, s16, s16, s16, s32, s16);
+void func_800890CC_89CCC(s16, s32, s16, s16);
+void func_80089308_89F08(s16 win_id, u32 arg1, s8 arg2);
+void func_80089A48_8A648(s16, s32);
+void func_80089A7C_8A67C(s16, s32);
+void func_80089B2C_8A72C(s16, s16);
+void func_80089C78_8A878(s16, s32);
+void func_80089CAC_8A8AC(s16, u8, u8, u8, u8);
+void func_8008CCA8_8D8A8(s16);
+void func_8008BB18_8C718(s16, s16);
+void func_8008CCA8_8D8A8(s16);
+void func_80069770_6A370(void);
+
+void func_8008D5D8_8E1D8(s16);
+void func_8008D6F0_8E2F0(s16);
+void func_8008D974_8E574(u32 mesg, s16);
+void func_8008DACC_8E6CC(s16, s16*, ...);
+void func_8008E978_8F578(s16);
+
+void *func_80068CD4_698D4(s32 arg0);
+void func_80068D24_69924(void *ptr);
+s16 func_80089404_8A004(s16 win_id, u32 spriteMainFsPair, s16 arg2, s16 arg3, s16 arg4);
+void func_800896DC_8A2DC(s16, s16, s16);
+void func_800898F0_8A4F0(s16, s16, s16);
+
+void func_8008D23C_8DE3C(void);
+
 extern TextWindow* D_800F920C_F9E0C;
+
+void func_8008D88C_8E48C(s16 obj);
+void func_8008AD44_8B944(s16);
 
 #endif

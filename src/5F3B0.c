@@ -1,40 +1,11 @@
 #include "common.h"
+#include "game/board.h"
 
 typedef struct Unk {
     s16 unk_00;
     s16 unk_02;
 } Unk;
 
-typedef struct BoardStatus {
-    /* 0x00 */ s8 unk_00;
-    /* 0x01 */ s8 unk1;
-    /* 0x02 */ u8 unk2[2];
-    /* 0x04 */ s8 unk4[2];
-    /* 0x06 */ u8 unk_06;
-    /* 0x07 */ char pad7[1];
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ char padA[2];
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ char padE[2];
-    /* 0x10 */ f32 xPos;
-    /* 0x14 */ f32 yPos;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ f32 unk_20;
-    /* 0x24 */ f32 unk_24;
-    /* 0x28 */ f32 unk_28;
-    /* 0x2C */ f32 unk_2C;
-    /* 0x30 */ s32 unk30;                           /* inferred */
-    /* 0x34 */ char pad34[2];
-    /* 0x36 */ s16 unk_36;
-    /* 0x38 */ u8 unk_38[12];
-    /* 0x44 */ s16 unk_44[2];
-} BoardStatus;
-
-void SprAttrReset(s16, s16, s32);                        /* extern */
-void SprAttrSet(s16, s16, u32);                          /* extern */
-void SprPosSet(s16, s32, s16, s16);                      /* extern */
-void SprScaleSet(s16, s32, f32, f32);                    /* extern */
 void func_8005E7B0_5F3B0(s32);                         /* extern */
 void func_8005F210_5FE10(s32);
 void func_8005F2D8_5FED8(s32);
@@ -51,17 +22,13 @@ extern s16 D_800E1D3E_E293E;
 extern f32 D_800E1D44_E2944;
 extern s16 D_800FA604_FB204;
 extern Vec2f D_800FC990_FD590[];
-extern UnkItemSprite2 D_800FC9EC_FD5EC[];
+extern Vec2f D_800FC9EC_FD5EC[];
 extern Vec2f D_800FD854_FE454[];
-extern s8 D_800FDC9C_FE89C;
 extern BoardStatus D_80101510_102110[];
 extern Unk D_800CC99C_CD59C[];
 extern s32 D_800E1D48_E2948[];
 
 s32 func_80059FD0_5ABD0(s32);
-void func_8008221C_82E1C(s16, s16, f32);
-void func_8008225C_82E5C(s16, s16, s32);
-void func_800822A8_82EA8(s16, s16, u16, s32);
 
 typedef struct UnkCoinThing {
     u8 unk_00[3];
@@ -248,11 +215,11 @@ void func_8005ED40_5F940(void) {
                 SprScaleSet(D_800E1D3E_E293E, 0, D_800E1D44_E2944, D_800E1D44_E2944);
                 if (D_800FA604_FB204 > 0) {
                     D_800FA604_FB204--;
-                    D_800FC9EC_FD5EC[0].unk_00 += D_800FD854_FE454[0].unk_00;
-                    D_800FC9EC_FD5EC[0].unk_04 += D_800FD854_FE454[0].unk_04;
-                    D_800FD854_FE454[0].unk_00 += D_800FC990_FD590[0].unk_00;
-                    D_800FD854_FE454[0].unk_04 += D_800FC990_FD590[0].unk_04;
-                    SprPosSet(D_800E1D3E_E293E, 0, D_800FC9EC_FD5EC[0].unk_00, D_800FC9EC_FD5EC[0].unk_04);
+                    D_800FC9EC_FD5EC[0].x += D_800FD854_FE454[0].x;
+                    D_800FC9EC_FD5EC[0].y += D_800FD854_FE454[0].y;
+                    D_800FD854_FE454[0].x += D_800FC990_FD590[0].x;
+                    D_800FD854_FE454[0].y += D_800FC990_FD590[0].y;
+                    SprPosSet(D_800E1D3E_E293E, 0, D_800FC9EC_FD5EC[0].x, D_800FC9EC_FD5EC[0].y);
                 }
             }
         }

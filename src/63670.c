@@ -1,17 +1,13 @@
 #include "common.h"
+#include "game/board.h"
 
 s16 func_80055900_56500(u8);
-void func_8004CA14_4D614(s32, s32);
 void func_8006135C_61F5C(s32, s32, s32);
-extern s16 coinBlockSpaceIndex;
 extern s16 prevCoinBlockSpaceIndexes[10];
 extern u16 D_800FA654_FB254;
 extern u16 D_800FC878_FD478;
-extern s16 starBlockSpaceIndex;
 extern s16 prevStarBlockSpaceIndexes[10];
 extern s32 D_800CCC1C_CD81C[];
-extern s16 D_800E1F52_E2B52;
-extern omOvlHisData D_800E1F58_E2B58[];
 
 void func_80062A70_63670(s32 arg0, s16 arg1, s16 arg2) {
     omOvlHisData* temp_v1;

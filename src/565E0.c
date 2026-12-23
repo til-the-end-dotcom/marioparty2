@@ -1,15 +1,9 @@
 #include "common.h"
+#include "game/board.h"
 
 void func_80055A38_56638(s16, s16);
 s16 func_80055A88_56688(s16, char*, s16);
-void func_800890CC_89CCC(s16, s32, s32, s32);
-void func_80089308_89F08(s16, s32, s32);
-void func_8008BB18_8C718(s16, s16);
-void func_8008D974_8E574(s32, s16);
-void func_8008DACC_8E6CC(s32, char*, s32);
-void func_8008E978_8F578(s16);
 extern s16 D_800CC590_CD190;
-extern s16 D_800F9052_F9C52;
 
 INCLUDE_ASM("asm/nonmatchings/565E0", func_800559E0_565E0);
 

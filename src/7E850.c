@@ -1,7 +1,6 @@
 #include "common.h"
+#include "engine/siman.h"
 
-extern OSMesgQueue D_800FD3C8_FDFC8;
-void HuPrcVSleep(void);
 
 u16 func_8007DC50_7E850(void) {
     return GetSaveFileChecksum(0, (EEPROM_MAXBLOCKS * EEPROM_BLOCK_SIZE) - 0x10);
@@ -76,18 +75,18 @@ INCLUDE_ASM("asm/nonmatchings/7E850", func_8007ECD0_7F8D0);
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007ED44_7F944);
 
-s32 func_8007EE0C_7FA0C(unkfunc_8007EE0C* arg0, void* GetEepType, char* arg2, s32 arg3) {
+s32 func_8007EE0C_7FA0C(unkMesg* msg, void* func, void* arg, s32 type) {
     OSMesgQueue sp10;
     OSMesg sp28;
 
-    arg0->GetEepTypeFunc = GetEepType;
-    arg0->unk4 = (void*)arg2;
-    arg0->mesgQueue = &sp10;
+    msg->func = func;
+    msg->arg = arg;
+    msg->recvQueue = &sp10;
     osCreateMesgQueue(&sp10, &sp28, 1);
-    osSendMesg(&D_800FD3C8_FDFC8, arg0, 1);
-    switch (arg3) {
+    osSendMesg(&D_800FD3C8_FDFC8, msg, 1);
+    switch (type) {
     case 0:
-        arg0->unk8 = 0;
+        msg->ret = 0;
         break;
     case 1:
         osRecvMesg(&sp10, 0, 1);
@@ -98,5 +97,5 @@ s32 func_8007EE0C_7FA0C(unkfunc_8007EE0C* arg0, void* GetEepType, char* arg2, s3
         }
         break;
     }
-    return arg0->unk8;
+    return msg->ret;
 }

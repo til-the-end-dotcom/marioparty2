@@ -21,19 +21,15 @@ typedef struct DlgKeyWork {
     /* 0x04 */ s16 winId;
 } DlgKeyWork;
 
-void SprAttrReset(s16, s16, u16);
 void func_8005B518_5C118(s16, s32);
 s32 func_8005C6DC_5D2DC(GW_PLAYER*, s16);
 s32 func_8005C78C_5D38C(GW_PLAYER *, s16);
 void func_8005C8A0_5D4A0(s16);
 void func_8005C8AC_5D4AC(UnkBoard8 *, s16);
 void func_8005C980_5D580(void);
-s32 func_8005DCA0_5E8A0(s16);
 s32 func_8005DEB0_5EAB0(s16, u8);
 UnkBoard8 *func_8005E688_5F288(s32, s32);
 s32 func_8005E6E4_5F2E4(UnkBoard8*);
-s32 func_80082450_83050(s16, s16, s32, s32, s32);
-s32 func_800824B4_830B4(s16, s16, u8, u8, u8, u16);
 void func_80057724_58324(s32);
 void func_80057768_58368(s32, s32, s32);
 void func_80057AB0_586B0(s32, s32, s32, s32);
@@ -67,7 +63,7 @@ extern s16 D_800CC7B4_CD3B4[8];
 extern s16 D_800CC7BC_CD3BC[8];
 extern u16 D_800CC7C4_CD3C4[22][1];
 extern s16 *D_800E1CF0_E28F0;
-extern u16 D_800F6098_F6C98[]; // unknown size
+// unknown size
 extern u16 D_8010163C_10223C[]; // unknown size
 extern s32 D_800CC5F4_CD1F4;
 extern s32 D_800CC5F0_CD1F0;
@@ -155,9 +151,9 @@ void func_800581D0_58DD0(void) {
         if (obj == NULL) {
             continue;
         }
-        if (obj->func_ptr == func_80058294_58E94 || obj->func_ptr == func_800585E8_591E8 || obj->func_ptr == func_80058D18_59918) {
+        if (obj->func == func_80058294_58E94 || obj->func == func_800585E8_591E8 || obj->func == func_80058D18_59918) {
             if (D_80101178_101D78[i]->stat & 4) {
-                D_80101178_101D78[i]->unk_50 = NULL;
+                D_80101178_101D78[i]->data = NULL;
                 omDelObj(D_80101178_101D78[i]);
             }
         }
@@ -184,7 +180,7 @@ omObjData *func_8005845C_5905C(s32 player, Vec *pos, s32 time, Object *target) {
         obj->scale.y = (pos->y - target->coords.y) / time;
         obj->scale.z = (pos->z - target->coords.z) / time;
     }
-    obj->unk_50 = target;
+    obj->data = target;
     for (i = 0; i < 32; i++) {
         if (D_80101178_101D78[i] == NULL) {
             D_80101178_101D78[i] = obj;
@@ -223,7 +219,7 @@ omObjData *func_80058B58_59758(s32 target, Vec *pos, s32 time, Vec *rot) {
     obj->rot.x = rot->x;
     obj->rot.y = rot->y;
     obj->rot.z = rot->z;
-    obj->unk_50 = (void *)target;
+    obj->data = (void *)target;
     for (i = 0; i < 32; i++) {
         if (D_80101178_101D78[i] == NULL) {
             D_80101178_101D78[i] = obj;
@@ -276,7 +272,7 @@ omObjData *func_80058F18_59B18(s32 player, Vec *target, s32 time, Object *model)
     }
     obj->scale.y = start;
     obj->scale.x = (end - start) / time;
-    obj->unk_50 = model;
+    obj->data = model;
     for (i = 0; i < 32; i++) {
         if (D_80101178_101D78[i] == NULL) {
             D_80101178_101D78[i] = obj;

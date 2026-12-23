@@ -1,10 +1,8 @@
 #include "common.h"
 
-extern u16 D_800F9D24_FA924[];
 extern s8 D_801076A1_413B01_Results;
 extern s8 D_801076A2_413B02_Results;
 
-void PlayMusic(s16);
 void func_80104278_4106D8_Results(void);
 void func_8010492C_410D8C_Results(void);
 void func_80104B90_410FF0_Results(void);
@@ -48,9 +46,6 @@ typedef struct UnkResults1 {
     char pad[116];
 } UnkResults1;
 
-void SprAnimKill(s16);                                 /* extern */
-void SprAnimKill(s16);                                 /* extern */ 
-void func_8006AE14_6BA14(void*);                          /* extern */
 extern char D_80107870_413CD0_Results[]; //? related to killing sprites?
 extern s32 D_801078E4_413D44_Results;
 extern s32 D_801078E8_413D48_Results[];
@@ -64,7 +59,6 @@ extern UnkResults1 D_80107920_413D80_Results[];
 extern s32 D_80107CE8_414148_Results;
 extern s32 D_80107CEC_41414C_Results;
 extern s32 D_80107CE0_414140_Results;
-void SprKill(s16);
 
 void func_80103C6C_4100CC_Results(void) {
     s32 i;
