@@ -146,6 +146,8 @@ static void func_80041E0C_42A0C(UnkBoard8* arg0, s16 arg1) {
     SprRotSet(arg0->spriteGroup, 0, vecAngle);
 }
 
+void func_80042120_42D20(void);
+
 INCLUDE_ASM("asm/nonmatchings/426A0", func_80041F3C_42B3C);
 
 void func_800420D0_42CD0(void) {
@@ -156,56 +158,7 @@ void func_800420D0_42CD0(void) {
     }
 }
 
-static void func_80042120_42D20(void) {
-    UnkBoard8 *entry;
-    s16 sel;
-    s32 i;
-    s16 alpha;
-    f32 angle;
-
-    sel = -1;
-    angle = 90.0f;
-
-    while (1) {
-        //TODO: matching hack
-        if (entry->spriteGroup) {
-            HuPrcVSleep();
-        } else {
-            HuPrcVSleep();
-        }
-        
-        if (sel != D_800DF398_DFF98) {
-            sel = D_800DF398_DFF98;
-            for (i = 0; i < 4; i++) {
-                entry = D_800DF388_DFF88[i];
-                if (i == sel) {
-                    SprPrioSet(entry->spriteGroup, 0, 2);
-                    SprPrioSet(entry->spriteGroup, 1, 2);
-                } else {
-                    func_800824B4_830B4(entry->spriteGroup, 0, 0, 0, 0xFF, 0xA0);
-                    func_800824B4_830B4(entry->spriteGroup, 1, 0, 0, 0xFF, 0xFF);
-                    SprPrioSet(entry->spriteGroup, 0, 3);
-                    SprPrioSet(entry->spriteGroup, 1, 3);
-                }
-                
-                SprAttrReset(entry->spriteGroup, 0, 0x8000);
-                SprAttrReset(entry->spriteGroup, 1, 0x8000);
-            }
-        }
-
-        entry = D_800DF388_DFF88[sel];
-        alpha = (func_800B83C0_B8FC0(angle) * 255.0f);
-        alpha = (alpha < 0) ? -alpha : alpha;
-        
-        angle += 6.0f;
-        if (angle > 360.0f) {
-            angle -= 360.0f;
-        }
- 
-        func_800824B4_830B4(entry->spriteGroup, 0, 0xFF, alpha, 0, 0xA0);
-        func_800824B4_830B4(entry->spriteGroup, 1, 0xFF, alpha, 0, 0xFF);
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/426A0", func_80042120_42D20);
 
 INCLUDE_ASM("asm/nonmatchings/426A0", func_8004232C_42F2C);
 

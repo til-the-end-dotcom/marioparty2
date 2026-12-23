@@ -1,7 +1,30 @@
 #include "common.h"
+#include "types.h"
+
+extern u8 D_800F921C_F9E1C;
+extern u8 D_800F921D_F9E1D;
+extern u8 D_800F921E_F9E1E;
+extern u8 D_800F921F_F9E1F;
+extern u8 D_800F9220_F9E20;
+extern u8 D_800FCE0C_FDA0C;
+extern u8 D_800FCE0D_FDA0D;
+extern u8 D_800FCE0E_FDA0E;
+extern u8 D_800FCE0F_FDA0F;
+extern u8 D_800FCE10_FDA10;
 
 INCLUDE_ASM("asm/nonmatchings/A88A0", func_800A7CA0_A88A0);
 
 INCLUDE_ASM("asm/nonmatchings/A88A0", __osInitialize_common);
 
-INCLUDE_ASM("asm/nonmatchings/A88A0", createSpeedParam);
+inline void createSpeedParam(void) {
+    D_800FCE0C_FDA0C = 7;
+    D_800FCE0D_FDA0D = *(vu32 *)0xA4600014;
+    D_800FCE10_FDA10 = *(vu32 *)0xA4600018;
+    D_800FCE0E_FDA0E = *(vu32 *)0xA460001C;
+    D_800FCE0F_FDA0F = *(vu32 *)0xA4600020;
+    D_800F921C_F9E1C = 7;
+    D_800F921D_F9E1D = *(vu32 *)0xA4600024;
+    D_800F9220_F9E20 = *(vu32 *)0xA4600028;
+    D_800F921E_F9E1E = *(vu32 *)0xA460002C;
+    D_800F921F_F9E1F = *(vu32 *)0xA4600030;
+}

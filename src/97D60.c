@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern Process *D_800F1424_F2024;
+
+Process* func_80098400_99000();
+
 INCLUDE_ASM("asm/nonmatchings/97D60", func_80097160_97D60);
 
 INCLUDE_ASM("asm/nonmatchings/97D60", func_800972F0_97EF0);
@@ -42,7 +46,9 @@ INCLUDE_ASM("asm/nonmatchings/97D60", func_80098390_98F90);
 
 INCLUDE_ASM("asm/nonmatchings/97D60", func_800983D0_98FD0);
 
-INCLUDE_ASM("asm/nonmatchings/97D60", func_80098400_99000);
+Process *func_80098400_99000() {
+    return D_800F1424_F2024;
+}
 
 INCLUDE_ASM("asm/nonmatchings/97D60", func_8009840C_9900C);
 

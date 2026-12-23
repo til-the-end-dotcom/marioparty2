@@ -1,3 +1,6 @@
 #include "common.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/A0360", func_8009F760_A0360);
+u8 func_8009F760_A0360(ALCSPlayer *seqp, u8 chan) {
+    return seqp->chanState[chan & 0xFF].vol;
+}

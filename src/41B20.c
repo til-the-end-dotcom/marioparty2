@@ -41,11 +41,7 @@ void func_80041118_41D18(UnkEA790Struct *arg0, UnkBoard2 *arg1, u16 arg2) {
         }
     }
 
-    if (1) {
-        *dst = arg1;
-    } else {
-        *dst = arg1;
-    }
+    *dst = arg1;
 
     if (arg0->unk_04 != NULL) {
         HuMemMemoryFreeTemp(arg0->unk_04);
