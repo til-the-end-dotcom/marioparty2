@@ -2,6 +2,8 @@
 
 void func_8003C8E0_3D4E0(s16);
 
+extern u8 D_800FDBE0_FE7E0;
+
 void func_8003C8E0_3D4E0(s16 model) {
     HmfData *hmf;
     s16 i;
@@ -13,4 +15,17 @@ void func_8003C8E0_3D4E0(s16 model) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/3D4E0", func_8003C984_3D584);
+void func_8003C984_3D584(s16 modelId, Vec *normal) {
+    HmfModel *model = &D_800FC834_FD434[modelId];
+    Vtx *vtx = model->hmf->unk44[D_800FDBE0_FE7E0];
+    f32 d = normal->x * model->pos.x + normal->y * model->pos.y + normal->z * model->pos.z;
+    f32 x;
+    f32 z;
+    s16 i;
+
+    for (i = 0; i < model->hmf->unk18; i++, vtx++) {
+        x = vtx->v.ob[0] + model->pos.x;
+        z = vtx->v.ob[2] + model->pos.z;
+        vtx->v.ob[1] = (d - x * normal->x - z * normal->z) / normal->y - model->pos.y + 0.5f;
+    }
+}

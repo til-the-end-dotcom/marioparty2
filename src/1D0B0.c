@@ -20,8 +20,14 @@ typedef struct {
     f32 unk20;
     f32 unk24;
     f32 unk28;
-    f32 unk2C;
+    s32 unk2C;
 } HmfData_UnkBC;
+
+// A float that is read from the file as an integer.
+typedef union HmfFloatBits {
+    s32 word;
+    f32 single;
+} HmfFloatBits;
 
 typedef struct {
     char unk00[0x1C];
@@ -39,9 +45,9 @@ typedef struct {
     char unk00[0x1C];
     s16 unk1C;
     char unk1E[2];
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
+    HmfFloatBits unk20;
+    HmfFloatBits unk24;
+    HmfFloatBits unk28;
 } HmfMapData;
 
 typedef struct {
@@ -249,10 +255,6 @@ extern u8 D_800DB5C0_DC1C0[];
 extern OSThread D_800F9058_F9C58;
 extern s16 D_800FA1AA_FADAA;
 s16 func_8001DE08_1EA08(void *, s16);
-typedef union {
-    s32 word;
-    f32 single;
-} HmfFloatBits;
 extern u8 *D_800DEF74_DFB74;
 extern s16 D_8010106C_101C6C;
 extern u8 *D_800DEF80_DFB80;
@@ -305,6 +307,8 @@ extern OSPiHandle *D_800FA190_FAD90;
 void func_8001C81C_1D41C(void);
 void func_8001C868_1D468(void);
 void func_8001C894_1D494(void);
+
+extern u8 D_800F92D0_F9ED0[];
 
 void func_8001C4B0_1D0B0(void) {
     s32 i;
@@ -425,7 +429,27 @@ void func_8001C894_1D494(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001C8E0_1D4E0);
+void func_8001C8E0_1D4E0(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        func_800B0EF0_B1AF0(&gPlayers[i], 0, sizeof(gPlayers[i]));
+        if (HuGetPadInserted(i) != 0) {
+            D_800F92D0_F9ED0[i] = 0;
+            gPlayers[i].flags &= ~1;
+        } else {
+            D_800F92D0_F9ED0[i] = 1;
+            gPlayers[i].flags |= 1;
+        }
+        gPlayers[i].port = i;
+        gPlayers[i].coins = 10;
+        gPlayers[i].coins_mg = 0;
+        gPlayers[i].group = i;
+        gPlayers[i].cpu_difficulty2 = 1;
+        gPlayers[i].cpu_difficulty = 0;
+        gPlayers[i].stars = 0;
+    }
+}
 
 void func_8001CA48_1D648(void) {
     func_8001C8E0_1D4E0();
@@ -1785,12 +1809,12 @@ void func_8001FBE0_207E0(HmfLoadData *hmf, void *arg1, s16 index) {
     data = arg1;
     entry = &hmf->unkC4[index];
     value = ((data[0] << 0x18) + (data[1] << 0x10)) + (data[2] << 8);
-    entry->unk20 = value + data[3];
+    entry->unk20.word = value + data[3];
     value = 0x10;
     value = ((data[4] << 0x18) + (data[5] << value)) + (data[6] << 8);
-    entry->unk24 = value + data[7];
+    entry->unk24.word = value + data[7];
     value = ((data[8] << 0x18) + (data[9] << 0x10)) + (data[10] << 8);
-    entry->unk28 = value + data[11];
+    entry->unk28.word = value + data[11];
 }
 
 INCLUDE_ASM("asm/nonmatchings/1D0B0", func_8001FC8C_2088C);

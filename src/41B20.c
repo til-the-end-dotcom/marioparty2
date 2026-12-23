@@ -7,9 +7,29 @@ UnkEA790Struct* func_800419A4_425A4(s16 arg0, s16* arg1, s32 arg2);
 UnkBoard2 *func_80040F20_41B20(void);
 UnkBoard2 *func_80040FA4_41BA4(void);
 
-INCLUDE_ASM("asm/nonmatchings/41B20", func_80040F20_41B20);
+void func_80029F2C_2AB2C(s16 modelId, u32 attr);
 
-INCLUDE_ASM("asm/nonmatchings/41B20", func_80040FA4_41BA4);
+UnkBoard2 *func_80040F20_41B20(void) {
+    UnkBoard2 *work = HuMemMemoryAllocTemp(sizeof(UnkBoard2));
+
+    work->unk_00 = 0;
+    work->obj = func_80043510_44110(0x15, NULL);
+    func_800298A4_2A4A4(work->obj->omObj1->model[0], 0x180, 0);
+    func_80029A8C_2A68C(work->obj->omObj1->model[0]);
+    func_80029F2C_2AB2C(work->obj->omObj1->model[0], 0x1400);
+    return work;
+}
+
+UnkBoard2 *func_80040FA4_41BA4(void) {
+    UnkBoard2 *work = HuMemMemoryAllocTemp(sizeof(UnkBoard2));
+
+    work->unk_00 = 0;
+    work->obj = func_80043510_44110(0x9F, NULL);
+    func_800298A4_2A4A4(work->obj->omObj1->model[0], 0x180, 0);
+    func_80029A8C_2A68C(work->obj->omObj1->model[0]);
+    func_80029F2C_2AB2C(work->obj->omObj1->model[0], 0x1400);
+    return work;
+}
 
 static void func_80041028_41C28(UnkBoard2* arg0) {
     func_8004430C_44F0C(arg0->obj);

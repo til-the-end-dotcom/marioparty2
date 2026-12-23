@@ -499,7 +499,15 @@ void func_80044530_45130(Object* arg0, s16 arg1, s32 arg2, s32 arg3, u16 arg4) {
     func_80029BF0_2A7F0(arg0->omObj1->model[0], var, arg2, arg3, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/43E90", func_800445B8_451B8);
+u16 func_800445B8_451B8(Object *obj) {
+    s32 done = FALSE;
+    s16 model = obj->omObj1->model[0];
+
+    if (func_80029CE4_2A8E4(model) == func_80029D0C_2A90C(model)) {
+        done = TRUE;
+    }
+    return done;
+}
 
 void func_80044620_45220(omObjData* arg0) {
     Object* temp_s1;
