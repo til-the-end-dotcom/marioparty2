@@ -2891,7 +2891,9 @@ f32 func_8003B628_3C228(HmfModelData_Unk64_Unk8C_Struct *arg0, u16 flags, f32 cu
     return cur;
 }
 
-INCLUDE_ASM("asm/nonmatchings/30560", func_8003B6E8_3C2E8);
+void func_8003B6E8_3C2E8(HmfData *arg0) {
+    arg0->unkA0 = 0;
+}
 
 void func_8003B6F0_3C2F0(HmfData *arg0) {
     arg0->unkA0 = arg0->unk8C->unk02 - 1;
@@ -2939,7 +2941,14 @@ void func_8003B7A8_3C3A8(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 a
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30560", func_8003B9D0_3C5D0);
+void func_8003B9D0_3C5D0(void) {
+    s16 i;
+
+    D_801016C4_1022C4 = func_80027138_27D38(16 * sizeof(UnkStruct_800D59F8));
+    for (i = 0; i < 16; i++) {
+        D_801016C4_1022C4[i].unk08 = NULL;
+    }
+}
 
 s32 func_8003BA2C_3C62C(void *arg0, u8 *data) {
     UnkStruct_800D59F8 *entry;
@@ -2962,7 +2971,9 @@ s32 func_8003BA2C_3C62C(void *arg0, u8 *data) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/30560", func_8003BAD8_3C6D8);
+void func_8003BAD8_3C6D8(s32 arg0) {
+    D_801016C4_1022C4[arg0].unk08 = NULL;
+}
 
 void func_8003BAF0_3C6F0(void) {
     s16 i;

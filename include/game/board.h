@@ -32,6 +32,7 @@ typedef struct DecisionTreeNonLeafNode {
     union {
         u32 data;
         struct DecisionTreeNonLeafNode *node_data;
+        u16 data_u16[2];
         u8 data_u8[4];
     } node_data2;
 } DecisionTreeNonLeafNode; // sizeof 0x0C
