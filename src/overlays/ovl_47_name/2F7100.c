@@ -612,7 +612,15 @@ void func_80105FA4_2FA8A4_name_47(s16 arg0) {
     func_80041AEC_426EC(8, obj, D_80110A48_305348_name_47[arg0][0], D_80110A48_305348_name_47[arg0][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_47_name/2F7100", func_801060C4_2FA9C4_name_47);
+void func_801060C4_2FA9C4_name_47(void) {
+    s32 i;
+
+    D_8011230C_306C0C_name_47 = 0;
+    for (i = 0; i < 1; i++) {
+        D_80112310_306C10_name_47[i] = 0;
+        func_80105FA4_2FA8A4_name_47(i);
+    }
+}
 
 void func_80106120_2FAA20_name_47(void) {
     s32 count;
@@ -669,7 +677,7 @@ void func_80106388_2FAC88_name_47(void) {
 void func_801063F0_2FACF0_name_47(s16 arg0) {
     Object *obj;
     SpaceData *space;
-    s32 pad[2];
+    s32 pad[2]; // unused: the original stack frame has 8 spare bytes here
 
     if (D_80112344_306C44_name_47[arg0] == NULL) {
         if (D_80112340_306C40_name_47 == NULL) {

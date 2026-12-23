@@ -691,7 +691,7 @@ void func_801063DC_2E4B0C_name_45(void) {
 void func_80106444_2E4B74_name_45(s16 arg0) {
     Object *obj;
     SpaceData *space;
-    s32 pad[2];
+    s32 pad[2]; // unused: the original stack frame has 8 spare bytes here
 
     if (D_801130AC_2F17DC_name_45[arg0] == NULL) {
         if (D_801130A8_2F17D8_name_45 == NULL) {
@@ -755,7 +755,7 @@ void func_801067E4_2E4F14_name_45(void) {
 void func_80106820_2E4F50_name_45(s16 arg0) {
     Object *obj;
     SpaceData *space;
-    s32 pad[2];
+    s32 pad[2]; // unused: the original stack frame has 8 spare bytes here
 
     if (D_801130B8_2F17E8_name_45[arg0] == NULL) {
         if (D_801130B4_2F17E4_name_45 == NULL) {

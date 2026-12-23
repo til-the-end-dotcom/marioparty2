@@ -667,7 +667,7 @@ void func_80106618_2CBB08_name_43(void) {
 void func_80106680_2CBB70_name_43(s16 arg0) {
     Object *obj;
     SpaceData *space;
-    s32 pad[2];
+    s32 pad[2]; // unused: the original stack frame has 8 spare bytes here
 
     if (D_8011545C_2DA94C_name_43[arg0] == NULL) {
         if (D_80115458_2DA948_name_43 == NULL) {
