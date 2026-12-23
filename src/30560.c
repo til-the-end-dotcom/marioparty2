@@ -283,7 +283,7 @@ typedef struct UnkStruct_800D59F8 {
 
 typedef struct UnkStruct_80030208_Unk58 {
     /* 0x00 */ s16 count;
-    /* 0x02 */ char unk02[2];
+    /* 0x02 */ s16 frame;
     /* 0x04 */ s16 *pos;
     /* 0x08 */ u8 *color;
     /* 0x0C */ u8 *flags;
@@ -3187,7 +3187,203 @@ void func_8003BCBC_3C8BC(UnkStruct_800303C8 *arg0, f32 frame) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30560", func_8003BD08_3C908);
+// Add one packed delta to dst. odd is set when src points into the middle of a byte.
+#define DELTA_4BIT(dst)                                            \
+    if (!odd) {                                                    \
+        value = src[0] >> 4;                                       \
+    } else {                                                       \
+        value = (u8)(src[0] & 0xF);                                \
+        src++;                                                     \
+    }                                                              \
+    odd ^= 1;                                                      \
+    dst += (value & 8) ? (value | 0xFFF0) : value
+
+#define DELTA_8BIT(dst)                                            \
+    if (!odd) {                                                    \
+        value = src[0];                                            \
+    } else {                                                       \
+        value = ((src[0] & 0xF) << 4) | (src[1] >> 4);             \
+    }                                                              \
+    src++;                                                         \
+    dst += (value & 0x80) ? (value | 0xFF00) : value
+
+#define DELTA_16BIT(dst)                                           \
+    if (!odd) {                                                    \
+        value = src[0] << 8;                                       \
+    } else {                                                       \
+        value = (((u8)(src[0] & 0xF) << 4) | (src[1] >> 4)) << 8;  \
+    }                                                              \
+    total = value;                                                 \
+    src++;                                                         \
+    if (!odd) {                                                    \
+        total |= src[0];                                           \
+        value = total;                                             \
+    } else {                                                       \
+        total |= ((src[0] & 0xF) * 16) | (src[1] >> 4);            \
+        value = total;                                             \
+    }                                                              \
+    src++;                                                         \
+    dst += value
+
+#define DELTA_COLOR(dst)                                           \
+    do {                                                           \
+        if (!odd) {                                                \
+            value = src[0];                                        \
+        } else {                                                   \
+            value = ((src[0] & 0xF) << 4) | (src[1] >> 4);         \
+        }                                                          \
+        src++;                                                     \
+        dst += value;                                              \
+    } while (0)
+
+void func_8003BD08_3C908(UnkStruct_80031324 *arg0, s16 arg1, f32 time) {
+    UnkStruct_800D59F8 *anim = &D_801016C4_1022C4[arg1];
+    UnkStruct_80030208_Unk58 *work = arg0->work;
+    Vtx_t *vtx;
+    s16 *pos;
+    s8 *color;
+    s16 *posDst;
+    s8 *colorDst;
+    u8 *data;
+    u8 *src;
+    u8 *codes;
+    s16 frame;
+    s16 num;
+    s16 count;
+    s16 i;
+    s16 value;
+    s32 total;
+    u16 code;
+    s32 idx;
+    u16 vtxNo;
+    u8 bit;
+    u8 byte;
+    u8 odd;
+
+    time = time / anim->unk0E;
+    if (time >= anim->unk0C - 1) {
+        time = anim->unk0C - 1;
+    }
+    frame = time;
+    data = &anim->unk08[frame * 4];
+    num = (data[0] << 8) + data[1];
+    src = &anim->unk08[anim->unk0C * 4];
+    data = anim->unk08;
+    for (i = 0; i < frame; i++) {
+        src += ((data[0] << 8) + data[1]) * 2 + (data[2] << 8) + data[3];
+        data += 4;
+    }
+    codes = src;
+    src = codes + num * 2;
+    if (frame != arg0->work->frame) {
+        pos = work->pos;
+        color = (s8 *)work->color;
+        count = work->count;
+        if (frame == 0) {
+            vtx = arg0->vtx;
+            for (i = 0; i < count; i++) {
+                pos[0] = vtx->ob[0];
+                pos[1] = vtx->ob[1];
+                pos[2] = vtx->ob[2];
+                color[0] = vtx->cn[0];
+                color[1] = vtx->cn[1];
+                color[2] = vtx->cn[2];
+                vtx++;
+                pos += 3;
+                color += 3;
+            }
+        }
+        for (i = 0; i < (count + 7) / 8; i++) {
+            work->flags[i] = 0;
+        }
+        pos = work->pos;
+        color = (s8 *)work->color;
+        odd = 0;
+        for (i = 0; i < num; i++) {
+            code = (codes[0] << 8) + codes[1];
+            idx = code & 0xFFF;
+            vtxNo = arg0->vtxIdx[idx];
+            bit = 1 << (vtxNo & 7);
+            byte = vtxNo >> 3;
+            if (work->flags[byte] & bit) {
+                if ((code & 0xC000) != 0xC000) {
+                    if ((code & 0xC000) == 0x8000) {
+                        src++;
+                        if (odd) {
+                            src++;
+                        }
+                        odd ^= 1;
+                    } else if ((code & 0xC000) == 0x4000) {
+                        src += 3;
+                    } else {
+                        src += 6;
+                    }
+                }
+                if ((code & 0x3000) != 0x2000) {
+                    if ((code & 0x3000) == 0x1000) {
+                        src++;
+                        if (odd) {
+                            src++;
+                        }
+                        odd ^= 1;
+                    } else {
+                        src += 3;
+                    }
+                }
+            } else {
+                work->flags[byte] |= bit;
+                posDst = &pos[arg0->vtxIdx[idx] * 3];
+                if ((code & 0xC000) != 0xC000) {
+                    if ((code & 0xC000) == 0x8000) {
+                        DELTA_4BIT(posDst[0]);
+                        DELTA_4BIT(posDst[1]);
+                        DELTA_4BIT(posDst[2]);
+                    } else if ((code & 0xC000) == 0x4000) {
+                        DELTA_8BIT(posDst[0]);
+                        DELTA_8BIT(posDst[1]);
+                        DELTA_8BIT(posDst[2]);
+                    } else {
+                        DELTA_16BIT(posDst[0]);
+                        DELTA_16BIT(posDst[1]);
+                        DELTA_16BIT(posDst[2]);
+                    }
+                }
+                colorDst = &color[arg0->vtxIdx[idx] * 3];
+                if ((code & 0x3000) != 0x2000) {
+                    if ((code & 0x3000) == 0x1000) {
+                        DELTA_4BIT(colorDst[0]);
+                        DELTA_4BIT(colorDst[1]);
+                        DELTA_4BIT(colorDst[2]);
+                    } else {
+                        DELTA_COLOR(colorDst[0]);
+                        DELTA_COLOR(colorDst[1]);
+                        DELTA_COLOR(colorDst[2]);
+                    }
+                }
+            }
+            codes++;
+            codes++;
+        }
+    }
+    pos = work->pos;
+    color = (s8 *)work->color;
+    vtx = arg0->vtxBuf[D_800FDBE0_FE7E0];
+    count = arg0->vtxNum;
+    for (i = 0; i < count; i++) {
+        vtx->ob[0] = pos[0];
+        vtx->ob[1] = pos[1];
+        vtx->ob[2] = pos[2];
+        if (color[0] != 0 || color[1] != 0 || color[2] != 0) {
+            vtx->cn[0] = color[0];
+            vtx->cn[1] = color[1];
+            vtx->cn[2] = color[2];
+            color += 3;
+        }
+        vtx++;
+        pos += 3;
+    }
+    arg0->work->frame = frame;
+}
 
 void func_8003C6AC_3D2AC(UnkStruct_80031324 *hmf, f32 frame) {
     UnkStruct_80031324_Shape *shape;
