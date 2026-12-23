@@ -741,7 +741,21 @@ void func_800ACFBC_ADBBC(N_ALSeqPlayer *seqp, s32 chan) {
     seqp->chanState[chan].pitchBend = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/AC3B0", func_800AD03C_ADC3C);
+void func_800AD03C_ADC3C(N_ALSeqPlayer *seqp) {
+    s32 i;
+
+    for (i = 0; i < seqp->maxChannels; i++) {
+        seqp->chanState[i].instrument = NULL;
+        seqp->chanState[i].fxId = AL_FX_NONE;
+        seqp->chanState[i].fxmix = AL_DEFAULT_FXMIX;
+        seqp->chanState[i].pan = AL_PAN_CENTER;
+        seqp->chanState[i].vol = AL_VOL_FULL;
+        seqp->chanState[i].priority = AL_DEFAULT_PRIORITY;
+        seqp->chanState[i].sustain = 0;
+        seqp->chanState[i].bendRange = 200;
+        seqp->chanState[i].pitchBend = 1.0f;
+    }
+}
 
 void func_800AD0F0_ADCF0(N_ALSeqPlayer *seqp, N_ALVoiceState *vs) {
     N_ALEventListItem *thisNode;

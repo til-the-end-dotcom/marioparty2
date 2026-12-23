@@ -1,5 +1,7 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/A62F0", osSyncPrintf);
+void osSyncPrintf(const char *fmt, ...) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/A62F0", func_800A5704_A6304);
+void func_800A5704_A6304(const char *fmt, ...) {
+}

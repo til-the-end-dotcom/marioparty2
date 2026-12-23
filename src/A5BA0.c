@@ -33,6 +33,13 @@ static const du pilo = { { 0x3E6110B4, 0x611A6263 } };
 
 static const fu zero = { 0x00000000 };
 
+void func_800A4150_A4D50(f32 mf[4][4]);
+void func_800A4010_A4C10(f32 mf[4][4], Mtx *m);
+
+// guTranslateF
+
+// guTranslate
+
 float sinf(float x) {
     double dx, xsq, poly;
     double dn;
@@ -77,6 +84,16 @@ float sinf(float x) {
     return zero.f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/A5BA0", func_800A5140_A5D40);
+void func_800A5140_A5D40(f32 mf[4][4], f32 x, f32 y, f32 z) {
+    func_800A4150_A4D50(mf);
+    mf[3][0] = x;
+    mf[3][1] = y;
+    mf[3][2] = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/A5BA0", func_800A5194_A5D94);
+void func_800A5194_A5D94(Mtx *m, f32 x, f32 y, f32 z) {
+    f32 mf[4][4];
+
+    func_800A5140_A5D40(mf, x, y, z);
+    func_800A4010_A4C10(mf, m);
+}

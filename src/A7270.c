@@ -63,7 +63,15 @@ void __osTimerInterrupt(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/A7270", __osSetTimerIntr);
+void __osSetTimerIntr(OSTime tim) {
+    OSTime newTime;
+    u32 savedMask = __osDisableInt();
+
+    D_800FDBDC_FE7DC = osGetCount();
+    newTime = D_800FDBDC_FE7DC + tim;
+    __osSetCompare((u32)newTime);
+    __osRestoreInt(savedMask);
+}
 
 OSTime __osInsertTimer(OSTimer *t) {
     OSTimer *timep;

@@ -8,6 +8,8 @@ u8 func_8009F5D4_A01D4(ALCSeq *seq, u32 track);
 void func_8009EC40_9F840(ALCSeq *seq, u8 *ptr);
 void func_8009ED4C_9F94C(ALCSeq *seq, ALEvent *evt);
 
+void func_800A1610_A2210(ALSynth *drvr, ALPlayer *client);
+
 void func_8009EC40_9F840(ALCSeq *seq, u8 *ptr) {
     u32 i;
     u32 tmpOff;
@@ -282,7 +284,9 @@ u32 func_8009F68C_A028C(ALCSeq *seq, u32 track) {
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/9F840", func_8009F700_A0300);
+void func_8009F700_A0300(ALCSPlayer *seqp) {
+    func_800A1610_A2210(seqp->drvr, &seqp->node);
+}
 
 u8 func_8009F720_A0320(ALCSPlayer *seqp, u8 chan) {
     return seqp->chanState[chan].fxmix;
