@@ -23,9 +23,11 @@ typedef struct HammerWork {
 } HammerWork;
 
 typedef struct StageWork {
-    /* 0x000 */ s32 unk_00[32];
-    /* 0x080 */ s32 unk_80[66];
-    /* 0x188 */ s32 unk_188[2];
+    /* 0x000 */ s32 delay[32];
+    /* 0x080 */ s32 step[2];
+    /* 0x088 */ s32 isWrong[32];
+    /* 0x108 */ s32 choice[32];
+    /* 0x188 */ s32 timer[2];
 } StageWork;
 
 extern s32 D_80108EE8_2E0F98_name_44;
@@ -77,6 +79,7 @@ extern s32 D_80109000_2E10B0_name_44[];
 extern s32 D_80109018_2E10C8_name_44[];
 extern omObjData *D_80108FC4_2E1074_name_44;
 extern Vec D_80109020_2E10D0_name_44[];
+extern u16 D_8010163C_10223C[];
 
 void func_8010838C_2E043C_name_44(void);
 void func_8001A854_1B454(u16 spriteId, s32 arg1, s32 arg2);
@@ -111,6 +114,8 @@ void func_80108750_2E0800_name_44(omObjData *obj);
 void func_80107F28_2DFFD8_name_44(omObjData *obj);
 void func_801085BC_2E066C_name_44(s32 index, f32 y);
 void func_801079E4_2DFA94_name_44(void);
+void func_80106C24_2DECD4_name_44(omObjData *obj);
+void func_80107BF4_2DFCA4_name_44(s32 kind, s32 index, s32 playerNo, s32 isRight);
 
 void func_80102800_2DA8B0_name_44(void) {
     omInitObjMan(40, 40);
@@ -663,9 +668,103 @@ void func_80106050_2DE100_name_44(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_name/2DA8B0", func_801068CC_2DE97C_name_44);
+void func_801068CC_2DE97C_name_44(void) {
+    omObjData *obj;
+    StageWork *work;
+    s32 playerNo;
+    s32 count;
+    s32 side;
+    s32 slot;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_name/2DA8B0", func_80106C24_2DECD4_name_44);
+    obj = omAddObj(16, 0, 0, -1, func_80106C24_2DECD4_name_44);
+    work = obj->data = func_80027154_27D54(sizeof(StageWork), 0x7918);
+    count = 0;
+    D_80108FC4_2E1074_name_44 = obj;
+    for (side = 0; side < 2; side++) {
+        if (side == 0) {
+            playerNo = D_80108EA0_2E0F50_name_44;
+        } else {
+            playerNo = D_80108EA4_2E0F54_name_44;
+        }
+        if (gPlayers[playerNo].flags & 1) {
+            switch (gPlayers[playerNo].cpu_difficulty) {
+                case 0:
+                    count = rand8() % 5 + 3;
+                    break;
+                case 1:
+                    count = rand8() % 5 + 6;
+                    break;
+                case 2:
+                    count = rand8() % 5 + 10;
+                    break;
+                case 3:
+                    count = (rand8() & 3) + 12;
+                    break;
+            }
+            count = 16 - count;
+            for (i = 0; i < 16; i++) {
+                work->isWrong[side * 16 + i] = 0;
+                work->choice[side * 16 + i] = D_80108F00_2E0FB0_name_44[i];
+            }
+            for (i = 0; i < count; i++) {
+                while (TRUE) {
+                    slot = rand8() & 0xF;
+                    if (work->isWrong[side * 16 + slot] == 0) {
+                        while (work->choice[side * 16 + slot] == D_80108F00_2E0FB0_name_44[slot]) {
+                            work->choice[side * 16 + slot] = rand8() % 3;
+                            work->isWrong[side * 16 + slot] = 1;
+                        }
+                        break;
+                    }
+                }
+            }
+            work->step[side] = -1;
+            work->delay[0] = 4;
+            for (i = 1; i < 16; i++) {
+                work->delay[i] = D_80108AEC_2E0B9C_name_44[i - 1] + 5;
+            }
+            work->timer[side] = 4;
+        }
+    }
+}
+
+void func_80106C24_2DECD4_name_44(omObjData *obj) {
+    StageWork *work = obj->data;
+
+    if (!(gPlayers[D_80108EA0_2E0F50_name_44].flags & 1)) {
+        if (D_8010163C_10223C[gPlayers[D_80108EA0_2E0F50_name_44].port] == 0x8000) {
+            func_80107BF4_2DFCA4_name_44(0, 0, D_80108EA0_2E0F50_name_44, D_80108F58_2E1008_name_44 == 0);
+        }
+        if (D_8010163C_10223C[gPlayers[D_80108EA0_2E0F50_name_44].port] == 0x4000) {
+            func_80107BF4_2DFCA4_name_44(1, 0, D_80108EA0_2E0F50_name_44, D_80108F58_2E1008_name_44 == 1);
+        }
+        if (D_8010163C_10223C[gPlayers[D_80108EA0_2E0F50_name_44].port] == 0x2000) {
+            func_80107BF4_2DFCA4_name_44(2, 0, D_80108EA0_2E0F50_name_44, D_80108F58_2E1008_name_44 == 2);
+        }
+    } else if (work->timer[0] != 0) {
+        work->timer[0]--;
+        if (work->timer[0] == 0) {
+            func_80107BF4_2DFCA4_name_44(work->choice[work->step[0]], 0, D_80108EA0_2E0F50_name_44, work->choice[work->step[0]] == D_80108F58_2E1008_name_44);
+        }
+    }
+    if (!(gPlayers[D_80108EA4_2E0F54_name_44].flags & 1)) {
+        if (D_8010163C_10223C[gPlayers[D_80108EA4_2E0F54_name_44].port] == 0x8000) {
+            func_80107BF4_2DFCA4_name_44(0, 1, D_80108EA4_2E0F54_name_44, D_80108F58_2E1008_name_44 == 0);
+        }
+        if (D_8010163C_10223C[gPlayers[D_80108EA4_2E0F54_name_44].port] == 0x4000) {
+            func_80107BF4_2DFCA4_name_44(1, 1, D_80108EA4_2E0F54_name_44, D_80108F58_2E1008_name_44 == 1);
+        }
+        if (D_8010163C_10223C[gPlayers[D_80108EA4_2E0F54_name_44].port] == 0x2000) {
+            func_80107BF4_2DFCA4_name_44(2, 1, D_80108EA4_2E0F54_name_44, D_80108F58_2E1008_name_44 == 2);
+        }
+    } else if (work->timer[1] != 0) {
+        work->timer[1]--;
+        if (work->timer[1] == 0) {
+            func_80107BF4_2DFCA4_name_44(work->choice[work->step[1] + 16], 1, D_80108EA4_2E0F54_name_44, work->choice[work->step[1] + 16] == D_80108F58_2E1008_name_44);
+        }
+    }
+}
 
 s32 func_80106F1C_2DEFCC_name_44(void) {
     s32 slots[MAX_PLAYERS];
@@ -1032,8 +1131,8 @@ void func_8010838C_2E043C_name_44(void) {
                 D_800FC834_FD434[D_80109000_2E10B0_name_44[j * 2 + i]].pos.y = 0.0f;
             }
         }
-        work->unk_80[i]++;
-        work->unk_188[i] = 4;
+        work->step[i]++;
+        work->timer[i] = 4;
     }
 }
 

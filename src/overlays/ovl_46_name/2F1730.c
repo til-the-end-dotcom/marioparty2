@@ -16,6 +16,11 @@ typedef struct WinnerWork {
     /* 0x10 */ f32 objScale;
 } WinnerWork;
 
+typedef struct TimerWork {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 time;
+} TimerWork;
+
 extern s32 D_80108248_2F7178_name_46;
 extern s32 D_80108238_2F7168_name_46[2];
 extern s32 D_801081F4_2F7124_name_46;
@@ -71,6 +76,12 @@ extern s32 D_80108230_2F7160_name_46;
 extern f32 D_800CA02C_CAC2C;
 extern s32 D_8010824C_2F717C_name_46;
 extern s16 D_80108270_2F71A0_name_46;
+extern s32 D_80108228_2F7158_name_46;
+extern s32 D_8010822C_2F715C_name_46;
+extern Object *D_80108260_2F7190_name_46;
+extern Object *D_80108264_2F7194_name_46;
+extern s16 D_80108272_2F71A2_name_46;
+extern u16 D_8010163C_10223C[];
 
 s32 func_80059FD0_5ABD0(s32);
 void func_80106038_2F4F68_name_46(omObjData *obj);
@@ -659,7 +670,67 @@ void func_80105FD0_2F4F00_name_46(void) {
     D_80108238_2F7168_name_46[1] = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_name/2F1730", func_80106038_2F4F68_name_46);
+void func_80106038_2F4F68_name_46(omObjData *obj) {
+    TimerWork *work = obj->data;
+    s32 diff1;
+    s32 diff2;
+
+    if (gPlayers[D_801081F0_2F7120_name_46].flags & 1) {
+        if (work->time == D_80108228_2F7158_name_46) {
+            func_80029E80_2AA80(*gPlayers[D_801081F0_2F7120_name_46].player_obj->omObj1->model, 1, 0);
+            func_80029E80_2AA80(*D_80108260_2F7190_name_46->omObj1->model, 1, 0);
+            func_80029E80_2AA80(*D_80108260_2F7190_name_46->omObj1->model, 2, 0);
+            D_80108238_2F7168_name_46[0] = work->time;
+            func_8007975C_7A35C(0x3C8, D_801081F0_2F7120_name_46);
+        }
+    } else if ((D_8010163C_10223C[gPlayers[D_801081F0_2F7120_name_46].port] & 0x8000) && D_80108238_2F7168_name_46[0] == -1) {
+        func_80029E80_2AA80(*gPlayers[D_801081F0_2F7120_name_46].player_obj->omObj1->model, 1, 0);
+        func_80029E80_2AA80(*D_80108260_2F7190_name_46->omObj1->model, 1, 0);
+        func_80029E80_2AA80(*D_80108260_2F7190_name_46->omObj1->model, 2, 0);
+        D_80108238_2F7168_name_46[0] = work->time;
+        func_8007975C_7A35C(0x3C8, D_801081F0_2F7120_name_46);
+    }
+    if (gPlayers[D_801081F4_2F7124_name_46].flags & 1) {
+        if (work->time == D_8010822C_2F715C_name_46) {
+            func_80029E80_2AA80(*gPlayers[D_801081F4_2F7124_name_46].player_obj->omObj1->model, 1, 0);
+            func_80029E80_2AA80(*D_80108264_2F7194_name_46->omObj1->model, 1, 0);
+            func_80029E80_2AA80(*D_80108264_2F7194_name_46->omObj1->model, 2, 0);
+            D_80108238_2F7168_name_46[1] = work->time;
+            func_8007975C_7A35C(0x3C8, D_801081F4_2F7124_name_46);
+        }
+    } else if ((D_8010163C_10223C[gPlayers[D_801081F4_2F7124_name_46].port] & 0x8000) && D_80108238_2F7168_name_46[1] == -1) {
+        func_80029E80_2AA80(*gPlayers[D_801081F4_2F7124_name_46].player_obj->omObj1->model, 1, 0);
+        func_80029E80_2AA80(*D_80108264_2F7194_name_46->omObj1->model, 1, 0);
+        func_80029E80_2AA80(*D_80108264_2F7194_name_46->omObj1->model, 2, 0);
+        D_80108238_2F7168_name_46[1] = work->time;
+        func_8007975C_7A35C(0x3C8, D_801081F4_2F7124_name_46);
+    }
+    work->time++;
+    if (work->time == 900) {
+        if (D_80108238_2F7168_name_46[0] == -1) {
+            D_80108238_2F7168_name_46[0] = 1000;
+        }
+        if (D_80108238_2F7168_name_46[1] == -1) {
+            D_80108238_2F7168_name_46[1] = 1000;
+        }
+    }
+    if (D_80108238_2F7168_name_46[0] != -1 && D_80108238_2F7168_name_46[1] != -1) {
+        diff1 = abs(D_80108298_2F71C8_name_46 * 30 - D_80108238_2F7168_name_46[0]);
+        diff2 = abs(D_80108298_2F71C8_name_46 * 30 - D_80108238_2F7168_name_46[1]);
+        if (diff1 < diff2) {
+            D_80108230_2F7160_name_46 = 2;
+        }
+        if (diff2 < diff1) {
+            D_80108230_2F7160_name_46 = 3;
+        }
+        if (diff1 == diff2) {
+            D_80108230_2F7160_name_46 = 1;
+        }
+        D_801081D0_2F7100_name_46 = 1;
+        func_80079848_7A448(D_80108272_2F71A2_name_46);
+        omDelObj(obj);
+    }
+}
 
 s32 func_80106470_2F53A0_name_46(void) {
     s32 slots[MAX_PLAYERS];
