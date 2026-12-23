@@ -156,6 +156,15 @@ extern u8 D_80110DE0_3056E0_name_47[][3];
 extern u8 D_80110DD4_3056D4_name_47[][4];
 extern s32 D_80110E10_305710_name_47[];
 extern DecisionTreeNonLeafNode *D_801116BC_305FBC_name_47[];
+extern s16 D_801110BC_3059BC_name_47[];
+extern s16 D_801110C4_3059C4_name_47[];
+
+void func_80049FA0_4ABA0(void);
+void func_800514F0_520F0(void);
+void func_80051788_52388(void);
+void func_800517C0_523C0(void);
+void func_8005660C_5720C(s16 playerNo, s16 spaceIdx);
+void func_80063C40_64840(s32 playerNo, s32 arg1);
 
 void func_8005B338_5BF38(Object **arg0);
 void func_80105CE8_2FA5E8_name_47(s16 arg0);
@@ -3461,7 +3470,83 @@ void func_8010E64C_302F4C_name_47(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_47_name/2F7100", func_8010E738_303038_name_47);
+void func_8010E738_303038_name_47(s32 place) {
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player;
+    s32 index;
+    Object *obj;
+    UnkStruct80049ED4 *follow;
+    f32 zoom;
+    f32 speed;
+    s32 i;
+
+    player = BoardPlayerGet(CUR_PLAYER);
+    func_800636F8_642F8(0);
+    player->flags |= 4;
+    func_8007959C_7A19C(0x3EE);
+    obj = player->player_obj;
+    follow = func_80049ED4_4AAD4(obj, 3);
+    func_800B3160_B3D60(&follow->unk0C, 0.0f, 100.0f, 0.0f);
+    follow->unk18 = 0.1f;
+    HuPrcSleep(10);
+    func_80067170_67D70(CUR_PLAYER, 2);
+    for (i = 0; i < 15; i++) {
+        obj->scale.x = 1.0f - i / 15.0f;
+        obj->scale.y = 1.0f;
+        obj->scale.z = 1.0f - i / 15.0f;
+        HuPrcVSleep();
+    }
+    obj->scale.x = 0.0f;
+    obj->scale.y = 0.0f;
+    obj->scale.z = 0.0f;
+    HuPrcVSleep();
+    obj->flags &= ~2;
+    func_800442DC_44EDC(obj);
+    index = (place >= 4) ? func_8005A358_5AF58(4.0f) : place;
+    func_80054C78_55878(D_801110BC_3059BC_name_47[index], &player->cur_chain_index, &player->cur_space_index);
+    func_80054C78_55878(D_801110C4_3059C4_name_47[index], &player->next_chain_index, &player->next_space_index);
+    func_8005660C_5720C(system->current_player_index, func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index));
+    InitFadeOut(6, 16);
+    HuPrcSleep(16);
+    func_80049F90_4AB90(follow);
+    func_80049FA0_4ABA0();
+    func_800517C0_523C0();
+    func_80051788_52388();
+    speed = func_8005398C_5458C();
+    func_80053980_54580(-1.0f);
+    zoom = func_80053614_54214();
+    func_80053608_54208(1.0f);
+    func_800514F0_520F0();
+    func_80053620_54220(&obj->coords);
+    HuPrcVSleep();
+    func_80053608_54208(zoom);
+    func_80053980_54580(speed);
+    func_80063C40_64840(0, 1);
+    func_80063C40_64840(1, 1);
+    func_80063C40_64840(2, 1);
+    func_80063C40_64840(3, 1);
+    InitFadeIn(6, 16);
+    HuPrcSleep(16);
+    func_8007959C_7A19C(0x3EE);
+    obj->flags |= 2;
+    func_80044258_44E58(obj);
+    follow = func_80049ED4_4AAD4(player->player_obj, 3);
+    func_800B3160_B3D60(&follow->unk0C, 0.0f, 100.0f, 0.0f);
+    follow->unk18 = 0.1f;
+    HuPrcSleep(10);
+    for (i = 14; i >= 0; i--) {
+        obj->scale.x = 1.0f - i / 15.0f;
+        obj->scale.y = 1.0f;
+        obj->scale.z = 1.0f - i / 15.0f;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(5);
+    func_80049F90_4AB90(follow);
+    func_80049FA0_4ABA0();
+    player->flags &= ~4;
+    func_800636F8_642F8(1);
+    omDelPrcObj(NULL);
+}
 
 void func_8010EA94_303394_name_47(void) {
     func_8010E738_303038_name_47(0);

@@ -45,7 +45,7 @@ typedef struct IntTbl4 {
 } IntTbl4;
 
 typedef struct RideWork {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ SpaceData *space;
     /* 0x04 */ Vec *pos;
     /* 0x08 */ s32 unk_08[2];
 } RideWork;
@@ -193,9 +193,16 @@ extern s32 D_801139F8_31DEA8_name_49[];
 extern s32 D_801139DC_31DE8C_name_49[];
 extern s16 *D_80113B20_31DFD0_name_49[];
 extern s16 *D_80113B84_31E034_name_49[];
+extern Vec D_80115718_31FBC8_name_49[];
+extern Vec D_80115770_31FC20_name_49[];
+extern Vec D_801156B8_31FB68_name_49[];
+extern Vec D_801156E8_31FB98_name_49[];
+extern Vec D_80113A24_31DED4_name_49[];
+
+Process* func_80056FD4_57BD4(Vec* arg0, Vec* arg1, Vec* arg2, f32 arg3);
+Process* func_80057150_57D50(Vec* arg0, Vec* arg1, Vec* arg2, f32 arg3);
 
 void func_80063C40_64840(s32 playerNo, s32 arg1);
-
 s32 func_80062D44_63944(void);
 void func_80103A1C_30DECC_name_49(void);
 void func_8010F400_3198B0_name_49(void);
@@ -640,9 +647,68 @@ void func_8010399C_30DE4C_name_49(void *arg0) {
     D_800FC734_FD334 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_80103A1C_30DECC_name_49);
+void func_80103A1C_30DECC_name_49(void) {
+    Vec pos;
+    RideWork *work;
+    SpaceData *space;
+    Vec *target;
+    GW_PLAYER *player;
+    Object *obj;
+    UnkStruct80049ED4 *follow;
+    f32 scale;
+    f32 angle;
+    s32 i;
 
-void func_80103D28_30E1D8_name_49(s32 arg0, Vec *target) {
+    work = HuPrcCurrentGet()->user_data;
+    player = BoardPlayerGet(CUR_PLAYER);
+    space = work->space;
+    target = work->pos;
+    func_8007959C_7A19C(846);
+    obj = func_80043510_44110(25, NULL);
+    obj->flags |= 4;
+    func_80056754_57354(obj);
+    func_800B3160_B3D60(&obj->coords, space->coords.y, space->coords.z + 10.0f, space->rot.x);
+    func_800B3160_B3D60(&pos, D_800C9B80_CA780->pos.x, D_800C9B80_CA780->pos.y, D_800C9B80_CA780->pos.z);
+    obj->velocity.x = 15.0f;
+    follow = func_80049ED4_4AAD4(obj, 0);
+    follow->unk18 = 0.1f;
+    scale = 0.0f;
+    for (i = 0; i < 6; i++) {
+        func_800B3160_B3D60(&obj->scale, scale, scale, scale);
+        scale += 0.5f;
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 3; i++) {
+        func_800B3160_B3D60(&obj->scale, scale, scale, scale);
+        scale -= 0.4f;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(20);
+    func_8007959C_7A19C(812);
+    angle = 0.0f;
+    func_80056D80_57980(&obj->coords, target, &obj->coords, 40);
+    for (i = 0; i < 40; i++) {
+        func_800B39F0_B45F0(D_800FC834_FD434[obj->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        scale -= 0.05f;
+        if (scale < 0.0f) {
+            scale = 0.0f;
+        }
+        func_800B3160_B3D60(&obj->scale, scale, scale, scale);
+        HuPrcVSleep();
+    }
+    func_8004430C_44F0C(obj);
+    func_80049F90_4AB90(follow);
+    func_8005670C_5730C(&player->player_obj->rot);
+    gPlayers[GwSystem.current_player_index].stars--;
+    func_80079428_7A028(93);
+    func_8005DD68_5E968(CUR_PLAYER, 3, 0);
+    func_80079718_7A318(273, gPlayers[GwSystem.current_player_index].character);
+    HuPrcSleep(60);
+    omDelPrcObj(NULL);
+}
+
+void func_80103D28_30E1D8_name_49(SpaceData *space, Vec *target) {
     Vec pos;
     Process *process;
     RideWork *work;
@@ -651,7 +717,7 @@ void func_80103D28_30E1D8_name_49(s32 arg0, Vec *target) {
     func_800B3170_B3D70(&pos, target);
     process = omAddPrcObj(func_80103A1C_30DECC_name_49, 0x4800, 0, 0x40);
     work = process->user_data = HuMemMemoryAlloc(process->heap, sizeof(RideWork));
-    work->unk_00 = arg0;
+    work->space = space;
     work->pos = &pos;
     HuPrcChildLink(HuPrcCurrentGet(), process);
     HuPrcChildWatch();
@@ -3601,9 +3667,66 @@ void func_8010F918_319DC8_name_49(s16 spaceNo) {
     func_8010F694_319B44_name_49();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_8010F9A0_319E50_name_49);
+void func_8010F9A0_319E50_name_49(s16 fromNo, s16 toNo, f32 speed, s32 isLast, s32 playerNo, s32 place) {
+    Vec rot;
+    SpaceData *from;
+    SpaceData *to;
+    Object *obj;
+    Process *process;
+    f32 angle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_8010FC3C_31A0EC_name_49);
+    from = GetSpaceData(fromNo);
+    to = GetSpaceData(toNo);
+    func_80056658_57258(&from->coords, &to->coords, &rot);
+    angle = func_80042BE0_437E0(&rot);
+    if ((angle >= 70.0f && angle <= 110.0f) || (angle >= 250.0f && angle <= 290.0f)) {
+        speed /= 1.3f;
+    }
+    obj = gPlayers[playerNo].player_obj;
+    func_800B3170_B3D70(&D_801156B8_31FB68_name_49[playerNo], &to->coords);
+    D_801156B8_31FB68_name_49[playerNo].x += D_80113A24_31DED4_name_49[place].x;
+    D_801156B8_31FB68_name_49[playerNo].z += D_80113A24_31DED4_name_49[place].z;
+    if (isLast) {
+        process = func_80056FD4_57BD4(&obj->coords, &D_801156B8_31FB68_name_49[playerNo], &obj->coords, speed);
+    } else {
+        process = func_80057150_57D50(&obj->coords, &D_801156B8_31FB68_name_49[playerNo], &obj->coords, speed);
+    }
+    HuPrcChildLink(HuPrcCurrentGet(), process);
+    func_80056658_57258(&from->coords, &to->coords, &D_801156E8_31FB98_name_49[playerNo]);
+    func_80056B78_57778(&obj->rot, &D_801156E8_31FB98_name_49[playerNo], &obj->rot, 5);
+}
+
+void func_8010FC3C_31A0EC_name_49(s16 fromNo, s16 toNo, f32 speed, s32 isLast) {
+    Vec rot;
+    SpaceData *from;
+    SpaceData *to;
+    Object *obj;
+    Process *process;
+    f32 angle;
+    s32 i;
+
+    from = GetSpaceData(fromNo);
+    to = GetSpaceData(toNo);
+    func_80056658_57258(&from->coords, &to->coords, &rot);
+    angle = func_80042BE0_437E0(&rot);
+    if ((angle >= 70.0f && angle <= 110.0f) || (angle >= 250.0f && angle <= 290.0f)) {
+        speed /= 1.3f;
+    }
+    for (i = 0; i < 1; i++) {
+        obj = D_80115698_31FB48_name_49[i];
+        func_800B3170_B3D70(&D_80115718_31FBC8_name_49[i], &to->coords);
+        if (isLast) {
+            process = func_80056FD4_57BD4(&obj->coords, &D_80115718_31FBC8_name_49[i], &obj->coords, speed);
+        } else {
+            process = func_80057150_57D50(&obj->coords, &D_80115718_31FBC8_name_49[i], &obj->coords, speed);
+        }
+        if (i == 0) {
+            HuPrcChildLink(HuPrcCurrentGet(), process);
+        }
+        func_80056658_57258(&from->coords, &to->coords, &D_80115770_31FC20_name_49[i]);
+        func_80056B78_57778(&obj->rot, &D_80115770_31FC20_name_49[i], &obj->rot, 5);
+    }
+}
 
 void func_8010FE80_31A330_name_49(void) {
     Vec center;
@@ -3622,7 +3745,42 @@ void func_8010FE80_31A330_name_49(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_49_name/30CCB0", func_8010FF2C_31A3DC_name_49);
+void func_8010FF2C_31A3DC_name_49(void) {
+    s32 *work = HuPrcCurrentGet()->user_data;
+    Object *objs[2];
+    Vec pos[2];
+    f32 speeds[2] = { -1.0f, 1.0f };
+    GW_PLAYER *player;
+    s32 i;
+    s32 time;
+
+    player = BoardPlayerGet(*work);
+    for (i = 0; i < 2; i++) {
+        objs[i] = func_80043F7C_44B7C(D_80114A20_31EED0_name_49);
+        func_800B3160_B3D60(&objs[i]->scale, 0.25f, 0.25f, 0.25f);
+        func_800B3170_B3D70(&pos[i], &player->player_obj->coords);
+        pos[i].y += 12.0f;
+        func_800B3170_B3D70(&objs[i]->coords, &pos[i]);
+        func_80056754_57354(objs[i]);
+        objs[i]->omObj1->rot.x += 90.0f;
+        objs[i]->omObj1->rot.y += func_8005A358_5AF58(360.0f);
+        objs[i]->velocity.y = 5.0f;
+        objs[i]->velocity.z = -0.4f;
+        objs[i]->flags |= 4;
+    }
+    for (time = 0; time < 20; time++) {
+        for (i = 0; i < 2; i++) {
+            pos[i].x += speeds[i];
+            func_800B3170_B3D70(&objs[i]->coords, &pos[i]);
+            objs[i]->omObj1->rot.y += 20.0f;
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 2; i++) {
+        func_8004430C_44F0C(objs[i]);
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_80110188_31A638_name_49(void *arg0) {
     Process *process;

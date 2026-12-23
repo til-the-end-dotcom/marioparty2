@@ -3573,7 +3573,33 @@ void func_8010FC00_2BE4C0_name_41(omObjData *obj) {
     obj->work[1]--;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010FC54_2BE514_name_41);
+void func_8010FC54_2BE514_name_41(s32 playerNo) {
+    Vec pos;
+    Vec rot;
+    GW_PLAYER *player = BoardPlayerGet(playerNo);
+    omObjData *obj;
+
+    func_800797DC_7A3DC(0x111, playerNo);
+    func_8007959C_7A19C(0x3AB);
+    func_80067170_67D70(playerNo, 3);
+    obj = omAddObj(0x1000, 0, 0, -1, func_8010FC00_2BE4C0_name_41);
+    omSetStatBit(obj, 0xA0);
+    obj->work[0] = playerNo;
+    obj->work[1] = 30;
+    pos.x = 1.0f;
+    pos.y = 2.0f;
+    pos.z = 0.0f;
+    func_800B3240_B3E40(&pos, 100.0f, &pos);
+    func_800B31C0_B3DC0(&pos, &player->player_obj->coords, &pos);
+    func_80056658_57258(&player->player_obj->coords, &pos, &rot);
+    func_80056D80_57980(&player->player_obj->coords, &pos, &player->player_obj->coords, 30);
+    player->cur_chain_index = 0;
+    player->cur_space_index = 0;
+    player->next_chain_index = 0;
+    player->next_space_index = 1;
+    player->player_obj->flags |= 1;
+    func_80044494_45094(player->player_obj, 4, 2);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111E60_2C0720_name_41);
 
