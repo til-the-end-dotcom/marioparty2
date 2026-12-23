@@ -99,6 +99,8 @@ typedef struct {
 u16 func_8001F4AC_200AC(char *name);
 extern HmfData_Unk84_Entry2 *D_800FD89C_FE49C;
 
+extern HmfData D_800F8438_F9038;
+
 void func_800268D0_274D0(void) {
     s16 var_a1;
 
@@ -1420,7 +1422,25 @@ void func_8002C810_2D410(HmfModel *model) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C8B8_2D4B8);
+s32 func_8002C8B8_2D4B8(void *data, s32 flags) {
+    s16 ret;
+
+    if (((u8 *)data)[0] != 'M' || ((u8 *)data)[1] != 'T' || ((u8 *)data)[2] != 'N' || ((u8 *)data)[3] != 'X') {
+        D_8010106C_101C6C = 0x2810;
+        D_800FA1AA_FADAA = 0x2811;
+        D_800F8438_F9038.unk0E = 0x2810;
+        func_8001D190_1DD90(&D_800F8438_F9038, data, (s16)flags);
+        ret = func_80038E38_39A38(data, &D_800F8438_F9038);
+        func_80027274_27E74(D_8010106C_101C6C);
+        func_80027274_27E74(D_800FA1AA_FADAA);
+    } else {
+        ret = func_80038F0C_39B0C(data);
+    }
+    if (flags & 8) {
+        D_800FD440_FE040(data);
+    }
+    return ret;
+}
 
 void func_8002C9C0_2D5C0(s16 arg0, s16 arg1) {
     HmfModel *temp_v0;
