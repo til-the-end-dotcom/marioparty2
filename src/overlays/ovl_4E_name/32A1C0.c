@@ -13,6 +13,10 @@ extern s16 D_8010DC24_3355E4_name_4E;
 extern s16 D_8010DC26_3355E6_name_4E;
 extern s16 D_8010DC28_3355E8_name_4E;
 extern s8 D_8010DC21_3355E1_name_4E;
+extern s16 D_8010E5F0_335FB0_name_4E;
+extern s16 D_8010DC90_335650_name_4E;
+extern s16 D_8010E140_335B00_name_4E;
+extern s16 D_8010E618_335FD8_name_4E;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80102800_32A1C0_name_4E);
 
@@ -132,7 +136,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801079EC_32F3AC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107D3C_32F6FC_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107E34_32F7F4_name_4E);
+void func_80107E34_32F7F4_name_4E(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        func_8001AC44_1B844(D_8010E5F0_335FB0_name_4E);
+        func_8008CE5C_8DA5C();
+        func_80050E1C_51A1C();
+        func_80050AE0_516E0();
+        switch (D_8010DC90_335650_name_4E) {
+            case 0:
+                _ClearFlag(0x13);
+                omOvlReturnEx(1);
+                break;
+            case 2:
+                omOvlCallEx(D_8010E140_335B00_name_4E, D_8010E618_335FD8_name_4E, 0x11);
+                break;
+            case 1:
+                _ClearFlag(0x13);
+                omOvlGotoEx(D_8010E140_335B00_name_4E, D_8010E618_335FD8_name_4E, 0x11);
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107F10_32F8D0_name_4E);
 

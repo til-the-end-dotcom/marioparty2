@@ -1,25 +1,16 @@
 #include "common.h"
 #include "engine/graphics.h"
+#include "game/mgplayer.h"
+#include "game/mgobj.h"
 #include "types.h"
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
 
-typedef struct CogsSlotFull84 {
-    omObjData *obj;
-    s16 unk4[10];
-    f32 unk18[10];
-    s16 unk40;
-    s16 unk42;
-    Vec unk44;
-    Vec unk50;
-    Vec unk5C;
-    f32 unk68;
-    f32 unk6C;
-    f32 unk70;
-    f32 unk74;
-    Vec unk78;
-} CogsSlotFull84;
+typedef struct RollCallObj {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x44];
+} RollCallObj; // sizeof 0x48
 
 void func_80109660_1FE000_RollCall(void);
 void func_80108D10_1FD6B0_RollCall(void);
@@ -32,9 +23,16 @@ void func_801031C0_1F7B60_RollCall(omObjData *obj);
 void func_8010327C_1F7C1C_RollCall(omObjData *obj);
 
 extern u16 D_8010163C_10223C[4];
-extern CogsSlotFull84 D_8010A6D0_1FF070_RollCall[];
-extern CogsSlotFull84 D_8010A760_1FF100_RollCall[];
 extern s16 D_8010A4C8_1FEE68_RollCall;
+void func_8010439C_1F8D3C_RollCall(omObjData *obj);
+void func_8010583C_1FA1DC_RollCall(omObjData *obj);
+void func_80105DF4_1FA794_RollCall(omObjData *obj);
+void func_8010759C_1FBF3C_RollCall(omObjData *obj);
+void func_8010791C_1FC2BC_RollCall(omObjData *obj, s32 arg1);
+void func_80109538_1FDED8_RollCall(omObjData *obj);
+void func_80108D6C_1FD70C_RollCall(omObjData *obj);
+extern RollCallObj D_8010A5B0_1FEF50_RollCall[];
+extern const s16 D_8010A490_1FEE30_RollCall[];
 
 void func_80102800_1F71A0_RollCall(void) {
     func_80109660_1FE000_RollCall();
@@ -47,7 +45,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102968_1F
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102994_1F7334_RollCall);
 
 void func_80102A9C_1F743C_RollCall(void) {
-    D_8010A6D0_1FF070_RollCall[0].obj = omAddObj(10, 1, 0, -1, func_80102994_1F7334_RollCall);
+    D_8010A5B0_1FEF50_RollCall[4].obj = omAddObj(10, 1, 0, -1, func_80102994_1F7334_RollCall);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102AD8_1F7478_RollCall);
@@ -55,7 +53,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102AD8_1F
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102C58_1F75F8_RollCall);
 
 void func_80102DD8_1F7778_RollCall(void) {
-    D_8010A760_1FF100_RollCall[0].obj = omAddObj(500, 0, 0, -1, func_80102C58_1F75F8_RollCall);
+    D_8010A5B0_1FEF50_RollCall[6].obj = omAddObj(500, 0, 0, -1, func_80102C58_1F75F8_RollCall);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102E14_1F77B4_RollCall);
@@ -104,7 +102,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801042EC_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010439C_1F8D3C_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801045E8_1F8F88_RollCall);
+void func_801045E8_1F8F88_RollCall(void) {
+    omObjData *obj;
+    RollCallObj *slot;
+    s16 i;
+
+    for (i = 40; i < 43; i++) {
+        slot = &D_8010A5B0_1FEF50_RollCall[i];
+        obj = omAddObj(300, 1, 0, -1, func_8010439C_1F8D3C_RollCall);
+        omSetStatBit(obj, 0xA0);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80104698_1F9038_RollCall);
 
@@ -122,13 +132,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80105738_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010583C_1FA1DC_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80105D44_1FA6E4_RollCall);
+void func_80105D44_1FA6E4_RollCall(void) {
+    omObjData *obj;
+    RollCallObj *slot;
+    s16 i;
+
+    for (i = 40; i < 45; i++) {
+        slot = &D_8010A5B0_1FEF50_RollCall[i];
+        obj = omAddObj(300, 2, 0, -1, func_8010583C_1FA1DC_RollCall);
+        omSetStatBit(obj, 0xA0);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80105DF4_1FA794_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80106078_1FAA18_RollCall);
+void func_80106078_1FAA18_RollCall(omObjData *obj) {
+    obj->model[0] = func_80018A30_19630(0x3B000E, 0x14B9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 4.0f;
+    func_80029714_2A314(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_800297E8_2A3E8(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_800298A4_2A4A4(obj->model[0], 4, 4);
+    func_80029E80_2AA80(obj->model[0], 1, 1);
+    obj->func = func_80105DF4_1FA794_RollCall;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80106138_1FAAD8_RollCall);
+void func_80106138_1FAAD8_RollCall(void) {
+    omObjData *obj;
+    RollCallObj *slot;
+    s16 i;
+
+    for (i = 45; i < 50; i++) {
+        slot = &D_8010A5B0_1FEF50_RollCall[i];
+        obj = omAddObj(450, 2, 0, -1, func_80106078_1FAA18_RollCall);
+        omSetStatBit(obj, 0xA0);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801061E8_1FAB88_RollCall);
 
@@ -150,7 +195,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801074EC_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010759C_1FBF3C_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801077EC_1FC18C_RollCall);
+void func_801077EC_1FC18C_RollCall(void) {
+    omObjData *obj;
+    RollCallObj *slot;
+    s16 i;
+
+    for (i = 40; i < 43; i++) {
+        slot = &D_8010A5B0_1FEF50_RollCall[i];
+        obj = omAddObj(300, 2, 0, -1, func_8010759C_1FBF3C_RollCall);
+        omSetStatBit(obj, 0xA0);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 void func_8010789C_1FC23C_RollCall(s32 arg0) {
     D_800F9D24_FA924[gPlayers[arg0].port] = 0;
@@ -169,11 +226,20 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", D_8010A450_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80107A3C_1FC3DC_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80107B94_1FC534_RollCall);
+void func_80107B94_1FC534_RollCall(omObjData *obj) {
+    func_8010791C_1FC2BC_RollCall(obj, 3);
+    func_80029E80_2AA80(obj->model[0], 1, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80107BD0_1FC570_RollCall);
+void func_80107BD0_1FC570_RollCall(omObjData *obj) {
+    func_8010791C_1FC2BC_RollCall(obj, 1);
+    func_80029E80_2AA80(obj->model[0], 2, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80107C0C_1FC5AC_RollCall);
+void func_80107C0C_1FC5AC_RollCall(omObjData *obj) {
+    func_8010791C_1FC2BC_RollCall(obj, 0);
+    func_80029E80_2AA80(obj->model[0], 2, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80107C48_1FC5E8_RollCall);
 
@@ -221,9 +287,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010945C_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109538_1FDED8_RollCall);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", D_8010A490_1FEE30_RollCall);
+const s16 D_8010A490_1FEE30_RollCall[] = {0x8260, 0x8261, 0x8262, 0};
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109660_1FE000_RollCall);
+void func_80109660_1FE000_RollCall(void) {
+    s16 camIndex;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(0x134);
+    omInitObjMan(80, 0);
+    func_80079128_79D28();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, func_80079E60_7AA60), 0xA0);
+    func_80018E30_19A30(1);
+    camIndex = func_80018E78_19A78();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(camIndex, 35.0f, 80.0f, 8000.0f);
+    func_80026D28_27928(1);
+    func_80026E00_27A00(0, -20.0f, 40.0f, 100.0f);
+    func_80026DAC_279AC(0, 0x90, 0x90, 0x90);
+    func_80026E00_27A00(1, -20.0f, 40.0f, 100.0f);
+    func_80026DAC_279AC(1, 0xFF, 0xFF, 0xFF);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_80109538_1FDED8_RollCall);
+    omAddObj(2000, 0, 0, -1, func_80108D6C_1FD70C_RollCall);
+    func_8007273C_7333C(D_8010A490_1FEE30_RollCall, 0);
+    func_8007273C_7333C(D_8010A490_1FEE30_RollCall, 1);
+}
 
 f32 func_80109844_1FE1E4_RollCall(f32 x) {
     s32 region;

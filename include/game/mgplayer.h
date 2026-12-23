@@ -11,8 +11,17 @@ typedef struct {
     /* 0x08 */ s32 unk08;
 } MgPlayerMotion;
 
+typedef struct MinigameTimerC {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ u16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ f32 unk0C;
+} MinigameTimerC;
+
 typedef struct {
-    /* 0x000 */ s8 unk00[6];
+    /* 0x000 */ u8 unk00[6];
     /* 0x006 */ u16 unk06;
     /* 0x008 */ s32 unk08;
     /* 0x00C */ s32 unk0C;
@@ -58,19 +67,18 @@ typedef struct {
     /* 0x0AC */ f32 unkAC;
     /* 0x0B0 */ f32 unkB0;
     /* 0x0B4 */ f32 unkB4;
-    /* 0x0B8 */ char unkB8[0xB];
+    /* 0x0B8 */ f32 unkB8;
+    /* 0x0BC */ char unkBC[7];
     /* 0x0C3 */ s8 unkC3;
     /* 0x0C4 */ s8 unkC4;
     /* 0x0C5 */ char unkC5[3];
     /* 0x0C8 */ omObjData *unkC8;
     /* 0x0CC */ f32 unkCC;
     /* 0x0D0 */ u16 unkD0;
-    /* 0x0D2 */ s16 unkD2;
+    /* 0x0D2 */ u16 unkD2;
     /* 0x0D4 */ char unkD4[2];
-    /* 0x0D6 */ s16 unkD6;
-    /* 0x0D8 */ u16 unkD8;
-    /* 0x0DA */ u16 unkDA;
-    /* 0x0DC */ char unkDC[0xC];
+    /* 0x0D6 */ u16 unkD6;
+    /* 0x0D8 */ MinigameTimerC timer;
     /* 0x0E8 */ MgPlayerMotion *unkE8;
     /* 0x0EC */ char unkEC[6];
     /* 0x0F2 */ u8 unkF2[0x12];

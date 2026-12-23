@@ -80,6 +80,10 @@ extern omObjData *D_8010D888_1D1C38_MagnetCarta;
 extern CoconutConkWork D_8010CFA0_1D1350_MagnetCarta[50];
 extern s16 D_8010DBB8_1D1F68_MagnetCarta;
 extern omObjData *D_8010C030_1D03E0_MagnetCarta;
+void func_8010AB44_1CEEF4_MagnetCarta(omObjData *obj);
+void func_80108A6C_1CCE1C_MagnetCarta(omObjData *obj);
+extern HuSprite_Unk84_Struct *D_8010DBC0_1D1F70_MagnetCarta;
+extern const s16 D_8010B770_1CFB20_MagnetCarta[];
 
 void func_80102800_1C6BB0_MagnetCarta(void) {
     func_8010ACB4_1CF064_MagnetCarta();
@@ -108,7 +112,28 @@ void func_80102AB0_1C6E60_MagnetCarta(void) {
     D_8010D888_1D1C38_MagnetCarta = omAddObj(10, 2, 0, -1, func_801028FC_1C6CAC_MagnetCarta);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102AF8_1C6EA8_MagnetCarta);
+void func_80102AF8_1C6EA8_MagnetCarta(Gfx **gfxp) {
+    Gfx *gfx = *gfxp;
+    s32 i;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_8010DBC0_1D1F70_MagnetCarta->unk0C);
+    for (i = 0; i < 80; i += 4) {
+        gDPLoadTextureTile(gfx++, D_8010DBC0_1D1F70_MagnetCarta->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, 0, i, 319, i + 3, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 4 << 2);
+        gSPTextureRectangle(gfx++, 0, (i + 160) << 2, 320 << 2, (i + 164) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_80102E14_1C71C4_MagnetCarta(void) {
 }
@@ -255,9 +280,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010A9E0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010AB44_1CEEF4_MagnetCarta);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", D_8010B770_1CFB20_MagnetCarta);
+const s16 D_8010B770_1CFB20_MagnetCarta[] = {0x8260, 0x8261, 0x8262, 0};
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010ACB4_1CF064_MagnetCarta);
+void func_8010ACB4_1CF064_MagnetCarta(void) {
+    omObjData *obj;
+
+    func_8002D4D0_2E0D0(50);
+    func_80020D20_21920(0x46);
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80026DAC_279AC(0, 0x40, 0x40, 0x60);
+    func_80026DAC_279AC(1, 0x40, 0x40, 0x40);
+    func_80026E00_27A00(1, 0.0f, 0.0f, 100.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_80079FF4_7ABF4);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_80018E30_19A30(2);
+    func_80018F58_19B58(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(0, 21.176f, 80.0f, 8000.0f);
+    ScissorSet(1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(1, 21.176f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_8010AB44_1CEEF4_MagnetCarta);
+    omAddObj(1000, 0, 0, -1, func_80108A6C_1CCE1C_MagnetCarta);
+    func_8007273C_7333C(D_8010B770_1CFB20_MagnetCarta, 0);
+    func_8007273C_7333C(D_8010B770_1CFB20_MagnetCarta, 1);
+}
 
 f32 func_8010AEE0_1CF290_MagnetCarta(f32 x, f32 z) {
     f32 angle = func_800B75A8_B81A8(x, z);

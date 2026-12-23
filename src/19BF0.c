@@ -1,15 +1,6 @@
 #include "common.h"
 #include "game/mgplayer.h"
 
-typedef struct MinigameTimerC {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ u16 unk02;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s32 unk08;
-    /* 0x0C */ f32 unk0C;
-} MinigameTimerC;
-
 void func_80019114_19D14(u8 mdl);
 typedef struct MinigameE5848Work {
     /* 0x00 */ char unk00[0x38];
@@ -331,11 +322,11 @@ void func_80019B44_1A744(MinigameTimerC *arg0, u16 arg1, u16 arg2, u16 arg3, s16
 s32 func_80019B70_1A770(omObjData *arg0, u16 arg1) {
     MgPlayerData *temp_data = arg0->data;
 
-    return temp_data->unkDA == arg1;
+    return temp_data->timer.unk02 == arg1;
 }
 
 s32 func_80019B88_1A788(MgPlayerData *arg0, u16 arg1) {
-    return arg0->unkDA == arg1;
+    return arg0->timer.unk02 == arg1;
 }
 
 s32 func_80019B9C_1A79C(omObjData *obj, u16 motion) {

@@ -33,4 +33,19 @@ void func_8000BF8C_CB8C(omObjData *, f32, f32);
 void func_8000BFA8_CBA8(omObjData *, f32, f32, f32);
 void func_8000BFF0_CBF0(omObjData *);
 
+extern u8 D_800BF794_C0394;
+extern u8 D_800BF798_C0398;
+extern f32 D_800BF7A4_C03A4;
+extern f32 D_800F94A0_FA0A0;
+extern f32 D_80101308_101F08;
+extern s32 D_800F9D30_FA930[];
+
+f32 func_800023CC_2FCC(omObjData *, f32, f32, f32, Vec *);
+void func_80005110_5D10(void);
+s32 func_8000DC10_E810(Vec *, MgObjWork *);
+f32 func_8002DBA4_2E7A4(f32, f32, f32, s16 (*)[3], s16 *);
+void func_8002F2C4_2FEC4(s16, void *, void *, f32 *);
+s16 *func_8002F848_30448(void *);
+void func_8003C984_3D584(s16, Vec *);
+
 #endif

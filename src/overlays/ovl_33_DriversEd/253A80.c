@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "types.h"
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
@@ -44,6 +45,7 @@ extern s8 D_80108680_259900_DriversEd;
 extern s16 D_80108682_259902_DriversEd;
 extern s8 D_801086DB_25995B_DriversEd;
 extern omObjData *D_80108720_2599A0_DriversEd;
+extern const s16 D_80108650_2598D0_DriversEd[];
 
 void func_80102800_253A80_DriversEd(void) {
     func_801075F0_258870_DriversEd();
@@ -210,9 +212,29 @@ void func_80107530_2587B0_DriversEd(omObjData *obj) {
     omAddObj(600, 0, 0, -1, func_8010443C_2556BC_DriversEd);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_80108650_2598D0_DriversEd);
+const s16 D_80108650_2598D0_DriversEd[] = {0x8260, 0x8261, 0x8262, 0};
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_801075F0_258870_DriversEd);
+void func_801075F0_258870_DriversEd(void) {
+    s16 camIndex;
+
+    func_8002D4D0_2E0D0(10);
+    func_80020D20_21920(0x50);
+    omInitObjMan(160, 0);
+    func_80079128_79D28();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, func_80079E60_7AA60), 0xA0);
+    func_80018E30_19A30(1);
+    camIndex = func_80018E78_19A78();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_800202DC_20EDC(camIndex, 21.176f, 80.0f, 8000.0f);
+    D_800FA606_FB206 = 0;
+    D_800FC87A_FD47A = 0;
+    D_800F8FE0_F9BE0 = 0;
+    omAddObj(1000, 0, 0, -1, func_80107530_2587B0_DriversEd);
+    omAddObj(1000, 0, 0, -1, func_801057E8_256A68_DriversEd);
+    func_8007273C_7333C(D_80108650_2598D0_DriversEd, 0);
+    func_8007273C_7333C(D_80108650_2598D0_DriversEd, 1);
+}
 
 f32 func_80107780_258A00_DriversEd(f32 x) {
     s32 region;

@@ -68,17 +68,6 @@ f32 func_8000DA2C_E62C(f32, f32, f32, f32);
 void func_8000C584_D184(MinigameSeWork *work, s32 se);
 void func_8000DF74_EB74(MinigameSeWork *, f32, f32);
 
-typedef struct MinigameE30B8Work {
-    /* 0x00 */ char unk00[6];
-    /* 0x06 */ u16 flags;
-    /* 0x08 */ char unk08[0x94];
-    /* 0x9C */ f32 radius;
-    /* 0xA0 */ f32 minX;
-    /* 0xA4 */ f32 minZ;
-    /* 0xA8 */ f32 maxX;
-    /* 0xAC */ f32 maxZ;
-} MinigameE30B8Work;
-
 void func_8000CE80_DA80(s16 *, s16 *);
 extern s32 D_800BF860_C0460[];
 s16 func_80025384_25F84(s16 model, s16 arg1, s16 arg2, s32 arg3);
@@ -820,7 +809,7 @@ s32 func_8000DB30_E730(MinigameArea *area, Vec *pos, f32 margin) {
     return 0;
 }
 
-s32 func_8000DC10_E810(Vec *pos, MinigameE30B8Work *work) {
+s32 func_8000DC10_E810(Vec *pos, MgObjWork *work) {
     f32 x;
     f32 z;
 

@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 #include "game/object.h"
+void func_80103154_239034_SlotCarDerby(omObjData *obj);
+s32 func_80019B9C_1A79C(omObjData *, u16);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC50_245B30_SlotCarDerby);
 
@@ -42,7 +44,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801030D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80103154_239034_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801032A0_239180_SlotCarDerby);
+void func_801032A0_239180_SlotCarDerby(omObjData *obj) {
+    func_80103154_239034_SlotCarDerby(obj);
+    func_80019B9C_1A79C(obj, 0);
+    func_80103874_239754_SlotCarDerby(obj->model[0], 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801032E0_2391C0_SlotCarDerby);
 

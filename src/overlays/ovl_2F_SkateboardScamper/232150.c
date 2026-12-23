@@ -8,12 +8,6 @@ typedef struct UnkTiltWork {
 } UnkTiltWork;
 
 extern f32 D_800FA5BC_FB1BC[];
-extern u8 D_800BF794_C0394;
-extern u8 D_800BF798_C0398;
-extern f32 D_800BF7A4_C03A4;
-extern f32 D_800F94A0_FA0A0;
-extern f32 D_80101308_101F08;
-extern s32 D_800F9D30_FA930[];
 extern f32 D_800BF7C0_C03C0;
 extern f32 D_800BF7C4_C03C4;
 extern f32 D_800BF7C8_C03C8;
@@ -29,15 +23,8 @@ extern s32 D_80108B70_2384C0_SkateboardScamper;
 extern s32 D_80108B78_2384C8_SkateboardScamper;
 extern s32 D_80108B7C_2384CC_SkateboardScamper;
 
-f32 func_800023CC_2FCC(omObjData *, f32, f32, f32, Vec *);
-void func_80005110_5D10(void);
 void func_80006F34_7B34(omObjData *, f32 *, f32);
-s32 func_8000DC10_E810(f32 *, MgObjWork *);
 s32 func_80019CA4_1A8A4(omObjData *, u16);
-f32 func_8002DBA4_2E7A4(f32, f32, f32, s16 (*)[3], s16 *);
-void func_8002F2C4_2FEC4(s16, void *, void *, f32 *);
-s16 *func_8002F848_30448(void *);
-void func_8003C984_3D584(s16, Vec *);
 f32 func_80106300_235C50_SkateboardScamper(f32);
 void func_8002CD6C_2D96C(s32);
 void func_801054BC_234E0C_SkateboardScamper(omObjData *);
@@ -286,7 +273,7 @@ f32 func_80106358_235CA8_SkateboardScamper(omObjData *obj, f32 angle, f32 x, f32
     if (!(work->unk00[D_800BF794_C0394] & 1)) {
         floor = D_800FC7B0_FD3B0[D_800BF794_C0394]->data;
         if (floor->flags & 0x1A) {
-            if (func_8000DC10_E810(pos, floor) == 1) {
+            if (func_8000DC10_E810((Vec *)pos, floor) == 1) {
                 height = floor->unk14;
                 if (height > top && height < y + 150.0f) {
                     top = height;

@@ -1,10 +1,6 @@
 #include "common.h"
+#include "game/mgmode.h"
 #include "types.h"
-
-typedef struct MgmodePair {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ u16 unk02;
-} MgmodePair;
 
 typedef struct ItemSlotEntry {
     /* 0x00 */ s16 obj;
@@ -36,6 +32,17 @@ extern omObjData *D_8010DC6C_33562C_name_4E;
 extern s16 D_8010DC7A_33563A_name_4E;
 extern s16 D_8010DC7E_33563E_name_4E;
 extern s16 D_8010DC7C_33563C_name_4E;
+extern u8 D_8010DC77_335637_name_4E;
+extern u8 D_8010D77C_33513C_name_4E[];
+extern s16 D_8010D784_335144_name_4E[];
+void func_8010C708_3340C8_name_4E(ModelPose *, s16, s16);
+extern s16 D_8010E154_335B14_name_4E;
+extern s16 D_8010E5F0_335FB0_name_4E;
+void func_8010C4AC_333E6C_name_4E(void);
+extern s16 D_8010DC92_335652_name_4E[];
+extern s16 D_8010DCB0_335670_name_4E[];
+extern s8 D_800FD3E8_FDFE8[8][5]; // last five minigames of each type
+extern s8 D_800F950A_FA10A[8];
 
 s32 func_80109840_331200_name_4E(u32 seed) {
     u32 hi;
@@ -73,7 +80,17 @@ void func_80109988_331348_name_4E(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_801099D4_331394_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010A244_331C04_name_4E);
+void func_8010A244_331C04_name_4E(void) {
+    s32 type;
+    s32 i;
+
+    for (type = 0; type < 8; type++) {
+        for (i = 0; i < 5; i++) {
+            D_800FD3E8_FDFE8[type][i] = -1;
+        }
+        D_800F950A_FA10A[type] = 0;
+    }
+}
 
 void func_8010A2A0_331C60_name_4E(void) {
     s32 i;
@@ -127,9 +144,40 @@ void func_8010A300_331CC0_name_4E(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010A438_331DF8_name_4E);
+void func_8010A438_331DF8_name_4E(s32 arg0) {
+    void *data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010A588_331F48_name_4E);
+    if (D_8010DC78_335638_name_4E == -1) {
+        D_8010DC78_335638_name_4E = SprCreate(1, 5);
+        data = DataRead(0xA0165);
+        D_8010DC7A_33563A_name_4E = SprAnimRead(data);
+        DataClose(data);
+        SprAnimSet(D_8010DC78_335638_name_4E, 0, D_8010DC7A_33563A_name_4E, 0);
+        SprPrioSet(D_8010DC78_335638_name_4E, 0, 0x3000);
+        SprAttrSet(D_8010DC78_335638_name_4E, 0, 0x1000);
+        SprPosSet(D_8010DC78_335638_name_4E, 0, 160, D_8010D77C_33513C_name_4E[D_8010DC77_335637_name_4E] + D_8010DC30_3355F0_name_4E[0].y);
+        if (arg0 != 0 && !(rand8() & 1)) {
+            func_80082450_83050(D_8010DC78_335638_name_4E, 0, 0xAD, 0x71, 0xFE);
+        } else {
+            func_80082450_83050(D_8010DC78_335638_name_4E, 0, 0x35, 0x9D, 0xE6);
+        }
+    }
+}
+
+void func_8010A588_331F48_name_4E(void) {
+    void *data;
+
+    if (D_8010DC7C_33563C_name_4E == -1) {
+        D_8010DC7C_33563C_name_4E = SprCreate(1, 5);
+        data = DataRead(0xA001B);
+        D_8010DC7E_33563E_name_4E = SprAnimRead(data);
+        DataClose(data);
+        SprAnimSet(D_8010DC7C_33563C_name_4E, 0, D_8010DC7E_33563E_name_4E, 0);
+        SprPrioSet(D_8010DC7C_33563C_name_4E, 0, 1);
+        SprAttrSet(D_8010DC7C_33563C_name_4E, 0, 0x1000);
+        SprPosSet(D_8010DC7C_33563C_name_4E, 0, 50, D_8010D784_335144_name_4E[D_8010DC77_335637_name_4E]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010A660_332020_name_4E);
 
@@ -149,7 +197,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010B528_332EE8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010BCB8_333678_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010C218_333BD8_name_4E);
+void func_8010C218_333BD8_name_4E(void) {
+    s16 prev;
+    s16 i;
+    s16 x0;
+    s16 dx;
+    s16 y0;
+    s16 dy;
+    f32 s;
+
+    prev = -1;
+    D_8010E154_335B14_name_4E = 0;
+    D_8010E5F0_335FB0_name_4E = func_8001AAAC_1B6AC(func_8001A2F8_1AEF8(0x900F8), 0, 1);
+    func_8001A788_1B388(D_8010E5F0_335FB0_name_4E, 0x4800);
+    espPosSet(D_8010E5F0_335FB0_name_4E, 160, 120);
+    espDispOff(D_8010E5F0_335FB0_name_4E);
+    D_8010DC84_335644_name_4E = 160;
+    D_8010DC86_335646_name_4E = 120;
+    D_8010DC88_335648_name_4E = 10;
+    omAddPrcObj(func_8010C4AC_333E6C_name_4E, 0x3F00, 0x100, 0);
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_8010E154_335B14_name_4E != 0) {
+            if (prev != D_8010DC8A_33564A_name_4E && D_8010DC8A_33564A_name_4E != -1) {
+                x0 = D_8010DC84_335644_name_4E;
+                y0 = D_8010DC86_335646_name_4E;
+                dx = D_8010DC80_335640_name_4E[D_8010DC8A_33564A_name_4E].unk00 - D_8010DC84_335644_name_4E;
+                dy = D_8010DC80_335640_name_4E[D_8010DC8A_33564A_name_4E].unk02 - D_8010DC86_335646_name_4E;
+                for (i = 1; i <= D_8010DC88_335648_name_4E; i++) {
+                    s = func_800B83C0_B8FC0(90.0f / D_8010DC88_335648_name_4E * i);
+                    D_8010DC84_335644_name_4E = (s16)(x0 + dx * s);
+                    D_8010DC86_335646_name_4E = (s16)(y0 + dy * s);
+                    espPosSet(D_8010E5F0_335FB0_name_4E, D_8010DC84_335644_name_4E, D_8010DC86_335646_name_4E);
+                    HuPrcVSleep();
+                }
+                prev = D_8010DC8A_33564A_name_4E;
+            }
+        } else {
+            prev = D_8010DC8A_33564A_name_4E;
+        }
+        espPosSet(D_8010E5F0_335FB0_name_4E, D_8010DC84_335644_name_4E, D_8010DC86_335646_name_4E);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010C4AC_333E6C_name_4E);
 
@@ -172,7 +261,21 @@ void func_8010C60C_333FCC_name_4E(s16 arg0) {
     D_8010DC8A_33564A_name_4E = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010C618_333FD8_name_4E);
+void func_8010C618_333FD8_name_4E(ModelPose *poses) {
+    ModelPose *pose = poses;
+    s16 model;
+    s16 i;
+
+    for (i = 0; pose->file != -1; pose++, i++) {
+        model = func_80018A98_19698(pose->file, pose->attr);
+        D_8010DC92_335652_name_4E[i] = model;
+        func_8010C708_3340C8_name_4E(poses, i, model);
+        D_8010DCB0_335670_name_4E[i] = func_80029E14_2AA14(model);
+        if (D_8010DCB0_335670_name_4E[i] != -1) {
+            func_80029E80_2AA80(model, -1, pose->motAttr);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/331200", func_8010C708_3340C8_name_4E);
 

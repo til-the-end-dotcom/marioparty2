@@ -1,5 +1,9 @@
 #include "common.h"
+#include "game/mgobj.h"
 #include "types.h"
+extern f32 D_8010105C_101C5C;
+extern f32 D_80101300_101F00;
+void func_8000C004_CC04(omObjData *);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", D_8010C960_19B500_BobsledRun);
 
@@ -34,11 +38,68 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80103F24_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80104084_192C24_BobsledRun);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80104490_193030_BobsledRun);
+void func_80104490_193030_BobsledRun(omObjData *obj) {
+    MgObjWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80104578_193118_BobsledRun);
+    D_80101300_101F00 = D_8010105C_101C5C = 0.8f;
+    obj->model[0] = func_80018A30_19630(0x290004, 0x220D9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_80029714_2A314(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = func_80027154_27D54(sizeof(MgObjWork), 0x7918);
+    obj->data = work;
+    func_800B0EF0_B1AF0(work, 0, sizeof(MgObjWork));
+    obj->func = NULL;
+    work->unk03 = 1;
+    func_8000C004_CC04(obj);
+    func_8000BE8C_CA8C(obj, 0.1f);
+    func_8000BEA4_CAA4(obj, 25.0f);
+    work->unk04 = 2;
+    func_8000BFF0_CBF0(obj);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80104660_193200_BobsledRun);
+void func_80104578_193118_BobsledRun(omObjData *obj) {
+    MgObjWork *work;
+
+    D_80101300_101F00 = D_8010105C_101C5C = 0.8f;
+    obj->model[0] = func_80018A30_19630(0x290005, 0x220D9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_80029714_2A314(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = func_80027154_27D54(sizeof(MgObjWork), 0x7918);
+    obj->data = work;
+    func_800B0EF0_B1AF0(work, 0, sizeof(MgObjWork));
+    obj->func = NULL;
+    work->unk03 = 1;
+    func_8000C004_CC04(obj);
+    func_8000BE8C_CA8C(obj, 0.1f);
+    func_8000BEA4_CAA4(obj, 25.0f);
+    work->unk04 = 3;
+    func_8000BFF0_CBF0(obj);
+}
+
+void func_80104660_193200_BobsledRun(omObjData *obj) {
+    MgObjWork *work;
+
+    D_80101300_101F00 = D_8010105C_101C5C = 0.8f;
+    obj->model[0] = func_80018A30_19630(0x290006, 0x220D9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_80029714_2A314(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = func_80027154_27D54(sizeof(MgObjWork), 0x7918);
+    obj->data = work;
+    func_800B0EF0_B1AF0(work, 0, sizeof(MgObjWork));
+    obj->func = NULL;
+    work->unk03 = 1;
+    func_8000C004_CC04(obj);
+    func_8000BE8C_CA8C(obj, 0.1f);
+    func_8000BEA4_CAA4(obj, 25.0f);
+    work->unk04 = 4;
+    func_8000BFF0_CBF0(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80104748_1932E8_BobsledRun);
 
