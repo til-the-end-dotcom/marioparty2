@@ -36,4 +36,12 @@ extern f32 D_800FA610_FB210;
 extern Vec D_800FD474_FE074;
 extern Vec D_8010274C_10334C;
 
+extern s32 D_800F8708_F9308;
+extern s16 D_800E1F50_E2B50;
+extern s16 D_800E1F80_E2B80;
+extern s16 D_800E1F88_E2B88;
+extern s16 D_800E1FA2_E2BA2;
+extern s16 D_800CCC64_CD864;
+extern u8 D_800F851A_F911A;
+
 #endif //_TYPES_H_

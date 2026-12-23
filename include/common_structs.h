@@ -79,7 +79,7 @@ typedef struct GW_PLAYER {
 /* 0x18 */ char unk_18;
 /* 0x19 */ s8 item;
 /* 0x1A */ s8 turn_status;
-/* 0x1B */ s8 player_space_color; //(color for minigame dividing)
+/* 0x1B */ u8 player_space_color; //(color for minigame dividing)
 /* 0x1C */ u8 turn; //player index
 /* 0x1D */ char unk_1D[3];
 /* 0x20 */ void* unk_20;

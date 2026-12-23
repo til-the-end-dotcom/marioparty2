@@ -138,4 +138,7 @@ void func_800884AC_890AC(s16);
 void func_8008D808_8E408(s16 winId, s32 arg1);
 s32 func_80011308_11F08(s32);
 
+void func_80061BD8_627D8(void);
+void func_80062294_62E94(void);
+
 #endif

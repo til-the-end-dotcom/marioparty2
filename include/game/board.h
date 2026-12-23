@@ -108,10 +108,11 @@ typedef struct BoardStatus {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk1;
     /* 0x02 */ u8 unk2[2];
-    /* 0x04 */ s8 unk4[2];
-    /* 0x06 */ u8 unk_06;
+    /* 0x04 */ u8 spaceType;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 uiVisible;
     /* 0x07 */ char pad7[1];
-    /* 0x08 */ s16 unk_08;
+    /* 0x08 */ s16 spriteGroup;
     /* 0x0A */ char padA[2];
     /* 0x0C */ s16 unk_0C;
     /* 0x0E */ char padE[2];
@@ -123,12 +124,12 @@ typedef struct BoardStatus {
     /* 0x24 */ f32 unk_24;
     /* 0x28 */ f32 unk_28;
     /* 0x2C */ f32 unk_2C;
-    /* 0x30 */ s32 unk30;                           /* inferred */
+    /* 0x30 */ omObjData* unk30;
     /* 0x34 */ char pad34[2];
     /* 0x36 */ s16 unk_36;
     /* 0x38 */ u8 unk_38[12];
     /* 0x44 */ s16 unk_44[2];
-} BoardStatus;
+} BoardStatus; // sizeof 0x48
 
 typedef struct HvqHeader {
     u32 magic;

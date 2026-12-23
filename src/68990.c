@@ -1,28 +1,72 @@
 #include "common.h"
+#include "game/gamework_data.h"
+
+void func_80067E78_68A78(s16 bitPos, s16 *byteIdx, s16 *bitIdx);
 
 extern u8 D_800F8CD8[];
+extern s32 D_800E2040_E2C40;
 
 INCLUDE_ASM("asm/nonmatchings/68990", func_80067D90_68990);
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067E6C_68A6C);
+void func_80067E6C_68A6C(s16 arg0) {
+    GwSystem.chosenMinigameIndex = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/68990", func_80067E78_68A78);
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067EF8_68AF8);
+void func_80067EF8_68AF8(s16 bitPos) {
+    s16 outBytePos;
+    s16 outBitPos;
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067F4C_68B4C);
+    func_80067E78_68A78(bitPos, &outBytePos, &outBitPos);
+    D_800F8C60.mgUnlock[outBytePos] |= (1 << outBitPos);
+}
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067F94_68B94);
+s16 func_80067F4C_68B4C(s16 arg0) {
+    s16 sp10;
+    s16 sp12;
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80067FE8_68BE8);
+    func_80067E78_68A78(arg0, &sp10, &sp12);
+    return D_800F8C60.mgUnlock[sp10] & (1 << sp12);
+}
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80068040_68C40);
+void func_80067F94_68B94(s16 bitPos) {
+    s16 outBytePos;
+    s16 outBitPos;
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80068088_68C88);
+    func_80067E78_68A78(bitPos, &outBytePos, &outBitPos);
+    D_800F8C60.unk_25[outBytePos] |= (1 << outBitPos);
+}
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_800680D4_68CD4);
+void func_80067FE8_68BE8(s16 bitPos) {
+    s16 outBytePos;
+    s16 outBitPos;
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_800680EC_68CEC);
+    func_80067E78_68A78(bitPos, &outBytePos, &outBitPos);
+    D_800F8C60.unk_25[outBytePos] &= ~(1 << outBitPos);
+}
+
+s16 func_80068040_68C40(s16 arg0) {
+    s16 sp10;
+    s16 sp12;
+
+    func_80067E78_68A78(arg0, &sp10, &sp12);
+    return D_800F8C60.unk_25[sp10] & (1 << sp12);
+}
+
+void func_80068088_68C88(s16 arg0, u16 arg1) {
+    if (_CheckFlag(0x15) == 0) {
+        D_800F8C60.mgRecord[arg0] = arg1;
+    }
+}
+
+u16 func_800680D4_68CD4(s16 arg0) {
+    return D_800F8C60.mgRecord[arg0];
+}
+
+void func_800680EC_68CEC(s16 arg0) {
+    GwSystem.current_board_index = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/68990", func_800680F8_68CF8);
 
@@ -103,6 +147,14 @@ void _ClearFlag(s32 input) {
     D_800F8CD8[byteIndex] = D_800F8CD8[byteIndex] & ~(1 << (input - (bitIndex)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80068410_69010);
+void func_80068410_69010(void) {
+    if (HuGetPadInserted(0) != FALSE) {
+        D_800E2040_E2C40 = TRUE;
+        return;
+    }
+    D_800E2040_E2C40 = FALSE;
+}
 
-INCLUDE_ASM("asm/nonmatchings/68990", func_80068448_69048);
+s32 func_80068448_69048(void) {
+    return D_800E2040_E2C40;
+}
