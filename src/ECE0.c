@@ -2411,7 +2411,225 @@ s32 func_80011A28_12628(u8 *base, UnkAudioTblHeader *hdr) {
 
 #define SFX(slot) ((UnkSfx3FB4 *)&D_800D58E4_D64E4->unk08[slot])
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80011AF8_126F8);
+void func_80011AF8_126F8(void) {
+    UnkSfxCmd3FB4 *msg;
+    UnkSfx3FB4 *e;
+    UnkSfx3FB4 *e2;
+    s32 i;
+    s32 n;
+
+    for (n = 0; n < D_800D58E4_D64E4->unk38; n++) {
+        msg = (UnkSfxCmd3FB4 *)&D_800D58E4_D64E4->cmds[n];
+        e = SFX(msg->slot);
+        switch (msg->type) {
+            case 0:
+                e->flags |= 2;
+                e->state = 3;
+                break;
+            case 1:
+                e->flags |= 1;
+                e->unk1E = msg->arg.b.b3 & 0xF;
+                e->count = msg->arg.i >> 4;
+                break;
+            case 2:
+                e->vol = msg->arg.b.b3;
+                if (e->flags & 3) {
+                    e->flags |= 0x10;
+                } else {
+                    e->flags |= 0x4000;
+                    if (e->count != 0) {
+                        for (i = 0; i < e->count; i++) {
+                            e2 = SFX(e->links[i].idx);
+                            if (e2->id == e->links[i].id) {
+                                e2->vol = msg->arg.b.b3;
+                                e2->flags |= 0x4000;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 4:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    e2->vol = msg->arg.b.b3;
+                    if (e2->flags & 3) {
+                        e2->flags |= 0x10;
+                    } else {
+                        e2->flags |= 0x4000;
+                    }
+                }
+                break;
+            case 3:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    if (e2->state == 4) {
+                        e2->flags |= 0x4000;
+                    }
+                }
+                D_800D58E4_D64E4->unk2F = msg->arg.b.b3;
+                D_800D58E4_D64E4->unk31 = 0x7F;
+                D_800D58E4_D64E4->unk24 = 0;
+                break;
+            case 5:
+                e->pitch = msg->arg.s.lo;
+                if (e->flags & 3) {
+                    e->flags |= 0x40;
+                } else {
+                    e->flags |= 0x20000;
+                    if (e->count != 0) {
+                        for (i = 0; i < e->count; i++) {
+                            e2 = SFX(e->links[i].idx);
+                            if (e2->id == e->links[i].id) {
+                                e2->pitch = msg->arg.s.lo;
+                                e2->flags |= 0x20000;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 6:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    e2->pitch = msg->arg.s.lo;
+                    if (e2->flags & 3) {
+                        e2->flags |= 0x40;
+                    } else {
+                        e2->flags |= 0x20000;
+                    }
+                }
+                break;
+            case 7:
+                e->pan = msg->arg.b.b3;
+                if (e->flags & 3) {
+                    e->flags |= 0x20;
+                } else {
+                    e->flags |= 0x8000;
+                    if (e->count != 0) {
+                        for (i = 0; i < e->count; i++) {
+                            e2 = SFX(e->links[i].idx);
+                            if (e2->id == e->links[i].id) {
+                                e2->pan = msg->arg.b.b3;
+                                e2->flags |= 0x8000;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 8:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    e2->pan = msg->arg.b.b3;
+                    if (e2->flags & 3) {
+                        e2->flags |= 0x20;
+                    } else {
+                        e2->flags |= 0x8000;
+                    }
+                }
+                break;
+            case 9:
+                e->fxmix = msg->arg.b.b3;
+                if (e->flags & 3) {
+                    e->flags |= 0x80;
+                } else {
+                    e->flags |= 0x10000;
+                    if (e->count != 0) {
+                        for (i = 0; i < e->count; i++) {
+                            e2 = SFX(e->links[i].idx);
+                            if (e2->id == e->links[i].id) {
+                                e2->fxmix = msg->arg.b.b3;
+                                e2->flags |= 0x10000;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 10:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    e2->fxmix = msg->arg.b.b3;
+                    if (e2->flags & 3) {
+                        e2->flags |= 0x80;
+                    } else {
+                        e2->flags |= 0x10000;
+                    }
+                }
+                break;
+            case 11:
+                func_8001240C_1300C((struct UnkStruct_800048D0 *)e);
+                if (e->count != 0) {
+                    for (i = 0; i < e->count; i++) {
+                        e2 = SFX(e->links[i].idx);
+                        if (e2->id == e->links[i].id) {
+                            func_8001240C_1300C((struct UnkStruct_800048D0 *)e2);
+                        }
+                    }
+                }
+                break;
+            case 12:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    func_8001240C_1300C((struct UnkStruct_800048D0 *)SFX(i));
+                }
+                break;
+            case 13:
+                D_800D58E4_D64E4->unk24 = (msg->arg.i <= 0) ? 1 : msg->arg.i;
+                D_800D58E4_D64E4->unk20 = 0x7F000000 / D_800D58E4_D64E4->unk24;
+                D_800D58E4_D64E4->unk31 = 0x7F;
+                break;
+            case 14:
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    if (e2->state > 1) {
+                        e2->state = 2;
+                    }
+                    if (e2->flags & 8) {
+                        func_8001240C_1300C((struct UnkStruct_800048D0 *)e2);
+                    }
+                }
+                D_800D58E4_D64E4->unk32 = 0x7E;
+                break;
+            case 15:
+                D_800D58E4_D64E4->unk32 = 0x7F;
+                for (i = 0; i < D_800D58E4_D64E4->unk14; i++) {
+                    e2 = SFX(i);
+                    if (e2->state == 2) {
+                        e2->state = 4;
+                        e2->flags |= 0x4000;
+                    }
+                }
+                if (msg->arg.i != 0 && D_800D58E4_D64E4->unk24 <= 0) {
+                    D_800D58E4_D64E4->unk24 = -msg->arg.i;
+                    D_800D58E4_D64E4->unk20 = 0x7F000000 / msg->arg.i;
+                    D_800D58E4_D64E4->unk31 = 0;
+                }
+                break;
+            case 16:
+                if (e->flags & 3) {
+                    e->flags |= 0x100;
+                } else {
+                    e->flags |= 0x4000;
+                }
+                e->unkB2 = msg->arg.b.b3;
+                break;
+            case 17:
+                if (e->flags & 3) {
+                    e->flags |= 0x200;
+                } else {
+                    e->flags |= 0x8000;
+                }
+                e->unkB3 = msg->arg.b.b3;
+                break;
+            case 18:
+                if (e->flags & 3) {
+                    e->flags |= 0x400;
+                } else {
+                    e->flags |= 0x20000;
+                }
+                e->unkB4 = msg->arg.f;
+                break;
+        }
+    }
+    D_800D58E4_D64E4->unk38 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/ECE0", func_8001240C_1300C);
 
