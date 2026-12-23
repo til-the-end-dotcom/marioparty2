@@ -58,6 +58,8 @@ typedef struct omOvlHisData { //Object Manager History Data
 /* 0x06 */ u16 stat;
 } omOvlHisData; //sizeof 0x08
 
+struct Object;
+
 typedef struct GW_PLAYER {
 /* 0x00 */ u8 group; //for which group you belong to in a minigame
 /* 0x01 */ u8 cpu_difficulty;
@@ -80,7 +82,7 @@ typedef struct GW_PLAYER {
 /* 0x1B */ s8 player_space_color; //(color for minigame dividing)
 /* 0x1C */ char unk_1C[4];
 /* 0x20 */ void* unk_20;
-/* 0x24 */ void* unk_24;
+/* 0x24 */ struct Object *player_obj; // the player's model on the board
 /* 0x28 */ s16 coins_total;
 /* 0x2A */ s16 coins_max; //used for coin star
 /* 0x2C */ u8 happening_spaces_landed_on;

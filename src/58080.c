@@ -574,12 +574,12 @@ void func_8005E260_5EE60(s16 playerIndex) {
     GW_PLAYER* temp_v0;
 
     temp_v0 = BoardPlayerGet(playerIndex);
-    if (temp_v0->unk_24 != 0) {
+    if (temp_v0->player_obj != 0) {
         if (temp_v0->unk_20 != 0) {
             omDelPrcObj(temp_v0->unk_20);
         }
-        func_8004430C_44F0C(temp_v0->unk_24);
-        temp_v0->unk_24 = 0;
+        func_8004430C_44F0C(temp_v0->player_obj);
+        temp_v0->player_obj = 0;
     }
 }
 

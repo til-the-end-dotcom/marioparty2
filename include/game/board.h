@@ -33,6 +33,24 @@ typedef struct event_table_entry {
     event_list_entry *event_list;
 } event_table_entry;
 
+/* node of a CPU player's decision tree */
+typedef struct DecisionTreeNonLeafNode {
+    u8 type;
+    union {
+        s32 (*func)();
+        u32 data;
+        s32 signed_data;
+        u16 data_u16[2];
+        u8 data_u8[4];
+        s8 data_s8[4];
+    } node_data1;
+    union {
+        u32 data;
+        struct DecisionTreeNonLeafNode *node_data;
+        u8 data_u8[4];
+    } node_data2;
+} DecisionTreeNonLeafNode; // sizeof 0x0C
+
 typedef struct UnkVibrateProcess {
     s16 playerNo;
     s16 vibrateStrength;
@@ -63,6 +81,13 @@ void func_80041B40_42740(s32 arg0);
 void func_80041B60_42760(s8 arg0, Vec *arg1, s16 arg2, s16 arg3);
 s32 func_80041AEC_426EC(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
 f32 func_80042BE0_437E0(Vec *arg0);
+Object *func_80043510_44110(s32 modelId, s32 *motions);
+Object *MBModelFileCreate(s32 dirAndFile, s32 arg1, f32 arg2, f32 arg3, s32 arg4);
+void func_80056754_57354(Object *arg0);
+void func_800297E8_2A3E8(s16 model, f32 x, f32 y, f32 z);
+void func_8002D0A0_2DCA0(s16 model, u8 alpha);
+void func_8002D124_2DD24(s16 model);
+void *func_80027154_27D54(s32 size, s16 tag);
 void func_80043DAC_449AC(Object *arg0);
 Object *func_80043F7C_44B7C(Object *src);
 void func_80044258_44E58(Object *arg0);
@@ -70,7 +95,7 @@ void func_800442DC_44EDC(Object *arg0);
 void func_8004430C_44F0C(Object *arg0);
 void func_80044494_45094(Object *arg0, s16 arg1, u16 arg2);
 void func_80044530_45130(Object *arg0, s16 arg1, s32 arg2, s32 arg3, u16 arg4);
-s16 func_80044800_45400(void *arg0);
+s16 func_80044800_45400(DecisionTreeNonLeafNode *tree);
 void func_8004B224_4BE24(u8 *output, s32 count);
 void func_8004CA14_4D614(s32 playerNo, s32 coins);
 void func_8004CA34_4D634(s32 playerNo, s32 coins);
@@ -113,9 +138,21 @@ UnkVibrateProcess *func_800672BC_67EBC(s16 playerNo, s16 vibrateStrength, s32 sl
 void func_8006735C_67F5C(UnkVibrateProcess *arg0);
 void func_80067C6C_6886C(s32 pad);
 
+void func_80054C78_55878(s16 spaceIdx, s16 *link, s16 *index);
+void func_800650BC_65CBC(void);
+void func_80078FF8_79BF8(void);
+void func_8008F624_90224(u8 r, u8 g, u8 b);
+void func_800115B4_121B4(s32 arg0);
+
 void omPrcSetStatBit(Process *prc, s32 stat);
 void omPrcResetStatBit(Process *prc, s32 stat);
 void omDelObj(omObjData *obj);
+void func_80089284_89E84(s16 winId, s32 mask, s32 flags);
+s32 func_8008BB48_8C748(s16 winId, s16 arg1, s32 arg2);
+void func_8008CFD0_8DBD0(s16 key0, s16 key1, s16 key2, s16 key3, u8 arg4);
+void func_8008D07C_8DC7C(s16 key0, s16 key1, s16 key2, s16 key3);
+void func_8008D854_8E454(s16 winId, s16 choice);
+s32 func_80057718_58318(void);
 s16 func_8007959C_7A19C(s16 seId);
 void func_80079848_7A448(s32 seNo);
 void *HuMemMemoryAlloc(void *heap, s32 size);
