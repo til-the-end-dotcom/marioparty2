@@ -48,7 +48,23 @@ typedef struct ArcherTarget {
     /* 0x02 */ u16 no;
 } ArcherTarget;
 
+typedef struct ArcherMotionFile {
+    /* 0x00 */ s32 no;
+    /* 0x04 */ s32 unk04;
+} ArcherMotionFile;
+
 void func_8003E808_3F408(s16 arg0, f32 arg1);
+void func_800B1F50_B2B50(f32 *, f32, f32, f32);
+void func_8000C024_CC24(omObjData *obj, u8 index, s8 value);
+void func_80018CCC_198CC(omObjData *obj, u16 index, s32 file);
+void func_80023DAC_249AC(s16 arg0, char *name1, s16 arg2, char *name2);
+extern f32 D_801073B0_185FD0_Archerival[];
+extern ArcherMotionFile D_801073EC_18600C_Archerival[][9];
+extern char *D_80107598_1861B8_Archerival[][2];
+extern char *D_801075C8_1861E8_Archerival[][2];
+extern s16 D_801075F8_186218_Archerival[];
+extern u16 D_80107604_186224_Archerival[];
+extern u8 D_801078F0_186510_Archerival;
 extern u8 D_801073C8_185FE8_Archerival[];
 extern u8 D_801073CC_185FEC_Archerival[];
 extern u8 D_801073D0_185FF0_Archerival[];
@@ -582,7 +598,74 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_801077B8_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", jtbl_801077D0_1863F0_Archerival);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_80104AEC_18370C_Archerival);
+void func_80104AEC_18370C_Archerival(omObjData *obj) {
+    s8 character;
+    s32 dir;
+    s32 file;
+    s32 bowDir = 0x270000;
+    MgPlayerData *data;
+    s16 i;
+
+    D_80107920_186540_Archerival[0].unk2C = gPlayers[obj->work[0]].flags & 1;
+    character = gPlayers[obj->work[0]].character;
+    D_801078F0_186510_Archerival = (character == 5);
+    dir = D_800CD438_CE038[character][1];
+    file = D_800CD438_CE038[character][3];
+    D_801078EC_18650C_Archerival = D_801073B0_185FD0_Archerival[character];
+    obj->data = func_80027154_27D54(sizeof(MgPlayerData), 0x7918);
+    func_800B0EF0_B1AF0(obj->data, 0, sizeof(MgPlayerData));
+    data = obj->data;
+    data->unkE8 = func_80027154_27D54(obj->mtncnt * 12, 0x7918);
+    data->unk57 = gPlayers[obj->work[0]].port;
+    obj->model[0] = func_80018A98_19698(dir | file, 0x6A9);
+    for (i = 0; i < 3; i++) {
+        dir = D_801075F8_186218_Archerival[character] << 16;
+        D_801078F8_186518_Archerival[i] = DataRead(dir | D_80107604_186224_Archerival[i]);
+    }
+    D_80107904_186524_Archerival = func_8003D8F0_3E4F0(D_800FC834_FD434[obj->model[0]].hmf, D_801078F8_186518_Archerival[0], 0, D_8010760C_18622C_Archerival[character]);
+    func_80029A8C_2A68C(obj->model[0]);
+    func_80029AFC_2A6FC(obj->model[0]);
+    obj->model[1] = func_80018A30_19630(1, 0xA9);
+    HmfModelObjAttrSet(obj->model[1], 0x80000000, 0);
+    func_80029A8C_2A68C(obj->model[1]);
+    func_80029AFC_2A6FC(obj->model[1]);
+    func_800B1F50_B2B50(D_800FC834_FD434[obj->model[1]].mtx, 0.0f, 15.0f, 0.0f);
+    func_800298A4_2A4A4(obj->model[1], 0x60, 0x20);
+    func_800298A4_2A4A4(obj->model[1], 0x180, 0);
+    func_80018CCC_198CC(obj, 0, dir | D_801073EC_18600C_Archerival[character][0].no);
+    func_80018CCC_198CC(obj, 1, dir | D_801073EC_18600C_Archerival[character][1].no);
+    func_80018CCC_198CC(obj, 2, dir | D_801073EC_18600C_Archerival[character][2].no);
+    func_80018CCC_198CC(obj, 3, dir | D_801073EC_18600C_Archerival[character][3].no);
+    func_80018CCC_198CC(obj, 4, dir | D_801073EC_18600C_Archerival[character][4].no);
+    func_80018CCC_198CC(obj, 5, dir | D_801073EC_18600C_Archerival[character][7].no);
+    func_80018CCC_198CC(obj, 6, dir | D_801073EC_18600C_Archerival[character][8].no);
+    data->unk52 = 0;
+    data->unkB4 = 1.0f;
+    data->unkD0 = 0xFFFF;
+    data->unk38 = 1000.0f;
+    data->unk50 = 0;
+    func_80029B80_2A780(obj->model[0], obj->motion[0]);
+    func_80029C74_2A874(obj->model[0], 0.0f);
+    func_80029E80_2AA80(obj->model[0], 2, 2);
+    func_8000C024_CC24(obj, 0, 2);
+    obj->model[9] = func_80018A98_19698(D_801073EC_18600C_Archerival[character][5].no | bowDir, 0xAAD);
+    func_80023DAC_249AC(obj->model[9], D_80107598_1861B8_Archerival[character][0], obj->model[0], D_801075C8_1861E8_Archerival[character][0]);
+    func_80029A8C_2A68C(obj->model[9]);
+    obj->model[10] = func_80018A98_19698(D_801073EC_18600C_Archerival[character][6].no | bowDir, 0xAAD);
+    func_80023DAC_249AC(obj->model[10], D_80107598_1861B8_Archerival[character][1], obj->model[0], D_801075C8_1861E8_Archerival[character][1]);
+    func_80029A8C_2A68C(obj->model[10]);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 225.0f;
+    obj->rot.y = 180.0f;
+    D_80107920_186540_Archerival[0].unk38[0] = obj->trans.y;
+    func_8010281C_18143C_Archerival(obj->work[0]);
+    func_80029EDC_2AADC(obj->model[0], 2);
+    func_80029EDC_2AADC(obj->model[1], 2);
+    func_80029EDC_2AADC(obj->model[9], 2);
+    func_80029EDC_2AADC(obj->model[10], 2);
+    obj->func = func_801040B0_182CD0_Archerival;
+}
 
 static inline UnkActor *GetArcherActor(s32 actorNo) {
     UnkActor *actor = D_80107920_186540_Archerival;
