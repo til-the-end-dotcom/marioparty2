@@ -72,7 +72,7 @@ typedef struct GW_PLAYER {
 /* 0x03 */ u8 port;
 /* 0x04 */ u8 character;
 /* 0x05 */ char unk_05; //likely padding
-/* 0x06 */ s16 flags;
+/* 0x06 */ u16 flags;
 /* 0x08 */ s16 coins;
 /* 0x0A */ s16 coins_mg;
 /* 0x0C */ s16 coins_mg_bonus; //coins won on current minigame, also stores battle placement briefly

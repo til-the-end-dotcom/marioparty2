@@ -38,6 +38,7 @@ extern UnkPathObj *D_80112350_3A0210_name_5C[5];
 extern s8 D_80112458_3A0318_name_5C[];
 extern u16 D_801106D2_39E592_name_5C;
 extern s16 D_801106D4_39E594_name_5C;
+
 void func_80106DE4_394CA4_name_5C(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80102800_3906C0_name_5C);

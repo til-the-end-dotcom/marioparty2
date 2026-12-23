@@ -21,6 +21,7 @@ extern s16 D_8010CE28_3AA818_name_5D;
 extern s16 D_8010CDF4_3AA7E4_name_5D;
 extern s16 D_8010CDB8_3AA7A8_name_5D;
 extern s16 D_8010CC4E_3AA63E_name_5D;
+extern s16 D_8010CCE4_3AA6D4_name_5D;
 
 void func_8001A6BC_1B2BC(u16, s16);
 void func_80107FE4_3A59D4_name_5D(omObjData *);
@@ -155,7 +156,29 @@ void func_80107F70_3A5960_name_5D(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_80107FE4_3A59D4_name_5D);
+void func_80107FE4_3A59D4_name_5D(omObjData *obj) {
+    s32 stat;
+
+    if (func_8008F618_90218() == 0) {
+        func_8001AC44_1B844(D_8010CCE4_3AA6D4_name_5D);
+        func_8008CE5C_8DA5C();
+        stat = 0x100;
+        if (D_8010CE28_3AA818_name_5D == 0x58) {
+            stat = 0x1000;
+        }
+        switch (D_8010CDF4_3AA7E4_name_5D) {
+            case 0:
+                omOvlReturnEx(1);
+                break;
+            case 2:
+                omOvlCallEx(D_8010CE28_3AA818_name_5D, D_8010CDB8_3AA7A8_name_5D, stat | 0x11);
+                break;
+            case 1:
+                omOvlGotoEx(D_8010CE28_3AA818_name_5D, D_8010CDB8_3AA7A8_name_5D, stat | 0x11);
+                break;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B62C_3A901C_name_5D);
 

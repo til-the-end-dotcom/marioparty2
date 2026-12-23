@@ -16,6 +16,23 @@ typedef struct StarGlowData {
     s16 y;
 } StarGlowData;
 
+static void func_80041C3C_4283C(void);
+static void func_8004232C_42F2C(void);
+UnkBoard8 *func_8005E688_5F288(s16 arg0, s16 arg1);
+s32 func_8005E6E4_5F2E4(UnkBoard8 *);
+f32 func_80052E5C_53A5C(void);
+void func_800537A0_543A0(Vec2f *arg0);
+void func_80061518_62118(void);
+void func_80046E94_47A94(s32 arg0);
+s32 func_80046D2C_4792C(s32 arg0);
+void func_80050E1C_51A1C(void);
+void func_800537F8_543F8(Vec *, Vec2f *);
+void func_80052E68_53A68(f32 zoom);
+u16 func_800536E4_542E4(Vec2f* arg0);
+void func_8004655C_4715C(s32 arg0);
+void func_80046EFC_47AFC(s32 arg0);
+void func_80061584_62184(void);
+
 extern s32 D_800DEFF0_DFBF0;
 extern s16 D_800DEFF4_DFBF4;
 extern UnkBoard6 D_800DEFF8_DFBF8[32];
@@ -25,10 +42,13 @@ extern s16 D_800DF378_DFF78[];
 extern s16 D_800DF380_DFF80[];
 extern UnkBoard8* D_800DF388_DFF88[];
 extern s16 D_800DF398_DFF98;
-
-static void func_80041C3C_4283C(void);
-static void func_8004232C_42F2C(void);
-UnkBoard8 *func_8005E688_5F288(s16 arg0, s16 arg1);
+extern s32 D_801027B8_1033B8;
+extern s16 D_80101330_101F30;
+extern s32 D_800CB0B0_CBCB0[];
+extern s32 D_800CB11C_CBD1C[];
+extern s32 D_800CB134_CBD34[];
+extern s16 D_800CB0EC_CBCEC[][4];
+extern u16 D_8010163C_10223C[];
 
 void func_80041AA0_426A0(s32 arg0) {
     s32 i;
@@ -235,7 +255,188 @@ void func_80042120_42D20(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/426A0", func_8004232C_42F2C);
+static void func_8004232C_42F2C(void) {
+    Vec2f camPos;
+    Vec2f pos;
+    s32 padNo;
+    s32 savedBack;
+    s16 sel;
+    Process *lineFlash;
+    GW_PLAYER *player;
+    UnkBoard6 *entry;
+    UnkBoard8 *iconGrp;
+    UnkBoard8 *charGrp;
+    Unk3 *help0;
+    Unk3 *help1;
+    f32 savedZoom;
+    s16 x;
+    s16 y;
+    s16 dir;
+    s32 i;
+    s32 j;
+    void *data;
+
+    padNo = (s32)HuPrcCurrentGet()->user_data;
+    savedBack = D_801027B8_1033B8;
+    sel = 0;
+    for (i = 0; i < 4; i++) {
+        if (func_8005DCA0_5E8A0(i) != 0) {
+            continue;
+        }
+        if (gPlayers[i].port == padNo) {
+            sel = i;
+            break;
+        }
+    }
+
+    D_800DF398_DFF98 = sel;
+    savedZoom = func_80052E5C_53A5C();
+    func_800537A0_543A0(&camPos);
+    InitFadeOut(6, 8);
+    HuPrcSleep(8);
+    func_80061518_62118();
+    func_80046E94_47A94(padNo);
+    HuPrcVSleep();
+    D_800FDC9C_FE89C = 1;
+    D_80101330_101F30 &= ~1;
+    func_80046D2C_4792C(GwSystem.current_player_index);
+    func_80046E94_47A94(GwSystem.current_player_index);
+    if (D_800F8CE4_F98E4.unk_2E != 0) {
+        func_800542B8_54EB8(4);
+    } else {
+        func_800542B8_54EB8(1);
+    }
+    func_80050E1C_51A1C();
+    func_80050E00_51A00(D_800DEFF0_DFBF0);
+    iconGrp = func_8005E688_5F288(0x20, 0);
+
+    for (i = 0; i < 4; i++) {
+        player = BoardPlayerGet(i);
+        func_800537F8_543F8(&GetSpaceData(func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index))->coords, &pos);
+        D_800DF378_DFF78[i] = pos.x;
+        D_800DF380_DFF80[i] = pos.y;
+    }
+
+    for (i = 0, j = 0; j < ARRAY_COUNT(D_800DEFF8_DFBF8); i++, j++) {
+        entry = &D_800DEFF8_DFBF8[j];
+        if (entry->unk_00 >= 0) {
+            if (D_800F8CE4_F98E4.unk_2E != 0 && entry->unk_00 == 11) {
+                data = DataRead(D_800CB0B0_CBCB0[6]);
+            } else {
+                data = DataRead(D_800CB0B0_CBCB0[entry->unk_00]);
+            }
+            iconGrp->model[i] = SprAnimRead(data);
+            SprAnimSet(iconGrp->spriteGroup, i, iconGrp->model[i], 0);
+            SprAttrSet(iconGrp->spriteGroup, i, 0x01001000);
+            if (entry->unk4 != NULL) {
+                func_800537F8_543F8(&entry->unk4->coords, &pos);
+            } else {
+                func_800537F8_543F8(&entry->unk10, &pos);
+            }
+            x = (s32)pos.x + entry->unkC;
+            y = (s32)pos.y + entry->unkE;
+            SprPosSet(iconGrp->spriteGroup, i, x, y);
+            SprPrioSet(iconGrp->spriteGroup, i, ~y);
+            DataClose(data);
+            if (entry->unk_00 == 6 || (entry->unk_00 == 11 && D_800F8CE4_F98E4.unk_2E != 0)) {
+                i++;
+                data = DataRead(0xA00CD);
+                iconGrp->model[i] = SprAnimRead(data);
+                SprAnimSet(iconGrp->spriteGroup, i, iconGrp->model[i], 0);
+                SprAttrSet(iconGrp->spriteGroup, i, 0x01001808);
+                SprPosSet(iconGrp->spriteGroup, i, x, y - 1);
+                SprPrioSet(iconGrp->spriteGroup, i, 0xFFFF);
+                DataClose(data);
+                entry->process = func_80041DA0_429A0(iconGrp->spriteGroup, i);
+            }
+        }
+    }
+
+    func_80041F3C_42B3C();
+    lineFlash = omAddPrcObj(func_80042120_42D20, 0x1005, 0, 0);
+    charGrp = func_8005E688_5F288(8, 0);
+
+    for (i = 0; i < 4; i++) {
+        player = BoardPlayerGet(i);
+        data = DataRead(D_800CB11C_CBD1C[player->character]);
+        charGrp->model[i] = SprAnimRead(data);
+        SprAnimSet(charGrp->spriteGroup, i, charGrp->model[i], 0);
+        SprPrioSet(charGrp->spriteGroup, i, 1);
+        SprAttrSet(charGrp->spriteGroup, i, 0x01001000);
+        SprPosSet(charGrp->spriteGroup, i, D_800CB10C_CBD0C[i] - 30, D_800CB114_CBD14[i]);
+        DataClose(data);
+
+        data = DataRead(D_800CB134_CBD34[player->character]);
+        charGrp->model[i + 4] = SprAnimRead(data);
+        SprAnimSet(charGrp->spriteGroup, i + 4, charGrp->model[i + 4], 0);
+        SprPrioSet(charGrp->spriteGroup, i + 4, 1);
+        SprAttrSet(charGrp->spriteGroup, i + 4, 0x01001000);
+        SprPosSet(charGrp->spriteGroup, i + 4, D_800CB10C_CBD0C[i] + 8, D_800CB114_CBD14[i]);
+        DataClose(data);
+    }
+
+    func_800794F0_7A0F0(0x60);
+    InitFadeIn(6, 8);
+    HuPrcSleep(7);
+    if (GwSystem.current_board_index == 6) {
+        help0 = func_8004CC7C_4D87C(0, 0xBC, 0);
+        help1 = func_8004CC7C_4D87C(4, 0xCA, 0);
+    } else {
+        help0 = func_8004CC7C_4D87C(0, 0x14, 0);
+        help1 = func_8004CC7C_4D87C(4, 0x22, 0);
+    }
+
+    do {
+        u16 pad;
+
+        HuPrcVSleep();
+        pad = D_800F6098_F6C98[padNo];
+        dir = -((pad & 0x800) == 0);
+        if (pad & 0x400) {
+            dir = 1;
+        }
+        if (D_800F6098_F6C98[padNo] & 0x200) {
+            dir = 2;
+        }
+        if (D_800F6098_F6C98[padNo] & 0x100) {
+            dir = 3;
+        }
+        if (dir != -1) {
+            sel += D_800CB0EC_CBCEC[sel][dir];
+        }
+        D_800DF398_DFF98 = sel;
+    } while (!(D_8010163C_10223C[padNo] & 0xE010));
+
+    InitFadeOut(6, 8);
+    HuPrcSleep(8);
+    D_800FDC9C_FE89C = 0;
+    func_80050E1C_51A1C();
+    func_80050E00_51A00(savedBack);
+    func_80052E68_53A68(savedZoom);
+    func_800536E4_542E4(&camPos);
+    HuPrcVSleep();
+    D_80101330_101F30 |= 1;
+    func_8004655C_4715C(GwSystem.current_player_index);
+    func_80046EFC_47AFC(GwSystem.current_player_index);
+    func_8004CD70_4D970(help0);
+    func_8004CD70_4D970(help1);
+    omDelPrcObj(lineFlash);
+    func_8005E6E4_5F2E4(charGrp);
+    func_8005E6E4_5F2E4(iconGrp);
+    func_800420D0_42CD0();
+    func_80041BC0_427C0();
+    func_80046EFC_47AFC(padNo);
+    func_80061584_62184();
+    if (D_800F8CE4_F98E4.unk_2E != 0) {
+        func_800542B8_54EB8(3);
+    } else {
+        func_800542B8_54EB8(0);
+    }
+    func_800794F0_7A0F0(0x7F);
+    InitFadeIn(6, 8);
+    HuPrcSleep(8);
+    omDelPrcObj(NULL);
+}
 
 void func_80042B38_43738(s32 playerPadNo) {
     Process* temp_s1;

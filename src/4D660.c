@@ -2,6 +2,7 @@
 #include "game/board.h"
 #include "enums.h"
 
+void func_80056800_57400(s16 player1, s16 player2);
 void func_8004CBDC_4D7DC(Unk3 *arg0);
 void func_8004CA60_4D660(Unk3 *arg0);
 void func_8008D530_8E130(s16, u8, u8, u8);
@@ -13,6 +14,18 @@ void func_80053FBC_54BBC(void);
 void func_8004DC0C_4E80C(void);
 void func_80053FAC_54BAC(void);
 void func_80046F50_47B50(s32 arg0);
+void func_8005660C_5720C(s16 playerNo, s16 spaceIdx);
+void func_800517C0_523C0(void);
+void func_80051788_52388(void);
+void func_800514F0_520F0(void);
+void func_80051500_52100(void);
+void func_80063C40_64840(s32 playerNo, s32 arg1);
+void func_80056368_56F68(s16 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_80056168_56D68(void);
+void func_80064F1C_65B1C(void);
+s32 func_80060210_60E10(s32 arg0);
+s32 func_800609D8_615D8(void);
+void func_8004E484_4F084(s32 arg0);
 
 extern u8 D_80102720_103320;
 extern Unk3 *D_800CC03C_CCC3C;
@@ -223,7 +236,168 @@ void func_8004CE08_4DA08(s16 arg0, s16 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CE80_4DA80);
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CF94_4DB94);
+void func_8004CF94_4DB94(void) {
+    GW_PLAYER *player1;
+    GW_PLAYER *player2;
+    GW_PLAYER *player;
+    Object *obj1;
+    Object *obj2;
+    Object *warp;
+    Vec *pos;
+    f32 camSpeed;
+    f32 zoom;
+    f32 rise;
+    f32 shrink;
+    s32 i;
+    char name1[16];
+    char name2[16];
+
+    func_800636F8_642F8(0);
+    player1 = BoardPlayerGet(D_800DF710_E0310);
+    player2 = BoardPlayerGet(D_800DF712_E0312);
+    player1->flags |= 4;
+    player2->flags |= 4;
+    obj1 = player1->player_obj;
+    obj2 = player2->player_obj;
+    func_8007959C_7A19C(0x32E);
+    warp = func_80043510_44110(0x1B, NULL);
+    func_80044494_45094(warp, -1, 0);
+    func_800B3170_B3D70(&warp->coords, &obj1->coords);
+
+    for (i = 0; i < 15; i++) {
+        rise = (f32)i / 15.0f;
+        shrink = 1.0f - rise;
+        rise += 1.0f;
+        obj1->scale.x = shrink;
+        obj1->scale.y = rise;
+        obj1->scale.z = shrink;
+        obj1->velocity.x += 6.0f;
+        HuPrcVSleep();
+    }
+
+    obj1->scale.x = 0.0f;
+    obj1->scale.y = 0.0f;
+    obj1->scale.z = 0.0f;
+    HuPrcVSleep();
+    obj1->flags &= ~2;
+    func_800442DC_44EDC(obj1);
+    func_8004430C_44F0C(warp);
+    func_8007959C_7A19C(0x32E);
+    warp = func_80043510_44110(0x1B, NULL);
+    func_80044494_45094(warp, -1, 0);
+    func_800B3170_B3D70(&warp->coords, &obj2->coords);
+
+    for (i = 0; i < 15; i++) {
+        rise = (f32)i / 15.0f;
+        shrink = 1.0f - rise;
+        rise += 1.0f;
+        obj2->scale.x = shrink;
+        obj2->scale.y = rise;
+        obj2->scale.z = shrink;
+        obj2->velocity.x += 6.0f;
+        HuPrcVSleep();
+    }
+
+    player = player1;
+    func_8004430C_44F0C(warp);
+    func_80056800_57400(D_800DF710_E0310, D_800DF712_E0312);
+    func_8005660C_5720C(D_800DF710_E0310, func_80054BB0_557B0(player->cur_chain_index, player1->cur_space_index));
+    func_8005660C_5720C(D_800DF712_E0312, func_80054BB0_557B0(player2->cur_chain_index, player2->cur_space_index));
+    func_8007959C_7A19C(0x32E);
+    warp = func_80043510_44110(0x1B, NULL);
+    func_80044494_45094(warp, -1, 0);
+    func_800B3170_B3D70(&warp->coords, &obj2->coords);
+
+    for (i = 14; i >= 0; i--) {
+        rise = (f32)i / 15.0f;
+        shrink = 1.0f - rise;
+        rise += 1.0f;
+        obj2->scale.x = shrink;
+        obj2->scale.y = rise;
+        obj2->scale.z = shrink;
+        obj2->velocity.x -= 6.0f;
+        HuPrcVSleep();
+    }
+
+    func_8004430C_44F0C(warp);
+    func_80067170_67D70(D_800DF712_E0312, 3);
+    InitFadeOut(6, 16);
+    HuPrcSleep(16);
+    pos = &obj1->coords;
+    func_800517C0_523C0();
+    func_80051788_52388();
+    camSpeed = func_8005398C_5458C();
+    func_80053980_54580(-1.0f);
+    zoom = func_80053614_54214();
+    func_80053608_54208(1.0f);
+    func_800514F0_520F0();
+    func_80053620_54220(pos);
+    HuPrcVSleep();
+    func_80051500_52100();
+    func_80053608_54208(zoom);
+    func_80053980_54580(camSpeed);
+    func_80063C40_64840(0, 1);
+    func_80063C40_64840(1, 1);
+    func_80063C40_64840(2, 1);
+    func_80063C40_64840(3, 1);
+    InitFadeIn(6, 16);
+    HuPrcSleep(16);
+    func_8007959C_7A19C(0x32E);
+    obj1->flags |= 2;
+    func_80044258_44E58(obj1);
+    warp = func_80043510_44110(0x1B, NULL);
+    func_80044494_45094(warp, -1, 0);
+    func_800B3170_B3D70(&warp->coords, pos);
+
+    for (i = 14; i >= 0; i--) {
+        rise = (f32)i / 15.0f;
+        shrink = 1.0f - rise;
+        rise += 1.0f;
+        obj1->scale.x = shrink;
+        obj1->scale.y = rise;
+        obj1->scale.z = shrink;
+        obj1->velocity.x -= 6.0f;
+        HuPrcVSleep();
+    }
+
+    func_8004430C_44F0C(warp);
+    player->flags &= ~4;
+    player2->flags &= ~4;
+
+    if (D_800DF710_E0310 != GetCurrentPlayerIndex()) {
+        HuPrcSleep(15);
+        InitFadeOut(6, 16);
+        HuPrcSleep(16);
+        func_800517C0_523C0();
+        func_80051788_52388();
+        camSpeed = func_8005398C_5458C();
+        func_80053980_54580(-1.0f);
+        zoom = func_80053614_54214();
+        func_80053608_54208(1.0f);
+        func_800514F0_520F0();
+        func_80053620_54220(&BoardPlayerGet(CUR_PLAYER)->player_obj->coords);
+        HuPrcVSleep();
+        func_80051500_52100();
+        func_80053608_54208(zoom);
+        func_80053980_54580(camSpeed);
+        InitFadeIn(6, 16);
+        HuPrcSleep(16);
+    }
+
+    HuPrcSleep(15);
+    name1[0] = 0x18;
+    name1[1] = gPlayers[D_800DF710_E0310].character;
+    name1[2] = 0;
+    name2[0] = 0x18;
+    name2[1] = gPlayers[D_800DF712_E0312].character;
+    name2[2] = 0;
+    func_80056368_56F68(-1, 0x1E5, (s32)name1, (s32)name2, 0, 0, 0);
+    func_80056144_56D44();
+    func_80056168_56D68();
+    func_800636F8_642F8(1);
+    func_8004CDE0_4D9E0();
+    omDelPrcObj(NULL);
+}
 
 void func_8004D5B0_4E1B0(void) {
     Process *proc;
@@ -308,7 +482,50 @@ void func_8004DE7C_4EA7C(s32 playerNo) {
     func_80064F1C_65B1C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DF3C_4EB3C);
+void func_8004DF3C_4EB3C(void) {
+    s32 playerNo;
+    s32 padNo;
+
+    playerNo = (s32)HuPrcCurrentGet()->user_data;
+    padNo = gPlayers[playerNo].port;
+    func_80060210_60E10(0x19);
+    while (func_800609D8_615D8() != 0) {
+        HuPrcVSleep();
+    }
+    func_80062824_63424(1);
+    func_80060210_60E10(0x1A);
+    while (func_800609D8_615D8() != 0) {
+        HuPrcVSleep();
+    }
+    D_800CC03C_CCC3C = func_8004CC7C_4D87C(4, 0xA0, 0);
+    D_800CC048_CCC48 = func_8004CC7C_4D87C(0xF, 0xAE, 0);
+    while (1) {
+        if (D_800F6098_F6C98[padNo] & 0x4000) {
+            break;
+        }
+        if (D_800F6098_F6C98[padNo] & 8) {
+            func_8004CD70_4D970(D_800CC03C_CCC3C);
+            func_8004CD70_4D970(D_800CC048_CCC48);
+            func_8004E484_4F084(playerNo);
+            D_800CC03C_CCC3C = func_8004CC7C_4D87C(4, 0xA0, 0);
+            D_800CC048_CCC48 = func_8004CC7C_4D87C(0xF, 0xAE, 0);
+        }
+        HuPrcVSleep();
+    }
+
+    func_8004CD70_4D970(D_800CC03C_CCC3C);
+    func_8004CD70_4D970(D_800CC048_CCC48);
+    func_80060210_60E10(0x19);
+    while (func_800609D8_615D8() != 0) {
+        HuPrcVSleep();
+    }
+    func_80062824_63424(0);
+    func_80060210_60E10(0x1A);
+    while (func_800609D8_615D8() != 0) {
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_8004E10C_4ED0C(s32 playerNo) {
     Process* temp_s1;
