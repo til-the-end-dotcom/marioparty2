@@ -23,13 +23,14 @@ typedef struct {
     /* 0x034 */ f32 unk34;
     /* 0x038 */ f32 unk38;
     /* 0x03C */ f32 unk3C;
-    /* 0x040 */ s32 unk40;
+    /* 0x040 */ f32 unk40;
     /* 0x044 */ f32 unk44;
     /* 0x048 */ f32 unk48;
     /* 0x04C */ f32 unk4C;
     /* 0x050 */ u16 unk50;
     /* 0x052 */ s8 unk52;
-    /* 0x053 */ char unk53[2];
+    /* 0x053 */ s8 unk53;
+    /* 0x054 */ s8 unk54;
     /* 0x055 */ u8 unk55;
     /* 0x056 */ char unk56[1];
     /* 0x057 */ s8 unk57;
@@ -46,7 +47,8 @@ typedef struct {
     /* 0x074 */ f32 unk74;
     /* 0x078 */ char unk78[0x14];
     /* 0x08C */ f32 unk8C;
-    /* 0x090 */ char unk90[8];
+    /* 0x090 */ f32 unk90;
+    /* 0x094 */ f32 unk94;
     /* 0x098 */ f32 unk98;
     /* 0x09C */ f32 unk9C;
     /* 0x0A0 */ f32 unkA0;
