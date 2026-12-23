@@ -249,7 +249,7 @@ s32 func_80057718_58318(void);
 
 f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
 
-void func_8005070C_5130C(void);
+Object *func_8005070C_5130C(void);
 void func_80055E90_56A90(s32 messageId);
 Process *func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3);
 void func_8006296C_6356C(s16 playerNo, f32 *x, f32 *y);
@@ -294,6 +294,6 @@ extern s16 D_800E2110_E2D10;
 
 extern void (*D_800DF718_E0318[14])(void); // item event hooks, set by the board overlays
 
-extern Object* D_800DFE5C_E0A5C;
+extern s32 D_800DFE5C_E0A5C;
 
 #endif

@@ -8,6 +8,11 @@ void func_8008D530_8E130(s16, u8, u8, u8);
 void func_8004CF94_4DB94(void);
 void func_8004DF3C_4EB3C(void);
 void func_8004E1A8_4EDA8(void);
+void func_80046EDC_47ADC(s32 arg0);
+void func_80053FBC_54BBC(void);
+void func_8004DC0C_4E80C(void);
+void func_80053FAC_54BAC(void);
+void func_80046F50_47B50(s32 arg0);
 
 extern u8 D_80102720_103320;
 extern Unk3 *D_800CC03C_CCC3C;
@@ -17,10 +22,17 @@ extern s32 D_800CC04C_CCC4C[10];
 extern s16 D_800CC074_CCC74[10];
 extern s16 D_800DF710_E0310;
 extern s16 D_800DF712_E0312;
+extern s16 D_8010002A_100C2A;
+extern Unk3 *D_800CC038_CCC38;
+extern Unk3 *D_800CC048_CCC48;
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CA60_4D660);
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CBDC_4D7DC);
+void func_8004CBDC_4D7DC(Unk3 *arg0) {
+    func_8008CCA8_8D8A8(arg0->winID);
+    HuMemMemoryFreeTemp(arg0->unk_0C);
+    arg0->winID = -1;
+}
 
 void func_8004CC14_4D814(omObjData *arg0) {
     Unk3 *temp_a0;
@@ -145,9 +157,35 @@ INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2C78_D3878);
 
 INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2C8C_D388C);
 
-INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2CA0_D38A0);
+Unk3 *func_8004CC7C_4D87C(s16 arg0, s16 arg1, u8 arg2) {
+    Unk3 *help;
+    char *str;
+    omObjData *obj;
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CC7C_4D87C);
+    if (GwSystem.current_player_index == 4) {
+        return NULL;
+    }
+    help = HuMemMemoryAllocTemp(sizeof(Unk3));
+    if (help != NULL) {
+        help->unk_00 = arg0;
+        help->unk_02 = arg1;
+        help->unk_01 = arg2;
+        obj = omAddObj(0x100, 0, 0, -1, func_8004CC14_4D814);
+        help->unk_04 = obj;
+        obj->data = help;
+        omSetStatBit(help->unk_04, 0x80);
+        help->winID = -1;
+        if (arg0 != 6) {
+            help->unk_10 = NULL;
+        } else {
+            str = HuMemMemoryAllocTemp(8);
+            help->unk_10 = str;
+            sprintf(str, "\x03%2d\x08", D_8010002A_100C2A);
+            return help;
+        }
+    }
+    return help;
+}
 
 void func_8004CD70_4D970(Unk3 *arg0) {
     if (arg0 != NULL) {
@@ -228,13 +266,47 @@ INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DA2C_4E62C);
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DAC4_4E6C4);
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DB1C_4E71C);
+void func_8004DB1C_4E71C(void) {
+    D_800CC038_CCC38 = func_8004CC7C_4D87C(0xE, 0x92, 0);
+    D_800CC03C_CCC3C = func_8004CC7C_4D87C(4, 0xA0, 0);
+    D_800CC040_CCC40 = func_8004CC7C_4D87C(3, 0xAE, 0);
+    D_800CC044_CCC44 = func_8004CC7C_4D87C(0xB, 0xBC, 0);
+    D_800CC048_CCC48 = func_8004CC7C_4D87C(0xF, 0xCA, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DBA8_4E7A8);
+void func_8004DBA8_4E7A8(void) {
+    if (D_800CC038_CCC38 != NULL) {
+        func_8004CD70_4D970(D_800CC038_CCC38);
+        func_8004CD70_4D970(D_800CC03C_CCC3C);
+        func_8004CD70_4D970(D_800CC040_CCC40);
+        func_8004CD70_4D970(D_800CC044_CCC44);
+        func_8004CD70_4D970(D_800CC048_CCC48);
+        D_800CC038_CCC38 = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DC0C_4E80C);
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DE7C_4EA7C);
+void func_8004DE7C_4EA7C(s32 playerNo) {
+    Process *current;
+    Process *process;
+
+    func_80046EDC_47ADC(playerNo);
+    D_800F851A_F911A = 1;
+    func_80078EC8_79AC8();
+    func_80053FBC_54BBC();
+    current = HuPrcCurrentGet();
+    process = omAddPrcObj(func_8004DC0C_4E80C, 0x1005, 0x1000, 0);
+    process->user_data = (void *)playerNo;
+    omPrcSetStatBit(process, 0x80);
+    HuPrcChildLink(current, process);
+    HuPrcChildWatch();
+    func_80053FAC_54BAC();
+    func_80078FF8_79BF8();
+    D_800F851A_F911A = 0;
+    func_80046F50_47B50(playerNo);
+    func_80064F1C_65B1C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004DF3C_4EB3C);
 

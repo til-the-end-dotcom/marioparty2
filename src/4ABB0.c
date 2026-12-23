@@ -16,22 +16,22 @@ typedef struct ItemSlotEntry {
 typedef struct UnkSize10 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 curPlayerNo;
-    /* 0x08 */ char unk_08[0x08];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ char unk_0C[4];
 } UnkSize10;
 
-typedef struct UnkSize10_2 {
-    s32 unk_00;
-    s32 curPlayerNo;
-    s32 unk_08;
-    char unk_0C[4];
-} UnkSize10_2;
-
 void func_8004B65C_4C25C(void);
+void func_8004FA40_50640(s32);
+void func_8004BBFC_4C7FC(void);
+void func_8004B214_4BE14(void);
 void func_8004BE4C_4CA4C(void);
 void func_8004C3CC_4CFCC(s32 arg0, s32 arg1);
 s32 func_800600C0_60CC0(s32 playerNo);
 s32 func_800609D8_615D8(void);
 void func_80060034_60C34(u32 playerNo, s32 turnStatus);
+s32 func_80060210_60E10(s32 arg0);
+void func_80060B04_61704(void);
+void func_80060D94_61994(void);
 
 extern ItemSlotEntry D_800DF660_E0260[5];
 extern omObjData *D_800DF6BC_E02BC;
@@ -47,6 +47,8 @@ extern u32 D_800FDC6C_FE86C;
 extern u32 D_800CBDC4_CC9C4;
 extern u8 D_800CBD68_CC968[];
 extern s8 D_800DF6C5_E02C5;
+extern u8 D_800CBD60_CC960[];
+extern u16 D_8010163C_10223C[];
 
 void func_80049FB0_4ABB0(void) {
     if (D_800FDC6C_FE86C >= (D_800CBDC4_CC9C4 + 4)) {
@@ -112,7 +114,25 @@ void func_8004A9EC_4B5EC(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AB24_4B724);
+void func_8004AB24_4B724(void) {
+    void *data;
+
+    if (D_800DF6C6_E02C6 == -1) {
+        D_800DF6C6_E02C6 = SprCreate(1, 5);
+        data = DataRead(0xA0165);
+        D_800DF6C8_E02C8 = SprAnimRead(data);
+        DataClose(data);
+        SprAnimSet(D_800DF6C6_E02C6, 0, D_800DF6C8_E02C8, 0);
+        SprPrioSet(D_800DF6C6_E02C6, 0, 0x4770);
+        SprAttrSet(D_800DF6C6_E02C6, 0, 0x1000);
+        SprPosSet(D_800DF6C6_E02C6, 0, 0xA0, D_800CBD60_CC960[D_800DF6C5_E02C5] + D_800DF660_E0260[0].y);
+        if (rand8() & 1) {
+            func_80082450_83050(D_800DF6C6_E02C6, 0, 0x35, 0x9D, 0xE6);
+        } else {
+            func_80082450_83050(D_800DF6C6_E02C6, 0, 0xAD, 0x71, 0xFE);
+        }
+    }
+}
 
 void func_8004AC60_4B860(void) {
     void *data;
@@ -325,15 +345,69 @@ Process *func_8004B974_4C574(void) {
     return proc;
 }
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B9C4_4C5C4);
+void func_8004B9C4_4C5C4(void) {
+    UnkSize10 *work = HuPrcCurrentGet()->user_data;
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BB2C_4C72C);
+    while (1) {
+        switch (work->unk_00) {
+            case 0:
+                func_80060210_60E10(work->curPlayerNo + 6);
+                func_8004FA40_50640(work->unk_08);
+                work->unk_00++;
+                break;
+            case 1:
+                if (func_800609D8_615D8() == 0 &&
+                    (((D_8010163C_10223C[gPlayers[work->curPlayerNo].port] & A_BUTTON) && !(gPlayers[work->curPlayerNo].flags & 1)) ||
+                     (gPlayers[work->curPlayerNo].flags & 1))) {
+                    func_8004B214_4BE14();
+                    func_80060210_60E10(5);
+                    work->unk_00++;
+                }
+                break;
+            case 2:
+                if (D_800DF6C6_E02C6 == -1) {
+                    omDelPrcObj(NULL);
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BB94_4C794);
+Process *func_8004BB2C_4C72C(s32 playerNo) {
+    Process *process = omAddPrcObj(func_8004B9C4_4C5C4, 0, 0x2000, 0x40);
+    UnkSize10 *work = HuMemMemoryAlloc(process->heap, sizeof(UnkSize10));
+
+    process->user_data = work;
+    work->unk_00 = 0;
+    work->curPlayerNo = playerNo;
+    work->unk_08 = 1;
+    return process;
+}
+
+Process *func_8004BB94_4C794(s32 playerNo) {
+    Process *process = omAddPrcObj(func_8004B9C4_4C5C4, 0, 0x2000, 0x40);
+    UnkSize10 *work = HuMemMemoryAlloc(process->heap, sizeof(UnkSize10));
+
+    process->user_data = work;
+    work->unk_00 = 0;
+    work->curPlayerNo = playerNo;
+    work->unk_08 = 3;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BBFC_4C7FC);
 
-INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004BDE4_4C9E4);
+Process *func_8004BDE4_4C9E4(s32 playerNo) {
+    Process *process = omAddPrcObj(func_8004BBFC_4C7FC, 0, 0x2000, 0x40);
+    UnkSize10 *work = HuMemMemoryAlloc(process->heap, sizeof(UnkSize10));
+
+    process->user_data = work;
+    work->unk_00 = 0;
+    work->curPlayerNo = playerNo;
+    work->unk_08 = 2;
+    return process;
+}
 
 void func_8004BE4C_4CA4C(void) {
     u8 happeningPlayers[MB_MAX_PLAYERS];
@@ -394,10 +468,10 @@ void func_8004BE4C_4CA4C(void) {
 
 Process *func_8004C00C_4CC0C(void) {
     Process *temp_v0;
-    UnkSize10_2 *temp_v0_2;
+    UnkSize10 *temp_v0_2;
 
     temp_v0 = omAddPrcObj(func_8004BE4C_4CA4C, 0, 0x2000, 0x40);
-    temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkSize10_2));
+    temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkSize10));
     temp_v0->user_data = temp_v0_2;
     temp_v0_2->unk_00 = 0xA;
     return temp_v0;

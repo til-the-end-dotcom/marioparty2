@@ -2,7 +2,9 @@
 #include "game/board.h"
 #include "game/sprite.h"
 
-void func_8005E6E4_5F2E4(void);
+void func_8005E6E4_5F2E4(UnkBoard8 *arg0);
+void func_800674BC_680BC(UnkBoard8 *arg0);
+UnkBoard8 *func_800673A0_67FA0(void);
 void func_80067558_68158(void);
 f32 func_80052E5C_53A5C(void);
 void func_800537A0_543A0(Vec2f *arg0);
@@ -10,15 +12,28 @@ void func_800E6FCC_shared_board(void);
 void func_80067C18_68818(void);
 void func_8006784C_6844C(void);
 void func_80053F54_54B54(void);
+s16 func_80062CCC_638CC(void);
+s32 func_80046D2C_4792C(s32 arg0);
+void func_80046E94_47A94(s32 arg0);
+u16 func_800536E4_542E4(Vec2f* arg0);
+void func_80061518_62118(void);
+void func_80061584_62184(void);
+void func_800517C0_523C0(void);
+void func_80051788_52388(void);
+void func_800514F0_520F0(void);
+void func_80052E68_53A68(f32 zoom);
+void func_80046EFC_47AFC(s32 arg0);
+void func_80067820_68420(void);
 
 extern Object* D_800E2020_E2C20[];
 extern f32 D_800E2030_E2C30;
 extern Vec2f D_800E2034_E2C34;
+extern s32 D_80100028_100C28;
 
 INCLUDE_ASM("asm/nonmatchings/67FA0", func_800673A0_67FA0);
 
-void func_800674BC_680BC(void) {
-    func_8005E6E4_5F2E4();
+void func_800674BC_680BC(UnkBoard8 *arg0) {
+    func_8005E6E4_5F2E4(arg0);
 }
 
 void func_800674D8_680D8(UnkBoard8* arg0, u16 arg1) {
@@ -66,7 +81,109 @@ void func_80067804_68404(void) {
 
 INCLUDE_ASM("asm/nonmatchings/67FA0", func_80067820_68420);
 
-INCLUDE_ASM("asm/nonmatchings/67FA0", func_8006784C_6844C);
+void func_8006784C_6844C(void) {
+    Vec2f pos;
+    f32 camSpeed;
+    f32 zoom;
+    s16 step;
+    s16 moveTimer;
+    s32 pad;
+    UnkBoard8 *icons;
+    Unk3 *help2;
+    Unk3 *help1;
+    s32 hidden;
+
+    help2 = NULL;
+    pad = (s32)HuPrcCurrentGet()->user_data;
+    hidden = 0;
+    moveTimer = 0;
+    camSpeed = func_8005398C_5458C();
+    if (func_80062CCC_638CC() == 0) {
+        InitFadeOut(6, 8);
+        HuPrcSleep(8);
+        hidden = func_80046D2C_4792C(GwSystem.current_player_index);
+        func_80046E94_47A94(GwSystem.current_player_index);
+        func_800794F0_7A0F0(0x60);
+    }
+    func_80067804_68404();
+    InitFadeIn(6, 8);
+    HuPrcSleep(7);
+    icons = func_800673A0_67FA0();
+    help1 = func_8004CC7C_4D87C(4, 0xA0, 0);
+    if (D_80100028_100C28 != NULL) {
+        help2 = func_8004CC7C_4D87C(6, 0x3C, 0);
+    }
+    func_80053980_54580(3.5f);
+
+    do {
+        step = 16;
+        HuPrcVSleep();
+        func_800537A0_543A0(&pos);
+        func_800674D8_680D8(icons, func_800536E4_542E4(&pos));
+
+        if (D_80101504_102104[pad] & 0x200) {
+            pos.x -= step;
+            moveTimer = 15;
+        }
+        if (D_80101504_102104[pad] & 0x100) {
+            pos.x += step;
+            moveTimer = 15;
+        }
+        if (D_80101504_102104[pad] & 0x800) {
+            pos.y -= step;
+            moveTimer = 15;
+        }
+        if (D_80101504_102104[pad] & 0x400) {
+            pos.y += step;
+            moveTimer = 15;
+        }
+        func_800536E4_542E4(&pos);
+
+        if (moveTimer != 0) {
+            moveTimer--;
+            func_80061518_62118();
+        } else {
+            func_80061584_62184();
+        }
+
+        if (gPlayers[GwSystem.current_player_index].flags & 1) {
+            func_8008D23C_8DE3C();
+            break;
+        }
+    } while (D_800FA198_FAD98 != 0 && !(D_800F6098_F6C98[pad] & 0xE010));
+
+    func_8004CD70_4D970(help1);
+    if (help2 != NULL) {
+        func_8004CD70_4D970(help2);
+    }
+    func_800674BC_680BC(icons);
+    InitFadeOut(6, 8);
+    HuPrcSleep(8);
+    if (func_80062CCC_638CC() == 0) {
+        func_800517C0_523C0();
+        func_80051788_52388();
+        func_80053980_54580(-1.0f);
+        zoom = func_80053614_54214();
+        func_80053608_54208(1.0f);
+        func_800514F0_520F0();
+        func_80052E68_53A68(D_800E2030_E2C30);
+        func_800536E4_542E4(&D_800E2034_E2C34);
+        HuPrcVSleep();
+        func_80053608_54208(zoom);
+        if (hidden != 0) {
+            func_8004655C_4715C(GwSystem.current_player_index);
+        }
+        func_80046EFC_47AFC(GwSystem.current_player_index);
+        func_80067820_68420();
+        func_800794F0_7A0F0(0x7F);
+        InitFadeIn(6, 8);
+        HuPrcSleep(7);
+    } else {
+        func_80067820_68420();
+    }
+    func_80053980_54580(camSpeed);
+    omDelPrcObj(NULL);
+}
 
 void func_80067C18_68818(void) {
     while (1) {

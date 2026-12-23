@@ -16,6 +16,7 @@ void func_8004FE88_50A88(void);
 void func_8004F5E8_501E8(void);
 void func_8004F7F0_503F0(s32 arg0);
 void func_80050144_50D44(void);
+void func_8004EE40_4FA40(omObjData *obj);
 
 extern s16 D_800DF7C4_E03C4;
 extern u8 D_800DF7C6_E03C6;
@@ -23,9 +24,13 @@ extern s16 D_800DF7C8_E03C8;
 extern s16 D_800DF7CA_E03CA[];
 extern omObjData* D_800DF7D0_E03D0;
 extern omObjData* D_800DF7D4_E03D4;
-extern char D_800DF750_E0350[0x20];
+extern GAMEMES D_800DF750_E0350;
 extern u8 D_800DF7D8_E03D8;
 extern s32 D_800DF944_E0544;
+extern s16 D_800DF948_E0548;
+extern s16 D_800DF94A_E054A;
+extern s16 D_800DF94C_E054C[5];
+extern s16 D_800DF956_E0556;
 
 void func_8004EA50_4F650(void) {
     D_800DF7C4_E03C4 = -1;
@@ -38,7 +43,7 @@ void func_8004EA50_4F650(void) {
 
 void func_8004EA90_4F690(void) {
     if (D_800DF7C6_E03C6 & 0x20) {
-        func_8006AE14_6BA14(D_800DF750_E0350);
+        func_8006AE14_6BA14(&D_800DF750_E0350);
     }
     if (D_800DF7C6_E03C6 & 0x10) {
         SprKill(D_800DF7C8_E03C8);
@@ -86,9 +91,38 @@ INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2D1C_D391C);
 
 INCLUDE_ASM("asm/nonmatchings/4F650", func_8004F5E8_501E8);
 
-INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2D28_D3928);
+void func_8004F7F0_503F0(s32 arg0) {
+    omObjData *obj;
+    void *data;
+    u16 files[8] = { 0x133, 0x134, 0x135, 0x136, 0x137, 0x138, 0x138, 0x139 };
 
-INCLUDE_ASM("asm/nonmatchings/4F650", func_8004F7F0_503F0);
+    D_800DF7C8_E03C8 = SprCreate(1, 5);
+    if (arg0 >= 6) {
+        data = DataRead(files[arg0] | 0xA0000);
+    } else {
+        data = DataRead(files[gPlayers[arg0].character] | 0xA0000);
+    }
+    D_800DF7CA_E03CA[0] = SprAnimRead(data);
+    DataClose(data);
+    SprAnimSet(D_800DF7C8_E03C8, 0, D_800DF7CA_E03CA[0], 0);
+    SprPrioSet(D_800DF7C8_E03C8, 0, 0x10);
+    SprAttrSet(D_800DF7C8_E03C8, 0, 0x1000);
+    SprPosSet(D_800DF7C8_E03C8, 0, 0xA0, 0x78);
+    obj = omAddObj(-0x8000, 0, 0, -1, func_8004EE40_4FA40);
+    D_800DF7D0_E03D0 = obj;
+    obj->scale.x = 0;
+    obj->rot.x = 180.0f;
+    obj->work[2] = 30;
+    obj->work[0] = 1;
+    obj->work[1] = 12;
+    if (D_800DF7D4_E03D4 != NULL) {
+        obj->work[1] = 24;
+    }
+    obj->work[3] = arg0;
+    if (arg0 >= 4) {
+        obj->work[3] = 4;
+    }
+}
 
 s32 func_8004F9C8_505C8(void) {
     return D_800DF7C6_E03C6 & 4;
@@ -109,7 +143,20 @@ s32 func_8004FDD0_509D0(void) {
     return D_800DF7C6_E03C6 & (8 | 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/4F650", func_8004FDE0_509E0);
+void func_8004FDE0_509E0(void) {
+    s32 i;
+
+    SprKill(D_800DF948_E0548);
+    SprAnimKill(D_800DF94A_E054A);
+    for (i = 0; i < 5; i++) {
+        SprKill(D_800DF94C_E054C[i]);
+    }
+    SprAnimKill(D_800DF956_E0556);
+    omDelObj(D_800DF7D0_E03D0);
+    D_800DF7D0_E03D0 = NULL;
+    func_8006AE14_6BA14(&D_800DF750_E0350);
+    D_800DF7C6_E03C6 &= ~0x3C;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4F650", func_8004FE88_50A88);
 
@@ -172,7 +219,19 @@ void func_8004FFD0_50BD0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/4F650", func_800500CC_50CCC);
+Process *func_800500CC_50CCC(s32 playerNo) {
+    Process *process = omAddPrcObj(func_8004FFD0_50BD0, 0, 0, 0x40);
+    TelopData *work = HuMemMemoryAlloc(process->heap, sizeof(TelopData));
+
+    process->user_data = work;
+    work->unk_00 = 0;
+    if (playerNo >= 0 && playerNo < 4) {
+        work->playerNo = playerNo;
+    } else {
+        work->playerNo = 7;
+    }
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4F650", func_80050144_50D44);
 
