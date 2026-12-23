@@ -15,6 +15,24 @@ typedef struct MgmodePair {
     /* 0x02 */ u16 unk02;
 } MgmodePair;
 
+typedef struct FrameWork {
+    /* 0x00 */ s16 frame;
+    /* 0x02 */ s16 count;
+} FrameWork;
+
+typedef struct ShakeWork {
+    /* 0x00 */ f32 angle;
+    /* 0x04 */ s32 unk_04[3];
+} ShakeWork;
+
+typedef struct RectWork {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+} RectWork;
+
 extern s16 D_80104D9E_3AB9FE_name_5E;
 extern s16 D_80104DA0_3ABA00_name_5E;
 extern s16 D_80104DA2_3ABA02_name_5E;
@@ -65,7 +83,17 @@ void func_80103E98_3AAAF8_name_5E(omObjData *obj);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80102830_3A9490_name_5E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_801029F8_3A9658_name_5E);
+void func_801029F8_3A9658_name_5E(void) {
+    s16 overlay;
+
+    func_80020070_20C70(1);
+    func_8002D4D0_2E0D0(1);
+    func_80020D20_21920(25);
+    omInitObjMan(51, 25);
+    omOvlHisChg(0, 0x5E, 0, 0x114);
+    overlay = func_8003F6F0_402F0(GwSystem.chosenMinigameIndex);
+    omOvlCallEx(overlay, 0, 0x111);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80102A64_3A96C4_name_5E);
 
