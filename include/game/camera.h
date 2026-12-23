@@ -57,4 +57,7 @@ void func_80020718_21318(s16 camIndex, void (*arg1)(void*, struct HmfModel*), vo
 
 extern HuCamera* D_800C9B80_CA780;
 
+void func_800204C0_210C0(s16 camIndex, Gfx** dispList);
+void func_8002064C_2124C(s16 camIndex, Gfx** dispList);
+
 #endif

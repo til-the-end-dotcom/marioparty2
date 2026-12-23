@@ -51,6 +51,8 @@ void func_80019E04_1AA04(omObjData *, s32, s32);
 s16 func_80018ACC_196CC(s32);
 s16 func_80025684_26284(s32);
 extern s32 D_800C9A70_CA670[][10];
+f32 func_8002CA14_2D614(s16);
+void func_800192E4_19EE4(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/19BF0", func_80018FF0_19BF0);
 

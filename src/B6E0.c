@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/mgplayer.h"
 
 typedef struct MinigameCbPairWork {
     /* 0x000 */ char unk000[0x34];
@@ -84,6 +85,7 @@ extern f32 D_800BF7C0_C03C0;
 f32 func_8002D958_2E558(f32);
 extern u8 D_800BF799_C0399;
 void func_8003C984_3D584(s16, Vec *);
+void func_80019B28_1A728(omObjData *, s32);
 
 void func_8000AAE0_B6E0(omObjData *obj, MinigameCbPairWork *work) {
     if (work->flags & 0x40) {

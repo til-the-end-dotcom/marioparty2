@@ -2,6 +2,8 @@
 #include "types.h"
 #include "game/hmflight.h"
 #include "game/board.h"
+#include "game/camera.h"
+#include "game/hmfman.h"
 
 typedef struct {
     /* 0x00 */ s8 r;
@@ -100,6 +102,51 @@ u16 func_8001F4AC_200AC(char *name);
 extern HmfData_Unk84_Entry2 *D_800FD89C_FE49C;
 
 extern HmfData D_800F8438_F9038;
+void func_8003CDAC_3D9AC(HmfData *hmf);
+void func_8002F1D0_2FDD0(s16 arg0);
+void func_8003BAD8_3C6D8(s32 arg0);
+void func_8003EA44_3F644(void);
+void func_8003E984_3F584(void);
+void func_8003BAF0_3C6F0(void);
+void func_8002F1A4_2FDA4(void);
+void func_80039074_39C74(void);
+void func_80030030_main(f32);
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x42];
+    /* 0x44 */ Mtx *unk44;
+    /* 0x48 */ HmfData *unk48;
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ s32 unk54;
+} HmfSortEntry;
+typedef struct {
+    /* 0x00 */ s16 next;
+    /* 0x02 */ s16 idx;
+    /* 0x04 */ f32 dist;
+} HmfSortNode;
+extern s32 D_800FDBD0_FE7D0;
+extern u8 D_800F9914_FA514;
+void func_8002FCAC_308AC(void);
+extern s16 D_800FFFD6_100BD6;
+void func_80012E54_main(s16);
+extern Gfx D_800C9F78_CAB78[];
+void func_8001F4BC_main(s16);
+extern void func_800A40A8_A4CA8(float mf[4][4], Mtx *m);
+void func_80025830_26430(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_80025BA4_267A4(f32 *, f32 mf[4][4], Mtx *);
+void func_80030CD4_318D4(Mtx *, f32 *);
+void func_800B30D0_B3CD0(Mtx *, Mtx *);
+extern HmfSortEntry *D_800F8C58_F9858;
+extern HmfSortNode *D_800FDC48_FE848[];
+void func_80030A78_31678(HmfData *, Mtx *, f32 mf[4][4]);
+void func_8003BCBC_3C8BC(HmfModel *, f32);
+void func_8003AFF4_3BBF4(HmfData *);
+Gfx *func_800322BC_32EBC(s16 camera, Gfx *setup, Gfx *init);
+void func_8003E65C_3F25C(u16);
+void func_8008EFF8_8FBF8(Gfx **);
+Gfx *func_8007CA0C_7D60C(Gfx *);
+extern s32 D_800C9E60_CAA60;
 
 void func_800268D0_274D0(void) {
     s16 var_a1;
@@ -750,9 +797,74 @@ s16 func_8002838C_28F8C(s32 arg0, void (*arg1)(Gfx **, s32, s32), u8 arg2) {
     return idx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_800283DC_28FDC);
+void func_800283DC_28FDC(s16 id) {
+    HmfData *hmf;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002864C_2924C);
+    if (D_800FC834_FD434[id].hmf == NULL) {
+        return;
+    }
+    if (D_800FC834_FD434[id].unk09 != 0xFF && D_800FC834_FD434[id].unk14 != 0.0f) {
+        hmf = D_800FC834_FD434[id].unk6C;
+    } else {
+        hmf = D_800FC834_FD434[id].hmf;
+    }
+    D_800FC834_FD434[id].hmf = NULL;
+    if (D_800FC834_FD434[id].unk00 & 1) {
+        if (--hmf->unk0B == 0) {
+            func_800273A8_27FA8(hmf->unk0E);
+            func_800273A8_27FA8(hmf->unk0E + 1);
+        }
+        return;
+    }
+    if ((u8)D_800FC834_FD434[id].unk00 != 0) {
+        return;
+    }
+    if (--hmf->unk0B != 0) {
+        return;
+    }
+    func_800273A8_27FA8(hmf->unk0E);
+    func_800273A8_27FA8(hmf->unk0E + 1);
+    func_8003CDAC_3D9AC(hmf);
+    if (hmf->unk38 != 0) {
+        func_8002F1D0_2FDD0(D_800FC834_FD434[id].unk10);
+    }
+    if (D_800FC834_FD434[id].unk08 != 0xFF) {
+        func_8003BAD8_3C6D8(D_800FC834_FD434[id].unk08);
+    }
+    if (hmf->unkC8 != NULL) {
+        for (i = 0; i < hmf->unk2A; i++) {
+            func_8003E888_3F488(hmf->unkC8[i]);
+        }
+    }
+    func_80027340_27F40(hmf);
+    if (D_800FC834_FD434[id].unk02 != 0xFF) {
+        func_80039018_39C18(D_800FC834_FD434[id].unk02);
+    }
+}
+
+void func_8002864C_2924C(void) {
+    s16 i;
+
+    for (i = 0; i < HU3D_MODEL_MAX; i++) {
+        if (D_800FC834_FD434[i].hmf != NULL) {
+            func_800283DC_28FDC(i);
+        }
+    }
+    func_8003EA44_3F644();
+    func_8003E984_3F584();
+    func_8003BAF0_3C6F0();
+    func_8002F1A4_2FDA4();
+    func_80039074_39C74();
+    func_8002C5D8_2D1D8();
+    D_800F8F80_F9B80[0] = D_800F8F80_F9B80[1] = 0;
+}
+
+typedef struct {
+    /* 0x00 */ f32 v[8];
+} UnkHmfJitterTbl;
+
+extern const UnkHmfJitterTbl D_800D2210_D2E10;
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_800286FC_292FC);
 
@@ -812,7 +924,13 @@ void func_80029708_2A308(s8 arg0) {
     D_800F94A4_FA0A4 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029714_2A314);
+void func_80029714_2A314(s16 idx, f32 x, f32 y, f32 z) {
+    if (D_800FC834_FD434[idx].hmf != NULL) {
+        D_800FC834_FD434[idx].pos.x = x;
+        D_800FC834_FD434[idx].pos.y = y;
+        D_800FC834_FD434[idx].pos.z = z;
+    }
+}
 
 void func_80029760_2A360(s16 idx, Vec *arg1) {
     arg1->x = D_800FC834_FD434[idx].pos.x;
@@ -820,9 +938,21 @@ void func_80029760_2A360(s16 idx, Vec *arg1) {
     arg1->z = D_800FC834_FD434[idx].pos.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002979C_2A39C);
+void func_8002979C_2A39C(s16 idx, f32 x, f32 y, f32 z) {
+    if (D_800FC834_FD434[idx].hmf != NULL) {
+        D_800FC834_FD434[idx].rot.x = x;
+        D_800FC834_FD434[idx].rot.y = y;
+        D_800FC834_FD434[idx].rot.z = z;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_800297E8_2A3E8);
+void func_800297E8_2A3E8(s16 idx, f32 x, f32 y, f32 z) {
+    if (D_800FC834_FD434[idx].hmf != NULL) {
+        D_800FC834_FD434[idx].scale.x = x;
+        D_800FC834_FD434[idx].scale.y = y;
+        D_800FC834_FD434[idx].scale.z = z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80029834_2A434);
 
@@ -852,7 +982,13 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_80029A34_2A634);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80029A8C_2A68C);
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029AFC_2A6FC);
+s32 func_80029AFC_2A6FC(s16 arg0) {
+    if (D_800FC834_FD434[arg0].hmf->unk0A != 0) {
+        func_800273A8_27FA8(D_800FC834_FD434[arg0].hmf->unk0E);
+    } else {
+        func_80027274_27E74(D_800FC834_FD434[arg0].hmf->unk0E);
+    }
+}
 
 void func_80029B80_2A780(s16 arg0, s16 arg1) {
     HmfModel *model = &D_800FC834_FD434[arg0];
@@ -1186,7 +1322,51 @@ void func_8002AF2C_2BB2C(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
 
 INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D2210_D2E10);
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B184_2BD84);
+void func_8002B184_2BD84(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
+    UnkHmfJitterTbl tbl = D_800D2210_D2E10;
+    UnkHmfVtxGroup *grp = (UnkHmfVtxGroup *)hmf->unkB0 + (u16)arg3;
+    Vtx_t *src;
+    Vtx_t *dst;
+    f32 scale = 1.0f - arg1;
+    s16 cx;
+    s16 cy;
+    s16 cz;
+    s16 ox;
+    s16 oy;
+    s16 oz;
+    s16 n;
+    s16 idx;
+    s16 *p;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < arg4; i++) {
+        cx = grp->unk0C;
+        cy = grp->unk10;
+        cz = grp->unk14;
+        if (arg2 == 1.0f) {
+            ox = cx * arg2;
+            oy = cy * arg2;
+            oz = cz * arg2;
+        } else {
+            ox = cx * arg2 * tbl.v[i & 7];
+            oy = cy * arg2 * tbl.v[i & 7];
+            oz = cz * arg2 * tbl.v[i & 7];
+        }
+        n = grp->unk00 & 0x7F;
+        p = grp->unk02;
+        for (j = 0; j < n; j++) {
+            idx = *p;
+            src = (Vtx_t *)hmf->unk40 + idx;
+            dst = &hmf->unk44[D_800FDBE0_FE7E0][idx].v;
+            dst->ob[0] = (src->ob[0] - cx) * scale + ox;
+            dst->ob[1] = (src->ob[1] - cy) * scale + oy;
+            dst->ob[2] = (src->ob[2] - cz) * scale + oz;
+            p++;
+        }
+        grp++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B4C4_2C0C4);
 

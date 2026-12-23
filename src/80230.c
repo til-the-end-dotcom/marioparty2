@@ -134,6 +134,8 @@ extern void func_800A29A0_A35A0(Mtx *m,
 
 void SprExec(Gfx **, s32, s32);
 void SprLayerHook(Gfx **, Mtx *, HuCamera *);
+extern s32 D_800A1EA0_main;
+#define SPRITE_STACK_MAX 256
 
 void func_8007F630_80230(void) {
     s16 i;
@@ -235,7 +237,19 @@ void SprKill(s16 arg0) {
     D_80101074_101C74--;
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprClose);
+void SprClose(void) {
+    s16 i;
+
+    D_80101074_101C74 = 0;
+    for (i = 0; i < HUSPR_GRP_MAX; i++) {
+        if (D_800FA1B0_FADB0[i] != NULL) {
+            SprKill(i);
+        }
+    }
+    D_800F8C40_F9840 = NULL;
+    D_800F64B4_F70B4 = NULL;
+    D_800F841C_F901C = 0;
+}
 
 s16 SprCreate(u16 arg0, u16 arg1) {
     HuSprGrp *temp_v0_2;
@@ -741,9 +755,19 @@ void SprRotSet(s16 group, s16 member, f32 arg2) {
     D_800FA1B0_FADB0[group]->members[member]->unk_58 = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAttrReset);
+void SprAttrReset(s16 group, s16 member, s32 attr) {
+    HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAttrSet);
+    sprite->unk_5C &= ~attr;
+    sprite->unk_24 = sprite->unk_5C;
+}
+
+void SprAttrSet(s16 group, s16 member, s32 attr) {
+    HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
+
+    sprite->unk_5C |= attr;
+    sprite->unk_24 = sprite->unk_5C;
+}
 
 void func_80082450_83050(s16 group, s16 member, u8 r, u8 g, u8 b) {
     HuSprite *sprite_ptr = D_800FA1B0_FADB0[group]->members[member];

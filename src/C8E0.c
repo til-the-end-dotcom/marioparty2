@@ -169,6 +169,11 @@ void func_8000BEEC_CAEC(omObjData *arg0, f32 arg1);
 void func_8000BE74_CA74(omObjData *arg0, f32 arg1);
 extern s16 D_800BF7E4_C03E4[][14];
 s32 func_80025718_26318(s16, s16, s16);
+extern s16 D_800EB784_minigame[][14];
+extern s16 D_800EBE10_minigame[];
+u8 func_80025684_26284(s32);
+extern s32 D_800C9A70_CA670[][7];
+extern s32 D_800A178C_main[][6];
 
 void func_8000BCE0_C8E0(omObjData *obj, u16 index, u16 player, s32 dataNum, s32 attr, f32 speed) {
     s32 base = D_800BF860_C0460[gPlayers[player].character];

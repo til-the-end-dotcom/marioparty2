@@ -49,6 +49,101 @@ extern u8 D_800F92DC_F9EDC;
 
 extern u8 D_800CDC50_CE850;
 extern u8 D_800F8C56_F9856;
+struct N_PVoice_s {
+    /* 0x00 */ char unk00[0x88];
+    /* 0x88 */ s32 offset;
+};
+typedef struct N_ALVoice_s {
+    ALLink node;
+    struct N_PVoice_s *pvoice;
+    ALWaveTable *table;
+    void *clientPrivate;
+    s16 state;
+    s16 priority;
+    s16 fxBus;
+    s16 unityPitch;
+} N_ALVoice;
+typedef struct ALParam_s {
+    /* 0x00 */ struct ALParam_s *next;
+    /* 0x04 */ s32 delta;
+    /* 0x08 */ s16 type;
+    /* 0x0A */ s16 unity;
+    /* 0x0C */ union {
+        f32 f;
+        s32 i;
+    } data;
+    /* 0x10 */ union {
+        f32 f;
+        s32 i;
+    } moredata;
+    /* 0x14 */ union {
+        f32 f;
+        s32 i;
+    } stillmoredata;
+    /* 0x18 */ union {
+        f32 f;
+        s32 i;
+    } yetstillmoredata;
+} ALParam;
+typedef struct {
+    /* 0x00 */ struct ALParam_s *next;
+    /* 0x04 */ s32 delta;
+    /* 0x08 */ s16 type;
+    /* 0x0A */ s16 unity;
+    /* 0x0C */ f32 pitch;
+    /* 0x10 */ s16 volume;
+    /* 0x12 */ u8 pan;
+    /* 0x13 */ u8 fxMix;
+    /* 0x14 */ s32 samples;
+    /* 0x18 */ ALWaveTable *wave;
+} ALStartParamAlt;
+typedef struct {
+    ALPlayer *head; /* client list head                     */
+    ALPlayer *n_seqp1; /* for fade in / fade out */
+    ALPlayer *n_seqp2;
+    ALPlayer *n_sndp;
+
+    ALLink pFreeList; /* list of free physical voices         */
+    ALLink pAllocList; /* list of allocated physical voices    */
+    ALLink pLameList; /* list of voices ready to be freed     */
+    s32 paramSamples;
+    s32 curSamples; /* samples from start of game           */
+    ALDMANew dma;
+    ALHeap *heap;
+    struct ALParam_s *paramList;
+    struct N_ALMainBus_s *mainBus;
+    struct N_ALAuxBus_s *auxBus;
+    s32 numPVoices;
+    s32 maxAuxBusses;
+    s32 outputRate;
+    s32 maxOutSamples;
+    s32 sv_dramout;
+    s32 sv_first;
+} N_ALSynth;
+enum {
+    AL_FILTER_FREE_VOICE,
+    AL_FILTER_SET_SOURCE,
+    AL_FILTER_ADD_SOURCE,
+    AL_FILTER_ADD_UPDATE,
+    AL_FILTER_RESET,
+    AL_FILTER_SET_WAVETABLE,
+    AL_FILTER_SET_DRAM,
+    AL_FILTER_SET_PITCH,
+    AL_FILTER_SET_UNITY_PITCH,
+    AL_FILTER_START,
+    AL_FILTER_SET_STATE,
+    AL_FILTER_SET_VOLUME,
+    AL_FILTER_SET_PAN,
+    AL_FILTER_START_VOICE_ALT,
+    AL_FILTER_START_VOICE,
+    AL_FILTER_STOP_VOICE,
+    AL_FILTER_SET_FXAMT
+};
+ALParam *func_800A13EC_A1FEC(void);
+extern N_ALSynth *D_800A2884_main;
+extern u8 D_800F8428_F9028;
+s32 func_800A150C_A210C(ALMicroTime t);
+s32 func_8006A9C8_main(void *filter, s32 paramID, void *param);
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_8008EFB0_8FBB0);
 
