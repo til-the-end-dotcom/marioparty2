@@ -1,6 +1,38 @@
 #include "common.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80102800_160B20_BobOmbBarrage);
+typedef struct StormChasersCCC0 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ omObjData *unk18;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+} StormChasersCCC0;
+
+extern StormChasersCCC0 D_801092C0_1675E0_BobOmbBarrage;
+extern Process *D_80109310_167630_BobOmbBarrage;
+extern s32 *D_80109318_167638_BobOmbBarrage;
+extern Process *D_8010931C_16763C_BobOmbBarrage;
+extern StormChasersCCC0 D_80109378_167698_BobOmbBarrage;
+
+void func_8010281C_160B3C_BobOmbBarrage(void *ptr);
+void func_80102800_160B20_BobOmbBarrage(void *ptr);
+Process* func_801035B4_1618D4_BobOmbBarrage();
+void func_801035F8_161918_BobOmbBarrage(s32*);
+Process* func_80103604_161924_BobOmbBarrage();
+Process* func_8010364C_16196C_BobOmbBarrage();
+void func_80103DE4_162104_BobOmbBarrage(omObjData *);
+void func_80103DDC_1620FC_BobOmbBarrage(omObjData *object);
+void func_8010868C_1669AC_BobOmbBarrage(void *ptr);
+void func_80108998_166CB8_BobOmbBarrage(void *ptr);
+
+void func_80102800_160B20_BobOmbBarrage(void *ptr) {
+    func_8010281C_160B3C_BobOmbBarrage(ptr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_8010281C_160B3C_BobOmbBarrage);
 
@@ -12,7 +44,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80102B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80102C04_160F24_BobOmbBarrage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80102C64_160F84_BobOmbBarrage);
+void func_80102C64_160F84_BobOmbBarrage(void) {
+    D_801092C0_1675E0_BobOmbBarrage.unk00 = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80102C74_160F94_BobOmbBarrage);
 
@@ -36,13 +70,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801034
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_8010359C_1618BC_BobOmbBarrage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801035B4_1618D4_BobOmbBarrage);
+Process *func_801035B4_1618D4_BobOmbBarrage() {
+    return D_80109310_167630_BobOmbBarrage;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801035C0_1618E0_BobOmbBarrage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801035F8_161918_BobOmbBarrage);
+/* Set pointer to swapchain task's ucode addresses */
+void func_801035F8_161918_BobOmbBarrage(s32 *uCodeAdresses) {
+    D_80109318_167638_BobOmbBarrage = uCodeAdresses;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103604_161924_BobOmbBarrage);
+Process *func_80103604_161924_BobOmbBarrage() {
+    return D_80109318_167638_BobOmbBarrage;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103610_161930_BobOmbBarrage);
 
@@ -58,10 +99,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801036
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103D58_162078_BobOmbBarrage);
 
-void func_80103DDC_1620FC_BobOmbBarrage(void) {
+void func_80103DDC_1620FC_BobOmbBarrage(omObjData *obj) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103DE4_162104_BobOmbBarrage);
+void func_80103DE4_162104_BobOmbBarrage(omObjData *arg0) {
+    arg0->func = func_80103DDC_1620FC_BobOmbBarrage;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103DF4_162114_BobOmbBarrage);
 
@@ -111,9 +154,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801086
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80108844_166B64_BobOmbBarrage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80108998_166CB8_BobOmbBarrage);
+void func_80108998_166CB8_BobOmbBarrage(void *ptr) {
+    func_8010868C_1669AC_BobOmbBarrage(ptr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801089B4_166CD4_BobOmbBarrage);
+void func_801089B4_166CD4_BobOmbBarrage(void) {
+    D_80109378_167698_BobOmbBarrage.unk00 = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_801089C4_166CE4_BobOmbBarrage);
 

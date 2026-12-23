@@ -1,8 +1,10 @@
 #include "common.h"
 #include "types.h"
 
-void func_801060DC_1C1C5C_DungeonDash(void);
+void func_801060DC_1C1C5C_DungeonDash();
 void func_801030CC_1BEC4C_DungeonDash(void);
+
+void func_80107350_1C2ED0_DungeonDash(s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80102800_1BE380_DungeonDash);
 
@@ -45,7 +47,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80105618
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80105E50_1C19D0_DungeonDash);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801060DC_1C1C5C_DungeonDash);
+void func_801060DC_1C1C5C_DungeonDash(s32 arg0) {
+    func_80107350_1C2ED0_DungeonDash(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801060F8_1C1C78_DungeonDash);
 
@@ -79,7 +83,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801071C0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80107290_1C2E10_DungeonDash);
 
-void func_80107350_1C2ED0_DungeonDash(void) {
+void func_80107350_1C2ED0_DungeonDash(s32 arg0) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80107358_1C2ED8_DungeonDash);

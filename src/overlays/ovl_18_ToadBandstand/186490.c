@@ -2,6 +2,15 @@
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CD80_190A10_ToadBandstand);
 
+void func_801070F8_18AD88_ToadBandstand(omObjData *);
+void func_801071C8_18AE58_ToadBandstand();
+void func_801077B8_18B448_ToadBandstand(s32);
+void func_80107160_18ADF0_ToadBandstand(omObjData *);
+void func_801077F0_18B480_ToadBandstand(s32);
+void func_801077D4_18B464_ToadBandstand(s32);
+void func_80107828_18B4B8_ToadBandstand(s32, s32);
+void func_8010780C_18B49C_ToadBandstand(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80102800_186490_ToadBandstand);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80102A68_1866F8_ToadBandstand);
@@ -106,23 +115,37 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D3
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D360_190FF0_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_801070F8_18AD88_ToadBandstand);
+void func_801070F8_18AD88_ToadBandstand(omObjData *obj) {
+    func_801071C8_18AE58_ToadBandstand(obj, 0);
+    obj->func = (void *)func_801077B8_18B448_ToadBandstand;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_8010712C_18ADBC_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80107160_18ADF0_ToadBandstand);
+void func_80107160_18ADF0_ToadBandstand(omObjData *obj) {
+    func_801071C8_18AE58_ToadBandstand(obj, 2);
+    obj->func = (void *)func_801077F0_18B480_ToadBandstand;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80107194_18AE24_ToadBandstand);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_801071C8_18AE58_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_801077B8_18B448_ToadBandstand);
+void func_801077B8_18B448_ToadBandstand(s32 arg0) {
+    func_80107828_18B4B8_ToadBandstand(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_801077D4_18B464_ToadBandstand);
+void func_801077D4_18B464_ToadBandstand(s32 arg0) {
+    func_80107828_18B4B8_ToadBandstand(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_801077F0_18B480_ToadBandstand);
+void func_801077F0_18B480_ToadBandstand(s32 arg0) {
+    func_80107828_18B4B8_ToadBandstand(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_8010780C_18B49C_ToadBandstand);
+void func_8010780C_18B49C_ToadBandstand(s32 arg0) {
+    func_80107828_18B4B8_ToadBandstand(arg0, 3);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D380_191010_ToadBandstand);
 

@@ -47,7 +47,6 @@ typedef struct DebugOverlayData {
     char* name;
 } DebugOverlayData; //size of this is probably wrong?
 
-
 typedef struct UnkDebug6 {
     u8 unk_00[8];
     u16 unk_08[4];
@@ -105,9 +104,9 @@ extern s16 D_80107402_DA3F2_Debug;
 extern s16 D_80107404_DA3F4_Debug;
 extern s16 D_80107408_DA3F8_Debug;
 extern s16 D_80107410_DA400_Debug[];
-extern s16 D_80107474_DA464_Debug[];
-extern s16 D_8010747C_DA46C_Debug[];
-extern s16 D_80107484_DA474_Debug[];
+extern u16 D_80107474_DA464_Debug[];
+extern u16 D_8010747C_DA46C_Debug[];
+extern u16 D_80107484_DA474_Debug[];
 extern s16 D_801072A0_DA290_Debug;
 extern s16 D_801072A2_DA292_Debug;
 extern s16 D_801072A4_DA294_Debug[];
@@ -123,7 +122,7 @@ extern s32 D_801069E8_D99D8_Debug;
 extern s32 D_801069EC_D99DC_Debug;
 extern s32 D_801069F0_D99E0_Debug;
 extern u8 D_800CD40E;
-extern s16 D_8010163C_10223C[];
+extern u16 D_8010163C_10223C[];
 extern UnkDebug4 D_80106934_D9924_Debug[];
 extern s32 D_801069CC_D99BC_Debug[];
 extern u8 D_801069D8_D99C8_Debug;
@@ -231,7 +230,178 @@ void func_80102D54_D5D44_Debug(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
 }
 
 //always running
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", func_80102DEC_D5DDC_Debug);
+void func_80102DEC_D5DDC_Debug(void) {
+    s32 i;
+    s32 t;
+    s8 x;
+    s8 y;
+
+    for (i = 0; i < 4; i++) {
+        D_80107470_DA460_Debug[i] = 0;
+        if (!HuGetPadInserted(i) || func_8008F618_90218() == 1) {
+            continue;
+        }
+        x = D_800F870C_F930C[i];
+        y = D_800FDC94_FE894[i];
+        if (D_8010163C_10223C[i] & 0x808) {
+            D_80107470_DA460_Debug[i] |= 1;
+        }
+        if (D_8010163C_10223C[i] & 0x404) {
+            D_80107470_DA460_Debug[i] |= 2;
+        }
+        if (D_8010163C_10223C[i] & 0x202) {
+            D_80107470_DA460_Debug[i] |= 4;
+        }
+        if (D_8010163C_10223C[i] & 0x101) {
+            D_80107470_DA460_Debug[i] |= 8;
+        }
+        if (y < -10) {
+            t = D_801073FC_DA3EC_Debug[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80107470_DA460_Debug[i] |= 2;
+            }
+        }
+        if (y > 10) {
+            t = D_801073FC_DA3EC_Debug[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80107470_DA460_Debug[i] |= 1;
+            }
+        }
+        if (x < -10) {
+            t = D_801073F8_DA3E8_Debug[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80107470_DA460_Debug[i] |= 4;
+            }
+        }
+        if (x > 10) {
+            t = D_801073F8_DA3E8_Debug[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80107470_DA460_Debug[i] |= 8;
+            }
+        }
+        D_801073F8_DA3E8_Debug[i] = x;
+        D_801073FC_DA3EC_Debug[i] = y;
+        if (D_8010163C_10223C[i] & 0x2000) {
+            D_80107470_DA460_Debug[i] |= 0x40;
+        }
+        if ((D_800F9D24_FA924[i] & 0x808) || y > 10) {
+            if (D_80107474_DA464_Debug[i] & 1) {
+                D_8010747C_DA46C_Debug[i]++;
+                if (D_8010747C_DA46C_Debug[i] >= 16) {
+                    D_8010747C_DA46C_Debug[i] = 15;
+                }
+            } else {
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            if (D_80107474_DA464_Debug[i] != 1) {
+                D_80107484_DA474_Debug[i] = 0;
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            D_80107474_DA464_Debug[i] = 1;
+            if (D_8010747C_DA46C_Debug[i] == 15) {
+                if (D_80107484_DA474_Debug[i] == 0) {
+                    D_80107470_DA460_Debug[i] |= 1;
+                    D_80107484_DA474_Debug[i] = 2;
+                } else {
+                    D_80107484_DA474_Debug[i]--;
+                }
+            }
+        } else if ((D_800F9D24_FA924[i] & 0x404) || y < -10) {
+            if (D_80107474_DA464_Debug[i] & 2) {
+                D_8010747C_DA46C_Debug[i]++;
+                if (D_8010747C_DA46C_Debug[i] >= 16) {
+                    D_8010747C_DA46C_Debug[i] = 15;
+                }
+            } else {
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            if (D_80107474_DA464_Debug[i] != 2) {
+                D_80107484_DA474_Debug[i] = 0;
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            D_80107474_DA464_Debug[i] = 2;
+            if (D_8010747C_DA46C_Debug[i] == 15) {
+                if (D_80107484_DA474_Debug[i] == 0) {
+                    D_80107470_DA460_Debug[i] |= 2;
+                    D_80107484_DA474_Debug[i] = 2;
+                } else {
+                    D_80107484_DA474_Debug[i]--;
+                }
+            }
+        } else if ((D_800F9D24_FA924[i] & 0x202) || x < -10) {
+            if (D_80107474_DA464_Debug[i] & 4) {
+                D_8010747C_DA46C_Debug[i]++;
+                if (D_8010747C_DA46C_Debug[i] >= 16) {
+                    D_8010747C_DA46C_Debug[i] = 15;
+                }
+            } else {
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            if (D_80107474_DA464_Debug[i] != 4) {
+                D_80107484_DA474_Debug[i] = 0;
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            D_80107474_DA464_Debug[i] = 4;
+            if (D_8010747C_DA46C_Debug[i] == 15) {
+                if (D_80107484_DA474_Debug[i] == 0) {
+                    D_80107470_DA460_Debug[i] |= 4;
+                    D_80107484_DA474_Debug[i] = 2;
+                } else {
+                    D_80107484_DA474_Debug[i]--;
+                }
+            }
+        } else if ((D_800F9D24_FA924[i] & 0x101) || x > 10) {
+            if (D_80107474_DA464_Debug[i] & 8) {
+                D_8010747C_DA46C_Debug[i]++;
+                if (D_8010747C_DA46C_Debug[i] >= 16) {
+                    D_8010747C_DA46C_Debug[i] = 15;
+                }
+            } else {
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            if (D_80107474_DA464_Debug[i] != 8) {
+                D_80107484_DA474_Debug[i] = 0;
+                D_8010747C_DA46C_Debug[i] = 0;
+            }
+            D_80107474_DA464_Debug[i] = 8;
+            if (D_8010747C_DA46C_Debug[i] == 15) {
+                if (D_80107484_DA474_Debug[i] == 0) {
+                    D_80107470_DA460_Debug[i] |= 8;
+                    D_80107484_DA474_Debug[i] = 2;
+                } else {
+                    D_80107484_DA474_Debug[i]--;
+                }
+            }
+        } else {
+            D_8010747C_DA46C_Debug[i] = 0;
+        }
+        if (D_8010163C_10223C[i] & 0x8000) {
+            D_80107470_DA460_Debug[i] |= 0x10;
+        }
+        if (D_8010163C_10223C[i] & 0x4000) {
+            D_80107470_DA460_Debug[i] |= 0x20;
+        }
+        if (D_8010163C_10223C[i] & 0x1000) {
+            D_80107470_DA460_Debug[i] |= 0x80;
+        }
+        if ((D_800F9D24_FA924[i] & 0x30) == 0x30) {
+            omOvlReturnEx(0);
+            return;
+        }
+    }
+}
 
 void func_80103594_D6584_Debug(omObjData* arg0) {
     s32 i, j;

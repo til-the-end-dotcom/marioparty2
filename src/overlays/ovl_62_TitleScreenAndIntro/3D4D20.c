@@ -304,7 +304,9 @@ void func_8010D478_3DF998_TitleScreenAndIntro(void) {
     D_80112660_3E4B80_TitleScreenAndIntro.obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010D484_3DF9A4_TitleScreenAndIntro);
+omObjData *func_8010D484_3DF9A4_TitleScreenAndIntro(void) {
+    return D_80112660_3E4B80_TitleScreenAndIntro.obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010D490_3DF9B0_TitleScreenAndIntro);
 
@@ -440,7 +442,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80110AE4_3E3004_TitleScreenAndIntro);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80110B18_3E3038_TitleScreenAndIntro);
+void func_80110B18_3E3038_TitleScreenAndIntro(s32 index) {
+    if (D_800FDCA0_FE8A0[index].unk01 != 0xFF) {
+        func_8003E888_3F488(D_800FDCA0_FE8A0[index].unk01);
+        func_8003E888_3F488(D_80101658_102258[index].unk01);
+        D_800FDCA0_FE8A0[index].unk01 = 0xFF;
+    }
+}
 
 void func_80110B84_3E30A4_TitleScreenAndIntro(s32 index) {
     if (D_800FDCA0_FE8A0[index].id != 0xFF) {

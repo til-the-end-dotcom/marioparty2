@@ -12,6 +12,8 @@ void func_80106CB4_11FDC4_BumperBalloonCars(omObjData *obj);
 f32 func_80107F34_121044_BumperBalloonCars(f32 x);
 void func_80108084_121194_BumperBalloonCars(Vec *from, Vec *to, Vec *out);
 
+f32 func_80107EBC_120FCC_BumperBalloonCars(f32 x, f32 z);
+
 void func_80102800_11B910_BumperBalloonCars(void) {
     func_80107CCC_120DDC_BumperBalloonCars();
 }
@@ -120,7 +122,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107CCC_120DDC_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107EBC_120FCC_BumperBalloonCars);
+f32 func_80107EBC_120FCC_BumperBalloonCars(f32 x, f32 z) {
+    f32 angle = func_800B75A8_B81A8(x, z);
+
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
 
 f32 func_80107F34_121044_BumperBalloonCars(f32 x) {
     s32 region;

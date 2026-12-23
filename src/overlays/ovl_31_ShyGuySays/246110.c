@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 
+extern void *D_8010A8CC_24E1DC_ShyGuySays;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", D_8010A200_24DB10_ShyGuySays);
 
 f32 func_801038B8_2471C8_ShyGuySays(f32 x, f32 z);
@@ -34,7 +36,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_801034C0_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_8010361C_246F2C_ShyGuySays);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_8010369C_246FAC_ShyGuySays);
+void func_8010369C_246FAC_ShyGuySays(void) {
+    HuMemMemoryFreePerm(D_8010A8CC_24E1DC_ShyGuySays);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_801036BC_246FCC_ShyGuySays);
 

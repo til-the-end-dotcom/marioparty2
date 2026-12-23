@@ -26,6 +26,9 @@ f32 func_80111F28_F3168_RollOutTheBarrels(f32 x, f32 z);
 f32 func_80111FA0_F31E0_RollOutTheBarrels(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 void func_80112000_F3240_RollOutTheBarrels(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *out);
 
+f64 func_800B0D98_B1998(f64, f64);
+f32 func_80111678_F28B8_RollOutTheBarrels(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80102800_E3A40_RollOutTheBarrels);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80102B2C_E3D6C_RollOutTheBarrels);
@@ -44,7 +47,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801039F0_E4C30_RollOutTheBarrels);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80103DF4_E5034_RollOutTheBarrels);
+void func_80103DF4_E5034_RollOutTheBarrels(s32 i) {
+    if (D_800FD474_FE074.x >= 360.0) {
+        D_800FD474_FE074.x -= 360.0;
+    } else if (D_800FD474_FE074.x < 0.0) {
+        D_800FD474_FE074.x += 360.0;
+    }
+    if (D_800FD474_FE074.y >= 360.0) {
+        D_800FD474_FE074.y -= 360.0;
+    } else if (D_800FD474_FE074.y < 0.0) {
+        D_800FD474_FE074.y += 360.0;
+    }
+    if (D_800FD474_FE074.z >= 360.0) {
+        D_800FD474_FE074.z -= 360.0;
+    } else if (D_800FD474_FE074.z < 0.0) {
+        D_800FD474_FE074.z += 360.0;
+    }
+    D_80112DD8_F4018_RollOutTheBarrels[i].center.x = D_8010274C_10334C.x;
+    D_80112DD8_F4018_RollOutTheBarrels[i].center.y = D_8010274C_10334C.y;
+    D_80112DD8_F4018_RollOutTheBarrels[i].center.z = D_8010274C_10334C.z;
+    D_80112DD8_F4018_RollOutTheBarrels[i].rot.x = D_800FD474_FE074.x;
+    D_80112DD8_F4018_RollOutTheBarrels[i].rot.y = D_800FD474_FE074.y;
+    D_80112DD8_F4018_RollOutTheBarrels[i].rot.z = D_800FD474_FE074.z;
+    D_80112DD8_F4018_RollOutTheBarrels[i].zoom = D_800FA610_FB210;
+    D_80112DD8_F4018_RollOutTheBarrels[i].unk1C = D_80112DD8_F4018_RollOutTheBarrels[i].unk20 = 0.0f;
+}
 
 void func_80103FE0_E5220_RollOutTheBarrels(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
     if (time > 0) {
@@ -295,7 +322,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_801115EC_F282C_RollOutTheBarrels);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80111678_F28B8_RollOutTheBarrels);
+f32 func_80111678_F28B8_RollOutTheBarrels(f32 a, f32 b, f32 step) {
+    f32 d;
+    f32 r;
+    f64 t;
+
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    d = func_800B0D98_B1998(a - b + 360.0, 360.0);
+    if (d < 180.0) {
+        if (d <= step) {
+            r = d;
+        } else {
+            r = step;
+        }
+    } else {
+        t = 360.0 - d;
+        if (t <= step) {
+            r = -t;
+        } else {
+            r = -step;
+        }
+    }
+    r += b;
+    if (r >= 360.0) {
+        r -= 360.0;
+    } else if (r < 0.0) {
+        r += 360.0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_RollOutTheBarrels/E3A40", func_80111838_F2A78_RollOutTheBarrels);
 

@@ -25,6 +25,9 @@ void func_8010ADB0_240C90_SlotCarDerby(void *ptr);
 void func_8010AD94_240C74_SlotCarDerby(void *ptr);
 s16 func_8010D644_243524_SlotCarDerby(s32);
 
+f32 func_80106508_23C3E8_SlotCarDerby(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+void func_80106560_23C440_SlotCarDerby(f32, f32 *, f32 *, f32 *, f32 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80102800_2386E0_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80102BC0_238AA0_SlotCarDerby);
@@ -117,7 +120,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80105F5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801062B8_23C198_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010640C_23C2EC_SlotCarDerby);
+f32 func_8010640C_23C2EC_SlotCarDerby(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    f32 temp_f2;
+
+    temp_f2 = (f32)(1.0 - (f64)arg0);
+    return (f32)((f64)(temp_f2 * temp_f2 * arg1) + (2.0 * (f64)(temp_f2 * arg0 * arg2)) + (f64)(arg0 * arg0 * arg3));
+}
 
 void func_8010646C_23C34C_SlotCarDerby(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *out) {
     s32 i;
@@ -127,11 +135,41 @@ void func_8010646C_23C34C_SlotCarDerby(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *ou
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106508_23C3E8_SlotCarDerby);
+f32 func_80106508_23C3E8_SlotCarDerby(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return (f32)(2.0 * ((((f64)arg0 - 1.0) * (f64)arg1) + ((1.0 - (2.0 * (f64)arg0)) * (f64)arg2) + (f64)(arg0 * arg3)));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106560_23C440_SlotCarDerby);
+void func_80106560_23C440_SlotCarDerby(f32 t, f32 *a, f32 *b, f32 *c, f32 *out) {
+    f32 v[3];
+    f32 len;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801066D0_23C5B0_SlotCarDerby);
+    for (i = 0; i < 3; i++) {
+        v[i] = func_80106508_23C3E8_SlotCarDerby(t, *a++, *b++, *c++);
+    }
+    len = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    if (len != 0.0f) {
+        len = 1.0 / len;
+        for (i = 0; i < 3; i++) {
+            *out++ = len * v[i];
+        }
+    } else {
+        *out++ = 0.0f;
+        *out++ = 0.0f;
+        *out = 1.0f;
+    }
+}
+
+f32 func_801066D0_23C5B0_SlotCarDerby(f32 x, f32 y) {
+    f32 angle = func_800B75A8_B81A8(y, x);
+
+    if (angle < 0.0) {
+        angle += 360.0;
+    } else if (angle >= 360.0) {
+        angle -= 360.0;
+    }
+    return angle;
+}
 
 void func_80106750_23C630_SlotCarDerby(Vec *dir, f32 *out) {
     f32 xz = sqrtf(dir->x * dir->x + dir->z * dir->z);

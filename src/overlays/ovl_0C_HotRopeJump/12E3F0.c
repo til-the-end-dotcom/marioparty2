@@ -7,6 +7,12 @@ extern f32 D_80111830_13D420_HotRopeJump;
 void func_8010BF70_137B60_HotRopeJump(void);
 void func_8010BF8C_137B7C_HotRopeJump(f32 arg0);
 
+extern void *D_80111918_13D508_HotRopeJump;
+extern void *D_80111920_13D510_HotRopeJump;
+extern void *D_80111924_13D514_HotRopeJump;
+
+void func_80023D74_24974(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80102800_12E3F0_HotRopeJump);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80102C10_12E800_HotRopeJump);
@@ -91,7 +97,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107F54
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107FB0_133BA0_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801080A0_133C90_HotRopeJump);
+void func_801080A0_133C90_HotRopeJump(void) {
+    func_800271D8_27DD8(D_80111920_13D510_HotRopeJump);
+    func_800271D8_27DD8(D_80111924_13D514_HotRopeJump);
+    func_80023D74_24974(D_80111918_13D508_HotRopeJump);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801080D8_133CC8_HotRopeJump);
 

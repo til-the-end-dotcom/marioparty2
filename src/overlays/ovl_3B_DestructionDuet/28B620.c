@@ -19,7 +19,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80104550_28D370_DestructionDuet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80104668_28D488_DestructionDuet);
+void func_80104668_28D488_DestructionDuet(s32 arg0) {
+    func_801046D8_28D4F8_DestructionDuet(arg0, 0);
+}
 
 void func_80104684_28D4A4_DestructionDuet(s32 arg0) {
     func_801046D8_28D4F8_DestructionDuet(arg0, 1);

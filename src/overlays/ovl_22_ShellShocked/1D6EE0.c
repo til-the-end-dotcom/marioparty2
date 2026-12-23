@@ -1,8 +1,29 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80102800_1D6EE0_ShellShocked);
+#define UNK_SIZE 4
 
-void func_8010281C_1D6EFC_ShellShocked(void) {
+extern Process *D_8010D5B0_1E1C90_ShellShocked;
+extern s32 D_8010D5B4_1E1C94_ShellShocked;
+extern s32 D_8010D5B8_1E1C98_ShellShocked;
+extern Process *D_8010D5BC_1E1C9C_ShellShocked;
+extern Process *D_8010D5C0_1E1CA0_ShellShocked;
+
+void func_80102824_1D6F04_ShellShocked(void);
+static void func_80102800_1D6EE0_ShellShocked(void);
+Process* func_80103898_1D7F78_ShellShocked();
+Process* func_801038B0_1D7F90_ShellShocked();
+Process* func_801038F8_1D7FD8_ShellShocked();
+Process* func_80103938_1D8018_ShellShocked();
+Process* func_80103944_1D8024_ShellShocked();
+void func_801091E0_1DD8C0_ShellShocked(omObjData *);
+void func_8010281C_1D6EFC_ShellShocked(omObjData *object);
+static void func_8010C66C_1E0D4C_ShellShocked(s32 arg0);
+
+static void func_80102800_1D6EE0_ShellShocked(void) {
+    func_80102824_1D6F04_ShellShocked();
+}
+
+void func_8010281C_1D6EFC_ShellShocked(omObjData *obj) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80102824_1D6F04_ShellShocked);
@@ -23,25 +44,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010386
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103884_1D7F64_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103898_1D7F78_ShellShocked);
+Process *func_80103898_1D7F78_ShellShocked() {
+    return D_8010D5B0_1E1C90_ShellShocked;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801038A4_1D7F84_ShellShocked);
+void func_801038A4_1D7F84_ShellShocked(s32 arg0) {
+    D_8010D5B4_1E1C94_ShellShocked = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801038B0_1D7F90_ShellShocked);
+Process *func_801038B0_1D7F90_ShellShocked() {
+    return D_8010D5B4_1E1C94_ShellShocked;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801038BC_1D7F9C_ShellShocked);
+void func_801038BC_1D7F9C_ShellShocked(s32 arg0) {
+    D_8010D5B8_1E1C98_ShellShocked = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801038C8_1D7FA8_ShellShocked);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801038E0_1D7FC0_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801038F8_1D7FD8_ShellShocked);
+Process *func_801038F8_1D7FD8_ShellShocked() {
+    return D_8010D5B8_1E1C98_ShellShocked;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103904_1D7FE4_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103938_1D8018_ShellShocked);
+Process *func_80103938_1D8018_ShellShocked() {
+    return D_8010D5BC_1E1C9C_ShellShocked;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103944_1D8024_ShellShocked);
+Process *func_80103944_1D8024_ShellShocked() {
+    return D_8010D5C0_1E1CA0_ShellShocked;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103950_1D8030_ShellShocked);
 
@@ -141,7 +176,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80108E6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010913C_1DD81C_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801091E0_1DD8C0_ShellShocked);
+void func_801091E0_1DD8C0_ShellShocked(omObjData *arg0) {
+    arg0->func = func_8010281C_1D6EFC_ShellShocked;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801091F0_1DD8D0_ShellShocked);
 
@@ -266,7 +303,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010C66
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010C6C4_1E0DA4_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010C7AC_1E0E8C_ShellShocked);
+void func_8010C7AC_1E0E8C_ShellShocked(void) {
+    s32 i;
+
+    for (i = 0; i < UNK_SIZE; i++) {
+        func_8010C66C_1E0D4C_ShellShocked(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010C7E4_1E0EC4_ShellShocked);
 
