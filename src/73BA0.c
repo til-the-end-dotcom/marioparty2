@@ -1,5 +1,5 @@
 #include "common.h"
-omObjData *func_80073328_73F28(u32, s16, s16, s16);
+
 typedef struct {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -8,10 +8,13 @@ typedef struct {
     /* 0x06 */ u8 unk06;
     /* 0x07 */ u8 unk07;
 } D_800B2350_main_Struct;
+
+omObjData *func_80073328_73F28(u32, s16, s16, s16);
 s16 func_80073014_73C14(u32 arg0, D_800B2350_main_Struct *arg1);
+void func_80073124_73D24(omObjData *);
+
 extern D_800B2350_main_Struct D_800E2070_E2C70[];
 extern omObjData *D_800E20A0_E2CA0;
-void func_80073124_73D24(omObjData *);
 extern u8 D_800CD180_CDD80[];
 
 s32 func_80072FA0_73BA0(s32 arg0) {

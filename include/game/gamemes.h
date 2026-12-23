@@ -35,7 +35,7 @@
 #define GMES_MES_MG_LOSER 23
 #define GMES_MES_24 24
 #define GMES_MES_25 25
-#define GMES_MES_TIMER 26
+#define GMES_MES_TIMER 10
 #define GMES_MES_MG_RECORD 27
 #define GMES_MES_28 28
 #define GMES_MES_29 29 // GAME_OVER
@@ -52,7 +52,33 @@
 #define GMES_STAT_EXIST (1 << 0)
 #define GMES_STAT_KILL (1 << 2)
 
+typedef struct GAMEMES {
+    /* 0x00 */ u8 mesNo;
+    /* 0x01 */ u8 stat;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 strGId[16];
+    /* 0x40 */ s16 strSprId[16];
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ f32 unk64;
+    /* 0x68 */ f32 unk68;
+    /* 0x6C */ f32 unk6C;
+    /* 0x70 */ f32 unk70;
+} GAMEMES;
+
 s16 GMesCreate(s16 mesNo, ...);
+s16 func_8006A608_6B208(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
+void func_8006AE14_6BA14(GAMEMES *gMes);
 s32 func_80069538_6A138(void);
 void func_80059400_5A000(void);
 

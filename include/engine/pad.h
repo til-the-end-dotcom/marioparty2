@@ -18,7 +18,7 @@ extern u8 D_800D818A_D8D8A[];
 extern u16 D_800F8700_F9300[];
 extern u16 D_800F9D24_FA924[];
 extern s16 D_800FC9BE_FD5BE[];
-extern s16 D_800FD410_FE010[];
+extern u16 D_800FD410_FE010[];
 extern s16 D_800FD468_FE068[];
 extern s16 gNumOfControllers;
 extern s8 D_800FDC94_FE894[];

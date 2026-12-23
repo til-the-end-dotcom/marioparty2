@@ -1,11 +1,6 @@
 #include "common.h"
 #include "game/audio.h"
 
-void func_800155B8_161B8(s32, s16);
-extern s16 D_800CD524_CE124;
-extern u16 D_800CD526_CE126;
-void func_80011354_11F54(s8);
-void func_8001138C_11F8C(s16, s16);
 typedef struct {
     /* 0x00 */ f32 *unk00;
     /* 0x04 */ f32 *unk04;
@@ -24,29 +19,39 @@ typedef struct {
     /* 0x30 */ f32 unk30;
     /* 0x34 */ s16 unk34;
 } UnkStruct_800D6A40_5C;
+
 typedef struct {
     /* 0x00 */ char unk00[0x50];
     /* 0x50 */ UnkStruct_800D6A40_5C *unk50;
 } UnkStruct_800D6A40;
-extern UnkStruct_800D6A40 *D_801026F0_1032F0;
-extern s16 D_800CD530_CE130;
-void func_80015664_16264(s16, s16);
+
 typedef struct {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ char unk04[4];
     /* 0x08 */ s32 unk08;
     /* 0x0C */ char unk0C[0x1D];
 } UnkAudStruct;
+
+void func_800155B8_161B8(s32, s16);
+void func_80011354_11F54(s8);
+void func_8001138C_11F8C(s16, s16);
+void func_80015664_16264(s16, s16);
 s32 func_80014B30_15730(s16, UnkAudStruct *);
 void func_80015868_16468(s16);
 s32 func_800153CC_15FCC(s16);
 void func_80015710_16310(s16, s16);
+s32 func_80015388_15F88(s16 arg0);
+
+extern u16 D_8010163C_10223C[];
+extern s16 D_800CD524_CE124;
+extern u16 D_800CD526_CE126;
+extern UnkStruct_800D6A40 *D_801026F0_1032F0;
+extern s16 D_800CD530_CE130;
 extern s8 D_801026F8_1032F8[];
 extern s8 D_800FD3E4_FDFE4[];
 extern s16 D_800F92D4_F9ED4[];
 extern s16 D_800FA19C_FAD9C[];
 extern s16 D_800F851C_F911C[];
-s32 func_80015388_15F88(s16 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/79F90", PlayMusic);
 

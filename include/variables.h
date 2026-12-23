@@ -49,7 +49,6 @@ extern s16 D_800E2112_E2D12;
 
 extern s16 D_800FA188_FAD88;
 
-extern u16 D_8010163C_10223C[4];
 
 extern char D_80101080_101C80[];
 
