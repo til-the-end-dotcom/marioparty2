@@ -15,14 +15,16 @@ typedef struct MgObjWork {
     /* 0x0C */ f32 unk0C;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[0x80];
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ char unk1E[0x7A];
     /* 0x98 */ f32 unk98;
     /* 0x9C */ f32 radius;
     /* 0xA0 */ f32 minX;
     /* 0xA4 */ f32 minZ;
     /* 0xA8 */ f32 maxX;
     /* 0xAC */ f32 maxZ;
-    /* 0xB0 */ char unkB0[4];
+    /* 0xB0 */ void *unkB0;
 } MgObjWork; // sizeof 0xB4
 
 /* camera position of a move; a table holds the start and the target */
