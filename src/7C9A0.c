@@ -30,8 +30,52 @@ extern s32 D_800FA638_FB238;
 s16 func_8007BF0C_7CB0C(ProfSampleBuff *buffer, s32 red, s32 green, u32 blue);
 OSTime func_8007BFD4_7CBD4(ProfSampleBuff *buffer, s16 sampleIdx);
 Gfx *func_8007C24C_7CE4C(ProfSampleBuff *arg1, Gfx *arg2, s32 arg3);
+typedef struct
+{
+    s16 unk0;
+    s16 unk2;
+} ProfTaskConfig;
+extern ProfTaskConfig D_800E2232_E2E32;
+extern ProfTaskConfig D_800E230A_E2F0A;
+extern OSMesgQueue *D_800E2448_E3048;
+extern OSMesgQueue D_800E23E0_E2FE0;
+extern s32 D_800E244C_E304C;
+extern s32 D_800E240C_E300C;
+extern u8 *D_800E2410_E3010;
+extern long long int D_800B8590_B9190[], D_800B8660_B9260[];
+extern s32 D_800E2414_E3014;
+extern s32 D_800E241C_E301C;
+extern s32 D_800E2424_E3024;
+extern s32 D_800E242C_E302C;
+extern u8 *D_800E2438_E3038;
+extern s32 D_800E243C_E303C;
+extern s32 D_800E2444_E3044;
+extern s32 D_800E2418_E3018;
+extern s32 *D_800FCE7C_FDA7C;
+extern s32 D_800E2420_E3020;
+extern void *D_800E23F8_E2FF8;
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BDA0_7C9A0);
+void func_8007BDA0_7C9A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
+    D_800E2232_E2E32.unk0 = arg1;
+    D_800E2232_E2E32.unk2 = arg2;
+    D_800E230A_E2F0A.unk0 = arg3;
+    D_800E230A_E2F0A.unk2 = arg4;
+    D_800E2448_E3048 = &D_800E23E0_E2FE0;
+    D_800E244C_E304C = 0;
+    D_800E2408_E3008 = (OSMesg)1;
+    D_800E240C_E300C = 2;
+    D_800E2410_E3010 = (u8 *)&D_800B8590_B9190;
+    D_800E2414_E3014 = (u32)&D_800B8660_B9260 - (u32)&D_800B8590_B9190;
+    D_800E241C_E301C = 0x1000;
+    D_800E2424_E3024 = 0x800;
+    D_800E242C_E302C = 0x400;
+    D_800E2438_E3038 = (u8 *)&D_800E2450_E3050;
+    D_800E243C_E303C = 0;
+    D_800E2444_E3044 = 0xC00;
+    D_800E2418_E3018 = D_800FCE7C_FDA7C[arg0 * 2];
+    D_800E2420_E3020 = D_800FCE7C_FDA7C[(arg0 * 2) | 1];
+    osCreateMesgQueue(&D_800E23E0_E2FE0, &D_800E23F8_E2FF8, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BEC4_7CAC4);
 

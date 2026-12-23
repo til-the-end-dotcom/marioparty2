@@ -20,6 +20,31 @@ extern s32 D_80102748_103348;
 
 void func_8007BA14_7C614(omObjData *arg0);
 void func_8007B818_7C418(Vec *, Vec *, f32 *, Vec *, Vec *);
+typedef struct UnkStruct_8004B7B0 {
+    /* 0x00 */ s16 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ UnkStruct_800D6A78 unk20;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ HuCamera *unk30;
+} UnkStruct_8004B7B0;
+void func_8007AFDC_7BBDC(omObjData *);
+void func_8007B284_7BE84(omObjData *);
+typedef struct UnkStripDraw {
+    /* 0x00 */ s16 sprite;
+    /* 0x04 */ f32 scaleX;
+    /* 0x08 */ f32 scaleY;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ f32 x;
+    /* 0x1C */ f32 y;
+    /* 0x20 */ char unk20[0x10];
+    /* 0x30 */ HuCamera *cam;
+} UnkStripDraw;
 
 INCLUDE_ASM("asm/nonmatchings/7AA60", func_80079E60_7AA60);
 
@@ -32,7 +57,29 @@ void func_8007A27C_7AE7C(s32 arg0, s16 arg1, s32 arg2, f32 arg3, Vec *arg4, Vec 
     func_8007A2CC_7AECC(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007A2CC_7AECC);
+void func_8007A2CC_7AECC(s32 arg0, s16 arg1, s32 arg2, f32 arg3, Vec *arg4, Vec *arg5) {
+    omObjData *obj;
+    UnkStruct_8004B7B0 *w;
+    HuCamera *cam;
+    Mtx unused;
+
+    obj = omAddObj(arg0, 0, 0, -1, func_8007AFDC_7BBDC);
+    omSetStatBit(obj, 0xA0);
+    w = func_80027154_27D54(sizeof(UnkStruct_8004B7B0), 0x7918);
+    obj->data = w;
+    w->unk2C = arg2;
+    w->unk00 = arg1;
+    func_8007B818_7C418(arg4, arg5, &D_800FA610_FB210, &D_800FD474_FE074, &D_8010274C_10334C);
+    func_800202DC_20EDC(0, arg3, 80.0f, 8000.0f);
+    cam = D_800C9B80_CA780;
+    func_8007B658_7C258(&w->unk20, &D_8010270C_10330C);
+    w->unk14 = D_800FA610_FB210;
+    w->unk0C = cam->screenScale.x / 640.0f;
+    w->unk10 = cam->screenScale.y / 480.0f;
+    w->unk04 = w->unk0C;
+    w->unk08 = w->unk10;
+    w->unk30 = cam;
+}
 
 void func_8007A420_7B020(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6) {
     s32 i;
@@ -45,7 +92,39 @@ void func_8007A420_7B020(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 ar
     func_8007A4A0_7B0A0(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007A4A0_7B0A0);
+void func_8007A4A0_7B0A0(u8 count, s32 arg1, s32 arg2, s32 arg3, f32 fov, s32 arg5, s32 arg6) {
+    omObjData *obj;
+    UnkStruct_8004B7B0 *w;
+    HuCamera *cam;
+    s32 i;
+    Mtx unused;
+    f32 near;
+    f32 far;
+
+    obj = omAddObj((s16)arg1, 0, 0, -1, func_8007B284_7BE84);
+    omSetStatBit(obj, 0xA0);
+    w = obj->data = func_80027154_27D54(count * sizeof(UnkStruct_8004B7B0), 0x7918);
+    func_8007B818_7C418((Vec *)arg5, (Vec *)arg6, &D_800FA610_FB210, &D_800FD474_FE074, &D_8010274C_10334C);
+    near = 80.0f;
+    far = 8000.0f;
+    obj->work[0] = count;
+    for (i = 0; i < count; i++, w++) {
+        func_800202DC_20EDC(i, fov, near, far);
+        w->unk2C = arg3;
+        w->unk00 = ((s16 *)arg2)[i];
+        D_800F94A8_FA0A8[i] = D_800FA610_FB210;
+        D_80102770_103370[i] = D_800FD474_FE074;
+        D_801013B0_101FB0[i] = D_8010274C_10334C;
+        cam = &D_800C9B80_CA780[i];
+        func_8007B658_7C258(&w->unk20, &D_800F9518_FA118[i]);
+        w->unk14 = D_800FA610_FB210;
+        w->unk0C = cam->screenScale.x / 640.0f;
+        w->unk10 = cam->screenScale.y / 480.0f;
+        w->unk04 = w->unk0C;
+        w->unk08 = w->unk10;
+        w->unk30 = cam;
+    }
+}
 
 void func_8007A718_7B318(void) {
     gDPPipeSync(D_800FDBCC_FE7CC++);
@@ -57,7 +136,66 @@ void func_8007A718_7B318(void) {
     gDPSetTexturePersp(D_800FDBCC_FE7CC++, G_TP_NONE);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007A7FC_7B3FC);
+void func_8007A7FC_7B3FC(UnkStripDraw *arg0) {
+    HuSprite *spr;
+    u16 width;
+    u16 height;
+    u16 rows;
+    s16 ulx;
+    s16 uly;
+    s16 lrx;
+    s16 lry;
+    s32 t;
+    f32 hw;
+    f32 hh;
+    f32 x0;
+    f32 y;
+    f32 x1;
+    f32 y1;
+    f32 step;
+    f32 yEnd;
+
+    spr = func_80082550_83150(arg0->sprite, 0);
+    width = spr->unk_84->unk14;
+    height = spr->unk_84->unk16;
+    gDPSetTextureLUT(D_800FDBCC_FE7CC++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(D_800FDBCC_FE7CC++, spr->unk_84->unk0C);
+    ulx = arg0->cam->screenLeft;
+    uly = arg0->cam->screenTop;
+    lrx = arg0->cam->screenRight;
+    lry = arg0->cam->screenBottom;
+    gDPSetScissorFrac(D_800FDBCC_FE7CC++, G_SC_NON_INTERLACE, ulx * 4.0f, uly * 4.0f, lrx * 4.0f, lry * 4.0f);
+    hw = width / 2.0f * arg0->scaleX;
+    hh = height / 2.0f * arg0->scaleY;
+    x0 = (lrx - ulx) / 2.0f - hw - arg0->x + ulx;
+    y = (lry - uly) / 2.0f - hh - arg0->y + uly;
+    x1 = (lrx - ulx) / 2.0f + hw - arg0->x + ulx;
+    y1 = (lry - uly) / 2.0f + hh - arg0->y + uly;
+    rows = 0x800 / width - 1;
+    x1 -= 1.0f;
+    y1 -= 1.0f;
+    step = (f32)fabs((f64)y1 - y) / (u16)(height / rows);
+    for (t = 0; t < height - 1; t += rows) {
+        if (t + rows >= height - 1) {
+            rows = height - t - 1;
+        }
+        yEnd = y + step;
+        if (uly <= yEnd) {
+            if (y1 < yEnd) {
+                step = y1 - y;
+            }
+            gDPLoadTextureTile(D_800FDBCC_FE7CC++, spr->unk_84->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, width, height, 0, t, width,
+                               t + rows, 0, G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            gSPScisTextureRectangle(D_800FDBCC_FE7CC++, (s32)(x0 * 4.0f), (s32)(y * 4.0f), (s32)(x1 * 4.0f),
+                                    (s32)((y + step) * 4.0f), G_TX_RENDERTILE, 0, t << 5,
+                                    (s32)(1024.0f / arg0->scaleX), (s32)(1024.0f / arg0->scaleY));
+        }
+        y += step;
+        if (lry <= y) {
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007AFDC_7BBDC);
 

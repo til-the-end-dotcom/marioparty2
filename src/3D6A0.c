@@ -107,6 +107,7 @@ void func_8003D880_3E480(void);
 void func_8003DEA4_3EAA4(void);
 s16 func_8003F4C0_400C0(void);
 s16 func_8003F520_40120(void);
+extern HmfData_Unk84_Entry2 D_800CAD50_CB950;
 
 INCLUDE_ASM("asm/nonmatchings/3D6A0", func_8003CAA0_3D6A0);
 
@@ -223,7 +224,22 @@ void func_8003D6DC_3E2DC(u8 *p, s32 arg1, UnkStruct_800CD2F8 *out) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/3D6A0", func_8003D7D0_3E3D0);
+void func_8003D7D0_3E3D0(HmfData_Unk84_Entry2 *arg0) {
+    HmfData *hmf;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 128; i++) {
+        if (D_800FC834_FD434[i].hmf != NULL) {
+            hmf = D_800FC834_FD434[i].hmf;
+            for (j = 0; j < hmf->unk12; j++) {
+                if (hmf->unk84[j].unkC == arg0) {
+                    hmf->unk84[j].unkC = &D_800CAD50_CB950;
+                }
+            }
+        }
+    }
+}
 
 void func_8003D880_3E480(void) {
     s16 i;

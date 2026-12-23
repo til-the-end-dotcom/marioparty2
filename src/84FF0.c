@@ -96,6 +96,42 @@ extern f32 D_800ED660_EE260[8];
 
 s32 DispCheck(f32 *quad);
 void func_8008C828_8D428(TextWindow *, TextWindowUnkF4 *);
+typedef struct MgModelObjPart {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 ofsY;
+    /* 0x10 */ f32 angle;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+} MgModelObjPart;
+typedef struct MgModelObjWork {
+    /* 0x000 */ s32 unk00;
+    /* 0x004 */ void (*init)(omObjData *);
+    /* 0x008 */ void (*update)(omObjData *);
+    /* 0x00C */ void (*draw)(omObjData *);
+    /* 0x010 */ Vec unk10;
+    /* 0x01C */ f32 unk1C;
+    /* 0x020 */ s32 unk20;
+    /* 0x024 */ MgModelObjPart partsA[10];
+    /* 0x13C */ MgModelObjPart partsB[10];
+    /* 0x254 */ s16 unk254[23];
+    /* 0x282 */ u16 unk282;
+    /* 0x284 */ u16 unk284;
+    /* 0x286 */ u16 unk286;
+    /* 0x288 */ u16 unk288;
+    /* 0x28A */ u16 unk28A;
+    /* 0x28C */ u16 unk28C;
+    /* 0x28E */ u16 unk28E;
+} MgModelObjWork;
+void func_800873D8_87FD8(omObjData *);
+void func_80087D4C_8894C(omObjData *);
+void func_80087F48_88B48(omObjData *);
+typedef struct MgObjCallbacks {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ void (*init)(omObjData *);
+    /* 0x08 */ void (*update)(omObjData *);
+    /* 0x0C */ void (*draw)(omObjData *);
+} MgObjCallbacks;
 
 s32 SprDispCheck(HuSprite *sprite) {
     HuSprite_Unk84_Unk00_Struct *cel;
@@ -266,7 +302,33 @@ void func_80087010_87C10(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087044_87C44);
+omObjData *func_80087044_87C44(s16 prio, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
+    omObjData *obj;
+    MgModelObjWork *work;
+    s32 i;
+    s16 *model;
+
+    obj = omAddObj(prio, 23, 0, -1, func_800873D8_87FD8);
+    model = obj->model;
+    for (i = 0; i < 23; i++) {
+        *model++ = -1;
+    }
+    work = func_80027154_27D54(sizeof(MgModelObjWork), 0x7918);
+    obj->data = work;
+    func_800B0EF0_B1AF0(work, 0, sizeof(MgModelObjWork));
+    work->unk282 = arg1;
+    work->unk284 = arg2;
+    work->unk286 = arg3;
+    work->unk288 = arg4;
+    work->unk28A = 24;
+    work->unk28C = 120;
+    work->unk28E = 1;
+    work->unk20 = 0;
+    work->init = NULL;
+    work->update = func_80087D4C_8894C;
+    work->draw = func_80087F48_88B48;
+    return obj;
+}
 
 void func_80087150_87D50(omObjData *arg0, f32 x, f32 y, f32 z) {
     arg0->trans.x = x;
@@ -280,7 +342,20 @@ void func_80087160_87D60(omObjData *arg0, f32 x, f32 y, f32 z) {
     arg0->rot.z = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087170_87D70);
+void func_80087170_87D70(omObjData *obj, f32 x, f32 y, f32 z) {
+    MgModelObjWork *work = obj->data;
+    s16 model;
+
+    obj->scale.x = x;
+    obj->scale.y = y;
+    obj->scale.z = z;
+    work->unk28C = y * 120.0f;
+    work->unk28E = y;
+    model = obj->model[2];
+    if (model >= 0) {
+        func_80029714_2A314(model, y * 3.0f, y * 3.0f, y * 3.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087270_87E70);
 
@@ -290,17 +365,83 @@ INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087290_87E90);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008729C_87E9C);
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_800872A8_87EA8);
+void func_800872A8_87EA8(omObjData *obj, u16 mode) {
+    MgModelObjWork *work;
+    s16 model;
+    s16 i;
+    MgModelObjPart *part;
+
+    model = obj->model[0];
+    if (model >= 0) {
+        switch (mode) {
+            case 0:
+                func_80029C74_2A874(model, 0.0f);
+                break;
+            case 4:
+                part = ((MgModelObjWork *)obj->data)->partsA;
+                for (i = 10; i != 0; i--) {
+                    part->unk18 = 0;
+                    part++;
+                }
+                part = ((MgModelObjWork *)obj->data)->partsB;
+                for (i = 10; i != 0; i--) {
+                    part->unk18 = 0;
+                    part++;
+                }
+                break;
+        }
+        func_800298A4_2A4A4(model, 4, mode);
+        func_800298A4_2A4A4(obj->model[1], 4, mode);
+        for (i = 2; i < 23; i++) {
+            func_800298A4_2A4A4(obj->model[i], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_800873D8_87FD8);
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087794_88394);
+void func_80087794_88394(omObjData *obj) {
+    MgObjCallbacks *callbacks = obj->data;
+
+    if (callbacks->init != NULL) {
+        callbacks->init(obj);
+    }
+    if (callbacks->update != NULL) {
+        callbacks->update(obj);
+    }
+    if (callbacks->draw != NULL) {
+        callbacks->draw(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_800877FC_883FC);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087D4C_8894C);
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087F48_88B48);
+void func_80087F48_88B48(omObjData *obj) {
+    MgModelObjWork *work = obj->data;
+    s16 model = obj->model[1];
+    f32 base;
+    f32 scale;
+
+    func_80029714_2A314(model, obj->trans.x, work->unk1C, obj->trans.z);
+    scale = obj->trans.y - work->unk1C - obj->scale.y * 50.0f;
+    if (work->unk288 == 0) {
+        base = obj->scale.y * 0.58f;
+    } else {
+        base = obj->scale.y * 1.2f;
+    }
+    if (scale < 0.0f) {
+        scale = base;
+    } else {
+        scale = base - scale * 0.002f;
+        if (scale < 0.00001f) {
+            scale = 0.00001f;
+        }
+    }
+    func_800297E8_2A3E8(model, scale, scale, scale);
+    func_8002979C_2A39C(model, obj->rot.x, obj->rot.y, obj->rot.z);
+}
 
 void func_80088080_88C80(void) {
     s16 i;

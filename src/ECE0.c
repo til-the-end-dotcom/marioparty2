@@ -406,7 +406,7 @@ extern UnkAudio *D_800D58E4_D64E4;
 
 s32 func_8000E3FC_EFFC(str800D5298 *);
 str800D5298 *func_8000E9DC_F5DC(void);
-UnkAudio *func_80014AFC_156FC(void);
+UnkSeq *func_80014AFC_156FC(void);
 void func_8000EB3C_F73C(s32 arg0, s32 arg1, s32 arg2, s32 chunk);
 void *func_8000EC10_F810(s32 arg0);
 s32 func_8000EC8C_F88C(s32 arg0, s32 arg1);
@@ -445,6 +445,40 @@ typedef struct UnkSndLfo {
     /* 0x80 */ s16 delayInit;
     /* 0x82 */ s8 active;
 } UnkSndLfo;
+typedef struct UnkOsc2A28 {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 type;
+    /* 0x05 */ u8 phase;
+    /* 0x06 */ u16 period;
+    /* 0x08 */ u16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ union {
+        struct {
+            u8 depth;
+            u8 center;
+            u8 alt;
+        } b;
+        f32 f;
+        s32 i;
+    } a;
+    /* 0x10 */ union {
+        f32 f;
+        s32 i;
+    } b;
+} UnkOsc2A28;
+f32 func_800A1CE0_A28E0(s32 cents);
+void func_8009F8D0_A04D0(ALSeqPlayer *seqp, s32 tempo);
+typedef struct UnkChlInfo {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 program;
+    /* 0x08 */ s32 vol;
+    /* 0x0C */ s32 pan;
+    /* 0x10 */ s32 fxMix;
+} UnkChlInfo;
+s32 func_8009F780_A0380(ALCSPlayer *seqp, u8 chan);
+u8 func_8009F760_A0360(ALCSPlayer *seqp, u8 chan);
+ALPan func_8009F740_A0340(ALCSPlayer *seqp, u8 chan);
+u8 func_8009F720_A0320(ALCSPlayer *seqp, u8 chan);
 
 void func_8000E0E0_ECE0(UnkAudioConfig *cfg, s32 base) {
     str800D5298 *p = &D_800D5860_D6460;
@@ -752,7 +786,205 @@ void func_80010108_10D08(void) {
 
 INCLUDE_ASM("asm/nonmatchings/ECE0", func_80010114_10D14);
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80010570_11170);
+ALMicroTime func_80010570_11170(void *oscState, f32 *out) {
+    UnkOsc2A28 *osc = oscState;
+    f32 t;
+    s32 delta = 16000;
+
+    switch (osc->type) {
+        case 1:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 6.2831855f) * osc->a.b.depth;
+            *out = osc->a.b.center + t;
+            break;
+        case 2:
+            if (osc->phase == 0) {
+                *out = osc->a.b.alt;
+                osc->phase = 1;
+            } else {
+                *out = osc->a.b.center;
+                osc->phase = 0;
+            }
+            delta *= osc->period;
+            break;
+        case 3:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * osc->a.b.center;
+            *out = osc->a.b.depth - t;
+            break;
+        case 4:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * osc->a.b.center;
+            *out = osc->a.b.depth + t;
+            break;
+        case 5:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 3;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = t * osc->a.b.depth;
+                    break;
+                case 1:
+                    t = (1.0f - t) * osc->a.b.depth;
+                    break;
+                case 2:
+                    t = -t * osc->a.b.depth;
+                    break;
+                case 3:
+                    t = (t - 1.0f) * osc->a.b.depth;
+                    break;
+            }
+            *out = osc->a.b.center + t;
+            break;
+        case 6:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 3.1415927f) * osc->a.b.depth;
+            if (t < 0.0f) {
+                *out = osc->a.b.center + t;
+            } else {
+                *out = osc->a.b.center - t;
+            }
+            break;
+        case 7:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 3.1415927f) * osc->a.b.depth;
+            if (t < 0.0f) {
+                *out = osc->a.b.center - t;
+            } else {
+                *out = osc->a.b.center + t;
+            }
+            break;
+        case 8:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 1;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = -t * osc->a.b.depth;
+                    break;
+                case 1:
+                    t = (t - 1.0f) * osc->a.b.depth;
+                    break;
+            }
+            *out = osc->a.b.center + t;
+            break;
+        case 9:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 1;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = t * osc->a.b.depth;
+                    break;
+                case 1:
+                    t = (1.0f - t) * osc->a.b.depth;
+                    break;
+            }
+            *out = osc->a.b.center + t;
+            break;
+        case 0x80:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 6.2831855f) * osc->a.f;
+            *out = func_800A1CE0_A28E0(t);
+            break;
+        case 0x81:
+        case 0x85:
+        case 0x86:
+            if (osc->phase == 0) {
+                osc->phase = 1;
+                *out = osc->a.f;
+            } else {
+                osc->phase = 0;
+                *out = osc->b.f;
+            }
+            delta *= osc->period;
+            break;
+        case 0x82:
+        case 0x87:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * (f32)osc->b.i;
+            t = (f32)osc->a.i - t;
+            *out = func_800A1CE0_A28E0(t);
+            break;
+        case 0x83:
+        case 0x88:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * (f32)osc->b.i;
+            t = t + (f32)osc->a.i;
+            *out = func_800A1CE0_A28E0(t);
+            break;
+        case 0x84:
+        case 0x89:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 3;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = osc->a.f * t;
+                    break;
+                case 1:
+                    t = 1.0f - t;
+                    t = osc->a.f * t;
+                    break;
+                case 2:
+                    t = -t;
+                    t = osc->a.f * t;
+                    break;
+                case 3:
+                    t = t - 1.0f;
+                    t = osc->a.f * t;
+                    break;
+            }
+            *out = func_800A1CE0_A28E0(t);
+            break;
+        case 0x8A:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 6.2831855f) * -osc->a.f;
+            *out = func_800A1CE0_A28E0(t);
+            break;
+    }
+    return delta;
+}
 
 INCLUDE_ASM("asm/nonmatchings/ECE0", func_80010DFC_119FC);
 
@@ -819,7 +1051,18 @@ void func_80011354_11F54(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_8001138C_11F8C);
+void func_8001138C_11F8C(s32 arg0, s32 arg1) {
+    UnkSeq *seq = func_800100FC_10CFC();
+    f32 tempo;
+
+    if (seq != NULL) {
+        if (arg1 <= 0) {
+            arg1 = 1;
+        }
+        tempo = 60.0f / arg1 * 1000.0f * 1000.0f;
+        func_8009F8D0_A04D0(seq->unk00[arg0].unk00, tempo);
+    }
+}
 
 s32 func_80011430_12030(s32 arg0) {
     UnkSeq *seq = func_800100FC_10CFC();
@@ -879,7 +1122,20 @@ void func_800116B4_122B4(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80011738_12338);
+void func_80011738_12338(s32 arg0, s32 chan, UnkChlInfo *info) {
+    UnkSeq *seq = func_800100FC_10CFC();
+    UnkSeqEntry *entry;
+
+    if (seq != NULL) {
+        entry = &seq->unk00[arg0];
+        if (entry->unk20 == 4) {
+            info->program = func_8009F780_A0380((ALCSPlayer *)entry->unk00, chan);
+            info->vol = func_8009F760_A0360((ALCSPlayer *)entry->unk00, chan);
+            info->pan = func_8009F740_A0340((ALCSPlayer *)entry->unk00, chan);
+            info->fxMix = func_8009F720_A0320((ALCSPlayer *)entry->unk00, chan);
+        }
+    }
+}
 
 // size: 0x10
 
@@ -1314,7 +1570,9 @@ INCLUDE_ASM("asm/nonmatchings/ECE0", func_800148C4_154C4);
 
 INCLUDE_ASM("asm/nonmatchings/ECE0", func_80014A60_15660);
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80014AFC_156FC);
+UnkSeq *func_80014AFC_156FC(void) {
+    return D_800D58E4_D64E4;
+}
 
 void func_80014B08_15708(void) {
     D_800D58E4_D64E4 = NULL;

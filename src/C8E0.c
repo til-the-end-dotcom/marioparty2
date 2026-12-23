@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types.h"
+#include "game/mgplayer.h"
 
 typedef struct MinigameArea {
     /* 0x00 */ char unk00[0x42];
@@ -79,8 +80,93 @@ typedef struct MinigameE30B8Work {
 } MinigameE30B8Work;
 
 void func_8000CE80_DA80(s16 *, s16 *);
+extern s32 D_800BF860_C0460[];
+s16 func_80025384_25F84(s16 model, s16 arg1, s16 arg2, s32 arg3);
+typedef struct MinigameE12B0Work {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 value;
+} MinigameE12B0Work;
+f32 func_8002D958_2E558(f32);
+typedef struct MinigameE1370Work {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ f32 value;
+} MinigameE1370Work;
+typedef struct MinigameE13CCWork {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[0x80];
+    /* 0x98 */ s32 unk98;
+    /* 0x9C */ char unk9C[4];
+    /* 0xA0 */ s32 unkA0;
+    /* 0xA4 */ Vec unkA4;
+} MinigameE13CCWork;
+typedef struct MinigameE1510Work {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 player;
+    /* 0x05 */ char unk05[1];
+    /* 0x06 */ u16 flags;
+} MinigameE1510Work;
+typedef struct MinigameSprModel {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} MinigameSprModel;
+s16 func_80018D64_19964(s32, s32, s32);
+extern MinigameSprModel *D_800F86D8_F92D8;
+s16 func_80018A64_19664(s32, s32);
+s16 func_80018DC0_199C0(HmfData *, s32, char *);
+void func_8003E4F4_3F0F4(s16, s32, s32);
+void func_80021160_21D60(s16, s32, s32);
+typedef struct MinigameE1B3CWork {
+    /* 0x00 */ char unk00[0xC5];
+    /* 0xC5 */ s8 seNo;
+} MinigameE1B3CWork;
+typedef struct MinigameE23E0Work {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ u8 index;
+    /* 0x59 */ char unk59[0x1B];
+    /* 0x74 */ s32 unk74[6];
+} MinigameE23E0Work;
+typedef struct MinigameMtxWork {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0x10];
+    /* 0x18 */ f32 rotMtx[4][4];
+    /* 0x58 */ f32 worldMtx[4][4];
+} MinigameMtxWork;
+void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
+void func_800B37C0_B43C0(f32 (*)[4]);
+void func_80025884_26484(f32 (*)[4], f32, f32, f32);
+void func_800A3D80_A4980(void *, f32 (*)[4], f32 (*)[4]);
+void func_8001B170_1BD70(f32 (*)[4], f32 (*)[4]);
+void func_80030CD4_318D4(f32 (*)[4], f32 (*)[4]);
+typedef struct MinigameE2E98Work {
+    /* 0x000 */ char unk00[0x50];
+    /* 0x050 */ u16 flags;
+    /* 0x052 */ char unk52[0x22];
+    /* 0x074 */ f32 unk74;
+    /* 0x078 */ char unk78[8];
+    /* 0x080 */ omObjData *holder;
+    /* 0x084 */ char unk84[0x30];
+    /* 0x0B4 */ f32 unkB4;
+    /* 0x0B8 */ char unkB8[0x10];
+    /* 0x0C8 */ omObjData *held;
+    /* 0x0CC */ char unkCC[0x84];
+    /* 0x150 */ s32 (*releaseFunc)(omObjData *, omObjData *);
+} MinigameE2E98Work;
+void func_8002C628_2D228(s16, s16, char *);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BCE0_C8E0);
+void func_8000BCE0_C8E0(omObjData *obj, u16 index, u16 player, s32 dataNum, s32 attr, f32 speed) {
+    s32 base = D_800BF860_C0460[gPlayers[player].character];
+    s16 motion;
+
+    obj->model[index] = func_80018A98_19698(dataNum, attr & ~0x11);
+    motion = func_80025384_25F84(obj->model[index], 0, gPlayers[player].character, base);
+    func_80025554_26154(obj->model[index], 0, gPlayers[player].character, motion);
+}
 
 void func_8000BDC4_C9C4(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
     s16 model = func_80018A98_19698(dataNum, attr);
@@ -89,7 +175,11 @@ void func_8000BDC4_C9C4(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 sp
     func_8002CB0C_2D70C(obj->model[0], model, speed);
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BE38_CA38);
+void func_8000BE38_CA38(omObjData *obj, f32 value) {
+    MinigameE12B0Work *work = obj->data;
+
+    work->value = func_8002D958_2E558(value);
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BE68_CA68);
 
@@ -115,15 +205,54 @@ INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BEE0_CAE0);
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BEEC_CAEC);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BEF8_CAF8);
+void func_8000BEF8_CAF8(omObjData *obj, u8 flags, f32 value) {
+    MinigameE1370Work *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BF24_CB24);
+    work->flags |= flags;
+    if (flags & 2) {
+        work->value = value;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BF54_CB54);
+void func_8000BF24_CB24(omObjData *obj, s32 a, s32 b, f32 x, f32 y, f32 z) {
+    MinigameE13CCWork *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BF8C_CB8C);
+    work->flags |= 8;
+    work->unk14 = a;
+    work->unkA0 = b;
+    work->unkA4.x = x;
+    work->unkA4.y = y;
+    work->unkA4.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BFA8_CBA8);
+void func_8000BF54_CB54(omObjData *obj, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z) {
+    MinigameE13CCWork *work = obj->data;
+
+    work->flags |= 0x10;
+    work->unk14 = a;
+    work->unk98 = b;
+    work->unkA0 = c;
+    work->unkA4.x = x;
+    work->unkA4.y = y;
+    work->unkA4.z = z;
+}
+
+void func_8000BF8C_CB8C(omObjData *arg0, s32 arg1, f32 arg2) {
+    MgPlayerData *temp_data = arg0->data;
+
+    temp_data->unk06 |= 0x20;
+    temp_data->unk14 = arg1;
+    temp_data->unk9C = arg2;
+}
+
+void func_8000BFA8_CBA8(omObjData *arg0, s32 arg1, f32 arg2, f32 arg3) {
+    MgPlayerData *temp_data = arg0->data;
+
+    temp_data->unk06 |= 0x40;
+    temp_data->unk14 = arg1;
+    temp_data->unk98 = arg2;
+    temp_data->unk9C = arg3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BFC8_CBC8);
 
@@ -147,13 +276,57 @@ void func_8000C038_CC38(omObjData *obj, u8 index, u8 loop) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C098_CC98);
+s32 func_8000C098_CC98(s8 player) {
+    MinigameE1510Work *work;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C11C_CD1C);
+    if (player < 0) {
+        return FALSE;
+    }
+    for (i = 0; i < (u16)D_800F8FE0_F9BE0; i++) {
+        work = D_800FC7B0_FD3B0[i]->data;
+        if (work->player == player) {
+            if (work->flags & 0x200) {
+                return FALSE;
+            }
+            break;
+        }
+    }
+    return TRUE;
+}
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C198_CD98);
+void func_8000C11C_CD1C(omObjData *obj, s32 dataNum, s32 arg2, s32 arg3) {
+    MgPlayerData *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C2A0_CEA0);
+    work->unk55 = func_80018D64_19964(dataNum, arg2, arg3);
+    obj->model[0] = D_800F86D8_F92D8[work->unk55].model;
+    HmfModelObjAttrSet(obj->model[0], 0x70000000, 0x70000000);
+}
+
+void func_8000C198_CD98(omObjData *obj, u8 index, s32 dataNum, s32 animFile, char *animName, s32 attr) {
+    MgPlayerData *work = obj->data;
+    HmfModel *model;
+    u8 anim;
+
+    obj->model[index] = func_80018A64_19664(dataNum, attr);
+    model = &D_800FC834_FD434[obj->model[index]];
+    anim = func_80018DC0_199C0(model->hmf, animFile, animName);
+    work->unk21[index] = anim;
+    func_80029A8C_2A68C(obj->model[index]);
+    func_8003E4F4_3F0F4(anim, 1, 1);
+    func_8003E4F4_3F0F4(anim, 2, 2);
+    func_800297E8_2A3E8(obj->model[index], 2.0f, 2.0f, 2.0f);
+}
+
+void func_8000C2A0_CEA0(omObjData *obj, u8 index, s32 dataNum, s32 arg3, s32 arg4) {
+    MgPlayerData *work = obj->data;
+    u8 spr = func_80018D64_19964(dataNum, arg3, arg4);
+
+    obj->model[index] = D_800F86D8_F92D8[spr].model;
+    work->unk21[index] = spr;
+    HmfModelObjAttrSet(D_800F86D8_F92D8[spr].model, 0x70000000, 0x70000000);
+    func_80021160_21D60(spr, 4, 4);
+}
 
 void func_8000C35C_CF5C(omObjData *arg0, f32 x, f32 y, f32 z) {
     arg0->trans.x = x;
@@ -193,7 +366,16 @@ void func_8000C3C8_CFC8(void) {
     D_800F8FD0_F9BD0 = D_800BF790_C0390;
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C3DC_CFDC);
+s32 func_8000C3DC_CFDC(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < (u16)D_800F8FE0_F9BE0; i++) {
+        if ((u8)(u32)D_800FC7B0_FD3B0[i]->data == arg0) {
+            return i;
+        }
+    }
+    return D_800BF794_C0394;
+}
 
 void func_8000C43C_D03C(void) {
     u8 sp10;
@@ -233,7 +415,15 @@ INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C584_D184);
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C610_D210);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C690_D290);
+void func_8000C690_D290(void) {
+    s32 i;
+
+    for (i = 0; i < D_800FC87A_FD47A; i++) {
+        MinigameE1B3CWork *work = D_800FFFD8_100BD8[i]->data;
+
+        func_80079848_7A448(work->seNo);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C6FC_D2FC);
 
@@ -241,7 +431,28 @@ INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CC74_D874);
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CD28_D928);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CDC8_D9C8);
+s32 func_8000CDC8_D9C8(omObjData *obj, s16 x, s16 z) {
+    MinigameE23E0Work *work = obj->data;
+    s32 sumX;
+    s16 sumZ;
+    u8 i;
+
+    sumX = (x << 16) | (z & 0xFFFF);
+    work->unk74[work->index++] = sumX;
+    if (work->index >= 6) {
+        work->index = 0;
+    }
+    sumZ = 0;
+    sumX = 0;
+    for (i = 0; i < 6; i++) {
+        sumX += work->unk74[i] >> 16;
+        sumZ += work->unk74[i];
+    }
+    sumX <<= 16;
+    x = (sumX >> 16) / 6;
+    sumZ /= 6;
+    return (x << 16) | (sumZ & 0xFFFF);
+}
 
 void func_8000CE80_DA80(s16 *stickX, s16 *stickY) {
     f32 x = *stickX;
@@ -258,7 +469,14 @@ void func_8000CE80_DA80(s16 *stickX, s16 *stickY) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CF58_DB58);
+void func_8000CF58_DB58(omObjData *obj) {
+    MinigameE23E0Work *work = obj->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        work->unk74[i] = 0;
+    }
+}
 
 s16 func_8000CF84_DB84(s16 index, s16 limit, s8 x, s8 y) {
     s16 scale = 1;
@@ -317,9 +535,58 @@ s16 func_8000CF84_DB84(s16 index, s16 limit, s8 x, s8 y) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000D2F8_DEF8);
+void func_8000D2F8_DEF8(omObjData *obj) {
+    s32 model = obj->model[0];
+    MinigameMtxWork *data = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000D434_E034);
+    if (obj->trans.x != 0.0f || obj->trans.y != 0.0f || obj->trans.z != 0.0f) {
+        func_800B1F50_B2B50(data->rotMtx, obj->trans.x, obj->trans.y, obj->trans.z);
+    } else {
+        func_800B37C0_B43C0(data->rotMtx);
+    }
+    if (obj->rot.x != 0.0f || obj->rot.y != 0.0f || obj->rot.z != 0.0f) {
+        func_80025884_26484(data->rotMtx, obj->rot.x, obj->rot.y, obj->rot.z);
+    }
+    if (data->flags & 0x100) {
+        func_800A3D80_A4980(D_800FC834_FD434[model].mtx, data->rotMtx, data->rotMtx);
+    }
+    func_8001B170_1BD70(data->rotMtx, data->worldMtx);
+}
+
+void func_8000D434_E034(f32 (*work)[4], f32 (*mtx)[4], Vec *pos, omObjData *obj) {
+    MinigameMtxWork *data = obj->data;
+    s32 model = obj->model[0];
+    f32 rotX = obj->rot.x;
+    f32 rotY = obj->rot.y;
+    f32 rotZ = obj->rot.z;
+    f32 transX = obj->trans.x;
+    f32 transY = obj->trans.y;
+    f32 transZ = obj->trans.z;
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+
+    if (data->flags & 0x80) {
+        func_80030CD4_318D4(work, data->rotMtx);
+        func_80030CD4_318D4(mtx, data->worldMtx);
+    } else {
+        if (transX != 0.0f || transY != 0.0f || transZ != 0.0f) {
+            func_800B1F50_B2B50(work, transX, transY, transZ);
+        } else {
+            func_800B37C0_B43C0(work);
+        }
+        if (rotX != 0.0f || rotY != 0.0f || rotZ != 0.0f) {
+            func_80025884_26484(work, rotX, rotY, rotZ);
+        }
+        if (data->flags & 0x100) {
+            func_800A3D80_A4980(D_800FC834_FD434[model].mtx, work, work);
+        }
+        func_8001B170_1BD70(work, mtx);
+    }
+    pos->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0] + mtx[3][0];
+    pos->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+    pos->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2] + mtx[3][2];
+}
 
 void func_8000D6D0_E2D0(f32 mtx[4][4], Vec *vec) {
     f32 x = vec->x;
@@ -351,7 +618,34 @@ void func_8000D7E0_E3E0(f32 mtx[4][4], Vec *vec) {
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000D81C_E41C);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000D900_E500);
+s32 func_8000D900_E500(omObjData *obj, omObjData *other) {
+    MinigameE2E98Work *work = obj->data;
+    MinigameE2E98Work *otherWork = other->data;
+
+    if (!(otherWork->flags & 0x20)) {
+        return FALSE;
+    }
+    if (otherWork->flags & 0x10) {
+        return FALSE;
+    }
+    if (work->flags & 0x10) {
+        return FALSE;
+    }
+    work->flags |= 0x110;
+    otherWork->flags |= 0x10;
+    if (otherWork->flags & 0x40) {
+        work->flags |= 0x40;
+    }
+    work->held = other;
+    otherWork->holder = obj;
+    func_8002C628_2D228(other->model[0], obj->model[0], "item_hook");
+    func_800298A4_2A4A4(other->model[0], 0x4000, 0x4000);
+    work->unkB4 = otherWork->unk74;
+    if (other->model[1] != 0) {
+        func_800298A4_2A4A4(other->model[1], 4, 4);
+    }
+    return TRUE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000D9F4_E5F4);
 
@@ -420,7 +714,56 @@ s32 func_8000DC10_E810(Vec *pos, MinigameE30B8Work *work) {
     return FALSE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000DCD4_E8D4);
+void func_8000DCD4_E8D4(omObjData *obj, f32 x, f32 z) {
+    MinigameSeWork *work = obj->data;
+    s16 stickX;
+    s16 stickY;
+    s32 stick;
+    f32 dirX;
+
+    if (work->unk5C & 0x200) {
+        work->unk4C = 0.7f;
+    } else {
+        work->unk4C = 0.6f;
+    }
+    func_80019B9C_1A79C(obj, 6);
+    if (abs(D_800F870C_F930C[work->unk57]) > 8 || abs(D_800FDC94_FE894[work->unk57]) > 8) {
+        stickX = D_800F870C_F930C[work->unk57];
+        stickY = D_800FDC94_FE894[work->unk57];
+        if (stickX > 60) {
+            stickX = 60;
+        }
+        if (stickY > 60) {
+            stickY = 60;
+        }
+        if (stickX < -60) {
+            stickX = -60;
+        }
+        if (stickY < -60) {
+            stickY = -60;
+        }
+        func_8000CE80_DA80(&stickX, &stickY);
+        func_8000CDC8_D9C8(obj, stickX, stickY);
+        func_8000CDC8_D9C8(obj, stickX, stickY);
+        func_8000CDC8_D9C8(obj, stickX, stickY);
+        func_8000CDC8_D9C8(obj, stickX, stickY);
+        func_8000CDC8_D9C8(obj, stickX, stickY);
+        stick = func_8000CDC8_D9C8(obj, stickX, stickY);
+        stickX = stick >> 16;
+        stickY = stick;
+        work->rotY = func_800B75A8_B81A8(stickX, -stickY) + work->unk60;
+        work->speed = D_800BF7C0_C03C0;
+    } else {
+        dirX = func_800B83C0_B8FC0(work->rotY);
+        if (func_8000DA2C_E62C(dirX, func_800B7890_B8490(work->rotY), x, z) < 0.0f) {
+            work->speed = D_800BF7C0_C03C0;
+        } else {
+            work->speed = -D_800BF7C0_C03C0;
+        }
+    }
+    work->unk38 = -D_800BF7A4_C03A4 * 0.9f;
+    work->flags |= 8;
+}
 
 void func_8000DF74_EB74(MinigameSeWork *work, f32 x, f32 z) {
     if (func_8000DA2C_E62C(func_800B83C0_B8FC0(work->rotY), func_800B7890_B8490(work->rotY), x, z) >= 0.0f) {
@@ -432,4 +775,9 @@ void func_8000DF74_EB74(MinigameSeWork *work, f32 x, f32 z) {
     func_8000C584_D184(work, 7);
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000E030_EC30);
+void func_8000E030_EC30(omObjData *a, omObjData *b) {
+    void *bData = b->data;
+
+    func_8000DF74_EB74(a->data, a->trans.x - b->trans.x, a->trans.z - b->trans.z);
+    func_8000DF74_EB74(bData, b->trans.x - a->trans.x, b->trans.z - a->trans.z);
+}

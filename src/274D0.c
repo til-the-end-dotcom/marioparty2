@@ -64,6 +64,10 @@ void func_8002C5D8_2D1D8(void);
 void func_8002CA48_2D648(s32, s32, s32);
 void func_8002CD78_2D978(s16 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 void func_8002CDB4_2D9B4(s16 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
+void *func_8003CF84_3DB84(HmfData *, char *);
+f32 func_8003B628_3C228(HmfModelData_Unk64_Unk8C_Struct *arg0, u16 flags, f32 cur, f32 start, f32 speed);
+void func_8003E4F4_3F0F4(s16, u8, u8);
+void func_8003F57C_4017C(s16, s16);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_800268D0_274D0);
 
@@ -535,9 +539,25 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_80029834_2A434);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_800298A4_2A4A4);
 
-INCLUDE_ASM("asm/nonmatchings/274D0", HmfModelObjAttrSet);
+void HmfModelObjAttrSet(s16 idx, s32 arg1, s32 arg2) {
+    HmfData *temp_a3 = D_800FC834_FD434[idx].hmf;
+    s16 var_t0;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029988_2A588);
+    for (var_t0 = 0; var_t0 < temp_a3->unk10; var_t0++) {
+        temp_a3->unk60[var_t0].unk50 &= ~arg1;
+        temp_a3->unk60[var_t0].unk50 |= arg2;
+    }
+}
+
+void func_80029988_2A588(s16 idx, s32 arg1, s32 arg2, s32 arg3) {
+    HmfData *temp_s0 = D_800FC834_FD434[idx].hmf;
+    s16 temp_v0 = func_80038398_38F98(temp_s0, arg1);
+
+    if (temp_v0 >= 0) {
+        temp_s0->unk60[temp_v0].unk50 &= ~arg2;
+        temp_s0->unk60[temp_v0].unk50 |= arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80029A34_2A634);
 
@@ -573,7 +593,16 @@ void func_80029BF0_2A7F0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     temp_a0->unk54 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029C74_2A874);
+void func_80029C74_2A874(s16 arg0, f32 arg1) {
+    HmfModel *model = &D_800FC834_FD434[arg0];
+    f32 max = D_800F92B4_F9EB4[model->unk02].unk02;
+
+    if (max < arg1) {
+        model->unk40 = max;
+    } else {
+        model->unk40 = arg1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80029CE4_2A8E4);
 
@@ -586,7 +615,12 @@ f32 func_80029D5C_2A95C(s16 model) {
     return D_800FC834_FD434[model].unk58;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80029DA4_2A9A4);
+f32 func_80029DA4_2A9A4(s16 arg0) {
+    if (D_800FC834_FD434[arg0].unk58 < 0.0f) {
+        return 0.0f;
+    }
+    return D_800F92B4_F9EB4[D_800FC834_FD434[arg0].unk06].unk02;
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80029E14_2AA14);
 
@@ -685,13 +719,87 @@ void func_8002A4E0_2B0E0(s16 arg0, s16 arg1, f32 arg2, const char *name0, const 
     func_8002A5D4_2B1D4(hmf0, hmf1, arg2, idx0, idx1, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002A5D4_2B1D4);
+void func_8002A5D4_2B1D4(HmfData *arg0, HmfData *arg1, f32 t, s16 idx0, s16 idx1, s32 all) {
+    Vtx_tn *src;
+    Vtx_tn *src2;
+    Vtx_tn *dst;
+    s16 start;
+    s16 count;
+    s16 i;
+
+    start = 0;
+    if (all) {
+        src = arg0->unk40;
+        dst = (Vtx_tn *)arg0->unk44[D_800FDBE0_FE7E0];
+        start = arg0->unk60[idx0].unk28;
+        for (i = 0; i < start; i++) {
+            *dst++ = *src++;
+        }
+    }
+    src = (Vtx_tn *)arg0->unk40 + arg0->unk60[idx0].unk28;
+    src2 = (Vtx_tn *)arg1->unk40 + arg1->unk60[idx1].unk28;
+    dst = (Vtx_tn *)arg0->unk44[D_800FDBE0_FE7E0] + arg0->unk60[idx0].unk28;
+    count = arg0->unk60[idx0].unk2A;
+    for (i = 0; i < count; i++, dst++) {
+        *dst = *src;
+        if (src->ob[0] != src2->ob[0] || src->ob[1] != src2->ob[1] || src->ob[2] != src2->ob[2]) {
+            dst->ob[0] = src->ob[0] * t + src2->ob[0] * (1.0f - t);
+            dst->ob[1] = src->ob[1] * t + src2->ob[1] * (1.0f - t);
+            dst->ob[2] = src->ob[2] * t + src2->ob[2] * (1.0f - t);
+            dst->n[0] = src->n[0] * t + src2->n[0] * (1.0f - t);
+            dst->n[1] = src->n[1] * t + src2->n[1] * (1.0f - t);
+            dst->n[2] = src->n[2] * t + src2->n[2] * (1.0f - t);
+        }
+        src++;
+        src2++;
+    }
+    if (all) {
+        start += count;
+        count = arg0->unk18;
+        for (i = start; i < count; i++) {
+            *dst++ = *src++;
+        }
+    }
+}
 
 void func_8002A9E8_2B5E8(s16 arg0) {
     D_800CA028_CAC28 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002A9F4_2B5F4);
+void *func_8002A9F4_2B5F4(s16 model, s32 name) {
+    HmfData *hmf = D_800FC834_FD434[model].hmf;
+    s16 obj = func_80038398_38F98(hmf, name);
+    s16 i;
+    s16 j;
+    s16 cnt;
+
+    if ((s32)hmf->unk80 != -1) {
+        for (i = 0; i < hmf->unk16; i++) {
+            cnt = hmf->unk80[i].unk00;
+            for (j = 0; j < cnt; j++) {
+                if (hmf->unk80[i].unk50[j] == obj) {
+                    break;
+                }
+            }
+            if (j != cnt) {
+                break;
+            }
+        }
+        if (i == hmf->unk16) {
+            return (void *)-1;
+        }
+        return &hmf->unk80[i];
+    }
+    for (i = 0; i < hmf->unk64; i++) {
+        if (hmf->unk68[i].unk00 == obj) {
+            break;
+        }
+    }
+    if (i == hmf->unk64) {
+        return (void *)-1;
+    }
+    return &hmf->unk68[i];
+}
 
 void func_8002AC10_2B810(s16 arg0, f32 arg1, f32 arg2, s32 arg3) {
     HmfData *hmf = D_800FC834_FD434[arg0].hmf;
@@ -711,7 +819,42 @@ void func_8002AC10_2B810(s16 arg0, f32 arg1, f32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002ACF0_2B8F0);
+void func_8002ACF0_2B8F0(s16 arg0, f32 arg1, f32 arg2, s32 name, s32 flags) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 idx;
+    s16 i;
+    s16 n;
+    u8 mode = flags;
+
+    if (hmf == NULL) {
+        return;
+    }
+    idx = func_80038398_38F98(hmf, name);
+    if (idx == -1) {
+        return;
+    }
+    if (flags & 0x80) {
+        src = hmf->unk40;
+        dst = &hmf->unk44[D_800FDBE0_FE7E0]->v;
+        n = (u16)hmf->unk18;
+        for (i = 0; i < n; i++) {
+            *dst++ = *src++;
+        }
+    }
+    switch (mode & 0xF) {
+        case 0:
+            func_8002AF2C_2BB2C(hmf, arg1, arg2, hmf->unk60[idx].unk2C, hmf->unk60[idx].unk2E);
+            break;
+        case 1:
+            func_8002B184_2BD84(hmf, arg1, arg2, hmf->unk60[idx].unk2C, hmf->unk60[idx].unk2E);
+            break;
+        case 2:
+            func_8002B4C4_2C0C4(hmf, arg1, arg2, hmf->unk60[idx].unk2C, hmf->unk60[idx].unk2E);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002AF2C_2BB2C);
 
@@ -764,11 +907,112 @@ void func_8002BCA8_2C8A8(s16 arg0, f32 du, f32 dv, s32 w, s32 h) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002BED4_2CAD4);
+void func_8002BED4_2CAD4(s16 arg0, f32 du, f32 dv, u16 w, u16 h, s32 name, u8 reset) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    u16 u;
+    u16 v;
+    s16 i;
+    s16 n;
+    s16 idx;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C20C_2CE0C);
+    if (hmf == NULL) {
+        return;
+    }
+    if (reset) {
+        src = hmf->unk40;
+        dst = &hmf->unk44[D_800FDBE0_FE7E0]->v;
+        n = (u16)hmf->unk18;
+        for (i = 0; i < n; i++) {
+            *dst++ = *src++;
+        }
+    }
+    idx = func_80038398_38F98(hmf, name);
+    n = (u16)hmf->unk60[idx].unk2A;
+    src = (Vtx_t *)hmf->unk40 + hmf->unk60[idx].unk28;
+    dst = &hmf->unk44[D_800FDBE0_FE7E0][hmf->unk60[idx].unk28].v;
+    w <<= 5;
+    h <<= 5;
+    u = du * 32.0f;
+    v = dv * 32.0f;
+    if (du < 0.0f) {
+        du = -du;
+    }
+    if (dv < 0.0f) {
+        dv = -dv;
+    }
+    if (du * 32.0f > w) {
+        u %= w;
+    }
+    if (dv * 32.0f > h) {
+        v %= h;
+    }
+    for (i = 0; i < n; i++) {
+        dst->tc[0] = u + src->tc[0];
+        dst->tc[1] = v + src->tc[1];
+        src++;
+        dst++;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C3A0_2CFA0);
+void func_8002C20C_2CE0C(s16 arg0, s32 arg1, u8 r, u8 g, u8 b, u8 reset) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 i;
+    s16 n;
+
+    if (hmf == NULL) {
+        return;
+    }
+    if (reset) {
+        src = hmf->unk40;
+        dst = &hmf->unk44[D_800FDBE0_FE7E0]->v;
+        n = (u16)hmf->unk18;
+        for (i = 0; i < n; i++) {
+            *dst++ = *src++;
+        }
+    }
+    i = func_80038398_38F98(hmf, arg1);
+    n = (u16)hmf->unk60[i].unk2A;
+    src = &hmf->unk44[D_800FDBE0_FE7E0][hmf->unk60[i].unk28].v;
+    for (i = 0; i < n; i++) {
+        src->cn[0] = r;
+        src->cn[1] = g;
+        src->cn[2] = b;
+        src++;
+    }
+}
+
+void func_8002C3A0_2CFA0(s16 arg0) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    HmfModelData_Unk64_Unk60_Struct *obj;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *entry;
+    s16 i, j, k;
+    s16 n;
+    u16 tmp16;
+    f32 tmpf;
+
+    for (i = 0; i < hmf->unk10; i++) {
+        obj = &hmf->unk60[i];
+        for (j = 0; j < obj->unk22; j++) {
+            entry = &obj->unk54[j];
+            n = entry->unk00 & 0x7F;
+            for (k = 0; k < n / 2; k++) {
+                tmp16 = entry->unk04[k];
+                entry->unk04[k] = entry->unk04[n - k - 1];
+                entry->unk04[n - k - 1] = tmp16;
+                tmpf = entry->unk0C[k];
+                entry->unk0C[k] = entry->unk0C[n - k - 1];
+                entry->unk0C[n - k - 1] = tmpf;
+                tmpf = entry->unk1C[k];
+                entry->unk1C[k] = entry->unk1C[n - k - 1];
+                entry->unk1C[n - k - 1] = tmpf;
+            }
+        }
+    }
+}
 
 void func_8002C524_2D124(s16 arg0, u8 arg1, s8 arg2) {
     HmfModel *model = &D_800FC834_FD434[arg0];
@@ -804,11 +1048,32 @@ void func_8002C628_2D228(s16 arg0, s16 arg1, const char *name) {
     D_800FC834_FD434[arg0].unk0A = index;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C6A8_2D2A8);
+void func_8002C6A8_2D2A8(s16 arg0, char *name) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C6F4_2D2F4);
+    hmf->unk9C = func_8003CF84_3DB84(hmf, name);
+}
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C810_2D410);
+void func_8002C6F4_2D2F4(HmfModel *model, u16 speed) {
+    model->unk40 = func_8003B628_3C228((HmfModelData_Unk64_Unk8C_Struct *)&D_800F92B4_F9EB4[model->unk02], model->unk03, model->unk40, model->unk48, speed * model->unk44);
+    if (model->unk04 != 0xFF) {
+        model->unk4C = func_8003B628_3C228((HmfModelData_Unk64_Unk8C_Struct *)&D_800F92B4_F9EB4[model->unk04], model->unk05, model->unk4C, model->unk54, speed * model->unk50);
+    }
+    if (model->unk06 != 0xFF) {
+        model->unk58 = func_8003B628_3C228((HmfModelData_Unk64_Unk8C_Struct *)&D_800F92B4_F9EB4[model->unk06], (u8)model->unk07, model->unk58, model->unk60, (f32)speed * model->unk5C);
+    }
+}
+
+void func_8002C810_2D410(HmfModel *model) {
+    HmfData *hmf = model->hmf;
+    s16 frame = model->unk40;
+    s16 i;
+
+    for (i = 0; i < hmf->unk2A; i++) {
+        func_8003E4F4_3F0F4(hmf->unkC8[i], 1, 1);
+        func_8003F57C_4017C(hmf->unkC8[i], frame);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002C8B8_2D4B8);
 
@@ -859,7 +1124,34 @@ void func_8002CB0C_2D70C(s16 arg0, s16 arg1, f32 arg2) {
     model->unk18 |= 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002CB78_2D778);
+void func_8002CB78_2D778(s16 arg0) {
+    HmfModel *model = &D_800FC834_FD434[arg0];
+    HmfData *hmf;
+    s16 i;
+    f32 dx, dy, dz;
+
+    dx = D_800FD2A8_FDEA8->pos.x - model->pos.x;
+    dy = D_800FD2A8_FDEA8->pos.y - model->pos.y;
+    dz = D_800FD2A8_FDEA8->pos.z - model->pos.z;
+    if (model->unk14 < func_800B1830_B2430(dx * dx + dy * dy + dz * dz)) {
+        hmf = model->unk6C;
+    } else {
+        hmf = D_800FC834_FD434[model->unk09].hmf;
+    }
+    if (hmf != model->hmf) {
+        model->hmf = hmf;
+        for (i = 0; i < 128; i++) {
+            if (D_800FC834_FD434[i].hmf == NULL && !(D_800FC834_FD434[i].unk18 & 4)) {
+                if (D_800FC834_FD434[i].unk18 & 0x4000) {
+                    if (model->hmf == D_800FC834_FD434[i].unk68 || D_800FC834_FD434[model->unk09].hmf == D_800FC834_FD434[i].unk68) {
+                        D_800FC834_FD434[i].unk68 = hmf;
+                    }
+                }
+            }
+        }
+    }
+    D_800FC834_FD434[model->unk09].unk18 |= 4;
+}
 
 s32 func_8002CD24_2D924(s16 arg0) {
     HmfModel *temp_v0;
@@ -906,9 +1198,26 @@ void func_8002D030_2DC30(s16 arg0, s16 arg1) {
     D_800FC834_FD434[arg0].unk08 = D_800FC834_FD434[arg1].unk08;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D0A0_2DCA0);
+void func_8002D0A0_2DCA0(s16 arg0, u8 arg1) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D124_2DD24);
+    for (i = 0; i < hmf->unk10; i++) {
+        hmf->unk60[i].unk20 = arg1;
+    }
+}
+
+void func_8002D124_2DD24(s16 arg0) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    s16 i;
+
+    HmfModelObjAttrSet(arg0, 0x110000, 0x110000);
+    for (i = 0; i < hmf->unk1E; i++) {
+        hmf->unk88[i].unk0A = 0xFF;
+        hmf->unk88[i].unk09 |= 5;
+    }
+    func_80029A8C_2A68C(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D1EC_2DDEC);
 
@@ -942,7 +1251,19 @@ void func_8002D2B4_2DEB4(s16 arg0, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D3C0_2DFC0);
+void func_8002D3C0_2DFC0(s16 arg0) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    HmfModelData_Unk64_Unk60_Struct *obj;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < hmf->unk10; i++) {
+        obj = &hmf->unk60[i];
+        for (j = 0; j < obj->unk22; j++) {
+            obj->unk54[j].unk00 |= 0x80;
+        }
+    }
+}
 
 void func_8002D4A0_2E0A0(s16 arg0) {
     D_800FC834_FD434[arg0].unk02 = 0xFF;

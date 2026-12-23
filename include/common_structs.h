@@ -49,8 +49,7 @@ typedef struct GW_SYSTEM {
     /* 0x22 - 800F93CA */ s16 curPlayerAbsSpaceIndex;
     /* 0x24 - 800F93CC */ char unk_24[1];
     /* 0x25 - 800F93CD */ s8 unk_25;
-    /* 0x26 - 800F93CE */ s8 unk_26;
-    /* 0x27 - 800F93CF */ char unk_27[1];
+    /* 0x26 - 800F93CE */ char unk_26[2];
 } GW_SYSTEM; //sizeof 0x28?
 
 typedef struct omOvlHisData { //Object Manager History Data
