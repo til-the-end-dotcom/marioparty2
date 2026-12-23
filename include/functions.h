@@ -35,7 +35,7 @@ void func_80063844_64444(void);
 s32 func_800638C8_644C8(void);
 
 u16 GetSaveFileChecksum(u16 checksumAddrOffset, u16 size);
-void func_8001AFD8_1BBD8(s32 arg0, UnkEep* arg1, s16 arg2);
+void func_8001AFD8_1BBD8(u16 arg0, void *arg1, s16 arg2);
 
 void func_80018E30_19A30(s32);
 void func_80050A30_51630(u8*);

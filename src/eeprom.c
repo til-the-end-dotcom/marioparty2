@@ -93,7 +93,7 @@ s32 _WriteEeprom(UnkEep* arg0) {
     return 2;
 }
 
-void func_8001AFD8_1BBD8(s32 arg0, UnkEep* arg1, s16 arg2) {
+void func_8001AFD8_1BBD8(u16 arg0, void *arg1, s16 arg2) {
     unkfunc_8007EE0C sp10;
     UnkEep sp20;
 
@@ -112,7 +112,7 @@ s32 _ReadEeprom(UnkEep* arg0) {
     return 0;
 }
 
-void func_8001B078_1BC78(s32 arg0, UnkEep* arg1, s16 arg2) {
+void func_8001B078_1BC78(u16 arg0, void *arg1, s16 arg2) {
     unkfunc_8007EE0C sp10;
     UnkEep sp20;
 
