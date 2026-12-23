@@ -70,6 +70,13 @@ typedef struct MoveWork {
     /* 0x28 */ f32 rotSpeed;
 } MoveWork;
 
+/* the functions that show one minigame in the introduction */
+typedef struct InstGame {
+    /* 0x00 */ void (*init)(void);
+    /* 0x04 */ void (*update)(void);
+    /* 0x08 */ s32 unk_08[3];
+} InstGame;
+
 extern s16 D_80114DC4_3BDF64_name_5F;
 extern s16 D_80114F70_3BE110_name_5F;
 extern s16 D_80114DC0_3BDF60_name_5F;
@@ -131,9 +138,9 @@ extern u16 D_80113B24_3BCCC4_name_5F[][3];
 extern u16 D_80113B38_3BCCD8_name_5F[][3];
 extern u16 D_80113B50_3BCCF0_name_5F[][5];
 extern GAMEMES D_80114E58_3BDFF8_name_5F[];
+extern InstGame D_80113C70_3BCE10_name_5F[];
 
 s16 func_8006A67C_6B27C(GAMEMES *gMes, const char *str, u8 flags, s16 x, s16 y);
-
 s32 func_8004E94C_4F54C(void);
 s32 func_80059FD0_5ABD0(s32 player);
 void func_8010A45C_3B35FC_name_5F(void);
@@ -1496,7 +1503,9 @@ void func_8010A1A0_3B3340_name_5F(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010A2B0_3B3450_name_5F);
+void func_8010A2B0_3B3450_name_5F(void *ptr) {
+    D_80113C70_3BCE10_name_5F[D_80114F50_3BE0F0_name_5F].update();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010A2EC_3B348C_name_5F);
 
