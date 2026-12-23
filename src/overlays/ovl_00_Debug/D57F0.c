@@ -92,9 +92,6 @@ void func_80104ADC_D7ACC_Debug(void);
 extern GW_PLAYER debug_gPlayers[4];
 extern s32 D_800F8420_F9020;
 extern char D_80101080_101C80[];
-extern char D_8010720C_DA1FC_Debug[];
-extern char D_80107220_DA210_Debug[];
-extern char D_80107228_DA218_Debug[];
 extern u8 D_80107470_DA460_Debug[];
 extern u16 D_80107406_DA3F6_Debug;
 extern UnkDebug0 D_800CD438_CE038[];
@@ -130,8 +127,6 @@ extern s16 D_8010163C_10223C[];
 extern UnkDebug4 D_80106934_D9924_Debug[];
 extern s32 D_801069CC_D99BC_Debug[];
 extern u8 D_801069D8_D99C8_Debug;
-extern char D_801071F8_DA1E8_Debug[];
-extern char D_80107204_DA1F4_Debug[];
 extern s16 D_801072B2_DA2A2_Debug;
 extern s16 D_801072B4_DA2A4_Debug;
 extern s16 D_801072B6_DA2A6_Debug;
@@ -320,9 +315,9 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
         }
     }
 
-    sprintf(D_80101080_101C80, D_801071F8_DA1E8_Debug, D_801072A0_DA290_Debug + 1, 7);
+    sprintf(D_80101080_101C80, "PAGE:%d/%d", D_801072A0_DA290_Debug + 1, 7);
     func_80105B5C_D8B4C_Debug(0x80U, 0x40U, D_80101080_101C80, 0xFU, 7U);
-    sprintf(D_80101080_101C80, D_80107204_DA1F4_Debug, D_801069CC_D99BC_Debug[D_800CD40E]);
+    sprintf(D_80101080_101C80, "MODE:%s", D_801069CC_D99BC_Debug[D_800CD40E]);
     func_80105B5C_D8B4C_Debug(0x80U, 0x48U, D_80101080_101C80, 0xEU, 6U);
     espPosSet(D_80107406_DA3F6_Debug, 0x3C, (s16) (((D_801072A2_DA292_Debug + 0xB) * 9) - 1));
     for (i = 0; i < 4; i++) {
@@ -378,6 +373,234 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
     } 
 }
 #else
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A00_D99F0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A0C_D99FC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A14_D9A04_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A28_D9A18_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A34_D9A24_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A40_D9A30_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A50_D9A40_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A5C_D9A4C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A68_D9A58_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A74_D9A64_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A80_D9A70_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A8C_D9A7C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A98_D9A88_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106AA4_D9A94_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106AB8_D9AA8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106AC8_D9AB8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106AD8_D9AC8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106AF0_D9AE0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B08_D9AF8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B18_D9B08_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B2C_D9B1C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B3C_D9B2C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B58_D9B48_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B70_D9B60_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106B88_D9B78_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106BA4_D9B94_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106BA8_D9B98_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106BB4_D9BA4_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106BCC_D9BBC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106BE0_D9BD0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106BF8_D9BE8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C10_D9C00_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C28_D9C18_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C3C_D9C2C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C50_D9C40_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C68_D9C58_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C7C_D9C6C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106C94_D9C84_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106CA8_D9C98_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106CC0_D9CB0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106CD8_D9CC8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106CF0_D9CE0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D00_D9CF0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D14_D9D04_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D28_D9D18_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D3C_D9D2C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D50_D9D40_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D64_D9D54_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D74_D9D64_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D80_D9D70_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106D98_D9D88_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106DAC_D9D9C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106DC0_D9DB0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106DD0_D9DC0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106DE8_D9DD8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106DFC_D9DEC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E0C_D9DFC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E24_D9E14_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E38_D9E28_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E50_D9E40_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E64_D9E54_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E78_D9E68_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106E94_D9E84_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106EA8_D9E98_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106EBC_D9EAC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106ED0_D9EC0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106EE0_D9ED0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106EF8_D9EE8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F08_D9EF8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F20_D9F10_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F38_D9F28_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F4C_D9F3C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F6C_D9F5C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F80_D9F70_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106F98_D9F88_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106FB0_D9FA0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106FC4_D9FB4_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106FD8_D9FC8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106FF4_D9FE4_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_8010700C_D9FFC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107020_DA010_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_8010703C_DA02C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107054_DA044_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107068_DA058_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107084_DA074_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801070A0_DA090_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801070B4_DA0A4_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801070D0_DA0C0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801070E4_DA0D4_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801070F8_DA0E8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_8010710C_DA0FC_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107120_DA110_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107138_DA128_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107148_DA138_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107150_DA140_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107158_DA148_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107160_DA150_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107168_DA158_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107174_DA164_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107180_DA170_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107184_DA174_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_8010718C_DA17C_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80107198_DA188_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071A0_DA190_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071A8_DA198_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071B0_DA1A0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071B8_DA1A8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071C0_DA1B0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071C8_DA1B8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071D0_DA1C0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071D8_DA1C8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071E0_DA1D0_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071E8_DA1D8_Debug);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071F0_DA1E0_Debug);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", func_80103838_D6828_Debug);
 #endif
 
@@ -385,11 +608,11 @@ void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
     s32 i;
 
     rand8();
-    sprintf(D_80101080_101C80, D_8010720C_DA1FC_Debug);
+    sprintf(D_80101080_101C80, "SAVE DATA CLEAR?");
     func_80105B5C_D8B4C_Debug(0x60, 0x58, D_80101080_101C80, 0xE, 6);
-    sprintf(D_80101080_101C80, D_80107220_DA210_Debug);
+    sprintf(D_80101080_101C80, "A: OK");
     func_80105B5C_D8B4C_Debug(0x70, 0x68, D_80101080_101C80, 0xD, 5);
-    sprintf(D_80101080_101C80, D_80107228_DA218_Debug);
+    sprintf(D_80101080_101C80, "B: NO");
     func_80105B5C_D8B4C_Debug(0x70, 0x70, D_80101080_101C80, 0xD, 5);
     for (i = 0; i < MAX_PLAYERS; i++) {
         if (HuGetPadInserted(i) == 0) {

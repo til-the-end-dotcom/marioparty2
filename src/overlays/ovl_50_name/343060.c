@@ -28,6 +28,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80104280_344AE0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80104324_344B84_name_50);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_801124F0_352D50_name_50);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_801044DC_344D3C_name_50);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80105900_346160_name_50);
@@ -85,6 +87,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010A580_34ADE0
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010A9B8_34B218_name_50);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010AB4C_34B3AC_name_50);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_80112500_352D60_name_50);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_80112514_352D74_name_50);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_80112528_352D88_name_50);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_80112540_352DA0_name_50);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_80112554_352DB4_name_50);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_50_name/343060", D_80112568_352DC8_name_50);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010B230_34BA90_name_50);
 

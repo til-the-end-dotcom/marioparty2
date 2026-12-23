@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108510_10BCD0_MalletGoRound);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80102800_105FC0_MalletGoRound);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80102C14_1063D4_MalletGoRound);
@@ -13,6 +15,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80103D
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80103E7C_10763C_MalletGoRound);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80103F78_107738_MalletGoRound);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108530_10BCF0_MalletGoRound);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108544_10BD04_MalletGoRound);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108558_10BD18_MalletGoRound);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801042D4_107A94_MalletGoRound);
 
@@ -35,6 +43,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801054
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801055A8_108D68_MalletGoRound);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801055D0_108D90_MalletGoRound);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_801085B0_10BD70_MalletGoRound);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_801085DC_10BD9C_MalletGoRound);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105630_108DF0_MalletGoRound);
 

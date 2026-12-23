@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", D_801093D0_28B5E0_TorpedoTargets);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102800_284A10_TorpedoTargets);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102BC4_284DD4_TorpedoTargets);
@@ -89,6 +91,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107D54_289F64_TorpedoTargets);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107DF0_28A000_TorpedoTargets);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", D_80109404_28B614_TorpedoTargets);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107EDC_28A0EC_TorpedoTargets);
 

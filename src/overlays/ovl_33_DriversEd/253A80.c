@@ -2,6 +2,12 @@
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_80102800_253A80_DriversEd);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_801085C0_259840_DriversEd);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_801085D0_259850_DriversEd);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_801085E0_259860_DriversEd);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_8010281C_253A9C_DriversEd);
 
 void func_80102914_253B94_DriversEd(void) {
@@ -93,6 +99,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_801072B8_2
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_801073EC_25866C_DriversEd);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_80107530_2587B0_DriversEd);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", D_80108650_2598D0_DriversEd);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_DriversEd/253A80", func_801075F0_258870_DriversEd);
 

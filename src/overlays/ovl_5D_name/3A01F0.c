@@ -59,11 +59,8 @@ extern f32 D_8010B610_3A9000_name_5D;
 extern f32 D_8010CDD4_3AA7C4_name_5D;
 extern f32 D_8010CDBC_3AA7AC_name_5D;
 extern u16 D_8010163C_10223C[];
-extern const char D_8010BA2C_3A941C_name_5D[];
 // "CRot   (%f,%f,%f)\n"
-extern const char D_8010BA40_3A9430_name_5D[];
 // "Center (%f,%f,%f)\n"
-extern const char D_8010BA54_3A9444_name_5D[];
 extern s16 D_8010CE28_3AA818_name_5D;
 extern s16 D_8010CDF4_3AA7E4_name_5D;
 extern s16 D_8010CDB8_3AA7A8_name_5D;
@@ -305,6 +302,134 @@ void func_80109538_3A6F28_name_5D(s16 arg0) {
     D_8010CCAA_3AA69A_name_5D = arg0;
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B62C_3A901C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B63C_3A902C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B64C_3A903C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B65C_3A904C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B66C_3A905C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B67C_3A906C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B68C_3A907C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B69C_3A908C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B6AC_3A909C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B6BC_3A90AC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B6CC_3A90BC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B6DC_3A90CC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B6EC_3A90DC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B6FC_3A90EC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B70C_3A90FC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B71C_3A910C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B72C_3A911C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B73C_3A912C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B74C_3A913C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B75C_3A914C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B76C_3A915C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B77C_3A916C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B78C_3A917C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B79C_3A918C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B7AC_3A919C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B7BC_3A91AC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B7CC_3A91BC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B7DC_3A91CC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B7EC_3A91DC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B7FC_3A91EC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B80C_3A91FC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B81C_3A920C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B82C_3A921C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B83C_3A922C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B84C_3A923C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B85C_3A924C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B86C_3A925C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B87C_3A926C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B88C_3A927C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B89C_3A928C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B8AC_3A929C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B8BC_3A92AC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B8CC_3A92BC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B8DC_3A92CC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B8EC_3A92DC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B8FC_3A92EC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B90C_3A92FC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B91C_3A930C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B92C_3A931C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B93C_3A932C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B94C_3A933C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B95C_3A934C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B96C_3A935C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B97C_3A936C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B98C_3A937C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B99C_3A938C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B9AC_3A939C_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B9BC_3A93AC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B9CC_3A93BC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B9DC_3A93CC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B9EC_3A93DC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010B9FC_3A93EC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010BA0C_3A93FC_name_5D);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", D_8010BA1C_3A940C_name_5D);
+
 void func_80109544_3A6F34_name_5D(void) {
     f32 spd;
     f32 rx;
@@ -369,9 +494,9 @@ void func_80109544_3A6F34_name_5D(void) {
     }
     func_800202DC_20EDC(0, D_8010B610_3A9000_name_5D, D_8010CDD4_3AA7C4_name_5D, D_8010CDBC_3AA7AC_name_5D);
     if (D_8010163C_10223C[1] & 0x4000) {
-        osSyncPrintf(D_8010BA2C_3A941C_name_5D, D_800FD474_FE074.x, D_800FD474_FE074.y, D_800FD474_FE074.z);
-        osSyncPrintf(D_8010BA40_3A9430_name_5D, D_8010274C_10334C.x, D_8010274C_10334C.y, D_8010274C_10334C.z);
-        osSyncPrintf(D_8010BA54_3A9444_name_5D, D_800FA610_FB210, D_8010B610_3A9000_name_5D);
+        osSyncPrintf("CRot   (%f,%f,%f)\n", D_800FD474_FE074.x, D_800FD474_FE074.y, D_800FD474_FE074.z);
+        osSyncPrintf("Center (%f,%f,%f)\n", D_8010274C_10334C.x, D_8010274C_10334C.y, D_8010274C_10334C.z);
+        osSyncPrintf("CZoom  %f CFovy %f\n", D_800FA610_FB210, D_8010B610_3A9000_name_5D);
     }
 }
 

@@ -30,9 +30,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_801032EC_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_8010349C_1391CC_HotBobOmb);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", D_80106C90_13C9C0_HotBobOmb);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_801037D0_139500_HotBobOmb);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_801045B0_13A2E0_HotBobOmb);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", D_80106CE0_13CA10_HotBobOmb);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", D_80106D70_13CAA0_HotBobOmb);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80104674_13A3A4_HotBobOmb);
 
@@ -49,6 +55,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80104E34_1
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80104F7C_13ACAC_HotBobOmb);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80105124_13AE54_HotBobOmb);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", D_80106DD4_13CB04_HotBobOmb);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_801056C8_13B3F8_HotBobOmb);
 

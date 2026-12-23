@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", D_8010B230_1B48C0_SkyPilots);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80102800_1ABE90_SkyPilots);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80102D3C_1AC3CC_SkyPilots);

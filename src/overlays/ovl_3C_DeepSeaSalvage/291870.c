@@ -18,6 +18,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103180_2921F0_DeepSeaSalvage);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_80108678_2976E8_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_8010868C_2976FC_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_8010869C_29770C_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_801086AC_29771C_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_801086C4_297734_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_801086D8_297748_DeepSeaSalvage);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_801031CC_29223C_DeepSeaSalvage);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103480_2924F0_DeepSeaSalvage);
@@ -29,6 +41,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80104070_2930E0_DeepSeaSalvage);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_801043A4_293414_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_80108730_2977A0_DeepSeaSalvage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_80108738_2977A8_DeepSeaSalvage);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_801044A8_293518_DeepSeaSalvage);
 

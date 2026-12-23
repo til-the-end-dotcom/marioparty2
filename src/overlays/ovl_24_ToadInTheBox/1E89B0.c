@@ -2,7 +2,17 @@
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80102800_1E89B0_ToadInTheBox);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AB90_1F0D40_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010ABA0_1F0D50_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010ABB0_1F0D60_ToadInTheBox);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80102DCC_1E8F7C_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010ABF0_1F0DA0_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AC00_1F0DB0_ToadInTheBox);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_8010377C_1E992C_ToadInTheBox);
 
@@ -42,7 +52,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_801056D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80105770_1EB920_ToadInTheBox);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AD10_1F0EC0_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AD20_1F0ED0_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AD30_1F0EE0_ToadInTheBox);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80105834_1EB9E4_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AD40_1F0EF0_ToadInTheBox);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", D_8010AD58_1F0F08_ToadInTheBox);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80105950_1EBB00_ToadInTheBox);
 

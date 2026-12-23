@@ -16,6 +16,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102CBC_22978C_HoneycombHavoc);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", D_801074F0_22DFC0_HoneycombHavoc);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102CDC_2297AC_HoneycombHavoc);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102FB4_229A84_HoneycombHavoc);
@@ -37,6 +39,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80104
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_801047EC_22B2BC_HoneycombHavoc);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_8010488C_22B35C_HoneycombHavoc);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", D_80107558_22E028_HoneycombHavoc);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", D_801075C0_22E090_HoneycombHavoc);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", D_80107608_22E0D8_HoneycombHavoc);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80104924_22B3F4_HoneycombHavoc);
 

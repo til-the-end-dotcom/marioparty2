@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107800_27F330_QuicksandCache);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80102800_27A330_QuicksandCache);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80102EB4_27A9E4_QuicksandCache);
@@ -20,9 +22,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80103
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80104498_27BFC8_QuicksandCache);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107818_27F348_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107848_27F378_QuicksandCache);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80104848_27C378_QuicksandCache);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80104B90_27C6C0_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107860_27F390_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107878_27F3A8_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_8010788C_27F3BC_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_8010789C_27F3CC_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_801078AC_27F3DC_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_801078C0_27F3F0_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_801078C8_27F3F8_QuicksandCache);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80104EA8_27C9D8_QuicksandCache);
 
@@ -59,6 +79,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80106838_27E368_QuicksandCache);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107910_27F440_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_8010791C_27F44C_QuicksandCache);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_801068C0_27E3F0_QuicksandCache);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80106CC0_27E7F0_QuicksandCache);
@@ -74,6 +98,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80107
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80107074_27EBA4_QuicksandCache);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_8010712C_27EC5C_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107960_27F490_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107978_27F4A8_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107988_27F4B8_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_80107998_27F4C8_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_801079A8_27F4D8_QuicksandCache);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", D_801079B8_27F4E8_QuicksandCache);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27A330", func_80107410_27EF40_QuicksandCache);
 

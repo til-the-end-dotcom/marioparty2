@@ -132,6 +132,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_80105D44_F7454_CoffinCongestion);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", D_80106DA8_F84B8_CoffinCongestion);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_80105EE0_F75F0_CoffinCongestion);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F10", func_80105F9C_F76AC_CoffinCongestion);

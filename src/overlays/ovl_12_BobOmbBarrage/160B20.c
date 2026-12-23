@@ -69,6 +69,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80103E9C_1621BC_BobOmbBarrage);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", D_801090FC_16741C_BobOmbBarrage);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", D_80109108_167428_BobOmbBarrage);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80104778_162A98_BobOmbBarrage);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160B20", func_80104850_162B70_BobOmbBarrage);

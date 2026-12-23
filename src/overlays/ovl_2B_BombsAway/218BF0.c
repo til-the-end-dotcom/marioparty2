@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", D_8010D2C0_2236B0_BombsAway);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80102800_218BF0_BombsAway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80102D54_219144_BombsAway);
@@ -42,6 +44,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_801043FC_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80104418_21A808_BombsAway);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", D_8010D310_223700_BombsAway);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_8010488C_21AC7C_BombsAway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80104CD0_21B0C0_BombsAway);
@@ -74,6 +78,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_8010770C_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107758_21DB48_BombsAway);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", D_8010D5F0_2239E0_BombsAway);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107918_21DD08_BombsAway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107A34_21DE24_BombsAway);
@@ -87,6 +93,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107B28_2
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107B44_21DF34_BombsAway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107B60_21DF50_BombsAway);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", D_8010D600_2239F0_BombsAway);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", D_8010D620_223A10_BombsAway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80107C48_21E038_BombsAway);
 

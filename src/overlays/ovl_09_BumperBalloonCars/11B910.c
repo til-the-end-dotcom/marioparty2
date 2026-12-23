@@ -27,6 +27,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103180_11C290_BumperBalloonCars);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_80108570_121680_BumperBalloonCars);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_80108580_121690_BumperBalloonCars);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_80108590_1216A0_BumperBalloonCars);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103300_11C410_BumperBalloonCars);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801036AC_11C7BC_BumperBalloonCars);
@@ -88,6 +94,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107A74_120B84_BumperBalloonCars);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107BB8_120CC8_BumperBalloonCars);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", D_801085F0_121700_BumperBalloonCars);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80107CCC_120DDC_BumperBalloonCars);
 

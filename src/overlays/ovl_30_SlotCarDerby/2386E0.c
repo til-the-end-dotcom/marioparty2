@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC50_245B30_SlotCarDerby);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80102800_2386E0_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80102BC0_238AA0_SlotCarDerby);
@@ -22,6 +24,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801032E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801032F8_2391D8_SlotCarDerby);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC80_245B60_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC8C_245B6C_SlotCarDerby);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80103650_239530_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80103874_239754_SlotCarDerby);
@@ -34,6 +40,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801038D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801038F0_2397D0_SlotCarDerby);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCA0_245B80_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCB0_245B90_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCC4_245BA4_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCD4_245BB4_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCE4_245BC4_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FCFC_245BDC_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FD10_245BF0_SlotCarDerby);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010390C_2397EC_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80103D00_239BE0_SlotCarDerby);
@@ -44,7 +64,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801048B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80104E54_23AD34_SlotCarDerby);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FE18_245CF8_SlotCarDerby);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80104F3C_23AE1C_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FED0_245DB0_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801056FC_23B5DC_SlotCarDerby);
 
@@ -74,6 +98,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801067D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106874_23C754_SlotCarDerby);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FFD8_245EB8_SlotCarDerby);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106A00_23C8E0_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106B74_23CA54_SlotCarDerby);
@@ -87,6 +113,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010770
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80107864_23D744_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80107AD4_23D9B4_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_801100B8_245F98_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80107C40_23DB20_SlotCarDerby);
 
@@ -168,6 +196,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D64
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D68C_24356C_SlotCarDerby);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_80110210_2460F0_SlotCarDerby);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010D6DC_2435BC_SlotCarDerby);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_80110228_246108_SlotCarDerby);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_8010DAD8_2439B8_SlotCarDerby);

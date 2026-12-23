@@ -18,6 +18,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_8010319C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801031D0_1BED50_DungeonDash);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", D_8010ABE0_1C6760_DungeonDash);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80103354_1BEED4_DungeonDash);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801036B0_1BF230_DungeonDash);
@@ -27,6 +29,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80104190
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801041F0_1BFD70_DungeonDash);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80105464_1C0FE4_DungeonDash);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", D_8010AD38_1C68B8_DungeonDash);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80105618_1C1198_DungeonDash);
 

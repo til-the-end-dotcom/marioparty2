@@ -18,9 +18,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80103ABC_36F1BC_MinigameParkSetup);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_80113618_37ED18_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_80113620_37ED20_MinigameParkSetup);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80103F38_36F638_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_801051BC_3708BC_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_80113630_37ED30_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_801052B4_3709B4_MinigameParkSetup);
 
@@ -52,6 +58,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80107604_372D04_MinigameParkSetup);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_80113638_37ED38_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_8011365C_37ED5C_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_8011368C_37ED8C_MinigameParkSetup);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80107644_372D44_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80108BA8_3742A8_MinigameParkSetup);
@@ -60,6 +72,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010903C_37473C_MinigameParkSetup);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_8011369C_37ED9C_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_801136A4_37EDA4_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_801136AC_37EDAC_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_801136B4_37EDB4_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_801136BC_37EDBC_MinigameParkSetup);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80109478_374B78_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010A02C_37572C_MinigameParkSetup);
@@ -67,6 +89,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010A1E8_3758E8_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010B6B4_376DB4_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_801136F4_37EDF4_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010B6E8_376DE8_MinigameParkSetup);
 
@@ -79,6 +103,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_80
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010E1F0_3798F0_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010E2B8_3799B8_MinigameParkSetup);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", D_80113710_37EE10_MinigameParkSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_58_MinigameParkSetup/36DF00", func_8010E460_379B60_MinigameParkSetup);
 

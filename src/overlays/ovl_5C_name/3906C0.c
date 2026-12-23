@@ -81,11 +81,8 @@ extern s16 D_801106D4_39E594_name_5C;
 extern f32 D_80111C40_39FB00_name_5C;
 extern f32 D_80112F24_3A0DE4_name_5C;
 extern f32 D_80112F54_3A0E14_name_5C;
-extern const char D_80112290_3A0150_name_5C[];
 // "CRot   (%f,%f,%f)\n"
-extern const char D_801122A4_3A0164_name_5C[];
 // "Center (%f,%f,%f)\n"
-extern const char D_801122B8_3A0178_name_5C[];
 // "CZoom  %f CFovy %f\n"
 extern Vec D_801129F4_3A08B4_name_5C;
 extern u16 D_8010163C_10223C[];
@@ -119,11 +116,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103A10_3918D0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103A54_391914_name_5C);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_801121C8_3A0088_name_5C);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_801121D4_3A0094_name_5C);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103B30_3919F0_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103D08_391BC8_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80103E1C_391CDC_name_5C);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_80112220_3A00E0_name_5C);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_80112228_3A00E8_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_80104484_392344_name_5C);
 
@@ -447,9 +452,9 @@ void func_80108904_3967C4_name_5C(void) {
     }
     func_800202DC_20EDC(0, D_80111C40_39FB00_name_5C, D_80112F24_3A0DE4_name_5C, D_80112F54_3A0E14_name_5C);
     if (D_8010163C_10223C[1] & 0x4000) {
-        osSyncPrintf(D_80112290_3A0150_name_5C, D_800FD474_FE074.x, D_800FD474_FE074.y, D_800FD474_FE074.z);
-        osSyncPrintf(D_801122A4_3A0164_name_5C, D_8010274C_10334C.x, D_8010274C_10334C.y, D_8010274C_10334C.z);
-        osSyncPrintf(D_801122B8_3A0178_name_5C, D_800FA610_FB210, D_80111C40_39FB00_name_5C);
+        osSyncPrintf("CRot   (%f,%f,%f)\n", D_800FD474_FE074.x, D_800FD474_FE074.y, D_800FD474_FE074.z);
+        osSyncPrintf("Center (%f,%f,%f)\n", D_8010274C_10334C.x, D_8010274C_10334C.y, D_8010274C_10334C.z);
+        osSyncPrintf("CZoom  %f CFovy %f\n", D_800FA610_FB210, D_80111C40_39FB00_name_5C);
     }
 }
 
@@ -599,6 +604,8 @@ void func_80109F9C_397E5C_name_5C(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010A0D0_397F90_name_5C);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_801122CC_3A018C_name_5C);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010A190_398050_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010B050_398F10_name_5C);
@@ -609,11 +616,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010B16C_39902C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010B96C_39982C_name_5C);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_8011230C_3A01CC_name_5C);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010BA98_399958_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010D93C_39B7FC_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010DAD4_39B994_name_5C);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_80112314_3A01D4_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010DD00_39BBC0_name_5C);
 
@@ -622,6 +633,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010DF5C_39BE1C
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010E2AC_39C16C_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010E318_39C1D8_name_5C);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5C_name/3906C0", D_80112318_3A01D8_name_5C);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/3906C0", func_8010E560_39C420_name_5C);
 

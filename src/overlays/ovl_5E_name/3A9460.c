@@ -63,8 +63,6 @@ void func_80103C7C_3AA8DC_name_5E(void);
 void func_8010331C_3A9F7C_name_5E(u8 *str);
 void func_80103E98_3AAAF8_name_5E(omObjData *obj);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80102800_3A9460_name_5E);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80102830_3A9490_name_5E);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_801029F8_3A9658_name_5E);

@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109450_1E88A0_CrazyCutters);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102800_1E1C50_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102A44_1E1E94_CrazyCutters);
@@ -10,11 +12,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102B6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102C18_1E2068_CrazyCutters);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_8010945C_1E88AC_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109468_1E88B8_CrazyCutters);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102D30_1E2180_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801030B4_1E2504_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_8010332C_1E277C_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109474_1E88C4_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_8010948C_1E88DC_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_8010949C_1E88EC_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094AC_1E88FC_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80103508_1E2958_CrazyCutters);
 
@@ -27,6 +41,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80104FF
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105098_1E44E8_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801050FC_1E454C_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094C4_1E8914_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094D0_1E8920_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105254_1E46A4_CrazyCutters);
 
@@ -52,7 +70,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_8010597
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105A74_1E4EC4_CrazyCutters);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094DC_1E892C_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094EC_1E893C_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_801094FC_1E894C_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109508_1E8958_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109514_1E8964_CrazyCutters);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105B40_1E4F90_CrazyCutters);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109520_1E8970_CrazyCutters);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80105FE4_1E5434_CrazyCutters);
 

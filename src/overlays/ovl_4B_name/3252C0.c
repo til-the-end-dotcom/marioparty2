@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102800_3252C0_name_4B);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102830_3252F0_name_4B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102874_325334_name_4B);

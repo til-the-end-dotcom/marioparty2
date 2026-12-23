@@ -48,6 +48,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801070AC_32EA6C
 void func_80107324_32ECE4_name_4E(void) {
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9C8_335388_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9D0_335390_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9D8_335398_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9E0_3353A0_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9E8_3353A8_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9F0_3353B0_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010D9F8_3353B8_name_4E);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", D_8010DA00_3353C0_name_4E);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_8010732C_32ECEC_name_4E);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80107554_32EF14_name_4E);

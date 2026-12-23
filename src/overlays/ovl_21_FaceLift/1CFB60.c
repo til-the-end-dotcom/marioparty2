@@ -1,5 +1,19 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B10_1D6E70_FaceLift);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B18_1D6E78_FaceLift);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B24_1D6E84_FaceLift);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B30_1D6E90_FaceLift);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B3C_1D6E9C_FaceLift);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B48_1D6EA8_FaceLift);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", D_80109B54_1D6EB4_FaceLift);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80102800_1CFB60_FaceLift);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_FaceLift/1CFB60", func_80102B90_1CFEF0_FaceLift);

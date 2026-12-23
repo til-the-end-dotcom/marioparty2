@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109AC0_143E50_BowlOver);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80102800_13CB90_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80102E04_13D194_BowlOver);
@@ -9,6 +11,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801040A0_13
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801041CC_13E55C_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801042F0_13E680_BowlOver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109B5C_143EEC_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_8010487C_13EC0C_BowlOver);
 
@@ -40,6 +44,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801068D0_14
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801069D0_140D60_BowlOver);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109BB4_143F44_BowlOver);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106C94_141024_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106E8C_14121C_BowlOver);
@@ -47,6 +53,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106E8C_14
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106F60_1412F0_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106F90_141320_BowlOver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109BD0_143F60_BowlOver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109BDC_143F6C_BowlOver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109BE8_143F78_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801070DC_14146C_BowlOver);
 
@@ -70,7 +82,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801087A0_14
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80108DCC_14315C_BowlOver);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109C30_143FC0_BowlOver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109C34_143FC4_BowlOver);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80108ECC_14325C_BowlOver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109DE0_144170_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80109148_1434D8_BowlOver);
 

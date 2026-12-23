@@ -74,13 +74,6 @@ extern s16 D_800FA188_FAD88;
 extern VecTbl8 D_80111DB8_2C0678_name_41;
 /* 0.5 / 1.0 step constants, still in the overlay's rodata */
 extern const f64 D_80111E18_2C06D8_name_41;
-extern const f64 D_80111E20_2C06E0_name_41;
-extern const f64 D_80111E28_2C06E8_name_41;
-extern const f64 D_80111E30_2C06F0_name_41;
-extern const f64 D_80111D78_2C0638_name_41;
-extern const f64 D_80111D80_2C0640_name_41;
-extern const f64 D_80111E48_2C0708_name_41;
-extern const f64 D_80111E50_2C0710_name_41;
 extern s32 D_801110D0_2BF990_name_41[];
 extern Object *D_80111F78_2C0838_name_41;
 extern event_table_entry D_80110FD8_2BF898_name_41[];
@@ -93,8 +86,6 @@ extern s16 D_80110AF4_2BF3B4_name_41[];
 extern ScreenPos D_80110E90_2BF750_name_41[];
 extern s32 D_80110ED0_2BF790_name_41[];
 extern ScreenPos D_80110EB0_2BF770_name_41[];
-extern const f64 D_80111DA0_2C0660_name_41;
-extern const f64 D_80111DA8_2C0668_name_41;
 extern u16 D_800F6098_F6C98[];
 extern u8 D_80110EE8_2BF7A8_name_41[6][3];
 extern u8 D_80110EFC_2BF7BC_name_41[14][3];
@@ -110,7 +101,6 @@ extern s16 D_80110B24_2BF3E4_name_41[][2];
 extern Object *D_80111F6C_2C082C_name_41;
 extern Object *D_80111F70_2C0830_name_41[];
 extern Object *D_80111F84_2C0844_name_41;
-extern const f64 D_80111DB0_2C0670_name_41;
 extern Object *D_80111F38_2C07F8_name_41[10];
 extern Object *D_80111F34_2C07F4_name_41;
 extern s16 D_80110B68_2BF428_name_41[];
@@ -170,8 +160,6 @@ void func_8010E960_2BD220_name_41(s32);
 void func_80103548_2B1E08_name_41(void);
 void func_80106780_2B5040_name_41(s16 arg0);
 void func_8010285C_2B111C_name_41(void);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80102800_2B10C0_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80102830_2B10F0_name_41);
 
@@ -287,6 +275,8 @@ void func_80103C94_2B2554_name_41(void) {
     func_8004CD70_4D970(D_80111ED4_2C0794_name_41);
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111D60_2C0620_name_41);
+
 s32 func_80103CF4_2B25B4_name_41(u8 *arg0) {
     s32 steps = 0;
     s16 keys[MAX_PLAYERS];
@@ -383,6 +373,8 @@ void func_80103FB0_2B2870_name_41(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_801041D4_2B2A94_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80104380_2B2C40_name_41);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111D64_2C0624_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_801045C0_2B2E80_name_41);
 
@@ -841,7 +833,7 @@ void func_80107374_2B5C34_name_41(void) {
     smoke->coords.y += 30.0f;
 
     angle = 0.0f;
-    for (scale = 1.0f; scale < 10.0f; scale += D_80111D78_2C0638_name_41) {
+    for (scale = 1.0f; scale < 10.0f; scale += 1.0) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -853,7 +845,7 @@ void func_80107374_2B5C34_name_41(void) {
     func_800542B8_54EB8(0);
     func_80105E28_2B46E8_name_41();
 
-    for (; scale >= 1.0f; scale -= D_80111D80_2C0640_name_41) {
+    for (; scale >= 1.0f; scale -= 1.0) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -862,6 +854,8 @@ void func_80107374_2B5C34_name_41(void) {
 
     func_8004430C_44F0C(smoke);
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111D88_2C0648_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80107574_2B5E34_name_41);
 
@@ -996,15 +990,15 @@ s32 func_801092E4_2B7BA4_name_41(s32 playerIndex) {
             SprPosSet(booGrp, 0,
                       (D_80110EB0_2BF770_name_41[playerIndex].x * 16.0f) + D_80110E90_2BF750_name_41[playerIndex].x,
                       (D_80110EB0_2BF770_name_41[playerIndex].y * 16.0f) + D_80110E90_2BF750_name_41[playerIndex].y +
-                          (sinf((i * 90) * D_80111DA0_2C0660_name_41) * 2.0f));
+                          (sinf((i * 90) * 0.017453292519943295) * 2.0f));
         } else if (state == 9) {
             SprPosSet(booGrp, 0,
                       (D_80110EB0_2BF770_name_41[playerIndex].x * 16.0f) + D_80110E90_2BF750_name_41[playerIndex].x +
-                          (sinf((angle * 90) * D_80111DA8_2C0668_name_41) * 2.0f),
+                          (sinf((angle * 90) * 0.017453292519943295) * 2.0f),
                       (D_80110EB0_2BF770_name_41[playerIndex].y * 16.0f) + D_80110E90_2BF750_name_41[playerIndex].y);
             SprPosSet(playerGrp, 0,
                       D_80110E90_2BF750_name_41[playerIndex].x - 8.0f +
-                          (sinf((angle * 90) * D_80111DA8_2C0668_name_41) * 2.0f),
+                          (sinf((angle * 90) * 0.017453292519943295) * 2.0f),
                       (D_80110EB0_2BF770_name_41[playerIndex].y * 16.0f) + D_80110E90_2BF750_name_41[playerIndex].y);
             angle++;
         }
@@ -1109,7 +1103,7 @@ void func_8010A020_2B88E0_name_41(void) {
     angle = func_8005A358_5AF58(360.0f);
     while (1) {
         HuPrcVSleep();
-        obj->velocity.x += D_80111DB0_2C0670_name_41;
+        obj->velocity.x += 1.5;
         if (src->velocity.x + 35.0f <= obj->velocity.x) {
             break;
         }
@@ -1184,6 +1178,10 @@ void func_8010AD04_2B95C4_name_41(omObjData *arg0) {
     }
     func_8002D0A0_2DCA0(obj->omObj1->model[0], work->alpha);
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111DB8_2C0678_name_41);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111E18_2C06D8_name_41);
 
 void func_8010AE1C_2B96DC_name_41(void) {
     Vec pos;
@@ -1354,7 +1352,7 @@ void func_8010CB10_2BB3D0_name_41(void) {
     func_800442DC_44EDC(player->player_obj);
     func_80044258_44E58(D_800CC1F0_CCDF0);
 
-    for (; scale >= 1.0f; scale -= D_80111E20_2C06E0_name_41) {
+    for (; scale >= 1.0f; scale -= 0.5) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -1389,7 +1387,7 @@ void func_8010CD80_2BB640_name_41(void) {
     smoke->coords.y += 30.0f;
 
     angle = 0.0f;
-    for (scale = 1.0f; scale < 10.0f; scale += D_80111E28_2C06E8_name_41) {
+    for (scale = 1.0f; scale < 10.0f; scale += 0.5) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -1399,7 +1397,7 @@ void func_8010CD80_2BB640_name_41(void) {
     func_80044258_44E58(player->player_obj);
     func_80050860_51460();
 
-    for (; scale >= 1.0f; scale -= D_80111E30_2C06F0_name_41) {
+    for (; scale >= 1.0f; scale -= 0.5) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -1426,7 +1424,7 @@ void func_8010D93C_2BC1FC_name_41(void) {
     smoke->coords.y += 30.0f;
 
     angle = 0.0f;
-    for (scale = 1.0f; scale < 10.0f; scale += D_80111E48_2C0708_name_41) {
+    for (scale = 1.0f; scale < 10.0f; scale += 1.0) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -1436,7 +1434,7 @@ void func_8010D93C_2BC1FC_name_41(void) {
     func_800636F8_642F8(3);
     func_80050860_51460();
 
-    for (; scale >= 1.0f; scale -= D_80111E50_2C0710_name_41) {
+    for (; scale >= 1.0f; scale -= 1.0) {
         func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
         func_800B3B80_B4780(&D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
         angle += 20.0f;
@@ -1556,6 +1554,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010F448_2BDD08
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010FC00_2BE4C0_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010FC54_2BE514_name_41);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_name/2B10C0", D_80111E60_2C0720_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010FD98_2BE658_name_41);
 

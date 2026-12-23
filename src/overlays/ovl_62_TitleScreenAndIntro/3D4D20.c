@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80102800_3D4D20_TitleScreenAndIntro);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80102830_3D4D50_TitleScreenAndIntro);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80102998_3D4EB8_TitleScreenAndIntro);
@@ -174,6 +172,46 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80105A1C_3D7F3C_TitleScreenAndIntro);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111BF0_3E4110_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111BF4_3E4114_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111BF8_3E4118_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111BFC_3E411C_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C00_3E4120_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C04_3E4124_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C08_3E4128_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C0C_3E412C_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C10_3E4130_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C14_3E4134_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C18_3E4138_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C1C_3E413C_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C20_3E4140_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C24_3E4144_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C28_3E4148_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C2C_3E414C_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C30_3E4150_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C34_3E4154_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C38_3E4158_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C3C_3E415C_TitleScreenAndIntro);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80105AB8_3D7FD8_TitleScreenAndIntro);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010D3C0_3DF8E0_TitleScreenAndIntro);
@@ -215,6 +253,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010E008_3E0528_TitleScreenAndIntro);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C58_3E4178_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C6C_3E418C_TitleScreenAndIntro);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010E0C4_3E05E4_TitleScreenAndIntro);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010E154_3E0674_TitleScreenAndIntro);
@@ -225,7 +267,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010E320_3E0840_TitleScreenAndIntro);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111C80_3E41A0_TitleScreenAndIntro);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010E408_3E0928_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111CA8_3E41C8_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111CBC_3E41DC_TitleScreenAndIntro);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010E4C8_3E09E8_TitleScreenAndIntro);
 
@@ -276,6 +324,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_8010FE7C_3E239C_TitleScreenAndIntro);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_801100B0_3E25D0_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111D18_3E4238_TitleScreenAndIntro);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", D_80111D24_3E4244_TitleScreenAndIntro);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80110238_3E2758_TitleScreenAndIntro);
 

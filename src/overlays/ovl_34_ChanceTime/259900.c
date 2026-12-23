@@ -1,8 +1,38 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801101E0_2672E0_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801101E4_2672E4_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801101EC_2672EC_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801101F4_2672F4_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801101FC_2672FC_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110204_267304_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_8011020C_26730C_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110214_267314_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110224_267324_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110228_267328_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110230_267330_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110248_267348_ChanceTime);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80102800_259900_ChanceTime);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110260_267360_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_8011027C_26737C_ChanceTime);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80102E4C_259F4C_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801102A0_2673A0_ChanceTime);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80103398_25A498_ChanceTime);
 
@@ -12,9 +42,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80103714_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80103A64_25AB64_ChanceTime);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801102AC_2673AC_ChanceTime);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80103ADC_25ABDC_ChanceTime);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_801052B4_25C3B4_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110414_267514_ChanceTime);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_801060E0_25D1E0_ChanceTime);
 
@@ -123,3 +157,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_8010FD28_
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_8010FE50_266F50_ChanceTime);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_8010FF1C_26701C_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110680_267780_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_8011068C_26778C_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110698_267798_ChanceTime);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_801106A4_2677A4_ChanceTime);

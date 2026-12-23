@@ -2,6 +2,10 @@
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80102800_2677B0_LooneyLumberjacks);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010AA60_26FA10_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010AA6C_26FA1C_LooneyLumberjacks);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80102A68_267A18_LooneyLumberjacks);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80102AF4_267AA4_LooneyLumberjacks);
@@ -11,6 +15,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103078_268028_LooneyLumberjacks);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103120_2680D0_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010AAA4_26FA54_LooneyLumberjacks);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_8010324C_2681FC_LooneyLumberjacks);
 
@@ -47,6 +53,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80106C0C_26BBBC_LooneyLumberjacks);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80106C30_26BBE0_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010AD90_26FD40_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010ADA4_26FD54_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010ADB4_26FD64_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010ADC4_26FD74_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010ADDC_26FD8C_LooneyLumberjacks);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", D_8010ADF0_26FDA0_LooneyLumberjacks);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80106F9C_26BF4C_LooneyLumberjacks);
 

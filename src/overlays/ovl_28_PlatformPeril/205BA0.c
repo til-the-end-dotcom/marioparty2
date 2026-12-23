@@ -2,11 +2,31 @@
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102800_205BA0_PlatformPeril);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801091E0_20C580_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801091F4_20C594_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109208_20C5A8_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_8010921C_20C5BC_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109230_20C5D0_PlatformPeril);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_8010281C_205BBC_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102970_205D10_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102CC8_206068_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109244_20C5E4_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109258_20C5F8_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109264_20C604_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109270_20C610_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109284_20C624_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102DC8_206168_PlatformPeril);
 
@@ -29,6 +49,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80103E
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80104070_207410_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801041EC_20758C_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801092D0_20C670_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801043DC_20777C_PlatformPeril);
 
@@ -74,6 +96,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801069
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106B24_209EC4_PlatformPeril);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109318_20C6B8_PlatformPeril);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106CBC_20A05C_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106FEC_20A38C_PlatformPeril);
@@ -95,6 +119,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801078
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_8010796C_20AD0C_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80107DA0_20B140_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109378_20C718_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109384_20C724_PlatformPeril);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_80109394_20C734_PlatformPeril);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80107EEC_20B28C_PlatformPeril);
 

@@ -4,6 +4,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_72_Credits/415790", func_80102800_415
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_72_Credits/415790", func_801028A8_415838_Credits);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_72_Credits/415790", D_80105AB0_418A40_Credits);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_72_Credits/415790", func_80102A90_415A20_Credits);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_72_Credits/415790", func_80102CBC_415C4C_Credits);

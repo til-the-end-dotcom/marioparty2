@@ -138,6 +138,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80107D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80107FF8_12B7D8_DayAtTheRaces);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", D_8010ABD0_12E3B0_DayAtTheRaces);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80108034_12B814_DayAtTheRaces);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/125FE0", func_80108304_12BAE4_DayAtTheRaces);

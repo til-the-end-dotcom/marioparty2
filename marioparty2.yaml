@@ -248,6 +248,7 @@ segments:
       - [0xA83B0, c]
       - [0xA8420, c]
       - [0xA8610, c]
+      - [0xA8820, pad]
       - [0xA8880, c]
       - [0xA88A0, c]
       - [0xA8C30, c]
@@ -289,6 +290,7 @@ segments:
       - [0xB1910, c]
       - [0xB1AF0, c]
       - [0xB1BC0, c]
+      - [0xB1BD0, c]
       - [0xB1CE0, c]
       - [0xB1DB0, c]
       - [0xB2020, c]
@@ -296,6 +298,7 @@ segments:
       - [0xB2410, c]
       - [0xB2420, c]
       - [0xB2430, c]
+      - [0xB2440, asm]
       - [0xB2470, c]
       - [0xB24A0, c]
       - [0xB2800, c]
@@ -438,10 +441,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1F0
+    subalign: null
     subsegments:
       - [0xD57F0, c]
       - [0xD8E40, data]
-      - [0xDA240, .rodata, D57F0]
+      - [0xD99F0, .rodata, D57F0]
       - {0xDA290, type: bss, vram: 0x801072A0, name: ovl_00_bss}
   - type: code
     start: 0x0DA290
@@ -452,10 +456,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1F0
+    subalign: null
     subsegments:
       - [0xDA290, c]
       - [0xE3140, data]
-    #  - [0xE3688, .rodata, DA290]
+      - [0xE3510, .rodata, DA290]
       - {0xE3A40, type: bss, vram: 0x8010BFB0, name: ovl_01_bss}
   - type: code
     start: 0x0E3A40
@@ -466,9 +471,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x200
+    subalign: null
     subsegments:
       - [0xE3A40, c]
       - [0xF32E0, data]
+      - [0xF3680, .rodata, E3A40]
       - {0xF3F10, type: bss, vram: 0x80112CD0, name: ovl_02_bss}
   - type: code
     start: 0x0F3F10
@@ -479,9 +486,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x70
+    subalign: null
     subsegments:
       - [0xF3F10, c]
       - [0xF7D10, data]
+      - [0xF8410, .rodata, F3F10]
       - {0xF84C0, type: bss, vram: 0x80106DB0, name: ovl_03_bss}
   - type: code
     start: 0x0F84C0
@@ -492,9 +501,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x130
+    subalign: null
     subsegments:
       - [0xF84C0, c]
       - [0xFECF0, data]
+      - [0xFEE50, .rodata, F84C0]
       - {0xFF7E0, type: bss, vram: 0x80109B20, name: ovl_04_bss}
   - type: code
     start: 0x0FF7E0
@@ -505,9 +516,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xE0
+    subalign: null
     subsegments:
       - [0xFF7E0, c]
       - [0x105790, data]
+      - [0x105830, .rodata, FF7E0]
       - {0x105FC0, type: bss, vram: 0x80108FE0, name: ovl_05_bss}
   - type: code
     start: 0x105FC0
@@ -518,9 +531,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x160
+    subalign: null
     subsegments:
       - [0x105FC0, c]
       - [0x10BC10, data]
+      - [0x10BCD0, .rodata, 105FC0]
       - {0x10BE10, type: bss, vram: 0x80108650, name: ovl_06_bss}
   - type: code
     start: 0x10BE10
@@ -531,9 +546,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1E0
+    subalign: null
     subsegments:
       - [0x10BE10, c]
       - [0x113910, data]
+      - [0x113B40, .rodata, 10BE10]
       - {0x113C80, type: bss, vram: 0x8010A670, name: ovl_07_bss}
   - type: code
     start: 0x113C80
@@ -544,9 +561,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x190
+    subalign: null
     subsegments:
       - [0x113C80, c]
       - [0x11B630, data]
+      - [0x11B7A0, .rodata, 113C80]
       - {0x11B910, type: bss, vram: 0x8010A490, name: ovl_08_bss}
   - type: code
     start: 0x11B910
@@ -557,9 +576,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1F70
+    subalign: null
     subsegments:
       - [0x11B910, c]
       - [0x121630, data]
+      - [0x121680, .rodata, 11B910]
       - {0x121740, type: bss, vram: 0x80108630, name: ovl_09_bss}
   - type: code
     start: 0x121740
@@ -570,9 +591,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xFD0
+    subalign: null
     subsegments:
       - [0x121740, c]
       - [0x125C00, data]
+      - [0x125EE0, .rodata, 121740]
       - {0x125FE0, type: bss, vram: 0x801070A0, name: ovl_0A_bss}
   - type: code
     start: 0x125FE0
@@ -583,9 +606,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x300
+    subalign: null
     subsegments:
       - [0x125FE0, c]
       - [0x12D840, data]
+      - [0x12E2E0, .rodata, 125FE0]
       - {0x12E3F0, type: bss, vram: 0x8010AC10, name: ovl_0B_bss}
   - type: code
     start: 0x12E3F0
@@ -596,9 +621,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x4FF0
+    subalign: null
     subsegments:
       - [0x12E3F0, c]
       - [0x137D00, data]
+      - [0x138170, .rodata, 12E3F0]
       - {0x138530, type: bss, vram: 0x8010C940, name: ovl_0C_bss}
   - type: code
     start: 0x138530
@@ -609,9 +636,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1D0
+    subalign: null
     subsegments:
       - [0x138530, c]
       - [0x13C840, data]
+      - [0x13C9C0, .rodata, 138530]
       - {0x13CB90, type: bss, vram: 0x80106E60, name: ovl_0D_bss}
   - type: code
     start: 0x13CB90
@@ -622,9 +651,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x2D0
+    subalign: null
     subsegments:
       - [0x13CB90, c]
       - [0x143CF0, data]
+      - [0x143E50, .rodata, 13CB90]
       - {0x144190, type: bss, vram: 0x80109E00, name: ovl_0E_bss}
   - type: code
     start: 0x144190
@@ -635,9 +666,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x340
+    subalign: null
     subsegments:
       - [0x144190, c]
       - [0x14C080, data]
+      - [0x14C250, .rodata, 144190]
       - {0x14C320, type: bss, vram: 0x8010A990, name: ovl_0F_bss}
   - type: code
     start: 0x14C320
@@ -648,9 +681,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x10D0
+    subalign: null
     subsegments:
       - [0x14C320, c]
       - [0x155280, data]
+      - [0x155870, .rodata, 14C320]
       - {0x155C90, type: bss, vram: 0x8010C170, name: ovl_10_bss}
   - type: code
     start: 0x155C90
@@ -661,9 +696,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x190
+    subalign: null
     subsegments:
       - [0x155C90, c]
       - [0x160060, data]
+      - [0x1602A0, .rodata, 155C90]
       - {0x160B20, type: bss, vram: 0x8010D690, name: ovl_11_bss}
   - type: code
     start: 0x160B20
@@ -674,9 +711,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xF60
+    subalign: null
     subsegments:
       - [0x160B20, c]
       - [0x167060, data]
+      - [0x1673B0, .rodata, 160B20]
       - {0x1675A0, type: bss, vram: 0x80109280, name: ovl_12_bss}
   - type: code
     start: 0x1675A0
@@ -687,9 +726,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1150
+    subalign: null
     subsegments:
       - [0x1675A0, c]
       - [0x16B490, data]
+      - [0x16B560, .rodata, 1675A0]
       - {0x16B740, type: bss, vram: 0x801069A0, name: ovl_13_bss}
   - type: code
     start: 0x16B740
@@ -700,9 +741,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x80
+    subalign: null
     subsegments:
       - [0x16B740, c]
       - [0x16FE10, data]
+      - [0x16FED0, .rodata, 16B740]
       - {0x170190, type: bss, vram: 0x80107250, name: ovl_14_bss}
   - type: code
     start: 0x170190
@@ -713,9 +756,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1FF0
+    subalign: null
     subsegments:
       - [0x170190, c]
       - [0x179B90, data]
+      - [0x17A410, .rodata, 170190]
       - {0x17A5B0, type: bss, vram: 0x8010CC20, name: ovl_15_bss}
   - type: code
     start: 0x17A5B0
@@ -726,9 +771,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xB0
+    subalign: null
     subsegments:
       - [0x17A5B0, c]
       - [0x180A20, data]
+      - [0x181210, .rodata, 17A5B0]
       - {0x181420, type: bss, vram: 0x80109670, name: ovl_16_bss}
   - type: code
     start: 0x181420
@@ -739,9 +786,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xF30
+    subalign: null
     subsegments:
       - [0x181420, c]
       - [0x185FB0, data]
+      - [0x186260, .rodata, 181420]
       - {0x186490, type: bss, vram: 0x80107870, name: ovl_17_bss}
   - type: code
     start: 0x186490
@@ -752,9 +801,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x3D0
+    subalign: null
     subsegments:
       - [0x186490, c]
       - [0x1906D0, data]
+      - [0x190A10, .rodata, 186490]
       - {0x1913A0, type: bss, vram: 0x8010D710, name: ovl_18_bss}
   - type: code
     start: 0x1913A0
@@ -765,9 +816,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x250
+    subalign: null
     subsegments:
       - [0x1913A0, c]
       - [0x19AB90, data]
+      - [0x19B500, .rodata, 1913A0]
       - {0x19B590, type: bss, vram: 0x8010C9F0, name: ovl_19_bss}
   - type: code
     start: 0x19B590
@@ -778,9 +831,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x2570
+    subalign: null
     subsegments:
       - [0x19B590, c]
       - [0x1A3EB0, data]
+      - [0x1A3F80, .rodata, 19B590]
       - {0x1A40A0, type: bss, vram: 0x8010B310, name: ovl_1A_bss}
   - type: code
     start: 0x1A40A0
@@ -791,9 +846,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x520
+    subalign: null
     subsegments:
       - [0x1A40A0, c]
       - [0x1AB520, data]
+      - [0x1AB6D0, .rodata, 1A40A0]
       - {0x1ABE90, type: bss, vram: 0x8010A5F0, name: ovl_1B_bss}
   - type: code
     start: 0x1ABE90
@@ -804,9 +861,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x180
+    subalign: null
     subsegments:
       - [0x1ABE90, c]
       - [0x1B4430, data]
+      - [0x1B48C0, .rodata, 1ABE90]
       - {0x1B4950, type: bss, vram: 0x8010B2C0, name: ovl_1C_bss}
   - type: code
     start: 0x1B4950
@@ -817,9 +876,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x240
+    subalign: null
     subsegments:
       - [0x1B4950, c]
       - [0x1B8730, data]
+      - [0x1B8D90, .rodata, 1B4950]
       - {0x1B8DF0, type: bss, vram: 0x80106CA0, name: ovl_1D_bss}
   - type: code
     start: 0x1B8DF0
@@ -830,9 +891,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x2E0
+    subalign: null
     subsegments:
       - [0x1B8DF0, c]
       - [0x1BE020, data]
+      - [0x1BE1F0, .rodata, 1B8DF0]
       - {0x1BE380, type: bss, vram: 0x80107D90, name: ovl_1E_bss}
   - type: code
     start: 0x1BE380
@@ -843,9 +906,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x2C0
+    subalign: null
     subsegments:
       - [0x1BE380, c]
       - [0x1C6260, data]
+      - [0x1C6760, .rodata, 1BE380]
       - {0x1C6BB0, type: bss, vram: 0x8010B030, name: ovl_1F_bss}
   - type: code
     start: 0x1C6BB0
@@ -856,9 +921,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x2420
+    subalign: null
     subsegments:
       - [0x1C6BB0, c]
       - [0x1CF900, data]
+      - [0x1CFA10, .rodata, 1C6BB0]
       - {0x1CFB60, type: bss, vram: 0x8010B7B0, name: ovl_20_bss}
   - type: code
     start: 0x1CFB60
@@ -869,9 +936,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1D0
+    subalign: null
     subsegments:
       - [0x1CFB60, c]
       - [0x1D61C0, data]
+      - [0x1D6E70, .rodata, 1CFB60]
       - {0x1D6EE0, type: bss, vram: 0x80109B80, name: ovl_21_bss}
   - type: code
     start: 0x1D6EE0
@@ -882,9 +951,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xA80
+    subalign: null
     subsegments:
       - [0x1D6EE0, c]
       - [0x1E11C0, data]
+      - [0x1E1630, .rodata, 1D6EE0]
       - {0x1E1C50, type: bss, vram: 0x8010D570, name: ovl_22_bss}
   - type: code
     start: 0x1E1C50
@@ -895,9 +966,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x540
+    subalign: null
     subsegments:
       - [0x1E1C50, c]
       - [0x1E84C0, data]
+      - [0x1E88A0, .rodata, 1E1C50]
       - {0x1E89B0, type: bss, vram: 0x80109560, name: ovl_23_bss}
   - type: code
     start: 0x1E89B0
@@ -908,9 +981,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x150
+    subalign: null
     subsegments:
       - [0x1E89B0, c]
       - [0x1F0CB0, data]
+      - [0x1F0D40, .rodata, 1E89B0]
       - {0x1F1540, type: bss, vram: 0x8010B390, name: ovl_24_bss}
   - type: code
     start: 0x1F1540
@@ -921,9 +996,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1010
+    subalign: null
     subsegments:
       - [0x1F1540, c]
       - [0x1F6D50, data]
+      - [0x1F6F70, .rodata, 1F1540]
       - {0x1F71A0, type: bss, vram: 0x80108460, name: ovl_25_bss}
   - type: code
     start: 0x1F71A0
@@ -934,9 +1011,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1D10
+    subalign: null
     subsegments:
       - [0x1F71A0, c]
       - [0x1FE760, data]
+      - [0x1FED70, .rodata, 1F71A0]
       - {0x1FEE60, type: bss, vram: 0x8010A4C0, name: ovl_26_bss}
 
   - type: code
@@ -948,9 +1027,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1B0
+    subalign: null
     subsegments:
       - [0x1FEE60, c]
       - [0x2059E0, data]
+      - [0x205B30, .rodata, 1FEE60]
       - {0x205BA0, type: bss, vram: 0x80109540, name: ovl_27_bss}
   - type: code
     start: 0x205BA0
@@ -961,9 +1042,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1E0
+    subalign: null
     subsegments:
       - [0x205BA0, c]
       - [0x20C3E0, data]
+      - [0x20C580, .rodata, 205BA0]
       - {0x20C750, type: bss, vram: 0x801093B0, name: ovl_28_bss}
   - type: code
     start: 0x20C750
@@ -974,9 +1057,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1180
+    subalign: null
     subsegments:
       - [0x20C750, c]
       - [0x210BC0, data]
+      - [0x210F90, .rodata, 20C750]
       - {0x2111A0, type: bss, vram: 0x80107250, name: ovl_29_bss}
   - type: code
     start: 0x2111A0
@@ -987,9 +1072,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x320
+    subalign: null
     subsegments:
       - [0x2111A0, c]
       - [0x218980, data]
+      - [0x218A40, .rodata, 2111A0]
       - {0x218BF0, type: bss, vram: 0x8010A250, name: ovl_2A_bss}
   - type: code
     start: 0x218BF0
@@ -1000,9 +1087,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xD10
+    subalign: null
     subsegments:
       - [0x218BF0, c]
       - [0x223080, data]
+      - [0x2236B0, .rodata, 218BF0]
       - {0x223D30, type: bss, vram: 0x8010D940, name: ovl_2B_bss}
   - type: code
     start: 0x223D30
@@ -1013,9 +1102,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x180
+    subalign: null
     subsegments:
       - [0x223D30, c]
       - [0x2290B0, data]
+      - [0x2292C0, .rodata, 223D30]
       - {0x2292D0, type: bss, vram: 0x80107DA0, name: ovl_2C_bss}
   - type: code
     start: 0x2292D0
@@ -1026,9 +1117,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xE0
+    subalign: null
     subsegments:
       - [0x2292D0, c]
       - [0x22DE20, data]
+      - [0x22DFC0, .rodata, 2292D0]
       - {0x22E170, type: bss, vram: 0x801076A0, name: ovl_2D_bss}
   - type: code
     start: 0x22E170
@@ -1039,9 +1132,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x90
+    subalign: null
     subsegments:
       - [0x22E170, c]
       - [0x231E90, data]
+      - [0x232120, .rodata, 22E170]
       - {0x232150, type: bss, vram: 0x801067E0, name: ovl_2E_bss}
   - type: code
     start: 0x232150
@@ -1052,9 +1147,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x20
+    subalign: null
     subsegments:
       - [0x232150, c]
       - [0x238440, data]
+      - [0x238600, .rodata, 232150]
       - {0x2386E0, type: bss, vram: 0x80108D90, name: ovl_2F_bss}
   - type: code
     start: 0x2386E0
@@ -1065,9 +1162,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x7B0
+    subalign: null
     subsegments:
       - [0x2386E0, c]
       - [0x243CA0, data]
+      - [0x245B30, .rodata, 2386E0]
       - {0x246110, type: bss, vram: 0x80110230, name: ovl_30_bss}
   - type: code
     start: 0x246110
@@ -1078,9 +1177,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x620
+    subalign: null
     subsegments:
       - [0x246110, c]
       - [0x24D6C0, data]
+      - [0x24DB10, .rodata, 246110]
       - {0x24DE70, type: bss, vram: 0x8010A560, name: ovl_31_bss}
   - type: code
     start: 0x24DE70
@@ -1091,9 +1192,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xB0
+    subalign: null
     subsegments:
       - [0x24DE70, c]
       - [0x253920, data]
+      - [0x253A40, .rodata, 24DE70]
       - {0x253A80, type: bss, vram: 0x80108410, name: ovl_32_bss}
   - type: code
     start: 0x253A80
@@ -1104,9 +1207,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1EC0
+    subalign: null
     subsegments:
       - [0x253A80, c]
       - [0x258FF0, data]
+      - [0x259840, .rodata, 253A80]
       - {0x259900, type: bss, vram: 0x80108680, name: ovl_33_bss}
   - type: code
     start: 0x259900
@@ -1117,9 +1222,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x700
+    subalign: null
     subsegments:
       - [0x259900, c]
       - [0x267160, data]
+      - [0x2672E0, .rodata, 259900]
       - {0x2677B0, type: bss, vram: 0x801106B0, name: ovl_34_bss}
   - type: code
     start: 0x2677B0
@@ -1130,9 +1237,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x130
+    subalign: null
     subsegments:
       - [0x2677B0, c]
       - [0x26F5C0, data]
+      - [0x26FA10, .rodata, 2677B0]
       - {0x26FEE0, type: bss, vram: 0x8010AF30, name: ovl_35_bss}
   - type: code
     start: 0x26FEE0
@@ -1143,9 +1252,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xFB0
+    subalign: null
     subsegments:
       - [0x26FEE0, c]
       - [0x274CB0, data]
+      - [0x274D30, .rodata, 26FEE0]
       - {0x274F30, type: bss, vram: 0x80107850, name: ovl_36_bss}
   - type: code
     start: 0x274F30
@@ -1156,9 +1267,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1D10
+    subalign: null
     subsegments:
       - [0x274F30, c]
       - [0x27A070, data]
+      - [0x27A2E0, .rodata, 274F30]
       - {0x27A330, type: bss, vram: 0x80107C00, name: ovl_37_bss}
   - type: code
     start: 0x27A330
@@ -1169,9 +1282,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x680
+    subalign: null
     subsegments:
       - [0x27A330, c]
       - [0x27F2A0, data]
+      - [0x27F330, .rodata, 27A330]
       - {0x27F4F0, type: bss, vram: 0x801079C0, name: ovl_38_bss}
   - type: code
     start: 0x27F4F0
@@ -1182,9 +1297,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x60
+    subalign: null
     subsegments:
       - [0x27F4F0, c]
       - [0x2847C0, data]
+      - [0x284840, .rodata, 27F4F0]
       - {0x284A10, type: bss, vram: 0x80107D20, name: ovl_39_bss}
   - type: code
     start: 0x284A10
@@ -1195,9 +1312,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x90
+    subalign: null
     subsegments:
       - [0x284A10, c]
       - [0x28B470, data]
+      - [0x28B5E0, .rodata, 284A10]
       - {0x28B620, type: bss, vram: 0x80109410, name: ovl_3A_bss}
   - type: code
     start: 0x28B620
@@ -1208,9 +1327,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1A0
+    subalign: null
     subsegments:
       - [0x28B620, c]
       - [0x291240, data]
+      - [0x291250, .rodata, 28B620]
       - {0x291870, type: bss, vram: 0x80108A50, name: ovl_3B_bss}
   - type: code
     start: 0x291870
@@ -1221,9 +1342,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x2410
+    subalign: null
     subsegments:
       - [0x291870, c]
       - [0x297490, data]
+      - [0x2976D0, .rodata, 291870]
       - {0x297890, type: bss, vram: 0x80108820, name: ovl_3C_bss}
   - type: code
     start: 0x297890
@@ -1246,9 +1369,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1F0
+    subalign: null
     subsegments:
-      - [0x297AD0, c]
+      - [0x297AD0, c, ovl_3E_entrypoint]
+      - [0x297B00, c, 297AD0]
       - [0x2A6BF0, data]
+      - [0x2A8860, .rodata, 297AD0]
       - {0x2A89A0, type: bss, vram: 0x801136D0, name: ovl_3E_bss}
   - type: code
     start: 0x2A89A0
@@ -1259,9 +1385,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xF0
+    subalign: null
     subsegments:
       - [0x2A89A0, c]
       - [0x2AE8D0, data]
+      - [0x2AEB90, .rodata, 2A89A0]
       - {0x2AEDB0, type: bss, vram: 0x80108C10, name: ovl_3F_bss}
   - type: code
     start: 0x2AEDB0
@@ -1272,9 +1400,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x90
+    subalign: null
     subsegments:
       - [0x2AEDB0, c]
       - [0x2B0EF0, data]
+      - [0x2B1010, .rodata, 2AEDB0]
       - {0x2B10C0, type: bss, vram: 0x80104B10, name: ovl_40_bss}
   - type: code
     start: 0x2B10C0
@@ -1285,9 +1415,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xD0
+    subalign: null
     subsegments:
-      - [0x2B10C0, c]
+      - [0x2B10C0, c, ovl_41_entrypoint]
+      - [0x2B10F0, c, 2B10C0]
       - [0x2BF2F0, data]
+      - [0x2C0620, .rodata, 2B10C0]
       - {0x2C0780, type: bss, vram: 0x80111EC0, name: ovl_41_bss}
   - type: code
     start: 0x2C0780
@@ -1298,9 +1431,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x3B0
+    subalign: null
     subsegments:
       - [0x2C0780, c]
       - [0x2C7820, data]
+      - [0x2C7B40, .rodata, 2C0780]
       - {0x2C7CF0, type: bss, vram: 0x80109D70, name: ovl_42_bss}
   - type: code
     start: 0x2C7CF0
@@ -1311,9 +1446,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x0E0
+    subalign: null
     subsegments:
-      - [0x2C7CF0, c]
+      - [0x2C7CF0, c, ovl_43_entrypoint]
+      - [0x2C7D20, c, 2C7CF0]
       - [0x2D8F90, data]
+      - [0x2DA770, .rodata, 2C7CF0]
       - {0x2DA8B0, type: bss, vram: 0x801153C0, name: ovl_43_bss}
   - type: code
     start: 0x2DA8B0
@@ -1324,9 +1462,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1E0
+    subalign: null
     subsegments:
       - [0x2DA8B0, c]
       - [0x2E09D0, data]
+      - [0x2E0C80, .rodata, 2DA8B0]
       - {0x2E0F30, type: bss, vram: 0x80108E80, name: ovl_44_bss}
   - type: code
     start: 0x2E0F30
@@ -1337,9 +1477,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xE0
+    subalign: null
     subsegments:
-      - [0x2E0F30, c]
+      - [0x2E0F30, c, ovl_45_entrypoint]
+      - [0x2E0F60, c, 2E0F30]
       - [0x2EF400, data]
+      - [0x2F15F0, .rodata, 2E0F30]
       - {0x2F1730, type: bss, vram: 0x80113000, name: ovl_45_bss}
   - type: code
     start: 0x2F1730
@@ -1350,9 +1493,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xD0
+    subalign: null
     subsegments:
       - [0x2F1730, c]
       - [0x2F6D00, data]
+      - [0x2F6FB0, .rodata, 2F1730]
       - {0x2F7100, type: bss, vram: 0x801081D0, name: ovl_46_bss}
   - type: code
     start: 0x2F7100
@@ -1363,9 +1508,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xE0
+    subalign: null
     subsegments:
-      - [0x2F7100, c]
+      - [0x2F7100, c, ovl_47_entrypoint]
+      - [0x2F7130, c, 2F7100]
       - [0x305250, data]
+      - [0x306A70, .rodata, 2F7100]
       - {0x306BA0, type: bss, vram: 0x801122A0, name: ovl_47_bss}
   - type: code
     start: 0x306BA0
@@ -1376,9 +1524,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x350
+    subalign: null
     subsegments:
       - [0x306BA0, c]
       - [0x30C870, data]
+      - [0x30CB30, .rodata, 306BA0]
       - {0x30CCB0, type: bss, vram: 0x80108910, name: ovl_48_bss}
   - type: code
     start: 0x30CCB0
@@ -1389,9 +1539,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xE50
+    subalign: null
     subsegments:
-      - [0x30CCB0, c]
+      - [0x30CCB0, c, ovl_49_entrypoint]
+      - [0x30CCE0, c, 30CCB0]
       - [0x31D0A0, data]
+      - [0x31EC60, .rodata, 30CCB0]
       - {0x31EE40, type: bss, vram: 0x80114990, name: ovl_49_bss}
   - type: code
     start: 0x31EE40
@@ -1402,9 +1555,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x360
+    subalign: null
     subsegments:
       - [0x31EE40, c]
       - [0x324E80, data]
+      - [0x325130, .rodata, 31EE40]
       - {0x3252C0, type: bss, vram: 0x80108C80, name: ovl_4A_bss}
   - type: code
     start: 0x3252C0
@@ -1415,9 +1570,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x40
+    subalign: null
     subsegments:
-      - [0x3252C0, c]
+      - [0x3252C0, c, ovl_4B_entrypoint]
+      - [0x3252F0, c, 3252C0]
       - [0x325AE0, data]
+      - [0x325BB0, .rodata, 3252C0]
       - {0x325BC0, type: bss, vram: 0x80103100, name: ovl_4B_bss}
   - type: code
     start: 0x325BC0
@@ -1428,9 +1586,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x20
+    subalign: null
     subsegments:
-      - [0x325BC0, c]
+      - [0x325BC0, c, ovl_4C_entrypoint]
+      - [0x325BF0, c, 325BC0]
       - [0x328890, data]
+      - [0x328980, .rodata, 325BC0]
       - {0x328A30, type: bss, vram: 0x80105670, name: ovl_4C_bss}
   - type: code
     start: 0x328A30
@@ -1441,9 +1602,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x80
+    subalign: null
     subsegments:
       - [0x328A30, c]
       - [0x329F80, data]
+      - [0x32A190, .rodata, 328A30]
       - {0x32A1C0, type: bss, vram: 0x80103F90, name: ovl_4D_bss}
   - type: code
     start: 0x32A1C0
@@ -1454,9 +1617,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xC40
+    subalign: null
     subsegments:
       - [0x32A1C0, c]
       - [0x334BB0, data]
+      - [0x335190, .rodata, 32A1C0]
       - {0x335440, type: bss, vram: 0x8010DA80, name: ovl_4E_bss}
   - type: code
     start: 0x335440
@@ -1467,9 +1632,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x170
+    subalign: null
     subsegments:
       - [0x335440, c]
       - [0x342390, data]
+      - [0x342FE0, .rodata, 335440]
       - {0x343060, type: bss, vram: 0x80110420, name: ovl_4F_bss}
   - type: code
     start: 0x343060
@@ -1480,9 +1647,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1C0
+    subalign: null
     subsegments:
       - [0x343060, c]
       - [0x3521C0, data]
+      - [0x352D40, .rodata, 343060]
       - {0x352E10, type: bss, vram: 0x801125B0, name: ovl_50_bss}
   - type: code
     start: 0x352E10
@@ -1493,9 +1662,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x950
+    subalign: null
     subsegments:
       - [0x352E10, c]
       - [0x3589D0, data]
+      - [0x358D80, .rodata, 352E10]
       - {0x358DE0, type: bss, vram: 0x801087D0, name: ovl_51_bss}
   - type: code
     start: 0x358DE0
@@ -1506,9 +1677,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xC0
+    subalign: null
     subsegments:
       - [0x358DE0, c]
       - [0x35CDC0, data]
+      - [0x35D080, .rodata, 358DE0]
       - {0x35D110, type: bss, vram: 0x80106B30, name: ovl_52_bss}
   - type: code
     start: 0x35D110
@@ -1519,9 +1692,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x80
+    subalign: null
     subsegments:
       - [0x35D110, c]
       - [0x360470, data]
+      - [0x360600, .rodata, 35D110]
       - {0x360670, type: bss, vram: 0x80105D60, name: ovl_53_bss}
   - type: code
     start: 0x360670
@@ -1532,9 +1707,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x10
+    subalign: null
     subsegments:
       - [0x360670, c]
       - [0x361640, data]
+      - [0x361650, .rodata, 360670]
       - {0x3616F0, type: bss, vram: 0x80103880, name: ovl_54_bss}
   - type: code
     start: 0x3616F0
@@ -1545,9 +1722,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x70
+    subalign: null
     subsegments:
       - [0x3616F0, c]
       - [0x36A640, data]
+      - [0x36B3E0, .rodata, 3616F0]
       - {0x36B420, type: bss, vram: 0x8010C530, name: ovl_55_bss}
   - type: code
     start: 0x36B420
@@ -1558,9 +1737,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x190
+    subalign: null
     subsegments:
       - [0x36B420, c]
       - [0x36CAE0, data]
+      - [0x36CF60, .rodata, 36B420]
       - {0x36D9A0, type: bss, vram: 0x80104D80, name: ovl_56_bss}
   - type: code
     start: 0x36D9A0
@@ -1586,9 +1767,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x6B0
+    subalign: null
     subsegments:
       - [0x36DF00, c]
       - [0x37E240, data]
+      - [0x37ECD0, .rodata, 36DF00]
       - {0x37EE80, type: bss, vram: 0x80113780, name: ovl_58_bss}
   - type: code
     start: 0x37EE80
@@ -1599,9 +1782,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x200
+    subalign: null
     subsegments:
-      - [0x37EE80, c]
+      - [0x37EE80, c, ovl_59_entrypoint]
+      - [0x37EEB0, c, 37EE80]
       - [0x37F230, data]
+      - [0x37F260, .rodata, 37EE80]
       - {0x37F290, type: bss, vram: 0x80102C10, name: ovl_59_bss}
   - type: code
     start: 0x37F290
@@ -1611,8 +1797,10 @@ segments:
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
+    subalign: null
     subsegments:
-      - [0x37F290, c]
+      - [0x37F290, c, ovl_5A_entrypoint]
+      - [0x37F2C0, c, 37F290]
       - [0x37F4A0, data]
   - type: code
     start: 0x37F4B0
@@ -1623,9 +1811,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xEA0
+    subalign: null
     subsegments:
-      - [0x37F4B0, c]
+      - [0x37F4B0, c, ovl_5B_entrypoint]
+      - [0x37F4E0, c, 37F4B0]
       - [0x38F320, data]
+      - [0x390550, .rodata, 37F4B0]
       - {0x3906C0, type: bss, vram: 0x80113A10, name: ovl_5B_bss}
   - type: code
     start: 0x3906C0
@@ -1636,9 +1827,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0xD00
+    subalign: null
     subsegments:
       - [0x3906C0, c]
       - [0x39E590, data]
+      - [0x3A0050, .rodata, 3906C0]
       - {0x3A01F0, type: bss, vram: 0x80112330, name: ovl_5C_bss}
   - type: code
     start: 0x3A01F0
@@ -1649,9 +1842,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x13C0
+    subalign: null
     subsegments:
       - [0x3A01F0, c]
       - [0x3A87C0, data]
+      - [0x3A9010, .rodata, 3A01F0]
       - {0x3A9460, type: bss, vram: 0x8010BA70, name: ovl_5D_bss}
   - type: code
     start: 0x3A9460
@@ -1662,8 +1857,10 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x100
+    subalign: null
     subsegments:
-      - [0x3A9460, c]
+      - [0x3A9460, c, ovl_5E_entrypoint]
+      - [0x3A9490, c, 3A9460]
       - [0x3AB8B0, data]
       - {0x3AB9A0, type: bss, vram: 0x80104D40, name: ovl_5E_bss}
   - type: code
@@ -1675,9 +1872,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1C0
+    subalign: null
     subsegments:
-      - [0x3AB9A0, c]
+      - [0x3AB9A0, c, ovl_5F_entrypoint]
+      - [0x3AB9D0, c, 3AB9A0]
       - [0x3BC8A0, data]
+      - [0x3BD850, .rodata, 3AB9A0]
       - {0x3BDF60, type: bss, vram: 0x80114DC0, name: ovl_5F_bss}
   - type: code
     start: 0x3BDF60
@@ -1688,9 +1888,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1E0
+    subalign: null
     subsegments:
-      - [0x3BDF60, c]
+      - [0x3BDF60, c, ovl_60_entrypoint]
+      - [0x3BDF90, c, 3BDF60]
       - [0x3CEA00, data]
+      - [0x3CF980, .rodata, 3BDF60]
       - {0x3D0050, type: bss, vram: 0x801148F0, name: ovl_60_bss}
   - type: code
     start: 0x3D0050
@@ -1701,9 +1904,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x80
+    subalign: null
     subsegments:
       - [0x3D0050, c]
       - [0x3D48D0, data]
+      - [0x3D4C90, .rodata, 3D0050]
       - {0x3D4D20, type: bss, vram: 0x801074D0, name: ovl_61_bss}
   - type: code
     start: 0x3D4D20
@@ -1714,9 +1919,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1B80
+    subalign: null
     subsegments:
-      - [0x3D4D20, c]
+      - [0x3D4D20, c, ovl_62_entrypoint]
+      - [0x3D4D50, c, 3D4D20]
       - [0x3E3530, data]
+      - [0x3E4060, .rodata, 3D4D20]
       - {0x3E4250, type: bss, vram: 0x80111D30, name: ovl_62_bss}
   - type: code
     start: 0x3E4250
@@ -1726,8 +1934,10 @@ segments:
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
+    subalign: null
     subsegments:
-      - [0x3E4250, c]
+      - [0x3E4250, c, ovl_63_entrypoint]
+      - [0x3E4280, c, 3E4250]
       - [0x3E4300, data]
   - type: code
     start: 0x3E4320
@@ -1738,9 +1948,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3E4320, c]
+      - [0x3E4320, c, ovl_64_entrypoint]
+      - [0x3E4350, c, 3E4320]
       - [0x3E7CB0, data]
+      - [0x3E7E90, .rodata, 3E4320]
       - {0x3E7ED0, type: bss, vram: 0x801063B0, name: ovl_64_bss}
   - type: code
     start: 0x3E7ED0
@@ -1751,9 +1964,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3E7ED0, c]
+      - [0x3E7ED0, c, ovl_65_entrypoint]
+      - [0x3E7F00, c, 3E7ED0]
       - [0x3EB980, data]
+      - [0x3EBB70, .rodata, 3E7ED0]
       - {0x3EBBB0, type: bss, vram: 0x801064E0, name: ovl_65_bss}
   - type: code
     start: 0x3EBBB0
@@ -1764,9 +1980,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3EBBB0, c]
+      - [0x3EBBB0, c, ovl_66_entrypoint]
+      - [0x3EBBE0, c, 3EBBB0]
       - [0x3EF5A0, data]
+      - [0x3EF7B0, .rodata, 3EBBB0]
       - {0x3EF7F0, type: bss, vram: 0x80106440, name: ovl_66_bss}
   - type: code
     start: 0x3EF7F0
@@ -1777,9 +1996,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3EF7F0, c]
+      - [0x3EF7F0, c, ovl_67_entrypoint]
+      - [0x3EF820, c, 3EF7F0]
       - [0x3F31B0, data]
+      - [0x3F33A0, .rodata, 3EF7F0]
       - {0x3F33E0, type: bss, vram: 0x801063F0, name: ovl_67_bss}
   - type: code
     start: 0x3F33E0
@@ -1790,9 +2012,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3F33E0, c]
+      - [0x3F33E0, c, ovl_68_entrypoint]
+      - [0x3F3410, c, 3F33E0]
       - [0x3F6EE0, data]
+      - [0x3F70F0, .rodata, 3F33E0]
       - {0x3F7130, type: bss, vram: 0x80106550, name: ovl_68_bss}
   - type: code
     start: 0x3F7130
@@ -1803,9 +2028,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3F7130, c]
+      - [0x3F7130, c, ovl_69_entrypoint]
+      - [0x3F7160, c, 3F7130]
       - [0x3FABC0, data]
+      - [0x3FAE00, .rodata, 3F7130]
       - {0x3FAE40, type: bss, vram: 0x80106510, name: ovl_69_bss}
   - type: code
     start: 0x3FAE40
@@ -1816,9 +2044,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3FAE40, c]
+      - [0x3FAE40, c, ovl_6A_entrypoint]
+      - [0x3FAE70, c, 3FAE40]
       - [0x3FE850, data]
+      - [0x3FEA60, .rodata, 3FAE40]
       - {0x3FEAA0, type: bss, vram: 0x80106460, name: ovl_6A_bss}
   - type: code
     start: 0x3FEAA0
@@ -1829,9 +2060,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x110
+    subalign: null
     subsegments:
-      - [0x3FEAA0, c]
+      - [0x3FEAA0, c, ovl_6B_entrypoint]
+      - [0x3FEAD0, c, 3FEAA0]
       - [0x4024B0, data]
+      - [0x4026C0, .rodata, 3FEAA0]
       - {0x402700, type: bss, vram: 0x80106460, name: ovl_6B_bss}
   - type: code
     start: 0x402700
@@ -1842,9 +2076,12 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x120
+    subalign: null
     subsegments:
-      - [0x402700, c]
+      - [0x402700, c, ovl_6C_entrypoint]
+      - [0x402730, c, 402700]
       - [0x406460, data]
+      - [0x4065F0, .rodata, 402700]
       - {0x406640, type: bss, vram: 0x80106740, name: ovl_6C_bss}
   - type: code
     start: 0x406640
@@ -1854,9 +2091,11 @@ segments:
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
+    subalign: null
     subsegments:
       - [0x406640, c]
       - [0x40A080, data]
+      - [0x40A300, .rodata, 406640]
   - type: code
     start: 0x40A330
     vram: 0x80102800
@@ -1865,9 +2104,11 @@ segments:
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
+    subalign: null
     subsegments:
       - [0x40A330, c]
       - [0x40B930, data]
+      - [0x40BAE0, .rodata, 40A330]
   - type: code
     start: 0x40BB00
     vram: 0x80102800
@@ -1877,9 +2118,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x120
+    subalign: null
     subsegments:
       - [0x40BB00, c]
       - [0x40EA00, data]
+      - [0x40EBB0, .rodata, 40BB00]
       - {0x40EC60, type: bss, vram: 0x80105960, name: ovl_6F_bss}
   - type: code
     start: 0x40EC60
@@ -1890,9 +2133,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x5A0
+    subalign: null
     subsegments:
       - [0x40EC60, c]
       - [0x413B00, data]
+      - [0x413C60, .rodata, 40EC60]
       - {0x413C90, type: bss, vram: 0x80107830, name: ovl_70_bss}
   - type: code
     start: 0x413C90
@@ -1903,9 +2148,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x1D0
+    subalign: null
     subsegments:
       - [0x413C90, c]
       - [0x414B00, data]
+      - [0x415020, .rodata, 413C90]
       - {0x415790, type: bss, vram: 0x80104300, name: ovl_71_bss}
 
   - type: code
@@ -1917,9 +2164,11 @@ segments:
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x780
+    subalign: null
     subsegments:
       - [0x415790, c]
       - [0x417E10, data]
+      - [0x418A40, .rodata, 415790]
       - {0x418A50, type: bss, vram: 0x80105AC0, name: ovl_72_bss}
   - [0x418A50, bin] #has code?
   - [0x2000000]

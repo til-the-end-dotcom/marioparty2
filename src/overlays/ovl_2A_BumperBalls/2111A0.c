@@ -1,5 +1,19 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0A0_218A40_BumperBalls);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0AC_218A4C_BumperBalls);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0B8_218A58_BumperBalls);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0C4_218A64_BumperBalls);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0D0_218A70_BumperBalls);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0DC_218A7C_BumperBalls);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0E8_218A88_BumperBalls);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80102800_2111A0_BumperBalls);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80102C5C_2115FC_BumperBalls);

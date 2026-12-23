@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108CB0_238600_SkateboardScamper);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80102800_232150_SkateboardScamper);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80102F64_2328B4_SkateboardScamper);
@@ -75,6 +77,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80106A58_2363A8_SkateboardScamper);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80106A94_2363E4_SkateboardScamper);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108D30_238680_SkateboardScamper);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108D3C_23868C_SkateboardScamper);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108D48_238698_SkateboardScamper);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108D54_2386A4_SkateboardScamper);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108D60_2386B0_SkateboardScamper);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", D_80108D6C_2386BC_SkateboardScamper);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_SkateboardScamper/232150", func_80107994_2372E4_SkateboardScamper);
 

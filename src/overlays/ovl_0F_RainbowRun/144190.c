@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_RainbowRun/144190", D_8010A8C0_14C250_RainbowRun);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_RainbowRun/144190", func_80102800_144190_RainbowRun);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_RainbowRun/144190", func_80102F3C_1448CC_RainbowRun);

@@ -53,6 +53,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801039F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103B90_1D8270_ShellShocked);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010CFAC_1E168C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D0A0_1E1780_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", jtbl_8010D0B8_1E1798_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", jtbl_8010D118_1E17F8_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D190_1E1870_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D198_1E1878_ShellShocked);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80104CE0_1D93C0_ShellShocked);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80104D38_1D9418_ShellShocked);
@@ -133,6 +145,70 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801091E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_801091F0_1DD8D0_ShellShocked);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D2A0_1E1980_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D2B4_1E1994_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D2CC_1E19AC_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D2E0_1E19C0_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D2F8_1E19D8_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D310_1E19F0_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D324_1E1A04_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D338_1E1A18_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D34C_1E1A2C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D360_1E1A40_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D374_1E1A54_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D384_1E1A64_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D394_1E1A74_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D3A8_1E1A88_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D3B8_1E1A98_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D3C8_1E1AA8_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D3DC_1E1ABC_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D3EC_1E1ACC_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D3F4_1E1AD4_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D408_1E1AE8_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D418_1E1AF8_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D42C_1E1B0C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D440_1E1B20_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D450_1E1B30_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D458_1E1B38_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D46C_1E1B4C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D47C_1E1B5C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D48C_1E1B6C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D49C_1E1B7C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D4AC_1E1B8C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D4BC_1E1B9C_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D4D0_1E1BB0_ShellShocked);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010991C_1DDFFC_ShellShocked);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80109D08_1DE3E8_ShellShocked);
@@ -144,6 +220,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010A19
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010A1E4_1DE8C4_ShellShocked);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010A368_1DEA48_ShellShocked);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", D_8010D510_1E1BF0_ShellShocked);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_8010A954_1DF034_ShellShocked);
 

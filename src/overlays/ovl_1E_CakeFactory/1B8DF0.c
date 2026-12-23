@@ -2,6 +2,10 @@
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102800_1B8DF0_CakeFactory);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C00_1BE1F0_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C10_1BE200_CakeFactory);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102978_1B8F68_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102CF8_1B92E8_CakeFactory);
@@ -10,9 +14,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102F64
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80103114_1B9704_CakeFactory);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C18_1BE208_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C28_1BE218_CakeFactory);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80103190_1B9780_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801035E8_1B9BD8_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C2C_1BE21C_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801036E8_1B9CD8_CakeFactory);
 
@@ -34,6 +44,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105128
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_8010518C_1BB77C_CakeFactory);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C70_1BE260_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107C88_1BE278_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107CA4_1BE294_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107CBC_1BE2AC_CakeFactory);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801055EC_1BBBDC_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105A80_1BC070_CakeFactory);
@@ -42,9 +60,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105BE0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105D40_1BC330_CakeFactory);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107CF4_1BE2E4_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107D04_1BE2F4_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107D14_1BE304_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107D24_1BE314_CakeFactory);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105DAC_1BC39C_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_8010633C_1BC92C_CakeFactory);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107D28_1BE318_CakeFactory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801064A4_1BCA94_CakeFactory);
 

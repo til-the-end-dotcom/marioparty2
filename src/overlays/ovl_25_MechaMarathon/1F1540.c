@@ -8,6 +8,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801029
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801029E8_1F1728_MechaMarathon);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108270_1F6FB0_MechaMarathon);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80102D60_1F1AA0_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801032B8_1F1FF8_MechaMarathon);
@@ -16,6 +18,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801036
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103714_1F2454_MechaMarathon);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108288_1F6FC8_MechaMarathon);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_8010384C_1F258C_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103BEC_1F292C_MechaMarathon);
@@ -23,6 +27,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103B
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103C28_1F2968_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103CA8_1F29E8_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082A0_1F6FE0_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082A8_1F6FE8_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082B0_1F6FF0_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103D34_1F2A74_MechaMarathon);
 
@@ -34,6 +44,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80104B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80104D08_1F3A48_MechaMarathon);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082E8_1F7028_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082F4_1F7034_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108300_1F7040_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_8010830C_1F704C_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108318_1F7058_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108324_1F7064_MechaMarathon);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80104DC8_1F3B08_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801052C0_1F4000_MechaMarathon);
@@ -42,6 +64,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801057
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80105754_1F4494_MechaMarathon);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108354_1F7094_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_8010836C_1F70AC_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108384_1F70C4_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_8010839C_1F70DC_MechaMarathon);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801057B0_1F44F0_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801068A8_1F55E8_MechaMarathon);
@@ -49,6 +79,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801068
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80106CF4_1F5A34_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80106DC0_1F5B00_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108424_1F7164_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801070DC_1F5E1C_MechaMarathon);
 
@@ -71,6 +103,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801078
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801078F4_1F6634_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107C1C_1F695C_MechaMarathon);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_80108450_1F7190_MechaMarathon);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107D0C_1F6A4C_MechaMarathon);
 

@@ -46,6 +46,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_801059B4_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80105C78_2783A8_TileDriver);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", D_80107BC8_27A2F8_TileDriver);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80105DB0_2784E0_TileDriver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_801065EC_278D1C_TileDriver);
@@ -81,6 +83,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106E20_
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80106ED8_279608_TileDriver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_801070A4_2797D4_TileDriver);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", D_80107BD0_27A300_TileDriver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_80107168_279898_TileDriver);
 

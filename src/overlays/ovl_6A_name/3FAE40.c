@@ -29,8 +29,6 @@ void func_80103284_3FB8C4_name_6A(void);
 void func_80105EF8_3FE538_name_6A(void);
 s32 func_8005E6E4_5F2E4(UnkBoard8 *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", func_80102800_3FAE40_name_6A);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", func_80102830_3FAE70_name_6A);
 
 s32 func_8010288C_3FAECC_name_6A(s32 arg0) {
@@ -49,6 +47,8 @@ void func_80102C88_3FB2C8_name_6A(void) {
     }
     func_8005E6E4_5F2E4(D_80106494_3FEAD4_name_6A);
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", D_80106424_3FEA64_name_6A);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", func_80102CE4_3FB324_name_6A);
 
@@ -140,6 +140,10 @@ void func_801042AC_3FC8EC_name_6A(void) {
         HuPrcVSleep();
     }
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", D_80106428_3FEA68_name_6A);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", D_80106430_3FEA70_name_6A);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6A_name/3FAE40", func_801042D8_3FC918_name_6A);
 

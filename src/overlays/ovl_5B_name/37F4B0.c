@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102800_37F4B0_name_5B);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102830_37F4E0_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102BD0_37F880_name_5B);
@@ -9,6 +7,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102BD0_37F880
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102C34_37F8E4_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80102C88_37F938_name_5B);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801138AC_39055C_name_5B);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", jtbl_801138B0_390560_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_80103984_380634_name_5B);
 
@@ -80,6 +82,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010B5A8_388258
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010B654_388304_name_5B);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801139A4_390654_name_5B);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801139AC_39065C_name_5B);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010C5D4_389284_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010C828_3894D8_name_5B);
@@ -94,11 +100,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010DA34_38A6E4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010DCAC_38A95C_name_5B);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801139B4_390664_name_5B);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010DF24_38ABD4_name_5B);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801139C0_390670_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010E618_38B2C8_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010ED80_38BA30_name_5B);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801139C8_390678_name_5B);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", D_801139D0_390680_name_5B);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5B_name/37F4B0", func_8010F734_38C3E4_name_5B);
 
