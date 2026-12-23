@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct {
     /* 0x00 */ char unk00[0x1C];
@@ -479,9 +480,49 @@ void func_8003F93C_4053C(Gfx **gdl, void *timg, s32 fmt, s32 siz,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/3D6A0", func_8003FB9C_4079C);
+// isn't this just gDPLoadTextureBlock?
+void func_8003FB9C_4079C(Gfx **gdl, void *timg, s32 fmt, s32 siz,
+                        s32 width, s32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
+    Gfx *gfx = *gdl;
+    timg = (u8 *)timg + ((width * ult) << (siz - 1));
 
-INCLUDE_ASM("asm/nonmatchings/3D6A0", func_8003FED8_40AD8);
+    gDPSetTextureImage(gfx++, fmt, D_800CB010_CBC10[siz], 1,
+                       timg);
+    gDPSetTile(gfx++, fmt, D_800CB010_CBC10[siz], 0, 0, G_TX_LOADTILE,
+               0, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPLoadSync(gfx++);
+    gDPLoadBlock(gfx++, G_TX_LOADTILE, 0, 0,
+                 (((width * height) + D_800CB020_CBC20[siz]) >> D_800CB030_CBC30[siz]) - 1,
+                 CALC_DXT(width, D_800CAFF0_CBBF0[siz]));
+    gDPPipeSync(gfx++);
+    gDPSetTile(gfx++, fmt, siz, ((width * D_800CB000_CBC00[siz]) + 7) >> 3, 0,
+               G_TX_RENDERTILE, pal, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPSetTileSize(gfx++, G_TX_RENDERTILE, uls << 2, ult << 2, lrs << 2, lrt << 2);
+
+    *gdl = gfx;
+}
+
+void func_8003FED8_40AD8(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
+    Gfx *gfx = *gdl;
+    timg += (width * ult) >> 1;
+
+    gDPSetTextureImage(gfx++, fmt, G_IM_SIZ_16b, 1, timg);
+    gDPSetTile(gfx++, fmt, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE,
+               0, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPLoadSync(gfx++);
+    gDPLoadBlock(gfx++, G_TX_LOADTILE, 0, 0, (((width * height) + 3) >> 2) - 1, CALC_DXT_4b(width));
+    gDPPipeSync(gfx++);
+    gDPSetTile(gfx++, fmt, G_IM_SIZ_4b, (((width >> 1) + 7) >> 3), 0,
+               G_TX_RENDERTILE, pal, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPSetTileSize(gfx++, G_TX_RENDERTILE, uls << 2, ult << 2, lrs << 2, lrt << 2);
+    *gdl = gfx;
+}
 
 void func_80040148_40D48(Gfx **gdl, void *timg, s32 fmt, s32 siz,
                         s32 width, s32 height,
@@ -507,9 +548,38 @@ void func_80040148_40D48(Gfx **gdl, void *timg, s32 fmt, s32 siz,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/3D6A0", func_800404B0_410B0);
+void func_800404B0_410B0(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt,
+                        s32 rtile, s32 tmem) {
+    Gfx *gfx = *gdl;
+    timg += (width * ult) >> 1;
 
-INCLUDE_ASM("asm/nonmatchings/3D6A0", func_8004075C_4135C);
+    gDPSetTextureImage(gfx++, fmt, G_IM_SIZ_16b, 1, timg);
+    gDPSetTile(gfx++, fmt, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE,
+               0, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPLoadSync(gfx++);
+    gDPLoadBlock(gfx++, G_TX_LOADTILE, 0, 0, (((width * height) + 3) >> 2) - 1, CALC_DXT_4b(width));
+    gDPPipeSync(gfx++);
+    gDPSetTile(gfx++, fmt, G_IM_SIZ_4b, (((width >> 1) + 7) >> 3), tmem,
+               rtile, pal, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPSetTileSize(gfx++, rtile, uls << 2, ult << 2, lrs << 2, lrt << 2);
+    *gdl = gfx;
+}
+
+void func_8004075C_4135C(f32 (*m)[4], f64 x, f64 y, f64 angle) {
+    f32 rad;
+
+    angle -= (s32)(angle / 360.0) * 360;
+    rad = angle * 3.14159 / 180.0;
+    m[0][0] = cosf(rad);
+    m[0][1] = sinf(rad);
+    m[1][0] = -sinf(rad);
+    m[1][1] = cosf(rad);
+    m[3][0] = x;
+    m[3][1] = y;
+}
 
 void func_80040840_41440(UnkVec2_34DD0 *v, f32 (*m)[4], s16 *out) {
     m[3][0] = v->x * m[0][0] + m[3][0] + v->y * m[1][0];

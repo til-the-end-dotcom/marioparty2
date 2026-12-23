@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct {
     /* 0x00 */ s8 r;
@@ -104,7 +105,16 @@ void func_80026DAC_279AC(s16 arg0, u8 arg1, u8 arg2, u8 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_80026E00_27A00);
+void func_80026E00_27A00(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    if (D_800FA620_FB220->unk00 >= arg0) {
+        f32 temp_f0 = arg1 * arg1 + arg2 * arg2 + arg3 * arg3;
+
+        temp_f0 = func_800B1830_B2430(temp_f0);
+        D_800FA620_FB220->unk02[arg0].unk04 = (arg1 / temp_f0) * 120.0f;
+        D_800FA620_FB220->unk02[arg0].unk05 = (arg2 / temp_f0) * 120.0f;
+        D_800FA620_FB220->unk02[arg0].unk06 = (arg3 / temp_f0) * 120.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80026F00_27B00);
 
@@ -848,7 +858,24 @@ void func_8002D274_2DE74(s16 arg0, s8 arg1, s8 arg2, s8 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D2B4_2DEB4);
+void func_8002D2B4_2DEB4(s16 arg0, f32 x, f32 y, f32 z) {
+    HmfModel *other;
+    f32 mag;
+
+    if (D_800FC834_FD434[arg0].unkB4 != NULL) {
+        other = D_800FC834_FD434[arg0].unkB4;
+        mag = func_800B1830_B2430(x * x + y * y + z * z);
+        if (mag != 0.0f) {
+            other->unk04 = (s32)(x / mag * 120.0f);
+            other->unk05 = (s32)(y / mag * 120.0f);
+            other->unk06 = (s32)(z / mag * 120.0f);
+        } else {
+            other->unk04 = 0;
+            other->unk05 = 120;
+            other->unk06 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002D3C0_2DFC0);
 

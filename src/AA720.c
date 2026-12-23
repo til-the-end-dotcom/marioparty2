@@ -14,13 +14,34 @@ typedef struct ALFilter_s {
 
 f32 func_800AA74C_AB34C(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
+inline f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr);
+s16 func_800AA4CC_AB0CC(f64 vol, f64 tgt, s32 count, u16 *ratel);
+
 INCLUDE_ASM("asm/nonmatchings/AA720", func_800A9B20_AA720);
 
 INCLUDE_ASM("asm/nonmatchings/AA720", func_800AA020_AAC20);
 
 INCLUDE_ASM("asm/nonmatchings/AA720", func_800AA0F4_AACF4);
 
-INCLUDE_ASM("asm/nonmatchings/AA720", func_800AA3C8_AAFC8);
+inline f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr) {
+    f64 absvalue;
+
+    *eptr = 0;
+    if (value == 0.0) {
+        return value;
+    }
+
+    absvalue = (value > 0.0) ? value : -value;
+
+    for (; absvalue >= 1.0; absvalue *= 0.5) {
+        ++*eptr;
+    }
+    for (; absvalue < 0.5; absvalue += absvalue) {
+        --*eptr;
+    }
+
+    return (value > 0.0) ? absvalue : -absvalue;
+}
 
 f64 func_800AA4A8_AB0A8(f64 in, s32 ex) {
     if (ex != 0) {
@@ -29,9 +50,56 @@ f64 func_800AA4A8_AB0A8(f64 in, s32 ex) {
     return in;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/AA720", D_800D4640_D5240);
+s16 func_800AA4CC_AB0CC(f64 vol, f64 tgt, s32 count, u16 *ratel) {
+    s16 s;
+    f64 invn = 1.0 / count, eps, a, fs, mant;
+    s32 i_invn, ex, indx;
 
-INCLUDE_ASM("asm/nonmatchings/AA720", func_800AA4CC_AB0CC);
+    if (count == 0) {
+        if (tgt >= vol) {
+            *ratel = 0xFFFF;
+            return 0x7FFF;
+        } else {
+            *ratel = 0;
+            return 0;
+        }
+    }
+
+    if (tgt < 1.0) {
+        tgt = 1.0;
+    }
+    if (vol <= 0) {
+        vol = 1;
+    }
+
+    {
+        f64 logtab[8] = { -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804 };
+
+        a = tgt / vol;
+        i_invn = (s32)(0x40000000 * invn);
+        mant = func_800AA3C8_AAFC8(a, &ex);
+        indx = (s32)(mant * 16);
+        eps = (logtab[indx - 8] + ex) * 0.693147180559945286 / 0x40000000 + 1.0;
+        fs = 1.0;
+
+        while (i_invn) {
+            if (i_invn & 1) {
+                fs *= eps;
+            }
+            eps *= eps;
+            i_invn >>= 1;
+        }
+    }
+
+    fs *= fs;
+    fs *= fs;
+    fs *= fs;
+
+    s = (s16)fs;
+    *ratel = (s32)(0xFFFF * (fs - (f32)s));
+
+    return s;
+}
 
 f32 func_800AA74C_AB34C(f32 ivol, s32 samples, s16 ratem, u16 ratel) {
     f32 r;

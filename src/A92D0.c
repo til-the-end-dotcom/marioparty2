@@ -78,7 +78,39 @@ void func_800AA930_AB530(void);
 Acmd *func_800AB7B0_AC3B0(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32 func_800AB858_AC458(void *filter, s32 paramID, void *param);
 
-INCLUDE_ASM("asm/nonmatchings/A92D0", func_800A86D0_A92D0);
+typedef struct {
+    /* 0x00 */ s16 fc;
+    /* 0x02 */ s16 fgain;
+    /* 0x08 */ union {
+        s16 fccoef[16];
+        s64 force_aligned;
+    } fcvec;
+    /* 0x28 */ void *fstate;
+    /* 0x2C */ s32 first;
+} ALLowPass;
+
+inline void func_800A86D0_A92D0(ALLowPass *lp) {
+    s32 i, temp;
+    s16 fc;
+    f64 ffc, fcoef;
+
+    temp = lp->fc * 16384;
+    fc = temp >> 15;
+    lp->fgain = 16384 - fc;
+    lp->first = 1;
+
+    for (i = 0; i < 8; i++) {
+        lp->fcvec.fccoef[i] = 0;
+    }
+
+    lp->fcvec.fccoef[i++] = fc;
+    fcoef = ffc = (f64)fc / 16384;
+
+    for (; i < 16; i++) {
+        fcoef *= ffc;
+        lp->fcvec.fccoef[i] = (s16)(fcoef * 16384);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/A92D0", func_800A8774_A9374);
 

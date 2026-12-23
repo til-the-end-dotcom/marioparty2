@@ -1,6 +1,9 @@
 #include "common.h"
+#include "types.h"
 
 void func_800B33E0_B3FE0(Vec *);
+
+void func_80042D38_43938(Vec *vec);
 
 f32 func_80042BE0_437E0(Vec *arg0) {
     f32 temp_f16;
@@ -74,6 +77,33 @@ void func_80042EE0_43AE0(Vec *arg0, f32 arg1) {
     arg0->y = ((func_800B7890_B8490(arg1) * sp10.y) + (func_800B83C0_B8FC0(arg1) * sp10.x));
 }
 
-INCLUDE_ASM("asm/nonmatchings/437E0", func_80042F7C_43B7C);
+void func_80042F7C_43B7C(Vec* arg0, Vec* arg1, f32 arg2) {
+    Vec origPos;
+    f32 temp_f2; //should be fs4
+    f32 temp_f3; //should be fs1
+    f32 temp_f4; //should be fs2
+    f32 temp_f5; //should be fs3
+    f32 temp_f0;
+    
+    // Store original vector
+    origPos.x = arg0->x;
+    origPos.y = arg0->y;
+    origPos.z = arg0->z;
+    
+    // Normalize the rotation axis
+    func_80042D38_43938(arg1);
+
+    arg0->x = ((arg1->x * arg1->x + (1.0f - arg1->x * arg1->x) * func_800B7890_B8490(arg2)) * origPos.x) +
+              ((arg1->x * arg1->y * (1.0f - func_800B7890_B8490(arg2)) - func_800B83C0_B8FC0(arg2) * arg1->z) * origPos.y) +
+              ((arg1->x * arg1->z * (1.0f - func_800B7890_B8490(arg2)) + func_800B83C0_B8FC0(arg2) * arg1->y) * origPos.z);
+
+    arg0->y = ((arg1->x * arg1->y * (1.0f - func_800B7890_B8490(arg2)) + func_800B83C0_B8FC0(arg2) * arg1->z) * origPos.x) +
+              ((arg1->y * arg1->y + (1.0f - arg1->y * arg1->y) * func_800B7890_B8490(arg2)) * origPos.y) +
+              ((arg1->y * arg1->z * (1.0f -  func_800B7890_B8490(arg2)) - func_800B83C0_B8FC0(arg2) * arg1->x) * origPos.z);
+    
+    arg0->z = ((arg1->x * arg1->z * (1.0f - func_800B7890_B8490(arg2)) - func_800B83C0_B8FC0(arg2) * arg1->y) * origPos.x) +
+              ((arg1->y * arg1->z * (1.0f - func_800B7890_B8490(arg2)) + func_800B83C0_B8FC0(arg2) * arg1->x) * origPos.y) +
+              ((arg1->z * arg1->z + (1.0f - arg1->z * arg1->z) * func_800B7890_B8490(arg2)) * origPos.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/437E0", func_800431FC_43DFC);

@@ -76,6 +76,14 @@ extern s16 D_800E1CF6_E28F6;
 extern u32 *D_800CC8B8_CD4B8[];
 extern const u8 pad[4];
 
+typedef struct Name81Slot {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+} Name81Slot;
+
+extern Name81Slot D_800FDCDC_FE8DC[];
+
 INCLUDE_ASM("asm/nonmatchings/58080", func_80057480_58080);
 
 INCLUDE_ASM("asm/nonmatchings/58080", func_80057534_58134);
@@ -491,7 +499,14 @@ void func_800593A0_59FA0(s32 arg0, s16 arg1) {
     func_80062CD8_638D8(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/58080", func_800593C0_59FC0);
+void func_800593C0_59FC0(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        D_800FDCDC_FE8DC[i].unk00 = 0;
+        D_800FDCDC_FE8DC[i].unk04 = 0;
+    }
+}
 
 void func_80059400_5A000(void) {
     UnkBoard *temp_s1;

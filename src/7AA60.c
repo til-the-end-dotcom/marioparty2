@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0;
@@ -13,6 +14,8 @@ extern Gfx *D_800FDBCC_FE7CC;
 void func_8007A2CC_7AECC(s32, s16, s32, f32, Vec *, Vec *);
 void func_8007A4A0_7B0A0(u8, s32, s32, s32, f32, s32, s32);
 void func_8007B658_7C258(UnkStruct_800D6A78 *, UnkStruct_800D6A78 *);
+
+void func_8007B818_7C418(Vec *, Vec *, f32 *, Vec *, Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/7AA60", func_80079E60_7AA60);
 
@@ -80,7 +83,35 @@ void func_8007B658_7C258(UnkStruct_800D6A78 *out, UnkStruct_800D6A78 *normal) {
     out->unk8 = dz * t + eye.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007B818_7C418);
+void func_8007B818_7C418(Vec *eye, Vec *target, f32 *zoom, Vec *rot, Vec *center) {
+    f32 m[4][4];
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 angle;
+    f32 x;
+    f32 y;
+
+    dx = eye->x - target->x;
+    dy = eye->y - target->y;
+    dz = eye->z - target->z;
+    *zoom = func_800B1830_B2430(dx * dx + dy * dy + dz * dz);
+    angle = func_800B75A8_B81A8(dz, dx);
+    rot->y = -(angle - 90.0f);
+    angle = -angle;
+    m[0][0] = m[2][2] = func_800B7890_B8490(angle);
+    m[2][0] = -func_800B83C0_B8FC0(angle);
+    m[0][2] = func_800B83C0_B8FC0(angle);
+    m[1][1] = m[3][3] = 1.0f;
+    m[1][0] = m[3][0] = m[0][1] = m[2][1] = m[3][1] = m[1][2] = m[3][2] = m[0][3] = m[1][3] = m[2][3] = 0.0f;
+    x = dx * m[0][0] + dy * m[1][0] + dz * m[2][0];
+    y = dx * m[0][1] + dy * m[1][1] + dz * m[2][1];
+    rot->x = -func_800B75A8_B81A8(y, x);
+    rot->z = 0.0f;
+    center->x = target->x;
+    center->y = target->y;
+    center->z = target->z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/7AA60", func_8007B9B8_7C5B8);
 

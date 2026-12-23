@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct MinigameArea {
     /* 0x00 */ char unk00[0x42];
@@ -65,6 +66,19 @@ void func_8002D9AC_2E5AC(Vec *);
 f32 func_8000DA2C_E62C(f32, f32, f32, f32);
 void func_8000C584_D184(MinigameSeWork *work, s32 se);
 void func_8000DF74_EB74(MinigameSeWork *, f32, f32);
+
+typedef struct MinigameE30B8Work {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0x94];
+    /* 0x9C */ f32 radius;
+    /* 0xA0 */ f32 minX;
+    /* 0xA4 */ f32 minZ;
+    /* 0xA8 */ f32 maxX;
+    /* 0xAC */ f32 maxZ;
+} MinigameE30B8Work;
+
+void func_8000CE80_DA80(s16 *, s16 *);
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BCE0_C8E0);
 
@@ -229,7 +243,20 @@ INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CD28_D928);
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CDC8_D9C8);
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CE80_DA80);
+void func_8000CE80_DA80(s16 *stickX, s16 *stickY) {
+    f32 x = *stickX;
+    f32 y = *stickY;
+    Vec dir;
+
+    if (func_800B1830_B2430(x * x + y * y) > 60.0f) {
+        dir.x = x;
+        dir.y = 0.0f;
+        dir.z = y;
+        func_8002D9AC_2E5AC(&dir);
+        *stickX = dir.x * 60.0f;
+        *stickY = dir.z * 60.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000CF58_DB58);
 
@@ -374,7 +401,24 @@ s32 func_8000DB30_E730(MinigameArea *area, Vec *pos, f32 margin) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000DC10_E810);
+s32 func_8000DC10_E810(Vec *pos, MinigameE30B8Work *work) {
+    f32 x;
+    f32 z;
+
+    if (!(work->flags & 0x50)) {
+        return TRUE;
+    }
+    x = pos->x;
+    z = pos->z;
+    if (work->flags & 0x10) {
+        if (work->minX <= x && x <= work->maxX && work->minZ <= z && z <= work->maxZ) {
+            return TRUE;
+        }
+    } else if (func_800B1830_B2430(x * x + z * z) <= work->radius) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000DCD4_E8D4);
 

@@ -5,7 +5,32 @@ u32 func_8009EEC0_9FAC0(ALCSeq *seq, u32 track, ALEvent *event);
 u32 func_8009F68C_A028C(ALCSeq *seq, u32 track);
 u8 func_8009F5D4_A01D4(ALCSeq *seq, u32 track);
 
-INCLUDE_ASM("asm/nonmatchings/9F840", func_8009EC40_9F840);
+void func_8009EC40_9F840(ALCSeq *seq, u8 *ptr) {
+    u32 i;
+    u32 tmpOff;
+    u32 flagTmp;
+
+    seq->base = (ALCMidiHdr *)ptr;
+    seq->validTracks = 0;
+    seq->lastDeltaTicks = 0;
+    seq->lastTicks = 0;
+    seq->deltaFlag = 1;
+    for (i = 0; i < 16; i++) {
+        seq->lastStatus[i] = 0;
+        seq->curBUPtr[i] = 0;
+        seq->curBULen[i] = 0;
+        tmpOff = seq->base->trackOffset[i];
+        if (tmpOff) {
+            flagTmp = 1 << i;
+            seq->validTracks |= flagTmp;
+            seq->curLoc[i] = ptr + tmpOff;
+            seq->evtDeltaTicks[i] = func_8009F68C_A028C(seq, i);
+        } else {
+            seq->curLoc[i] = 0;
+        }
+    }
+    seq->qnpt = 1.0 / (f32)seq->base->division;
+}
 
 void func_8009ED4C_9F94C(ALCSeq *seq, ALEvent *evt) {
     u32 i;
@@ -134,9 +159,13 @@ u32 func_8009EEC0_9FAC0(ALCSeq *seq, u32 track, ALEvent *event) {
     return TRUE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/9F840", func_8009F130_9FD30);
+f32 func_8009F130_9FD30(ALCSeq *seq, s32 ticks, u32 tempo) {
+    return (f32)(((f32)ticks * (f32)tempo) / ((f32)seq->base->division * 1000000.0));
+}
 
-INCLUDE_ASM("asm/nonmatchings/9F840", func_8009F1AC_9FDAC);
+u32 func_8009F1AC_9FDAC(ALCSeq *seq, f32 sec, u32 tempo) {
+    return (u32)(((sec * 1000000.0) * seq->base->division) / tempo);
+}
 
 s32 func_8009F24C_9FE4C(ALCSeq *seq) {
     return seq->lastTicks;

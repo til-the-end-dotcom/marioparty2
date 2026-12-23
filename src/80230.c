@@ -718,7 +718,103 @@ void SprFinish(HuSprite *sprite) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083748_84348);
+void func_80083748_84348(HuSprite *sprite) {
+    HuSprite_Unk84_Unk00_Struct *tex;
+    s32 shift;
+    s32 siz;
+    s32 w;
+    u32 rows;
+    u32 n;
+    u32 diff;
+
+    siz = 0;
+    shift = 0;
+    sprite->unk_24 = (u8)sprite->unk_92 ^ sprite->unk_5C;
+    if (sprite->unk_84 == NULL || (sprite->unk_24 & 0x8000)) {
+        return;
+    }
+    if (__builtin_fabs(func_800B0D98_B1998(sprite->unk_20, 360.0)) > 0.1f || (sprite->unk_24 & 0x3C0C00) || (sprite->unk_24 & 0x30000) == 0x30000 || (sprite->unk_24 & 0x20000000)) {
+        tex = &sprite->unk_84->unk00[sprite->unk_90];
+        switch (sprite->unk_84->unk18 & 0x7FFF) {
+            case 4:
+                siz = 2;
+                shift = 0;
+                break;
+            case 8:
+                siz = 2;
+                shift = 1;
+                break;
+            case 16:
+                siz = 0;
+                shift = 2;
+                break;
+            case 24:
+                siz = 0;
+                shift = 3;
+                break;
+        }
+        w = ((tex->unk04 << shift) >> 4 << 4) >> shift;
+        if (w < tex->unk04) {
+            w += 16 >> shift;
+        }
+        switch (siz) {
+            case 2:
+                if ((0x1000 >> shift) >= tex->unk06 * w) {
+                    rows = tex->unk06;
+                } else {
+                    rows = (0x1000 >> shift) / w;
+                }
+                break;
+            case 4:
+                rows = tex->unk06;
+                if (tex->unk06 * w > 0x1000) {
+                    rows = 0x1000 / w;
+                }
+                break;
+            default:
+                if ((0x2000 >> shift) >= tex->unk06 * w) {
+                    rows = tex->unk06;
+                } else {
+                    rows = (0x2000 >> shift) / w;
+                }
+                break;
+        }
+        n = tex->unk06 / rows;
+        sprite->unk_24 |= 0x40000000;
+        if (!(sprite->unk_24 & 0x8000000)) {
+            D_800FD8BC_FE4BC += !(sprite->unk_24 & 0x2000) ? (n + 2) * 32 : (n + 2) * 64;
+        } else {
+            diff = sprite->unk_24 ^ sprite->unk_200;
+            if (sprite->unk_124 == NULL || (diff & 0x40000000)) {
+                sprite->unk_24 |= 0x10000000;
+            }
+            if (sprite->unk_24 & 0x10000000) {
+                if (sprite->unk_128[sprite->unk_120] != NULL) {
+                    func_800271D8_27DD8(sprite->unk_128[sprite->unk_120]);
+                    func_800271D8_27DD8(sprite->unk_134[sprite->unk_120]);
+                    sprite->unk_128[sprite->unk_120] = NULL;
+                    sprite->unk_134[sprite->unk_120] = NULL;
+                }
+                sprite->unk_134[sprite->unk_120] = func_80027138_27D38(!(sprite->unk_24 & 0x2000) ? (n + 2) * 32 : (n + 2) * 64);
+            }
+        }
+    } else {
+        sprite->unk_24 &= ~0x40000000;
+        if (sprite->unk_24 & 0x8000000) {
+            diff = sprite->unk_24 ^ sprite->unk_200;
+            if (sprite->unk_124 == NULL || (diff & 0x40000000)) {
+                sprite->unk_24 |= 0x10000000;
+            }
+            if ((sprite->unk_24 & 0x10000000) && sprite->unk_128[sprite->unk_120] != NULL) {
+                func_800271D8_27DD8(sprite->unk_128[sprite->unk_120]);
+                func_800271D8_27DD8(sprite->unk_134[sprite->unk_120]);
+                sprite->unk_128[sprite->unk_120] = NULL;
+                sprite->unk_134[sprite->unk_120] = NULL;
+            }
+        }
+    }
+    sprite->unk_200 = sprite->unk_24;
+}
 
 void func_80083B9C_8479C(void) {
     s16 i;

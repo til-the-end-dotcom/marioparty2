@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct Hu3DAnim {
     /* 0x00 */ s32 unk00;
@@ -67,6 +68,32 @@ void func_8002DF2C_2EB2C(HmfModel *model, f32 (*mf)[4]);
 void func_80031FD8_32BD8(HmfData *, s16, Mtx *, Mtx *);
 s32 func_8002EC00_2F800(f32 x, f32 z, UnkVec3s_8002048C *tri);
 
+typedef struct UnkAnimKey {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s16 unk04;
+} UnkAnimKey;
+
+typedef struct UnkSphere20A20 {
+    /* 0x00 */ f32 unk00;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 r;
+} UnkSphere20A20;
+
+typedef struct UnkStruct_80021E64 {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 radius;
+} UnkStruct_80021E64;
+
+typedef struct UnkVtx20A20 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} UnkVtx20A20;
+
+s32 func_8002D9AC_2E5AC(Vec *v);
+f32 func_8002F648_30248(UnkVtx20A20 *v, s16 a, s16 b, s16 c, f32 *outX, f32 *outZ);
+
 void func_8002D4D0_2E0D0(s16 count) {
     s32 i;
 
@@ -84,7 +111,61 @@ s32 func_8002D580_2E180(s16 arg0) {
     return D_800FD2B8_FDEB8[arg0].unk00 == D_800FD2B8_FDEB8[arg0].unk04;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002D5B4_2E1B4);
+s16 func_8002D5B4_2E1B4(s16 model) {
+    s16 id;
+    u8 *p;
+    u32 size;
+    Hu3DAnim *anim;
+    UnkAnimKey *key;
+    s16 *dst;
+    u16 i;
+    u16 j;
+    u32 k;
+    union {
+        s32 i;
+        f32 f;
+    } u;
+
+    if (D_800DEFA2_DFBA2 == D_800DEFA0_DFBA0) {
+        return -1;
+    }
+    id = D_800DEFA4_DFBA4;
+    D_800DEFA4_DFBA4 = D_800DEFA8_DFBA8[id];
+    p = (u8 *)D_800FC834_FD434[model].hmf->unk38;
+    size = ((p[4] << 24) | (p[5] << 16) | (p[6] << 8) | p[7]) - 0x10;
+    anim = &D_800FD2B8_FDEB8[id];
+    anim->unk00 = (p[8] << 8) | p[9];
+    anim->unk04 = (p[10] << 8) | p[11];
+    u.i = (p[16] << 24) | (p[17] << 16) | (p[18] << 8) | p[19];
+    anim->unk08 = u.f;
+    u.i = (p[20] << 24) | (p[21] << 16) | (p[22] << 8) | p[23];
+    anim->unk0C = u.f;
+    key = anim->unk20 = func_80027154_27D54(anim->unk00 * 8 * anim->unk04, 0x55F0);
+    p += 0x18;
+    anim->unk14 = func_80027154_27D54(anim->unk00 * 2 * anim->unk04, 0x55F0);
+    anim->unk18 = func_80027154_27D54(anim->unk00 * 2 * anim->unk04, 0x55F0);
+    anim->unk1C = func_80027154_27D54(anim->unk00 * 2 * anim->unk04, 0x55F0);
+    for (i = 0; i < anim->unk04; i++) {
+        for (j = 0; j < anim->unk00; j++) {
+            anim->unk14[i * anim->unk00 + j] = (p[0] << 8) | p[1];
+            anim->unk18[i * anim->unk00 + j] = (p[2] << 8) | p[3];
+            anim->unk1C[i * anim->unk00 + j] = (p[4] << 8) | p[5];
+            key->unk00 = (p[6] << 24) | (p[7] << 16) | (p[8] << 8) | p[9];
+            key->unk04 = (p[10] << 8) | p[11];
+            p += 12;
+            key++;
+            size -= 12;
+        }
+    }
+    anim->unk10 = func_80027154_27D54(size, 0x55F0);
+    dst = anim->unk10;
+    for (k = 0; k < size; k += 2) {
+        *dst++ = (p[0] << 8) | p[1];
+        p += 2;
+    }
+    D_800DEFA2_DFBA2++;
+    return id;
+}
 
 f32 func_8002D958_2E558(f32 angle) {
     if (angle >= 360.0f) {
@@ -95,11 +176,43 @@ f32 func_8002D958_2E558(f32 angle) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002D9AC_2E5AC);
+s32 func_8002D9AC_2E5AC(Vec *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+    f32 len = func_800B1830_B2430(x * x + y * y + z * z);
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002DA3C_2E63C);
+    if (len == 0.0f) {
+        return 0;
+    }
+    v->x /= len;
+    v->y /= len;
+    v->z /= len;
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002DB3C_2E73C);
+void func_8002DA3C_2E63C(s16 *a, s16 *b, s16 *c, Vec *out) {
+    f32 d1x = (f32)b[0] - (f32)a[0];
+    f32 d1y = (f32)b[1] - (f32)a[1];
+    f32 d1z = (f32)b[2] - (f32)a[2];
+    f32 d2x = (f32)c[0] - (f32)a[0];
+    f32 d2y = (f32)c[1] - (f32)a[1];
+    f32 d2z = (f32)c[2] - (f32)a[2];
+
+    out->x = d1y * d2z - d1z * d2y;
+    out->y = d1z * d2x - d1x * d2z;
+    out->z = d1x * d2y - d1y * d2x;
+    func_8002D9AC_2E5AC(out);
+}
+
+f32 func_8002DB3C_2E73C(f32 x, f32 z, UnkVec3s_8002048C *a, UnkVec3s_8002048C *b) {
+    f32 dx1 = a->x - x;
+    f32 dz1 = a->z - z;
+    f32 dx2 = b->x - x;
+    f32 dz2 = b->z - z;
+
+    return -(dz1 * dx2 - dx1 * dz2);
+}
 
 f32 func_8002DBA4_2E7A4(f32 x, f32 y, f32 z, s16 verts[][3], s16 *face) {
     Vec n;
@@ -293,9 +406,101 @@ void func_8002E544_2F144(UnkCone20A20 *cam, HmfModel *model) {
     D_800F928C_F9E8C++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002EC00_2F800);
+s32 func_8002EC00_2F800(f32 x, f32 z, UnkVec3s_8002048C *tri) {
+    s32 i;
+    s32 j;
+    f32 r;
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002EDA8_2F9A8);
+    if (func_8002DB3C_2E73C(x, z, &tri[0], &tri[1]) > 0.0f) {
+        for (i = 1; i < 3; i++) {
+            j = (i + 1) % 3;
+            r = func_8002DB3C_2E73C(x, z, &tri[i], &tri[j]);
+            if (r == 0.0f) {
+                return 1;
+            }
+            if (r < 0.0f) {
+                return 0;
+            }
+        }
+        return 1;
+    } else {
+        for (i = 1; i < 3; i++) {
+            j = (i + 1) % 3;
+            r = func_8002DB3C_2E73C(x, z, &tri[i], &tri[j]);
+            if (r == 0.0f) {
+                return 1;
+            }
+            if (r > 0.0f) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+}
+
+void func_8002EDA8_2F9A8(UnkSphere20A20 *s, HmfModel *model) {
+    f32 mf[4][4];
+    f32 ident[4][4];
+    f32 *r;
+    s16 id;
+    s32 x;
+    s32 z;
+    s32 x0;
+    s32 x1;
+    s32 z0;
+    s32 z1;
+    s32 idx;
+    s32 n;
+    f32 dz;
+    f32 dx;
+
+    r = &s->r;
+    model->hmf->unkD0 = (s32)model->unkB4;
+    if (model->unkB4 != NULL) {
+        func_80026F00_27B00(model->unkB4);
+    }
+    id = model->unk10;
+    func_8002DF2C_2EB2C(model, mf);
+    func_800A4150_A4D50(ident);
+    x0 = (s->x - *r + D_800FD2B8_FDEB8[id].unk00 * D_800FD2B8_FDEB8[id].unk08 / 2.0f) / D_800FD2B8_FDEB8[id].unk08;
+    x1 = (s->x + *r + D_800FD2B8_FDEB8[id].unk00 * D_800FD2B8_FDEB8[id].unk08 / 2.0f) / D_800FD2B8_FDEB8[id].unk08;
+    z0 = (s->z - *r + D_800FD2B8_FDEB8[id].unk04 * D_800FD2B8_FDEB8[id].unk0C / 2.0f) / D_800FD2B8_FDEB8[id].unk0C;
+    z1 = (s->z + *r + D_800FD2B8_FDEB8[id].unk04 * D_800FD2B8_FDEB8[id].unk0C / 2.0f) / D_800FD2B8_FDEB8[id].unk0C;
+    if (x0 < 0) {
+        x0 = 0;
+    }
+    if (z0 < 0) {
+        z0 = 0;
+    }
+    if (D_800FD2B8_FDEB8[id].unk00 < x1) {
+        x1 = D_800FD2B8_FDEB8[id].unk00;
+    }
+    if (D_800FD2B8_FDEB8[id].unk04 < z1) {
+        z1 = D_800FD2B8_FDEB8[id].unk04;
+    }
+    for (z = z0; z < z1; z++) {
+        dz = z * D_800FD2B8_FDEB8[id].unk0C + model->pos.z + D_800FD2B8_FDEB8[id].unk0C / 2.0f - (D_800FD2B8_FDEB8[id].unk04 * D_800FD2B8_FDEB8[id].unk0C / 2.0f + s->z);
+        for (x = x0; x < x1; x++) {
+            dx = x * D_800FD2B8_FDEB8[id].unk08 + model->pos.x + D_800FD2B8_FDEB8[id].unk08 / 2.0f - (D_800FD2B8_FDEB8[id].unk00 * D_800FD2B8_FDEB8[id].unk08 / 2.0f + s->x);
+            if (func_800B1830_B2430(dx * dx + dz * dz) < *r) {
+                idx = z * D_800FD2B8_FDEB8[id].unk00 + x;
+                n = D_800FD2B8_FDEB8[id].unk14[idx];
+                if (n != -1) {
+                    func_80031FD8_32BD8(model->hmf, n, (Mtx *)&D_800FD83C_FE43C[D_800F928C_F9E8C], (Mtx *)mf);
+                }
+                n = D_800FD2B8_FDEB8[id].unk18[idx];
+                if (n != -1) {
+                    func_80031FD8_32BD8(model->hmf, n, (Mtx *)&D_800FD83C_FE43C[D_800F928C_F9E8C], (Mtx *)mf);
+                }
+                n = D_800FD2B8_FDEB8[id].unk1C[idx];
+                if (n != -1) {
+                    func_80031FD8_32BD8(model->hmf, n, (Mtx *)&D_800FD83C_FE43C[D_800F928C_F9E8C], (Mtx *)mf);
+                }
+            }
+        }
+    }
+    D_800F928C_F9E8C++;
+}
 
 void func_8002F1A4_2FDA4(void) {
     func_80027274_27E74(0x55F0);
@@ -325,9 +530,49 @@ void func_8002F290_2FE90(UnkList_800221CC *arg0, u16 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002F2C4_2FEC4);
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002F514_30114);
+s32 func_8002F514_30114(u16 arg0, s16 *arg1, void *arg2, UnkStruct_80021E64 *arg3) {
+    f32 x;
+    f32 z;
+    f32 r;
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002F648_30248);
+    if (arg0 == 4) {
+        r = func_8002F648_30248(arg2, arg1[0], arg1[2], arg1[3], &x, &z) + arg3->radius;
+        x -= arg3->pos.x;
+        z -= arg3->pos.z;
+        if (x * x + z * z < r * r) {
+            return 1;
+        }
+    }
+    r = func_8002F648_30248(arg2, arg1[0], arg1[1], arg1[2], &x, &z) + arg3->radius;
+    x -= arg3->pos.x;
+    z -= arg3->pos.z;
+    return x * x + z * z < r * r;
+}
+
+f32 func_8002F648_30248(UnkVtx20A20 *v, s16 a, s16 b, s16 c, f32 *outX, f32 *outZ) {
+    f32 dx;
+    f32 dz;
+    f32 dx2;
+    f32 dz2;
+
+    *outX = (v[a].x + v[b].x + v[c].x) / 3;
+    *outZ = (v[a].z + v[b].z + v[c].z) / 3;
+    dx = v[a].x - *outX;
+    dz = v[a].z - *outZ;
+    dx2 = v[b].x - *outX;
+    dz2 = v[b].z - *outZ;
+    if (dx * dx + dz * dz < dx2 * dx2 + dz2 * dz2) {
+        dx = dx2;
+        dz = dz2;
+    }
+    dx2 = v[c].x - *outX;
+    dz2 = v[c].z - *outZ;
+    if (dx * dx + dz * dz < dx2 * dx2 + dz2 * dz2) {
+        dx = dx2;
+        dz = dz2;
+    }
+    return func_800B1830_B2430(dx * dx + dz * dz);
+}
 
 void *func_8002F848_30448(UnkList_800221CC *arg0) {
     if (arg0->unk06 == arg0->unk04) {

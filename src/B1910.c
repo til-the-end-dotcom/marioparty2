@@ -25,6 +25,20 @@ double func_800B0D10_B1910(double x) {
 
 INCLUDE_ASM("asm/nonmatchings/B1910", func_800B0D98_B1998);
 
-INCLUDE_ASM("asm/nonmatchings/B1910", func_800B0DF4_B19F4);
+double func_800B0DF4_B19F4(double x) {
+    double i = func_800B0D10_B1910(x);
 
-INCLUDE_ASM("asm/nonmatchings/B1910", func_800B0E70_B1A70);
+    if ((x >= 0.0) & (i != x)) {
+        return i + 1.0;
+    }
+    return i;
+}
+
+double func_800B0E70_B1A70(double x) {
+    double i = func_800B0D10_B1910(x);
+
+    if ((x < 0.0) & (i != x)) {
+        return i - 1.0;
+    }
+    return i;
+}

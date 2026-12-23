@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct {
     /* 0x00 */ char unk00[0x14];
@@ -429,6 +430,21 @@ s32 func_80014B14_15714(s32 arg0);
 s32 func_80014B30_15730(s32, UnkSeqPlayParams *);
 s32 func_80014D34_15934(s32, s32, s32, s32);
 void func_80014768_15368(s32 voiceSlot, s32 cmdType, s32 cmdArg);
+
+typedef struct UnkSndLfo {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ char unk04[0x6C];
+    /* 0x70 */ f32 rand;
+    /* 0x74 */ s8 phase;
+    /* 0x75 */ u8 type;
+    /* 0x76 */ u8 rate;
+    /* 0x77 */ char unk77[3];
+    /* 0x7A */ s16 time;
+    /* 0x7C */ s16 period;
+    /* 0x7E */ s16 delay;
+    /* 0x80 */ s16 delayInit;
+    /* 0x82 */ s8 active;
+} UnkSndLfo;
 
 void func_8000E0E0_ECE0(UnkAudioConfig *cfg, s32 base) {
     str800D5298 *p = &D_800D5860_D6460;
@@ -975,7 +991,94 @@ s32 func_800132A0_13EA0(UnkVarLenReader *reader) {
     return value + c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_800132EC_13EEC);
+f32 func_800132EC_13EEC(UnkSndLfo *lfo) {
+    f32 v;
+    f32 half;
+
+    if (lfo->type == 0) {
+        return 0.0f;
+    }
+    if (lfo->flags & 0x1000) {
+        switch (lfo->type) {
+            case 4:
+                lfo->phase = 1;
+                lfo->period = 0x105 - lfo->rate;
+                break;
+            case 2:
+                lfo->phase = 0;
+            case 1:
+            case 3:
+                lfo->period = 0x105 - lfo->rate;
+                break;
+            case 5:
+                lfo->period = (0x105 - lfo->rate) / 2;
+                lfo->rand = 0.0f;
+                break;
+        }
+        lfo->time = 0;
+        lfo->delayInit = lfo->delay;
+        lfo->active = 1;
+    }
+    if (lfo->active == 0) {
+        return 0.0f;
+    }
+    if (lfo->delay != 0) {
+        lfo->delay--;
+        return 0.0f;
+    }
+    switch (lfo->type) {
+        case 1:
+            if (lfo->time >= lfo->period) {
+                lfo->time = 0;
+            }
+            v = (f32)lfo->time / (f32)lfo->period;
+            v = sinf(v * 6.2831855f);
+            break;
+        case 2:
+            if (lfo->time >= lfo->period / 4) {
+                lfo->phase++;
+                if (lfo->phase >= 4) {
+                    lfo->phase = 0;
+                }
+                lfo->time = 0;
+            }
+            v = (f32)lfo->time / (f32)(lfo->period / 4);
+            switch (lfo->phase) {
+                case 1:
+                    v = 1.0f - v;
+                    break;
+                case 3:
+                    v = 1.0f - v;
+                case 2:
+                    v = -v;
+                    break;
+            }
+            break;
+        case 3:
+            if (lfo->time > lfo->period) {
+                lfo->time = 0;
+            }
+            half = (f32)lfo->period / 2.0f;
+            v = ((f32)lfo->time - half) / half;
+            break;
+        case 4:
+            if (lfo->time >= lfo->period) {
+                lfo->time = 0;
+                lfo->phase *= -1;
+            }
+            v = lfo->phase;
+            break;
+        case 5:
+            if (lfo->time >= lfo->period) {
+                lfo->time = 0;
+                lfo->rand = (100 - func_800A4890_A5490() % 201) / 100.0f;
+            }
+            v = lfo->rand;
+            break;
+    }
+    lfo->time += 2;
+    return v;
+}
 
 void func_80013648_14248(UnkSndVoice *v, f32 scale) {
     f32 pitch = 0.0f;

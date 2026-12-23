@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 extern u8 D_800F9D20_FA920;
 extern u8 D_800FC9E8_FD5E8;
@@ -35,6 +36,9 @@ s32 func_80091EC0_92AC0(s32 arg0);
 s32 func_80091FC8_92BC8(s32 arg0);
 void func_80092A24_93624(Gfx **gfx);
 void func_80092A5C_9365C(Gfx **gfx);
+
+extern Gfx D_800CDCC8_CE8C8[];
+extern s32 D_800F8418_F9018;
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_8008EFB0_8FBB0);
 
@@ -166,7 +170,52 @@ void func_8008FFE4_90BE4(void *ptr) {
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_80090000_90C00);
 
-INCLUDE_ASM("asm/nonmatchings/8FBB0", func_80090460_91060);
+s32 func_80090460_91060(Gfx **dl) {
+    f32 scale;
+    f32 inv;
+    s32 img;
+    s16 y;
+    s16 x;
+
+    if (D_800FCE88_FDA88 - 1.0f <= D_80101054_101C54) {
+        func_8008F7F4_903F4(dl, 255, D_800CDCA8_CE8A8);
+        return 0;
+    }
+    scale = 1.0f - D_80101054_101C54 / D_800FCE88_FDA88;
+    inv = 1.0f / scale;
+    gSPDisplayList((*dl)++, D_800CDC58_CE858);
+    gDPSetAlphaCompare((*dl)++, G_AC_THRESHOLD);
+    gDPSetBlendColor((*dl)++, 0, 0, 0, 0);
+    gDPSetTextureFilter((*dl)++, G_TF_BILERP);
+    gDPSetScissor((*dl)++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+    img = D_800F8418_F9018;
+    gDPSetColorImage((*dl)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, 0x003D0800);
+    gSPDisplayList((*dl)++, D_800CDCC8_CE8C8);
+    gDPSetCombineMode((*dl)++, G_CC_DECALRGB, G_CC_DECALRGB);
+    gDPSetRenderMode((*dl)++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+    for (y = 0; y < 240; y += 16) {
+        for (x = 0; x < 320; x += 64) {
+            func_8003F710_40310(dl, img + (x + y * 320) * 2, 0, 2, 320, 240, 0, 0, 64, 16, 0, 2, 2, 0, 0, 0, 0);
+            gSPTextureRectangle((*dl)++, x * scale * 4.0f, y * scale * 4.0f, (x * scale + scale * 64.0f) * 4.0f,
+                                (y * scale + scale * 16.0f) * 4.0f, G_TX_RENDERTILE, 0, 0, inv * 1024.0f, inv * 1024.0f);
+        }
+    }
+    gDPSetColorImage((*dl)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, 0x02000000);
+    img = 0x803D0800;
+    for (y = 0; y < scale * 240.0f + 15.0f; y += 16) {
+        for (x = 0; x < scale * 320.0f + 31.0f; x += 32) {
+            func_8003F710_40310(dl, img + (x + y * 320) * 2, 0, 2, 320, 240, 0, 0, 32, 16, 0, 2, 2, 0, 0, 0, 0);
+            gSPTextureRectangle((*dl)++, x * inv * 4.0f, y * inv * 4.0f, (x + 32) * inv * 4.0f, (y + 16) * inv * 4.0f,
+                                G_TX_RENDERTILE, 0, 0, scale * 1024.0f, scale * 1024.0f);
+        }
+    }
+    gDPPipeSync((*dl)++);
+    gDPSetCombineMode((*dl)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+    gDPSetRenderMode((*dl)++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    gDPSetPrimColor((*dl)++, 0, 0, 0, 0, 0, 8);
+    gDPFillRectangle((*dl)++, 0, 0, 320, 240);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/8FBB0", func_80090E84_91A84);
 

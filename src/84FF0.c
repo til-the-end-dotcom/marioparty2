@@ -89,9 +89,114 @@ extern VibratorState D_800ED860_EE460[4];
 
 void func_800885AC_891AC(VibratorSetting *setting);
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", SprDispCheck);
+#define INR(x, hi) ((0.0f <= (x)) & ((x) < (hi)))
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", DispCheck);
+extern f32 D_800ED660_EE260[8];
+
+s32 DispCheck(f32 *quad);
+void func_8008C828_8D428(TextWindow *, TextWindowUnkF4 *);
+
+s32 SprDispCheck(HuSprite *sprite) {
+    HuSprite_Unk84_Unk00_Struct *cel;
+    f32 sinVal;
+    f32 cosVal;
+    f32 x0, y0, x1, y1;
+
+    cel = &sprite->unk_84->unk00[sprite->unk_90];
+    sinVal = func_800B83C0_B8FC0(sprite->unk_20);
+    cosVal = func_800B7890_B8490(sprite->unk_20);
+    if (!(sprite->unk_24 & 0x10000)) {
+        x0 = -cel->unk08 * sprite->unk_18;
+        y0 = -cel->unk0A * sprite->unk_1C;
+        x1 = (cel->unk04 - cel->unk08) * sprite->unk_18;
+        y1 = (cel->unk06 - cel->unk0A) * sprite->unk_1C;
+    } else {
+        x0 = sprite->unk_3C;
+        y0 = sprite->unk_3E;
+        x1 = sprite->unk_40;
+        y1 = sprite->unk_42;
+    }
+    D_800ED660_EE260[0] = cosVal * x0 + sinVal * y0 + sprite->unk_04;
+    D_800ED660_EE260[1] = -sinVal * x0 + cosVal * y0 + sprite->unk_08;
+    D_800ED660_EE260[2] = cosVal * x1 + sinVal * y0 + sprite->unk_04;
+    D_800ED660_EE260[3] = -sinVal * x1 + cosVal * y0 + sprite->unk_08;
+    D_800ED660_EE260[4] = cosVal * x1 + sinVal * y1 + sprite->unk_04;
+    D_800ED660_EE260[5] = -sinVal * x1 + cosVal * y1 + sprite->unk_08;
+    D_800ED660_EE260[6] = cosVal * x0 + sinVal * y1 + sprite->unk_04;
+    D_800ED660_EE260[7] = -sinVal * x0 + cosVal * y1 + sprite->unk_08;
+    return DispCheck(D_800ED660_EE260);
+}
+
+s32 DispCheck(f32 *quad) {
+    s32 i;
+    s32 j;
+    f32 dx;
+    f32 dy;
+    f32 t;
+    f32 p;
+    f32 cx;
+    f32 cy;
+
+    for (i = 0; i < 4; i++) {
+        if (0.0f <= quad[i * 2] && quad[i * 2] < 320.0f && 0.0f <= quad[i * 2 + 1] && quad[i * 2 + 1] < 240.0f) {
+            return 1;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        j = i + 1;
+        if (j >= 4) {
+            j = 0;
+        }
+        dx = quad[j * 2] - quad[i * 2];
+        dy = quad[j * 2 + 1] - quad[i * 2 + 1];
+        if (dy != 0.0f) {
+            t = (0.0f - quad[i * 2 + 1]) / dy;
+            if (INR(t, 1.0f)) {
+                p = quad[i * 2] + t * dx;
+                if (INR(p, 320.0f)) {
+                    return 1;
+                }
+            }
+            t = (240.0f - quad[i * 2 + 1]) / dy;
+            if (INR(t, 1.0f)) {
+                p = quad[i * 2] + t * dx;
+                if (INR(p, 320.0f)) {
+                    return 1;
+                }
+            }
+        }
+        if (dx != 0.0f) {
+            t = (0.0f - quad[i * 2]) / dx;
+            if (INR(t, 1.0f)) {
+                p = quad[i * 2 + 1] + t * dy;
+                if (INR(p, 240.0f)) {
+                    return 1;
+                }
+            }
+            t = (320.0f - quad[i * 2]) / dx;
+            if (INR(t, 1.0f)) {
+                p = quad[i * 2 + 1] + t * dy;
+                if (INR(p, 240.0f)) {
+                    return 1;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        j = i + 1;
+        if (j >= 4) {
+            j = 0;
+        }
+        dx = quad[j * 2] - quad[i * 2];
+        dy = quad[j * 2 + 1] - quad[i * 2 + 1];
+        cx = 160.0f - quad[j * 2];
+        cy = 120.0f - quad[j * 2 + 1];
+        if (dx * cy - dy * cx < 0.0f) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", SprDisp);
 
@@ -835,7 +940,97 @@ INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008BB48_8C748);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008BCB8_8C8B8);
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008C828_8D428);
+void func_8008C828_8D428(TextWindow *window, TextWindowUnkF4 *arg1) {
+    f32 dx;
+    f32 dy;
+    f32 len;
+    f32 ox;
+    f32 oy;
+    f32 sx;
+    f32 sy;
+    f32 x;
+    f32 y;
+
+    sy = 1.0f;
+    x = arg1->unk02 - 12;
+    y = arg1->unk04 + 8;
+    sx = sy;
+    switch (window->unk_6E[22]) {
+        case 0:
+            if (window->unk6A == -1) {
+                return;
+            }
+            SprAttrSet(window->unk_6C, 2, 0x8000);
+            return;
+        case 1:
+            if (window->unk_38 & 0x8000) {
+                window->unk_6E[27] = 0;
+                window->unk_6E[22] = 2;
+            } else {
+                sy = window->unk_6E[27] / 8.0f;
+                window->unk_6E[27]++;
+                sx = sy;
+                if (window->unk_6E[27] >= 8) {
+                    window->unk_6E[27] = 0;
+                    window->unk_6E[22] = 2;
+                }
+            }
+            break;
+        case 3:
+            window->unk_6E[27]++;
+            dx = window->unk_6E[25] - window->unk_6E[23];
+            dy = window->unk_6E[26] - window->unk_6E[24];
+            len = func_800B1830_B2430(dx * dx + dy * dy);
+            ox = dx / len * 10.0f * window->unk_6E[27];
+            oy = dy / len * 10.0f * window->unk_6E[27];
+            dx = window->unk_6E[23] + ox - window->unk_6E[25];
+            dy = window->unk_6E[24] + oy - window->unk_6E[26];
+            if (dx * dx + dy * dy < 100.0f) {
+                x = window->unk_6E[25];
+                y = window->unk_6E[26];
+                window->unk_6E[27] = 0;
+                window->unk_6E[22] = 2;
+            } else {
+                x = window->unk_6E[23] + ox;
+                y = window->unk_6E[24] + oy;
+            }
+            break;
+        case 2:
+            window->unk_6E[27] = window->unk_6E[27] + 10.0f;
+            if (window->unk_6E[27] >= 181) {
+                window->unk_6E[27] = 0;
+            }
+            x += func_800B83C0_B8FC0(window->unk_6E[27]) * 4.0f;
+            break;
+        case 4:
+            if (window->unk_38 & 0x8000) {
+                sy = 0.0f;
+            } else if (window->unk_6E[27] >= 11) {
+                sy = 1.3333334f;
+            } else {
+                sy = ++window->unk_6E[27] / 30.0f + 1.0f;
+            }
+            sx = sy;
+            break;
+        case 5:
+            if (--window->unk_6E[27] == 0) {
+                window->unk_6E[27] = 0;
+                window->unk_6E[22] = 2;
+            }
+            break;
+    }
+    if (sx == 0.0f || sy == 0.0f) {
+        SprAttrSet(window->unk_6C, 2, 0x8000);
+        return;
+    }
+    dy = 0.8f;
+    dx = sx * dy;
+    SprScaleSet(window->unk_6C, 2, dx * window->unkEC, (dy = sy * dy) * window->unkF0);
+    SprPosSet(window->unk_6C, 2, dx = x / dx * window->unkEC, dy = y / dy * window->unkF0);
+    if (!(window->unk_38 & 8)) {
+        SprAttrReset(window->unk_6C, 2, 0x8000);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008CCA8_8D8A8);
 

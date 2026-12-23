@@ -7,7 +7,34 @@ u32 func_800AF708_B0308(ALSeq *seq);
 s16 func_800AF688_B0288(ALSeq *seq);
 s32 func_800AF6B8_B02B8(ALSeq *seq);
 
-INCLUDE_ASM("asm/nonmatchings/AFD70", func_800AF170_AFD70);
+void func_800AF170_AFD70(ALSeq *seq, u8 *ptr, s32 len) {
+    seq->base = ptr;
+    seq->len = len;
+    seq->lastStatus = 0;
+    seq->lastTicks = 0;
+    seq->curPtr = ptr;
+
+    if (func_800AF6B8_B02B8(seq) != 0x4D546864) {
+        return;
+    }
+    func_800AF6B8_B02B8(seq);
+    if (func_800AF688_B0288(seq) != 0) {
+        return;
+    }
+    if (func_800AF688_B0288(seq) != 1) {
+        return;
+    }
+    seq->division = func_800AF688_B0288(seq);
+    if (seq->division & 0x8000) {
+        return;
+    }
+    seq->qnpt = 1.0 / (f32)seq->division;
+    if (func_800AF6B8_B02B8(seq) != 0x4D54726B) {
+        return;
+    }
+    func_800AF6B8_B02B8(seq);
+    seq->trackStart = seq->curPtr;
+}
 
 void func_800AF258_AFE58(ALSeq *seq, ALEvent *event) {
     u8 status;
@@ -69,9 +96,13 @@ s32 func_800AF3C0_AFFC0(ALSeq *seq, s32 *pDeltaTicks) {
     return TRUE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/AFD70", func_800AF428_B0028);
+f32 func_800AF428_B0028(ALSeq *seq, s32 ticks, u32 tempo) {
+    return ((f32)(((f32)(ticks) * (f32)(tempo)) / ((f32)(seq->division) * 1000000.0)));
+}
 
-INCLUDE_ASM("asm/nonmatchings/AFD70", func_800AF490_B0090);
+u32 func_800AF490_B0090(ALSeq *seq, f32 sec, u32 tempo) {
+    return (u32)(((sec * 1000000.0) * seq->division) / tempo);
+}
 
 void func_800AF520_B0120(ALSeq *seq, ALSeqMarker *m, u32 ticks) {
     ALEvent evt;

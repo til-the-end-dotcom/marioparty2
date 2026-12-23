@@ -1,4 +1,6 @@
 #include "common.h"
+#include "game/board.h"
+#include "types.h"
 
 typedef struct UnkData {
     Process *unk_00;
@@ -68,7 +70,13 @@ s32 func_80044F78_45B78(UnkData* arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/459D0", func_80044F88_45B88);
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_800450C0_45CC0);
+void func_800450C0_45CC0(s32 arg0, s16 arg1) {
+    sprintf(D_80101080_101C80, "KMS: %d", starBlockSpaceIndex);
+    arg0 = (arg0 * 8) & 0xFFF8;
+    func_80044DD0_459D0(arg0, (arg1 * 8), D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "KMC: %d", coinBlockSpaceIndex);
+    func_80044DD0_459D0(arg0, ((arg1 + 1) * 8), D_80101080_101C80, 0xF, 9);
+}
 
 INCLUDE_ASM("asm/nonmatchings/459D0", func_80045184_45D84);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 #define RM_BLEND(m1b,m2a,m2b,flags,mode) ((GBL_c1(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)) | (GBL_c2(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)))
 #define RM_OPA(flags,mode) RM_BLEND(G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM, flags, mode)
@@ -1579,7 +1580,35 @@ void func_80038964_39564(UnkStruct_8002CAE4 *arg0, s16 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30560", func_80038C04_39804);
+void func_80038C04_39804(Gfx **gfx, s16 n, u32 col) {
+    switch (n) {
+        case 0:
+        case 1:
+            gSPLightColor((*gfx)++, LIGHT_1, col);
+            break;
+        case 2:
+            gSPLightColor((*gfx)++, LIGHT_2, col);
+            break;
+        case 3:
+            gSPLightColor((*gfx)++, LIGHT_3, col);
+            break;
+        case 4:
+            gSPLightColor((*gfx)++, LIGHT_4, col);
+            break;
+        case 5:
+            gSPLightColor((*gfx)++, LIGHT_5, col);
+            break;
+        case 6:
+            gSPLightColor((*gfx)++, LIGHT_6, col);
+            break;
+        case 7:
+            gSPLightColor((*gfx)++, LIGHT_7, col);
+            break;
+        default:
+            gSPLightColor((*gfx)++, LIGHT_8, col);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/30560", func_80038DD0_399D0);
 

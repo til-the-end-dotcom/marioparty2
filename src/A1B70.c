@@ -4,6 +4,8 @@
 void func_800A1430_A2030(ALSynth *drvr);
 s32 func_800A1558_A2158(ALSynth *drvr, ALPlayer **client);
 
+s32 func_800A14C4_A20C4(ALSynth *synth, s32 micros);
+
 INCLUDE_ASM("asm/nonmatchings/A1B70", func_800A0F70_A1B70);
 
 INCLUDE_ASM("asm/nonmatchings/A1B70", func_800A123C_A1E3C);
@@ -23,9 +25,17 @@ void func_800A1430_A2030(ALSynth *drvr) {
 
 INCLUDE_ASM("asm/nonmatchings/A1B70", func_800A1484_A2084);
 
-INCLUDE_ASM("asm/nonmatchings/A1B70", func_800A14C4_A20C4);
+s32 func_800A14C4_A20C4(ALSynth *synth, s32 micros) {
+    f32 tmp = ((f32)micros) * synth->outputRate / 1000000.0 + 0.5;
 
-INCLUDE_ASM("asm/nonmatchings/A1B70", func_800A150C_A210C);
+    return (s32)tmp;
+}
+
+s32 func_800A150C_A210C(ALSynth *synth, s32 micros) {
+    f32 tmp = ((f32)micros) * synth->outputRate / 1000000.0 + 0.5;
+
+    return (s32)tmp & ~0xF;
+}
 
 s32 func_800A1558_A2158(ALSynth *drvr, ALPlayer **client) {
     ALMicroTime delta = 0x7FFFFFFF;
