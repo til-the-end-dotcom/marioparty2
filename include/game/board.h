@@ -164,7 +164,7 @@ typedef struct UnkBoard7 {
     /* 0x14 */ Vec vel;
 } UnkBoard7;
 
-extern Unk800CD2A0 D_800F94C0_FA0C0;
+extern u8 D_800F94C0_FA0C0;
 extern s16 D_800F9052_F9C52;
 extern s16 D_800E1F52_E2B52;
 extern s32 D_800E1F8C_E2B8C;

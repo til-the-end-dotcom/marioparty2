@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 #include "types.h"
 
 #define RM_BLEND(m1b,m2a,m2b,flags,mode) ((GBL_c1(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)) | (GBL_c2(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)))
@@ -438,6 +439,13 @@ extern HmfModelData_Unk64_Unk60_Struct *D_800DEFB0_DFBB0;
 extern f32 D_80111830_13D420_HotRopeJump;
 extern s16 D_800CA028_CAC28;
 extern UnkStruct_800D59F8 *D_801016C4_1022C4;
+
+extern s16 D_800CA090_CAC90[];
+extern u8 D_800FD800_FE400;
+extern u8 D_800FDC84_FE884;
+extern u8 D_800FDEA0_FEAA0;
+
+void func_800368B4_374B4(u32 flags);
 
 void func_8002F960_30560(HuAllocFunc malloc, HuFreeFunc free, u16 arg2, u16 arg3, u16 arg4, u8 arg5) {
     s16 i;
@@ -1347,7 +1355,45 @@ void func_80035FBC_36BBC(HmfData_Unk88_Entry *mat, HmfData_Unk84_Entry *tex, u32
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30560", func_800368B4_374B4);
+void func_800368B4_374B4(u32 flags) {
+    u8 mode;
+
+    mode = (flags >> 7) & 3;
+    if (mode != D_800FD800_FE400) {
+        D_800FD800_FE400 = mode;
+        gDPSetTextureFilter(D_800FDBCC_FE7CC++, D_800CA090_CAC90[mode]);
+    }
+    if (D_800FDC84_FE884 != D_800FDEA0_FEAA0) {
+        D_800FDEA0_FEAA0 = D_800FDC84_FE884;
+        if (D_800FDC84_FE884 == 0) {
+            gSPSetGeometryMode(D_800FDBCC_FE7CC++, G_SHADING_SMOOTH);
+        } else {
+            gSPClearGeometryMode(D_800FDBCC_FE7CC++, G_SHADING_SMOOTH);
+        }
+    }
+    mode = (flags >> 9) & 3;
+    if (mode != D_800F94C0_FA0C0) {
+        D_800F94C0_FA0C0 = mode;
+        switch (mode) {
+            case 0:
+                gDPSetColorDither(D_800FDBCC_FE7CC++, G_CD_DISABLE);
+                break;
+            case 1:
+                gDPSetColorDither(D_800FDBCC_FE7CC++, G_CD_NOISE);
+                break;
+            case 2:
+                gDPSetColorDither(D_800FDBCC_FE7CC++, G_CD_BAYER);
+                break;
+            case 3:
+                gDPSetColorDither(D_800FDBCC_FE7CC++, G_CD_MAGICSQ);
+                break;
+        }
+    }
+    if (D_800FA60C_FB20C != 0) {
+        gSPFogPosition(D_800FDBCC_FE7CC++, D_801027FA_1033FA, D_800F8C54_F9854);
+        gDPSetFogColor(D_800FDBCC_FE7CC++, D_800FC9E9_FD5E9, D_8010002C_100C2C, D_800F9D2C_FA92C, 0xFF);
+    }
+}
 
 void func_80036B98_37798(void) {
     gMoveWd(D_800FDBCC_FE7CC++, G_MW_CLIP, G_MWO_CLIP_RNX, D_800CA098_CAC98[D_800F8C48_F9848 * 2]);

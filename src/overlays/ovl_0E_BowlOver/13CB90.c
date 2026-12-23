@@ -3,6 +3,10 @@
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109AC0_143E50_BowlOver);
 
+extern s32 D_80109A3C_143DCC_BowlOver;
+
+s32 func_80106E8C_14121C_BowlOver(u32 seed);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80102800_13CB90_BowlOver);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80102E04_13D194_BowlOver);
@@ -64,4 +68,6 @@ s32 func_80106E8C_14121C_BowlOver(u32 seed) {
     return seed - lo * 16807;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106F60_1412F0_BowlOver);
+void func_80106F60_1412F0_BowlOver(void) {
+    D_80109A3C_143DCC_BowlOver = func_80106E8C_14121C_BowlOver(D_80109A3C_143DCC_BowlOver);
+}

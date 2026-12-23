@@ -6,6 +6,13 @@ void func_80107168_279898_TileDriver(void);
 void func_80106B7C_2792AC_TileDriver(void);
 void func_80106BA0_2792D0_TileDriver(omObjData *obj);
 
+#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+
+#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+f32 func_801073BC_279AEC_TileDriver(f32 x);
+void func_8010750C_279C3C_TileDriver(Vec *from, Vec *to, Vec *out);
+
 void func_80102800_274F30_TileDriver(void) {
     func_80107168_279898_TileDriver();
 }
@@ -133,4 +140,55 @@ f32 func_801073BC_279AEC_TileDriver(f32 x) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_37_TileDriver/274F30", func_8010750C_279C3C_TileDriver);
+void func_8010750C_279C3C_TileDriver(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = func_800B1830_B2430(d.x * d.x + d.z * d.z);
+    if (ST_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_801073BC_279AEC_TileDriver(d.x / d.z) * 57.29577951308232;
+        } else if (d.z == 0.0f) {
+            yaw = (d.x >= 0.0f) ? 90.0f : 270.0f;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_801073BC_279AEC_TileDriver(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = ST_WRAP360(yaw);
+        pitch = ST_WRAP360(pitch + 90.0f);
+    }
+    if (ST_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = func_800B1830_B2430(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}

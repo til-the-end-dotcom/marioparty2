@@ -13,7 +13,7 @@ void _ClearFlag(s32);
 void func_80044F88_45B88(s32, s32);
 void func_80045184_45D84(s32, s32);
 void func_800451F8_45DF8(s32, s32);
-void func_800453C4_45FC4(s32, s32);
+void func_800453C4_45FC4(s32, s16);
 void func_80045488_46088(s32, s32);
 void func_800455CC_461CC(s32, s32);
 s32 func_8004CC7C_4D87C(s32, s32, s32);

@@ -8,6 +8,8 @@ void func_801035F8_161918_BobOmbBarrage(s32*);
 Process* func_80103604_161924_BobOmbBarrage();
 Process* func_8010364C_16196C_BobOmbBarrage();
 
+extern Process *D_8010931C_16763C_BobOmbBarrage;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/1610C0", func_80102DA0_1610C0_BobOmbBarrage);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/1610C0", func_80102E14_161134_BobOmbBarrage);
@@ -45,4 +47,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/1610C0", func_801036
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/1610C0", func_80103628_161948_BobOmbBarrage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/1610C0", func_8010364C_16196C_BobOmbBarrage);
+Process *func_8010364C_16196C_BobOmbBarrage() {
+    return D_8010931C_16763C_BobOmbBarrage;
+}

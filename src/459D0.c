@@ -8,6 +8,8 @@ typedef struct UnkData {
     s16 unk_08;
 } UnkData;
 
+extern s16 D_800FDBD8_FE7D8;
+extern s16 D_800FFDF8_1009F8;
 extern s32 D_800F8420_F9020;
 extern u16 D_8010163C_10223C[4];
 
@@ -82,7 +84,13 @@ INCLUDE_ASM("asm/nonmatchings/459D0", func_80045184_45D84);
 
 INCLUDE_ASM("asm/nonmatchings/459D0", func_800451F8_45DF8);
 
-INCLUDE_ASM("asm/nonmatchings/459D0", func_800453C4_45FC4);
+void func_800453C4_45FC4(s32 arg0, s16 arg1) {
+    sprintf(D_80101080_101C80, "YOBIDASI COIN:%2d", D_800FDBD8_FE7D8);
+    arg0 = (arg0 * 8) & 0xFFF8;
+    func_80044DD0_459D0(arg0, (arg1 * 8), D_80101080_101C80, 0xF, 9);
+    sprintf(D_80101080_101C80, "YOBIDASI STAR:%2d", D_800FFDF8_1009F8);
+    func_80044DD0_459D0(arg0, ((arg1 + 1) * 8), D_80101080_101C80, 0xF, 9);
+}
 
 INCLUDE_ASM("asm/nonmatchings/459D0", func_80045488_46088);
 

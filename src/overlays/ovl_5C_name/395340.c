@@ -368,4 +368,13 @@ void func_80109F9C_397E5C_name_5C(s16 arg0) {
     espDispOn(D_8011237E_3A023E_name_5C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5C_name/395340", func_8010A0D0_397F90_name_5C);
+void func_8010A0D0_397F90_name_5C(void) {
+    s16 i;
+
+    func_80082550_83150(D_800F93FC_F9FFC[D_8011237E_3A023E_name_5C].unk04, 0)->unk_84->unk00->unk00 = D_80112390_3A0250_name_5C;
+    func_8001AC44_1B844(D_8011237E_3A023E_name_5C);
+    SprAnimKill(D_8011237C_3A023C_name_5C);
+    for (i = 0; i < ARRAY_COUNT(D_80112384_3A0244_name_5C); i++) {
+        func_800271D8_27DD8(D_80112384_3A0244_name_5C[i]);
+    }
+}

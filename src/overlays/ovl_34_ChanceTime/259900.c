@@ -25,6 +25,8 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110230_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110248_267348_ChanceTime);
 
+void func_8010BF28_263028_ChanceTime();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_80102800_259900_ChanceTime);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", D_80110260_267360_ChanceTime);
@@ -93,4 +95,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_8010BB0C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_8010BB74_262C74_ChanceTime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_ChanceTime/259900", func_8010BF28_263028_ChanceTime);
+void func_8010BF28_263028_ChanceTime() {
+    func_800203DC_20FDC(0);
+}

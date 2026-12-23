@@ -29,4 +29,6 @@ void func_80102C64_160F84_BobOmbBarrage(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160C10", func_80102C74_160F94_BobOmbBarrage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/160C10", func_80102D94_1610B4_BobOmbBarrage);
+s32 func_80102D94_1610B4_BobOmbBarrage(s32 arg0) {
+    return 0;
+}

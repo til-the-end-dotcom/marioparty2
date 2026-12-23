@@ -62,4 +62,12 @@ void func_801055A8_108D68_MalletGoRound(void) {
     D_801084A8_10BC68_MalletGoRound = func_801054D4_108C94_MalletGoRound(D_801084A8_10BC68_MalletGoRound);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801055D0_108D90_MalletGoRound);
+u16 func_801055D0_108D90_MalletGoRound(s32 arg0, s32 arg1, u8 arg2) {
+    s32 temp_s0;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s0 = func_80020EBC_21ABC(temp_v0, arg1, arg2);
+    HuMemMemoryFreePerm(temp_v0);
+    return temp_s0;
+}

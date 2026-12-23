@@ -7,6 +7,13 @@ void func_80108A10_1CCDC0_MagnetCarta(void);
 void func_80108A34_1CCDE4_MagnetCarta(omObjData *obj);
 f32 func_8010AEE0_1CF290_MagnetCarta(f32 x, f32 z);
 
+#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+
+#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+f32 func_8010AF58_1CF308_MagnetCarta(f32 x);
+void func_8010B0A8_1CF458_MagnetCarta(Vec *from, Vec *to, Vec *out);
+
 void func_80102800_1C6BB0_MagnetCarta(void) {
     func_8010ACB4_1CF064_MagnetCarta();
 }
@@ -182,4 +189,55 @@ f32 func_8010AF58_1CF308_MagnetCarta(f32 x) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010B0A8_1CF458_MagnetCarta);
+void func_8010B0A8_1CF458_MagnetCarta(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = func_800B1830_B2430(d.x * d.x + d.z * d.z);
+    if (ST_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_8010AF58_1CF308_MagnetCarta(d.x / d.z) * 57.29577951308232;
+        } else if (d.z == 0.0f) {
+            yaw = (d.x >= 0.0f) ? 90.0f : 270.0f;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_8010AF58_1CF308_MagnetCarta(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = ST_WRAP360(yaw);
+        pitch = ST_WRAP360(pitch + 90.0f);
+    }
+    if (ST_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = func_800B1830_B2430(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}

@@ -16,4 +16,6 @@ void func_80102998_3D4EB8_TitleScreenAndIntro(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_801029C0_3D4EE0_TitleScreenAndIntro);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_801029EC_3D4F0C_TitleScreenAndIntro);
+s32 func_801029EC_3D4F0C_TitleScreenAndIntro(void) {
+    return D_80111D30_3E4250_TitleScreenAndIntro;
+}

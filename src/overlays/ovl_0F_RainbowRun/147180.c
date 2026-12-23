@@ -1,6 +1,10 @@
 #include "common.h"
 #include "types.h"
 
+extern s32 D_8010A790_14C120_RainbowRun;
+
+s32 func_80105F4C_1478DC_RainbowRun(u32 seed);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_RainbowRun/147180", func_801057F0_147180_RainbowRun);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_RainbowRun/147180", func_80105870_147200_RainbowRun);
@@ -32,4 +36,6 @@ s32 func_80105F4C_1478DC_RainbowRun(u32 seed) {
     return seed - lo * 16807;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_RainbowRun/147180", func_80106020_1479B0_RainbowRun);
+void func_80106020_1479B0_RainbowRun(void) {
+    D_8010A790_14C120_RainbowRun = func_80105F4C_1478DC_RainbowRun(D_8010A790_14C120_RainbowRun);
+}

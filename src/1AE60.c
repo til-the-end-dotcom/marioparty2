@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types.h"
 
 typedef struct UnkSprPal {
     /* 0x00 */ char unk00[0xC];
@@ -144,7 +145,12 @@ void func_8001A748_1B348(u16 arg0, u16 arg1) {
     SprAttrReset(temp->unk04, 0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1AE60", func_8001A788_1B388);
+// espAttrSet?
+void func_8001A788_1B388(u16 arg0, u16 arg1) {
+    D_800CD1DC_main_Struct *temp = &D_800F93FC_F9FFC[arg0];
+
+    SprPrioSet(temp->unk04, 0, arg1);
+}
 
 void func_8001A7C8_1B3C8(u16 spriteId, f32 arg1) {
     D_800CD1DC_main_Struct *sprite;
