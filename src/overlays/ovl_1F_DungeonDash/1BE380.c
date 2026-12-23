@@ -3,8 +3,9 @@
 
 void func_801060DC_1C1C5C_DungeonDash();
 void func_801030CC_1BEC4C_DungeonDash(void);
-
 void func_80107350_1C2ED0_DungeonDash(s32);
+void func_801031D0_1BED50_DungeonDash(omObjData *, s32);
+void func_80103354_1BEED4_DungeonDash(omObjData *, s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80102800_1BE380_DungeonDash);
 
@@ -19,13 +20,25 @@ void func_801030CC_1BEC4C_DungeonDash(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80103100_1BEC80_DungeonDash);
+void func_80103100_1BEC80_DungeonDash(omObjData *obj) {
+    func_801031D0_1BED50_DungeonDash(obj, 0);
+    func_80103354_1BEED4_DungeonDash(obj, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80103134_1BECB4_DungeonDash);
+void func_80103134_1BECB4_DungeonDash(omObjData *obj) {
+    func_801031D0_1BED50_DungeonDash(obj, 1);
+    func_80103354_1BEED4_DungeonDash(obj, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_80103168_1BECE8_DungeonDash);
+void func_80103168_1BECE8_DungeonDash(omObjData *obj) {
+    func_801031D0_1BED50_DungeonDash(obj, 2);
+    func_80103354_1BEED4_DungeonDash(obj, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_8010319C_1BED1C_DungeonDash);
+void func_8010319C_1BED1C_DungeonDash(omObjData *obj) {
+    func_801031D0_1BED50_DungeonDash(obj, 3);
+    func_80103354_1BEED4_DungeonDash(obj, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1BE380", func_801031D0_1BED50_DungeonDash);
 

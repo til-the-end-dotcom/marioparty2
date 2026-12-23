@@ -1,15 +1,28 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
+
+extern omObjData *D_80108100_212050_TotemPolePound;
+extern omObjData *D_80107410_211360_TotemPolePound;
 
 void func_801069A0_2108F0_TotemPolePound(void);
 void func_801066EC_21063C_TotemPolePound(void);
 void func_80106710_210660_TotemPolePound(omObjData *obj);
+void func_80102CB4_20CC04_TotemPolePound(omObjData *);
+void func_8010289C_20C7EC_TotemPolePound(omObjData *, s32);
+void func_80105558_20F4A8_TotemPolePound(omObjData *);
+void func_8000C018_CC18(u16);
 
 void func_80102800_20C750_TotemPolePound(void) {
     func_801069A0_2108F0_TotemPolePound();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_8010281C_20C76C_TotemPolePound);
+void func_8010281C_20C76C_TotemPolePound(s32 arg0) {
+    D_800F9D24_FA924[gPlayers[arg0].port] = 0;
+    D_8010163C_10223C[gPlayers[arg0].port] = 0;
+    D_800F870C_F930C[gPlayers[arg0].port] = 0;
+    D_800FDC94_FE894[gPlayers[arg0].port] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_8010289C_20C7EC_TotemPolePound);
 
@@ -38,7 +51,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80102
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80102CB4_20CC04_TotemPolePound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80102E10_20CD60_TotemPolePound);
+void func_80102E10_20CD60_TotemPolePound(void) {
+    D_80108100_212050_TotemPolePound = omAddObj(300, 0, 0, -1, func_80102CB4_20CC04_TotemPolePound);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80102E4C_20CD9C_TotemPolePound);
 
@@ -98,7 +113,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80104
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80104334_20E284_TotemPolePound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80104518_20E468_TotemPolePound);
+s32 func_80104518_20E468_TotemPolePound(omObjData *obj) {
+    func_8010289C_20C7EC_TotemPolePound(obj, 7);
+    func_80029E80_2AA80(obj->model[0], 2, 2);
+    return 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80104558_20E4A8_TotemPolePound);
 
@@ -130,7 +149,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80105558_20F4A8_TotemPolePound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80105794_20F6E4_TotemPolePound);
+void func_80105794_20F6E4_TotemPolePound(void) {
+    func_8000C018_CC18(D_800F8FE0_F9BE0);
+    D_80107410_211360_TotemPolePound = omAddObj(10, 4, 0, -1, func_80105558_20F4A8_TotemPolePound);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801057DC_20F72C_TotemPolePound);
 
@@ -179,7 +201,14 @@ void func_80106710_210660_TotemPolePound(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80106748_210698_TotemPolePound);
+void func_80106748_210698_TotemPolePound(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_80106710_210660_TotemPolePound;
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801067A0_2106F0_TotemPolePound);
 

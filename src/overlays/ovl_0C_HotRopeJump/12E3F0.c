@@ -1,6 +1,33 @@
 #include "common.h"
 #include "types.h"
 
+typedef struct UnkStruct_80016784 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+} UnkStruct_80016784;
+
+typedef struct UnkRopeEffect {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ u8 flags;
+    /* 0x11 */ char unk11[0xF];
+    /* 0x20 */ Vec unk20;
+    /* 0x2C */ Vec unk2C;
+} UnkRopeEffect; // sizeof 0x38
+
+extern void *D_801113A4_13CF94_HotRopeJump;
+extern void *D_801113A0_13CF90_HotRopeJump;
+extern s16 D_8011139C_13CF8C_HotRopeJump;
+extern void func_800A4150_A4D50(float mf[4][4]);
+extern f32 D_801016D0_1022D0[][4][4];
+extern s16 D_800FD470_FE070;
+extern UnkRopeEffect *D_80111394_13CF84_HotRopeJump;
+
+void func_80105694_131284_HotRopeJump(s16, s16, UnkStruct_80016784 *, s16);
+void func_80039B54_3A754(HmfData *, f32, D_800CCF58_main_Struct *, s32);
+void func_801057B4_1313A4_HotRopeJump(HmfData *, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80102800_12E3F0_HotRopeJump);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80102C10_12E800_HotRopeJump);
@@ -31,9 +58,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80105410
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801054E4_1310D4_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80105570_131160_HotRopeJump);
+UnkStruct_80016784 *func_80105570_131160_HotRopeJump(s16 arg0, s16 arg1) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    D_800CCF58_main_Struct *s = &D_800F92B4_F9EB4[D_800FC834_FD434[arg0].unk02];
+    UnkStruct_80016784 *p = HuMemMemoryAllocPerm(sizeof(UnkStruct_80016784));
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80105694_131284_HotRopeJump);
+    p->unk08 = HuMemMemoryAllocPerm(((s->unk02 + arg1) / arg1) * (s32)sizeof(Mtx) * hmf->unk16);
+    p->unk04 = HuMemMemoryAllocPerm(hmf->unk16 * sizeof(s16));
+    p->unk00 = s->unk02;
+    p->unk02 = arg1;
+    func_80105694_131284_HotRopeJump(arg0, arg1, p, -1);
+    return p;
+}
+
+void func_80105694_131284_HotRopeJump(s16 arg0, s16 arg1, UnkStruct_80016784 *arg2, s16 arg3) {
+    HmfData *hmf = D_800FC834_FD434[arg0].hmf;
+    D_800CCF58_main_Struct *s = &D_800F92B4_F9EB4[D_800FC834_FD434[arg0].unk02];
+    s16 i;
+
+    D_801113A4_13CF94_HotRopeJump = arg2->unk08;
+    D_801113A0_13CF90_HotRopeJump = arg2->unk04;
+    D_8011139C_13CF8C_HotRopeJump = 0;
+    func_800A4150_A4D50(D_801016D0_1022D0[0]);
+    for (i = 0; i < s->unk02; i += arg1) {
+        func_80039B54_3A754(hmf, i, s, 1);
+        D_800FD470_FE070 = 0;
+        func_801057B4_1313A4_HotRopeJump(hmf, 0, arg3);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801057B4_1313A4_HotRopeJump);
 
@@ -51,11 +103,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80105F80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80106034_131C24_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010605C_131C4C_HotRopeJump);
+void func_8010605C_131C4C_HotRopeJump(s16 arg0, f32 x, f32 y, f32 z) {
+    UnkRopeEffect *effect = &D_80111394_13CF84_HotRopeJump[arg0];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010608C_131C7C_HotRopeJump);
+    effect->unk20.x = x;
+    effect->unk20.y = y;
+    effect->unk20.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801060BC_131CAC_HotRopeJump);
+void func_8010608C_131C7C_HotRopeJump(s16 arg0, f32 x, f32 y, f32 z) {
+    UnkRopeEffect *effect = &D_80111394_13CF84_HotRopeJump[arg0];
+
+    effect->unk2C.x = x;
+    effect->unk2C.y = y;
+    effect->unk2C.z = z;
+}
+
+void func_801060BC_131CAC_HotRopeJump(s16 arg0, s32 flags) {
+    UnkRopeEffect *effect = &D_80111394_13CF84_HotRopeJump[arg0];
+
+    effect->flags |= flags;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801060EC_131CDC_HotRopeJump);
 

@@ -1,15 +1,39 @@
 #include "common.h"
 #include "types.h"
 
+extern s16 D_8010C19E_155CBE_CraneGame;
+extern s16 D_8010C19C_155CBC_CraneGame;
+extern void *D_8010CE30_156950_CraneGame[];
+extern s16 D_8010D234_156D54_CraneGame;
+extern s16 D_8010C17A_155C9A_CraneGame;
+
+void func_80103F38_14DA58_CraneGame(void);
+void func_80108038_151B58_CraneGame(void);
+void func_80109AA8_1535C8_CraneGame(void);
+void func_80107EC0_1519E0_CraneGame(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80102800_14C320_CraneGame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80102CFC_14C81C_CraneGame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80102D28_14C848_CraneGame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_801031B8_14CCD8_CraneGame);
+void func_801031B8_14CCD8_CraneGame(void) {
+    SprAnimKill(D_8010C19E_155CBE_CraneGame);
+    SprKill(D_8010C19C_155CBC_CraneGame);
+    func_80103F38_14DA58_CraneGame();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_801031EC_14CD0C_CraneGame);
+void func_801031EC_14CD0C_CraneGame(void) {
+    if (D_8010C17A_155C9A_CraneGame < 0 && func_8008F618_90218() == 0) {
+        func_80109AA8_1535C8_CraneGame();
+        func_80108038_151B58_CraneGame();
+        func_80107EC0_1519E0_CraneGame();
+        func_801031B8_14CCD8_CraneGame();
+        func_80079464_7A064();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80103250_14CD70_CraneGame);
 
@@ -65,6 +89,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_8010755C_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80107DD4_1518F4_CraneGame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80107EC0_1519E0_CraneGame);
+void func_80107EC0_1519E0_CraneGame(void) {
+    s16 i;
+
+    for (i = 0; i < D_8010D234_156D54_CraneGame; i++) {
+        if (D_8010CE30_156950_CraneGame[i] != NULL) {
+            HuMemMemoryFreePerm(D_8010CE30_156950_CraneGame[i]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80107F40_151A60_CraneGame);

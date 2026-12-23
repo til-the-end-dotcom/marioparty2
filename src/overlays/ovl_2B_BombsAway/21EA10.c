@@ -2,14 +2,15 @@
 #include "types.h"
 
 extern s16 D_8010DFE2_2243D2_BombsAway;
+extern s16 D_8010E520_224910_BombsAway;
+extern void *D_8010E524_224914_BombsAway;
+
 void func_80109164_21F554_BombsAway();
 f32 func_80108A4C_21EE3C_BombsAway(f32 x, f32 y);
 void func_80109118_21F508_BombsAway(omObjData *);
 void func_80109128_21F518_BombsAway();
 void func_8010A4BC_2208AC_BombsAway(void);
-
 void func_8010AC2C_22101C_BombsAway(s32);
-
 void func_8010A298_220688_BombsAway(void);
 void func_8010BFAC_22239C_BombsAway(void);
 void func_8010A4CC_2208BC_BombsAway(void);
@@ -77,9 +78,25 @@ void func_80109164_21F554_BombsAway(s32 arg0) {
     func_8010AC2C_22101C_BombsAway(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_80109180_21F570_BombsAway);
+void func_80109180_21F570_BombsAway(void) {
+    D_800FD474_FE074.x = -22.0f;
+    D_800FD474_FE074.y = 0.0f;
+    D_800FD474_FE074.z = 0.0f;
+    D_8010274C_10334C.x = -5.0f;
+    D_8010274C_10334C.y = 254.5f;
+    D_8010274C_10334C.z = 1.0f;
+    D_800FA610_FB210 = 1378.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_801091F4_21F5E4_BombsAway);
+void func_801091F4_21F5E4_BombsAway(void) {
+    D_800FD474_FE074.x = 3.0f;
+    D_800FD474_FE074.y = 0.0f;
+    D_800FD474_FE074.z = 0.0f;
+    D_8010274C_10334C.x = -5.0f;
+    D_8010274C_10334C.y = 133.2f;
+    D_8010274C_10334C.z = -1000.0f;
+    D_800FA610_FB210 = 1200.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_80109264_21F654_BombsAway);
 
@@ -111,7 +128,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010AA9C_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010AB08_220EF8_BombsAway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010AC2C_22101C_BombsAway);
+void func_8010AC2C_22101C_BombsAway(s32 arg0) {
+    func_800298A4_2A4A4(D_8010E520_224910_BombsAway, 4, 4);
+    func_800271D8_27DD8(D_8010E524_224914_BombsAway);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010AC60_221050_BombsAway);
 

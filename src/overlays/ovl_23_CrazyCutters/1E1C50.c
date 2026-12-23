@@ -1,5 +1,11 @@
 #include "common.h"
 
+extern s16 D_80109A92_1E8EE2_CrazyCutters;
+
+void func_80107DFC_1E724C_CrazyCutters(omObjData *);
+void func_80106B94_1E5FE4_CrazyCutters(omObjData *);
+void func_80105830_1E4C80_CrazyCutters(void);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", D_80109450_1E88A0_CrazyCutters);
 
 void func_80105648_1E4A98_CrazyCutters(s32);
@@ -73,7 +79,14 @@ void func_8010569C_1E4AEC_CrazyCutters(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801056B8_1E4B08_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801057D8_1E4C28_CrazyCutters);
+void func_801057D8_1E4C28_CrazyCutters(omObjData *obj) {
+    if (D_801011FC_101DFC != 0) {
+        InitFadeOut(0, 20);
+        func_80079848_7A448(D_80109A92_1E8EE2_CrazyCutters);
+        func_800794A8_7A0A8(40);
+        obj->func = func_80105830_1E4C80_CrazyCutters;
+    }
+}
 
 void func_80105830_1E4C80_CrazyCutters(void) {
     if (func_8008F618_90218() == 0) {
@@ -113,7 +126,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106A5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106AD4_1E5F24_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106B54_1E5FA4_CrazyCutters);
+void func_80106B54_1E5FA4_CrazyCutters(omObjData *obj) {
+    if (func_800696E4_6A2E4() == 0) {
+        InitFadeOut(0, 20);
+        obj->func = func_80106B94_1E5FE4_CrazyCutters;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80106B94_1E5FE4_CrazyCutters);
 
@@ -141,7 +159,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80107BB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80107D74_1E71C4_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80107DA4_1E71F4_CrazyCutters);
+void func_80107DA4_1E71F4_CrazyCutters(void) {
+    omObjData *obj = omAddObj(12, 0, 0, -1, func_80107DFC_1E724C_CrazyCutters);
+    s32 *timer = func_80027154_27D54(sizeof(s32), 0x7918);
+
+    obj->data = timer;
+    *timer = 90;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80107DFC_1E724C_CrazyCutters);
 
@@ -151,7 +175,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_8010821
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80108284_1E76D4_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801084A0_1E78F0_CrazyCutters);
+void func_801084A0_1E78F0_CrazyCutters(s16 group) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        SprAttrSet(group, i, 0x8000);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_801084FC_1E794C_CrazyCutters);
 

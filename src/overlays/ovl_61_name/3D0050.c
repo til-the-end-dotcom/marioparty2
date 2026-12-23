@@ -1,6 +1,15 @@
 #include "common.h"
 #include "types.h"
 
+typedef struct DuelObjWork {
+    /* 0x000 */ char unk_00[0x180];
+    /* 0x180 */ s16 unk_180[16];
+    /* 0x1A0 */ s16 unk_1A0[16];
+} DuelObjWork;
+
+extern omObjData *D_80107508_3D4D58_name_61;
+extern omObjData *D_801074D8_3D4D28_name_61[];
+
 void func_8010622C_3D3A7C_name_61(s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80102800_3D0050_name_61);
@@ -62,7 +71,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80105744_3D2F94
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_801057D4_3D3024_name_61);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80105858_3D30A8_name_61);
+void func_80105858_3D30A8_name_61(s32 index, s32 motion, s16 arg2, s16 arg3, s16 arg4) {
+    omObjData *obj = D_801074D8_3D4D28_name_61[index];
+
+    func_80029BF0_2A7F0(obj->model[0], obj->motion[motion], arg2, arg3, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_801058B0_3D3100_name_61);
 
@@ -76,9 +89,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80105C6C_3D34BC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80105DEC_3D363C_name_61);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80106168_3D39B8_name_61);
+s32 func_80106168_3D39B8_name_61(void) {
+    DuelObjWork *work = D_80107508_3D4D58_name_61->data;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_801061A8_3D39F8_name_61);
+    for (i = 0; i < 16; i++) {
+        if (work->unk_180[i] != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void func_801061A8_3D39F8_name_61(void) {
+    DuelObjWork *work = D_80107508_3D4D58_name_61->data;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        func_8002308C_23C8C(work->unk_1A0[i]);
+    }
+    omDelObj(D_80107508_3D4D58_name_61);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_61_name/3D0050", func_80106208_3D3A58_name_61);
 

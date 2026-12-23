@@ -1,5 +1,10 @@
 #include "common.h"
 
+extern f32 D_8010941C_28B62C_TorpedoTargets;
+extern f32 D_80109424_28B634_TorpedoTargets;
+
+void func_8002D9AC_2E5AC(Vec *);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", D_801093D0_28B5E0_TorpedoTargets);
 
 void func_80102BC4_284DD4_TorpedoTargets(void);
@@ -44,7 +49,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80104
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105124_287334_TorpedoTargets);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105398_2875A8_TorpedoTargets);
+void func_80105398_2875A8_TorpedoTargets(f32 x, f32 y, f32 z, f32 scale) {
+    Vec dir;
+
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
+    func_8002D9AC_2E5AC(&dir);
+    D_8010941C_28B62C_TorpedoTargets += scale * dir.x;
+    D_8010941C_28B62C_TorpedoTargets += scale * dir.y;
+    D_80109424_28B634_TorpedoTargets += scale * dir.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105418_287628_TorpedoTargets);
 

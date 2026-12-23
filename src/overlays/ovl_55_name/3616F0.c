@@ -1,4 +1,13 @@
 #include "common.h"
+#include "game/board.h"
+
+extern s32 D_8010B750_36A640_name_55;
+extern u16 D_8010C58A_36B47A_name_55;
+
+void func_80105328_364218_name_55(s32 arg0, s32 arg1);
+void func_80047B78_48778(void);
+void func_8005FF9C_60B9C(void);
+void func_8010B3B4_36A2A4_name_55(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80102800_3616F0_name_55);
 
@@ -8,7 +17,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_801029F4_3618E4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80102AB4_3619A4_name_55);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80102AE0_3619D0_name_55);
+void func_80102AE0_3619D0_name_55(void) {
+    func_80050E1C_51A1C();
+    func_80050AE0_516E0();
+    func_80047B78_48778();
+    if (D_8010C58A_36B47A_name_55 == 5) {
+        func_8010B3B4_36A2A4_name_55();
+    }
+    func_80059400_5A000();
+    func_8008CE5C_8DA5C();
+    if (D_8010B750_36A640_name_55 != 0) {
+        func_8005FF9C_60B9C();
+    }
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80102B58_361A48_name_55);
 
@@ -28,9 +50,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80104B1C_363A0C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80105074_363F64_name_55);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80105284_364174_name_55);
+void func_80105284_364174_name_55(void) {
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_55_name/3616F0", func_80105328_364218_name_55);
+    for (i = 3; i > 0; i--) {
+        for (j = 0; j < i; j++) {
+            if (gPlayers[j].turn > gPlayers[j + 1].turn) {
+                func_80105328_364218_name_55(j, j + 1);
+            }
+        }
+    }
+}
+
+void func_80105328_364218_name_55(s32 player1, s32 player2) {
+    GW_PLAYER *a = BoardPlayerGet(player1);
+    GW_PLAYER *b = BoardPlayerGet(player2);
+    GW_PLAYER *temp = HuMemMemoryAllocPerm(sizeof(GW_PLAYER));
+
+    bcopy(a, temp, sizeof(GW_PLAYER));
+    bcopy(b, a, sizeof(GW_PLAYER));
+    bcopy(temp, b, sizeof(GW_PLAYER));
+    HuMemMemoryFreePerm(temp);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_55_name/3616F0", D_8010C4F0_36B3E0_name_55);
 

@@ -1,7 +1,17 @@
 #include "common.h"
 #include "engine/graphics.h"
 
+extern omObjData *D_80108758_1F7498_MechaMarathon;
+extern omObjData *D_801087A0_1F74E0_MechaMarathon;
+extern omObjData *D_80108710_1F7450_MechaMarathon;
+extern s16 D_80108498_1F71D8_MechaMarathon[];
+
 void func_80107D0C_1F6A4C_MechaMarathon(void);
+void func_801032B8_1F1FF8_MechaMarathon(omObjData *);
+void func_8010384C_1F258C_MechaMarathon(omObjData *);
+void func_801076A4_1F63E4_MechaMarathon(omObjData *);
+void func_801052C0_1F4000_MechaMarathon(omObjData *);
+void func_80107808_1F6548_MechaMarathon(omObjData *);
 
 void func_80102800_1F1540_MechaMarathon(void) {
     func_80107D0C_1F6A4C_MechaMarathon();
@@ -9,7 +19,12 @@ void func_80102800_1F1540_MechaMarathon(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_8010281C_1F155C_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_8010296C_1F16AC_MechaMarathon);
+void func_8010296C_1F16AC_MechaMarathon(s16 seId, s16 player) {
+    if (D_80108498_1F71D8_MechaMarathon[player] != -1) {
+        func_80079848_7A448(D_80108498_1F71D8_MechaMarathon[player]);
+    }
+    D_80108498_1F71D8_MechaMarathon[player] = func_80079798_7A398(seId, player);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801029E8_1F1728_MechaMarathon);
 
@@ -19,7 +34,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80102D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801032B8_1F1FF8_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801036D8_1F2418_MechaMarathon);
+void func_801036D8_1F2418_MechaMarathon(void) {
+    D_80108758_1F7498_MechaMarathon = omAddObj(10, 12, 0, -1, func_801032B8_1F1FF8_MechaMarathon);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103714_1F2454_MechaMarathon);
 
@@ -27,9 +44,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_8010384C_1F258C_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103BEC_1F292C_MechaMarathon);
+void func_80103BEC_1F292C_MechaMarathon(void) {
+    D_801087A0_1F74E0_MechaMarathon = omAddObj(20, 6, 0, -1, func_8010384C_1F258C_MechaMarathon);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103C28_1F2968_MechaMarathon);
+void func_80103C28_1F2968_MechaMarathon(s32 arg0) {
+    D_800F9D24_FA924[gPlayers[arg0].port] = 0;
+    D_8010163C_10223C[gPlayers[arg0].port] = 0;
+    D_800F870C_F930C[gPlayers[arg0].port] = 0;
+    D_800FDC94_FE894[gPlayers[arg0].port] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80103CA8_1F29E8_MechaMarathon);
 
@@ -65,7 +89,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80104D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801052C0_1F4000_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80105708_1F4448_MechaMarathon);
+void func_80105708_1F4448_MechaMarathon(s32 arg0) {
+    omObjData *obj = omAddObj(100, 2, 4, -1, func_801052C0_1F4000_MechaMarathon);
+
+    obj->work[0] = arg0;
+    D_80108710_1F7450_MechaMarathon = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80105754_1F4494_MechaMarathon);
 
@@ -95,7 +124,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801076
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801076A4_1F63E4_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107730_1F6470_MechaMarathon);
+void func_80107730_1F6470_MechaMarathon(omObjData *obj) {
+    func_800691FC_69DFC(10, 10, 160, 28);
+    obj->func = func_801076A4_1F63E4_MechaMarathon;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107770_1F64B0_MechaMarathon);
 
@@ -106,7 +138,14 @@ void func_801077E4_1F6524_MechaMarathon(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107808_1F6548_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_8010789C_1F65DC_MechaMarathon);
+void func_8010789C_1F65DC_MechaMarathon(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+        obj->func = func_80107808_1F6548_MechaMarathon;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801078F4_1F6634_MechaMarathon);
 

@@ -1,7 +1,6 @@
 #include "common.h"
 
 void func_80050AE0_516E0(void);
-void func_80050E1C_51A1C(void *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_51_name/352E10", func_80102800_352E10_name_51);
 
@@ -66,7 +65,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_51_name/352E10", func_80107EA4_3584B4
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_51_name/352E10", func_80107FE8_3585F8_name_51);
 
 void func_80108034_358644_name_51(void *arg0) {
-    func_80050E1C_51A1C(arg0);
+    func_80050E1C_51A1C();
     func_80050AE0_516E0();
 }
 

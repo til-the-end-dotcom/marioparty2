@@ -42,7 +42,11 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_GiveMeABrake/FF7E0", D_80108A7C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_GiveMeABrake/FF7E0", func_80103BE8_100BC8_GiveMeABrake);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_GiveMeABrake/FF7E0", func_80107598_104578_GiveMeABrake);
+void func_80107598_104578_GiveMeABrake(s16 model, s32 value) {
+    HmfModel *m = &D_800FC834_FD434[model];
+
+    m->hmf->unk98->unk08 = (s16)value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_GiveMeABrake/FF7E0", func_801075DC_1045BC_GiveMeABrake);
 

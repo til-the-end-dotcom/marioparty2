@@ -1,18 +1,33 @@
 #include "common.h"
 
+void func_80103A0C_20006C_AbandonShip(omObjData *);
+void func_80102F5C_1FF5BC_AbandonShip(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80102800_1FEE60_AbandonShip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_8010292C_1FEF8C_AbandonShip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80102A50_1FF0B0_AbandonShip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80102EF8_1FF558_AbandonShip);
+void func_80102EF8_1FF558_AbandonShip(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        omSetStatBit(omAddObj(2, 2, 0, -1, func_80102F5C_1FF5BC_AbandonShip), 0xA0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80102F5C_1FF5BC_AbandonShip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80103070_1FF6D0_AbandonShip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_801039B4_200014_AbandonShip);
+void func_801039B4_200014_AbandonShip(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        omAddObj(2, 2, 2, -1, func_80103A0C_20006C_AbandonShip);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_AbandonShip/1FEE60", func_80103A0C_20006C_AbandonShip);
 

@@ -28,4 +28,8 @@ void func_801083F8_10BBB8_MalletGoRound(void) {
     D_801084BC_10BC7C_MalletGoRound = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/108DF0", func_80108404_10BBC4_MalletGoRound);
+void func_80108404_10BBC4_MalletGoRound(s16 model, s32 value) {
+    HmfModel *m = &D_800FC834_FD434[model];
+
+    m->hmf->unk98->unk08 = (s16)value;
+}

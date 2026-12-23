@@ -1,5 +1,11 @@
 #include "common.h"
 
+extern Vec D_80106F9C_13CCCC_HotBobOmb;
+extern Vec D_80106FBC_13CCEC_HotBobOmb;
+extern Vec D_80106FD8_13CD08_HotBobOmb;
+
+void func_80102D8C_138ABC_HotBobOmb(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102800_138530_HotBobOmb);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_801028D4_138604_HotBobOmb);
@@ -10,7 +16,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102A74_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102B30_138860_HotBobOmb);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102CD4_138A04_HotBobOmb);
+void func_80102CD4_138A04_HotBobOmb(void) {
+    func_80020260_20E60(0, &D_80106F9C_13CCCC_HotBobOmb, &D_80106FBC_13CCEC_HotBobOmb, &D_80106FD8_13CD08_HotBobOmb);
+    func_800203DC_20FDC(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102D10_138A40_HotBobOmb);
 
@@ -20,7 +29,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102DCC_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102E94_138BC4_HotBobOmb);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102FF0_138D20_HotBobOmb);
+void func_80102FF0_138D20_HotBobOmb(omObjData *obj) {
+    obj->model[0] = func_80018A30_19630(0x1C0001, 0x28D);
+    obj->func = func_80102D8C_138ABC_HotBobOmb;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80103034_138D64_HotBobOmb);
 

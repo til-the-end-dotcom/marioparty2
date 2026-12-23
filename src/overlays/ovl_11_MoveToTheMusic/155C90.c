@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_80105A74_158F04_MoveToTheMusic(s32 arg0);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CE10_1602A0_MoveToTheMusic);
 
 void func_80105594_158A24_MoveToTheMusic(omObjData *);
@@ -58,14 +60,20 @@ void func_80105594_158A24_MoveToTheMusic(omObjData *obj) {
     obj->func = (void *)func_80105A20_158EB0_MoveToTheMusic;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_801055C8_158A58_MoveToTheMusic);
+void func_801055C8_158A58_MoveToTheMusic(omObjData *obj) {
+    func_80105664_158AF4_MoveToTheMusic(obj, 1);
+    obj->func = func_80105A3C_158ECC_MoveToTheMusic;
+}
 
 void func_801055FC_158A8C_MoveToTheMusic(omObjData *obj) {
     func_80105664_158AF4_MoveToTheMusic(obj, 2);
     obj->func = (void *)func_80105A58_158EE8_MoveToTheMusic;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80105630_158AC0_MoveToTheMusic);
+void func_80105630_158AC0_MoveToTheMusic(omObjData *obj) {
+    func_80105664_158AF4_MoveToTheMusic(obj, 3);
+    obj->func = func_80105A74_158F04_MoveToTheMusic;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80105664_158AF4_MoveToTheMusic);
 
@@ -89,7 +97,11 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80105A90_158F20_MoveToTheMusic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80106E84_15A314_MoveToTheMusic);
+void func_80106E84_15A314_MoveToTheMusic(s16 model, s32 value) {
+    HmfModel *m = &D_800FC834_FD434[model];
+
+    m->hmf->unk98->unk08 = (s16)value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80106EC8_15A358_MoveToTheMusic);
 

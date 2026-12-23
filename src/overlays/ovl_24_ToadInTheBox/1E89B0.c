@@ -104,7 +104,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_8010595
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_801094FC_1EF6AC_ToadInTheBox);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80109524_1EF6D4_ToadInTheBox);
+void func_80109524_1EF6D4_ToadInTheBox(omObjData *obj, s16 value) {
+    HmfModel *model = &D_800FC834_FD434[obj->model[0]];
+
+    model->hmf->unk98->unk08 = value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_ToadInTheBox/1E89B0", func_80109568_1EF718_ToadInTheBox);
 

@@ -12,13 +12,30 @@ typedef struct StormChasersCCC0 {
     /* 0x1C */ s16 unk1C;
     /* 0x1E */ s16 unk1E;
 } StormChasersCCC0;
+
+typedef struct UnkPair {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+} UnkPair;
+
 extern StormChasersCCC0 D_80109378_167698_BobOmbBarrage;
+extern UnkPair D_80109320_167640_BobOmbBarrage[4];
+extern s32 D_8010A1C4_1684E4_BobOmbBarrage;
+
 void func_80103DE4_162104_BobOmbBarrage(omObjData *);
 void func_80103DDC_1620FC_BobOmbBarrage(omObjData *object);
 void func_8010868C_1669AC_BobOmbBarrage(void *ptr);
 void func_80108998_166CB8_BobOmbBarrage(void *ptr);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/161980", func_80103660_161980_BobOmbBarrage);
+void func_80103660_161980_BobOmbBarrage(void) {
+    s32 i;
+
+    D_8010A1C4_1684E4_BobOmbBarrage = 0;
+    for (i = 0; i < 4; i++) {
+        D_80109320_167640_BobOmbBarrage[i].unk04 = 0;
+        D_80109320_167640_BobOmbBarrage[i].unk00 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/161980", func_801036A0_1619C0_BobOmbBarrage);
 
@@ -33,7 +50,12 @@ void func_80103DE4_162104_BobOmbBarrage(omObjData *arg0) {
     arg0->func = func_80103DDC_1620FC_BobOmbBarrage;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/161980", func_80103DF4_162114_BobOmbBarrage);
+omObjData *func_80103DF4_162114_BobOmbBarrage(void) {
+    omObjData *obj = omAddObj(6, 16, 0, -1, func_80103DE4_162104_BobOmbBarrage);
+
+    func_80103DE4_162104_BobOmbBarrage(obj);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_BobOmbBarrage/161980", func_80103E40_162160_BobOmbBarrage);
 

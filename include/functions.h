@@ -47,6 +47,9 @@ void func_800581A0_58DA0(void);
 void func_800593C0_59FC0(void);
 void func_8005965C_5A25C(void);
 void func_8005E2B8_5EEB8(void);
+void func_8005E260_5EE60(s16);
+void func_80050AE0_516E0(void);
+void func_80050E1C_51A1C(void);
 
 s32 func_8003F6F0_402F0(s16);
 

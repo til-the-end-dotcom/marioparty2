@@ -117,6 +117,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80108258_291078_DestructionDuet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80108318_291138_DestructionDuet);
+void func_80108318_291138_DestructionDuet(s16 model, s32 value) {
+    HmfModel *m = &D_800FC834_FD434[model];
+
+    m->hmf->unk98->unk08 = (s16)value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_8010835C_29117C_DestructionDuet);

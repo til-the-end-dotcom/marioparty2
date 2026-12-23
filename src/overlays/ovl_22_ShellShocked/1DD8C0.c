@@ -2,8 +2,16 @@
 
 #define UNK_SIZE 4
 void func_801091E0_1DD8C0_ShellShocked(omObjData *);
+
+extern f32 D_8010DFD0_1E26B0_ShellShocked;
+
 void func_8010281C_1D6EFC_ShellShocked(omObjData *object);
 static void func_8010C66C_1E0D4C_ShellShocked(s32 arg0);
+void func_80079798_7A398(s16, s16);
+f32 func_8010C000_1E06E0_ShellShocked(void);
+void func_80105190_1D9870_ShellShocked(void);
+void func_80109D08_1DE3E8_ShellShocked(omObjData *);
+void func_80109F4C_1DE62C_ShellShocked(omObjData *);
 
 void func_801091E0_1DD8C0_ShellShocked(omObjData *arg0) {
     arg0->func = func_8010281C_1D6EFC_ShellShocked;
@@ -81,7 +89,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_80109D0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_80109F4C_1DE62C_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010A19C_1DE87C_ShellShocked);
+void func_8010A19C_1DE87C_ShellShocked(omObjData *obj) {
+    func_80109D08_1DE3E8_ShellShocked(obj);
+    func_80105190_1D9870_ShellShocked();
+    D_8010DFD0_1E26B0_ShellShocked = func_8010C000_1E06E0_ShellShocked();
+    obj->func = func_80109F4C_1DE62C_ShellShocked;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010A1E4_1DE8C4_ShellShocked);
 
@@ -140,15 +153,23 @@ void func_8010C7AC_1E0E8C_ShellShocked(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010C7E4_1E0EC4_ShellShocked);
+void func_8010C7E4_1E0EC4_ShellShocked(s16 arg0) {
+    func_80079798_7A398(0x258, arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010C808_1E0EE8_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010C848_1E0F28_ShellShocked);
+void func_8010C848_1E0F28_ShellShocked(s16 arg0) {
+    func_80079798_7A398(0x255, arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010C86C_1E0F4C_ShellShocked);
+void func_8010C86C_1E0F4C_ShellShocked(s16 arg0) {
+    func_80079798_7A398(0x259, arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010C890_1E0F70_ShellShocked);
+void func_8010C890_1E0F70_ShellShocked(void) {
+    func_8007959C_7A19C(0x256);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1DD8C0", func_8010C8AC_1E0F8C_ShellShocked);
 

@@ -298,6 +298,7 @@ void func_8002A00C_2AC0C(s16);
 void func_8002C59C_2D19C(s32, s32, s32, s32, u8);
 s32 func_8002C8B8_2D4B8(void*, s32);
 void func_8002C9C0_2D5C0(s16, s16);
+void func_8002CA48_2D648(s32, s32, s32);
 
 void func_8002D4A0_2E0A0(s16);
 

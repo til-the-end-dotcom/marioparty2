@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 
+extern Vec D_8010DB60_223F50_BombsAway;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", D_8010D2C0_2236B0_BombsAway);
 
 typedef struct UnkSeqPlayParams {
@@ -95,7 +97,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80106228_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80106D78_21D168_BombsAway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80106DB0_21D1A0_BombsAway);
+f32 func_80106DB0_21D1A0_BombsAway(Vec *pos) {
+    f32 dx = pos->x - D_8010DB60_223F50_BombsAway.x;
+    f32 dz = pos->z - D_8010DB60_223F50_BombsAway.z;
+
+    return sqrtf(dx * dx + dz * dz);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/218BF0", func_80106E10_21D200_BombsAway);
 

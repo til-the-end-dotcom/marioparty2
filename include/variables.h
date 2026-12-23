@@ -58,4 +58,6 @@ extern D_800CCF58_main_Struct* D_800F92B4_F9EB4;
 
 extern s16 D_800FA1A4_FADA4;
 
+extern u16 D_8010163C_10223C[];
+
 #endif //_TYPES_H_

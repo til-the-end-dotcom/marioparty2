@@ -2,7 +2,6 @@
 
 #include "common.h"
 
-extern u16 D_8010163C_10223C;
 
 void func_80102830_2978C0_name_3D(void) {
     if (_CheckFlag(0) != 0) {
@@ -40,7 +39,7 @@ void func_801028CC_29795C_name_3D(void) {
         func_800451F8_45DF8(3, 0xD);
         func_800453C4_45FC4(0xD, 0xB);
         func_80045488_46088(0xD, 0xE);
-    } while (!(D_8010163C_10223C & 0x1000));
+    } while (!(D_8010163C_10223C[0] & 0x1000));
     
     func_8004CD70_4D970(temp_s0);
     InitFadeOut(0xFF, 8);

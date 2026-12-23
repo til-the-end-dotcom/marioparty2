@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_80107410_27EF40_QuicksandCache(omObjData *);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", D_80107910_27F440_QuicksandCache);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", D_8010791C_27F44C_QuicksandCache);
@@ -34,4 +36,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", D_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", func_80107410_27EF40_QuicksandCache);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", func_8010773C_27F26C_QuicksandCache);
+void func_8010773C_27F26C_QuicksandCache(void) {
+    omAddObj(25, 0, 0, -1, func_80107410_27EF40_QuicksandCache);
+}

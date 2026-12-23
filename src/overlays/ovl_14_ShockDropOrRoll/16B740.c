@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s8 D_80106F60_16FEA0_ShockDropOrRoll;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_14_ShockDropOrRoll/16B740", D_80106F90_16FED0_ShockDropOrRoll);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_ShockDropOrRoll/16B740", func_80102800_16B740_ShockDropOrRoll);
@@ -50,6 +52,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_14_ShockDropOrRoll/16B740", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_ShockDropOrRoll/16B740", func_80105E90_16EDD0_ShockDropOrRoll);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_ShockDropOrRoll/16B740", func_80105ED0_16EE10_ShockDropOrRoll);
+void func_80105ED0_16EE10_ShockDropOrRoll(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        if (D_80106F60_16FEA0_ShockDropOrRoll == 0) {
+            InitFadeOut(0, 20);
+            D_80106F60_16FEA0_ShockDropOrRoll = 1;
+        } else if (func_8008F618_90218() == 0) {
+            func_800794A8_7A0A8(40);
+            func_80069770_6A370();
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_ShockDropOrRoll/16B740", func_80105F48_16EE88_ShockDropOrRoll);

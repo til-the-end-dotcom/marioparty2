@@ -6,6 +6,12 @@ void func_80107EEC_20B28C_PlatformPeril(void);
 void func_8010762C_20A9CC_PlatformPeril(void);
 void func_80107650_20A9F0_PlatformPeril(omObjData *obj);
 void func_80107688_20AA28_PlatformPeril(omObjData *obj);
+void func_80102DC8_206168_PlatformPeril(omObjData *);
+void func_80104BE4_207F84_PlatformPeril(void);
+void func_801059E0_208D80_PlatformPeril(void);
+void func_80106314_2096B4_PlatformPeril(void);
+void func_80106FEC_20A38C_PlatformPeril(void);
+void func_8010707C_20A41C_PlatformPeril(omObjData *);
 
 void func_80102800_205BA0_PlatformPeril(void) {
     func_80107EEC_20B28C_PlatformPeril();
@@ -39,7 +45,9 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801092
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102DC8_206168_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80102FE4_206384_PlatformPeril);
+void func_80102FE4_206384_PlatformPeril(void) {
+    omAddObj(100, 0, 0, -1, func_80102DC8_206168_PlatformPeril);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80103018_2063B8_PlatformPeril);
 
@@ -113,7 +121,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_8010707C_20A41C_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801075D0_20A970_PlatformPeril);
+void func_801075D0_20A970_PlatformPeril(omObjData *obj) {
+    func_80102FE4_206384_PlatformPeril();
+    func_80104BE4_207F84_PlatformPeril();
+    func_801059E0_208D80_PlatformPeril();
+    func_80106314_2096B4_PlatformPeril();
+    func_80106FEC_20A38C_PlatformPeril();
+    InitFadeIn(0, 16);
+    obj->func = func_8010707C_20A41C_PlatformPeril;
+}
 
 void func_8010762C_20A9CC_PlatformPeril(void) {
     osViBlack(0U);

@@ -76,7 +76,7 @@ typedef struct GAMEMES {
     /* 0x70 */ f32 unk70;
 } GAMEMES;
 
-s16 GMesCreate(s16 mesNo, ...);
+s16 func_800691FC_69DFC(s16 mesNo, ...);
 s16 func_8006A608_6B208(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
 void func_8006AE14_6BA14(GAMEMES *gMes);
 s32 func_80069538_6A138(void);

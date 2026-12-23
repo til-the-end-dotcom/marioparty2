@@ -4,12 +4,15 @@
 extern Process *D_80106E00_F8510_CoffinCongestion;
 extern s16 D_80106DF8_F8508_CoffinCongestion;
 extern s16 D_80106DFC_F850C_CoffinCongestion;
+extern u16 D_80106DF0_F8500_CoffinCongestion;
 
 void func_80105A98_F71A8_CoffinCongestion(void);
 void func_8010657C_F7C8C_CoffinCongestion(s8 groupId);
 Process* func_801065A8_F7CB8_CoffinCongestion();
 s16 func_801065B4_F7CC4_CoffinCongestion(void);
 s16 func_801065EC_F7CFC_CoffinCongestion(void);
+void func_801057A0_F6EB0_CoffinCongestion(void);
+void func_80105600_F6D10_CoffinCongestion(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_80102860_F3F70_CoffinCongestion);
 
@@ -149,11 +152,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_80105F9C_F76AC_CoffinCongestion);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_8010606C_F777C_CoffinCongestion);
+void func_8010606C_F777C_CoffinCongestion(void) {
+    if (D_80106DF0_F8500_CoffinCongestion != 4) {
+        func_801057A0_F6EB0_CoffinCongestion();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_8010609C_F77AC_CoffinCongestion);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_801060E8_F77F8_CoffinCongestion);
+void func_801060E8_F77F8_CoffinCongestion(void) {
+    omInitObjMan(50, 0);
+    func_80079128_79D28();
+    func_80105600_F6D10_CoffinCongestion();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_80106118_F7828_CoffinCongestion);
 
@@ -161,7 +172,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_801064C8_F7BD8_CoffinCongestion);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_80106534_F7C44_CoffinCongestion);
+void func_80106534_F7C44_CoffinCongestion(s32 port, s8 stickX, s8 stickY, u16 arg3, u16 arg4) {
+    D_800F870C_F930C[port] = stickX;
+    D_800FDC94_FE894[port] = stickY;
+    D_800F9D24_FA924[port] = arg4;
+    D_8010163C_10223C[port] = arg3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_CoffinCongestion/F3F70", func_80106570_F7C80_CoffinCongestion);
 

@@ -1,8 +1,28 @@
 #include "common.h"
 
+typedef struct UnkShell {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s32 unk10[4];
+    /* 0x20 */ char unk20[0xB0];
+} UnkShell;
+
+// sizeof 0xD0
+extern UnkShell D_8010D740_1E1E20_ShellShocked[4];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D9870", func_80105190_1D9870_ShellShocked);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D9870", func_80105304_1D99E4_ShellShocked);
+void func_80105304_1D99E4_ShellShocked(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        UnkShell *shell = &D_8010D740_1E1E20_ShellShocked[i];
+
+        for (j = 0; j < 4; j++) {
+            shell->unk10[j] = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D9870", func_80105360_1D9A40_ShellShocked);
 

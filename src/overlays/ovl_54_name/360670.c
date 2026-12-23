@@ -1,5 +1,10 @@
 #include "common.h"
 
+extern Object *D_80103880_3616F0_name_54;
+extern s16 D_80103888_3616F8_name_54;
+extern s16 D_8010388A_3616FA_name_54;
+extern s16 D_8010388E_3616FE_name_54;
+
 void func_80103430_3612A0_name_54(omObjData *);
 void func_801036A8_361518_name_54(void);
 void func_801037A8_361618_name_54(void);
@@ -45,11 +50,22 @@ void func_80103430_3612A0_name_54(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_54_name/360670", func_80103474_3612E4_name_54);
+void func_80103474_3612E4_name_54(omObjData *obj) {
+    if (D_801011FC_101DFC != 0) {
+        func_8008F624_90224(255, 255, 255);
+        InitFadeOut(0, 20);
+        obj->func = func_80103430_3612A0_name_54;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_54_name/360670", func_801034C8_361338_name_54);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_54_name/360670", func_801036A8_361518_name_54);
+void func_801036A8_361518_name_54(void) {
+    func_8004430C_44F0C(D_80103880_3616F0_name_54);
+    func_8005E260_5EE60(D_8010388E_3616FE_name_54);
+    SprAnimKill(D_8010388A_3616FA_name_54);
+    SprKill(D_80103888_3616F8_name_54);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_54_name/360670", func_801036EC_36155C_name_54);
 

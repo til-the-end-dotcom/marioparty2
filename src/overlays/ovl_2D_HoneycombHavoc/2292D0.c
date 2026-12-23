@@ -1,22 +1,43 @@
 #include "common.h"
 
+extern u16 D_801074E0_22DFB0_HoneycombHavoc;
+extern u16 D_801076A8_22E178_HoneycombHavoc;
+extern s16 D_801076AE_22E17E_HoneycombHavoc;
+extern s32 D_801076FC_22E1CC_HoneycombHavoc;
+extern s32 D_80107700_22E1D0_HoneycombHavoc;
+
 void func_801071B4_22DC84_HoneycombHavoc(void);
+void func_80102CDC_2297AC_HoneycombHavoc(s32, omObjData *);
+void func_80102B70_229640_HoneycombHavoc(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102800_2292D0_HoneycombHavoc);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102A7C_22954C_HoneycombHavoc);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102B34_229604_HoneycombHavoc);
+void func_80102B34_229604_HoneycombHavoc(omObjData *obj) {
+    D_801076A8_22E178_HoneycombHavoc = 0;
+    D_80107700_22E1D0_HoneycombHavoc = 0;
+    D_801076FC_22E1CC_HoneycombHavoc = 0;
+    D_801074E0_22DFB0_HoneycombHavoc = 0;
+    D_801076AE_22E17E_HoneycombHavoc = -1;
+    obj->func = func_80102B70_229640_HoneycombHavoc;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102B70_229640_HoneycombHavoc);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102C5C_22972C_HoneycombHavoc);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102C7C_22974C_HoneycombHavoc);
+void func_80102C7C_22974C_HoneycombHavoc(omObjData *obj) {
+    func_80102CDC_2297AC_HoneycombHavoc(1, obj);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102C9C_22976C_HoneycombHavoc);
+void func_80102C9C_22976C_HoneycombHavoc(omObjData *obj) {
+    func_80102CDC_2297AC_HoneycombHavoc(2, obj);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_80102CBC_22978C_HoneycombHavoc);
+void func_80102CBC_22978C_HoneycombHavoc(omObjData *obj) {
+    func_80102CDC_2297AC_HoneycombHavoc(3, obj);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", D_801074F0_22DFC0_HoneycombHavoc);
 
@@ -104,4 +125,10 @@ void func_801071B4_22DC84_HoneycombHavoc(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/2292D0", func_801071E0_22DCB0_HoneycombHavoc);
+void func_801071E0_22DCB0_HoneycombHavoc(omObjData *obj) {
+    if (D_801074E0_22DFB0_HoneycombHavoc != 0 || D_801011FC_101DFC != 0) {
+        func_800794A8_7A0A8(40);
+        InitFadeOut(0, 20);
+        obj->func = func_801071B4_22DC84_HoneycombHavoc;
+    }
+}

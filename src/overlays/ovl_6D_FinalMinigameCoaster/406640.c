@@ -9,6 +9,10 @@ typedef struct Unk_800FD8A8 {
 
 extern Unk_800FD8A8 D_800FD8A8_FE4A8;
 extern s32 D_800CD2C4_CDEC4;
+extern s32 D_801062A0_40A0E0_FinalMinigameCoaster;
+extern s32 D_801062A4_40A0E4_FinalMinigameCoaster;
+extern s32 D_801062A8_40A0E8_FinalMinigameCoaster;
+
 void func_8005E584_5F184(void);
 void func_80067E6C_68A6C(s32);
 void func_800740AC_74CAC(void);
@@ -16,15 +20,11 @@ void func_8007E018_7EC18(void);
 void func_8007E070_7EC70(void);
 s32 func_80075390_75F90(s32);
 void func_80105CE8_409B28_FinalMinigameCoaster(void);
-void func_80105FBC_409DFC_FinalMinigameCoaster(void);
+void func_80105FBC_409DFC_FinalMinigameCoaster(omObjData *);
 void func_80106018_409E58_FinalMinigameCoaster(void);
 void func_80106160_409FA0_FinalMinigameCoaster(void);
 void func_80106214_40A054_FinalMinigameCoaster(void);
 void func_80106054_409E94_FinalMinigameCoaster(void);
-
-extern s32 D_801062A0_40A0E0_FinalMinigameCoaster;
-extern s32 D_801062A4_40A0E4_FinalMinigameCoaster;
-
 void func_80050AE0_516E0(void);
 void func_80050E1C_51A1C(void);
 
@@ -118,7 +118,15 @@ void func_80105EC0_409D00_FinalMinigameCoaster(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80105FBC_409DFC_FinalMinigameCoaster);
+void func_80105FBC_409DFC_FinalMinigameCoaster(omObjData *obj) {
+    if (D_801011FC_101DFC != 0) {
+        InitFadeOut(2, 16);
+        if (D_801062A8_40A0E8_FinalMinigameCoaster != 0) {
+            func_800794A8_7A0A8(60);
+        }
+        obj->func = func_80105EC0_409D00_FinalMinigameCoaster;
+    }
+}
 
 void func_80106018_409E58_FinalMinigameCoaster(void) {
     func_800433D8_43FD8();

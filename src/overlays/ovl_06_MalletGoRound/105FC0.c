@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 
+extern s8 D_80108490_10BC50_MalletGoRound;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108510_10BCD0_MalletGoRound);
 
 extern s32 D_801084A8_10BC68_MalletGoRound;
@@ -33,7 +35,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80104B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801050B0_108870_MalletGoRound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_801050F0_1088B0_MalletGoRound);
+void func_801050F0_1088B0_MalletGoRound(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        if (D_80108490_10BC50_MalletGoRound == 0) {
+            InitFadeOut(0, 20);
+            D_80108490_10BC50_MalletGoRound = 1;
+        } else if (func_8008F618_90218() == 0) {
+            func_800794A8_7A0A8(40);
+            func_80069770_6A370();
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105168_108928_MalletGoRound);
 

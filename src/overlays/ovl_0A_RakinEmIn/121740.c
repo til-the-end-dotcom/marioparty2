@@ -1,16 +1,29 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
+
+extern omObjData *D_80107AC0_126A00_RakinEmIn;
+extern omObjData *D_80107370_1262B0_RakinEmIn;
 
 void func_801069D8_125918_RakinEmIn(void);
 void func_801065BC_1254FC_RakinEmIn(void);
 void func_801065E0_125520_RakinEmIn(omObjData *obj);
+void func_801033B0_1222F0_RakinEmIn(omObjData *);
+void func_80106164_1250A4_RakinEmIn(omObjData *);
+void func_80103BB0_122AF0_RakinEmIn(omObjData *);
+void func_8000C018_CC18(u16);
 
 void func_80102800_121740_RakinEmIn(void) {
     func_801069D8_125918_RakinEmIn();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_8010281C_12175C_RakinEmIn);
+void func_8010281C_12175C_RakinEmIn(u8 player) {
+    D_800F9D24_FA924[gPlayers[player].port] = 0;
+    D_8010163C_10223C[gPlayers[player].port] = 0;
+    D_800F870C_F930C[gPlayers[player].port] = 0;
+    D_800FDC94_FE894[gPlayers[player].port] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801028A0_1217E0_RakinEmIn);
 
@@ -46,7 +59,15 @@ f32 func_801029F0_121930_RakinEmIn(f32 x) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80102B40_121A80_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80102EB4_121DF4_RakinEmIn);
+f32 func_80102EB4_121DF4_RakinEmIn(f32 angle, f32 delta) {
+    angle += delta;
+    if (angle >= 360.0f) {
+        angle -= 360.0f;
+    } else if (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80102F0C_121E4C_RakinEmIn);
 
@@ -56,7 +77,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801030E4_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801033B0_1222F0_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801036B8_1225F8_RakinEmIn);
+void func_801036B8_1225F8_RakinEmIn(void) {
+    D_80107AC0_126A00_RakinEmIn = omAddObj(600, 0, 0, -1, func_801033B0_1222F0_RakinEmIn);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801036F4_122634_RakinEmIn);
 
@@ -64,7 +87,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_8010378C_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80103BB0_122AF0_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80103E04_122D44_RakinEmIn);
+void func_80103E04_122D44_RakinEmIn(void) {
+    func_8000C018_CC18(D_800F8FE0_F9BE0);
+    D_80107370_1262B0_RakinEmIn = omAddObj(10, 2, 0, -1, func_80103BB0_122AF0_RakinEmIn);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80103E4C_122D8C_RakinEmIn);
 
@@ -110,7 +136,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106104_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106164_1250A4_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106218_125158_RakinEmIn);
+void func_80106218_125158_RakinEmIn(omObjData *obj) {
+    func_800691FC_69DFC(10, 30, 160, 28);
+    obj->func = func_80106164_1250A4_RakinEmIn;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106258_125198_RakinEmIn);
 
@@ -129,7 +158,14 @@ void func_801065E0_125520_RakinEmIn(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106618_125558_RakinEmIn);
+void func_80106618_125558_RakinEmIn(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+        obj->func = func_801065E0_125520_RakinEmIn;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106670_1255B0_RakinEmIn);
 

@@ -1,5 +1,12 @@
 #include "common.h"
 
+extern omObjData *D_801125D4_352E34_name_50;
+extern omObjData *D_801125D8_352E38_name_50;
+extern omObjData *D_801125DC_352E3C_name_50;
+extern omObjData *D_801125E0_352E40_name_50;
+
+void func_8002308C_23C8C(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80102800_343060_name_50);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80102974_3431D4_name_50);
@@ -50,19 +57,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010804C_3488AC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80108290_348AF0_name_50);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80108414_348C74_name_50);
+void func_80108414_348C74_name_50(void) {
+    func_8002308C_23C8C(D_801125D4_352E34_name_50->model[1]);
+    omDelObj(D_801125D4_352E34_name_50);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80108448_348CA8_name_50);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_801085FC_348E5C_name_50);
+void func_801085FC_348E5C_name_50(void) {
+    func_8002308C_23C8C(D_801125D8_352E38_name_50->model[1]);
+    omDelObj(D_801125D8_352E38_name_50);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80108630_348E90_name_50);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_801087FC_34905C_name_50);
+void func_801087FC_34905C_name_50(void) {
+    func_8002308C_23C8C(D_801125DC_352E3C_name_50->model[1]);
+    omDelObj(D_801125DC_352E3C_name_50);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80108830_349090_name_50);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_801089CC_34922C_name_50);
+void func_801089CC_34922C_name_50(void) {
+    func_8002308C_23C8C(D_801125E0_352E40_name_50->model[1]);
+    omDelObj(D_801125E0_352E40_name_50);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_80108A00_349260_name_50);
 
@@ -112,4 +131,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010CFE8_34D848
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010D198_34D9F8_name_50);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010D320_34DB80_name_50);
+void func_8010D320_34DB80_name_50(omObjData *obj) {
+    func_8002308C_23C8C(obj->model[1]);
+    omDelObj(obj);
+}

@@ -3,10 +3,15 @@
 
 extern Process *D_8010AEC0_12E6A0_DayAtTheRaces;
 extern u8 D_8010AE70_12E650_DayAtTheRaces;
+extern s16 D_8010AE7C_12E65C_DayAtTheRaces[];
+extern omObjData *D_8010AEBC_12E69C_DayAtTheRaces;
+
 Process* func_80109B20_12D300_DayAtTheRaces();
 s32 func_80109DA0_12D580_DayAtTheRaces(void);
 s16 func_8010A018_12D7F8_DayAtTheRaces(s32 arg0);
 s16 func_8003DF08_3EB08(void *);
+void func_80023124_23D24(void);
+void func_80109FC4_12D7A4_DayAtTheRaces(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80108670_12BE50_DayAtTheRaces);
 
@@ -34,7 +39,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80108F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_8010909C_12C87C_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109104_12C8E4_DayAtTheRaces);
+void func_80109104_12C8E4_DayAtTheRaces(void) {
+    func_80109FC4_12D7A4_DayAtTheRaces();
+    omDelObj(D_8010AEBC_12E69C_DayAtTheRaces);
+    func_80023124_23D24();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109134_12C914_DayAtTheRaces);
 
@@ -72,7 +81,12 @@ Process *func_80109B20_12D300_DayAtTheRaces() {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109B2C_12D30C_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109BA4_12D384_DayAtTheRaces);
+void func_80109BA4_12D384_DayAtTheRaces(s32 port, s8 stickX, s8 stickY, u16 arg3, u16 arg4) {
+    D_800F870C_F930C[port] = stickX;
+    D_800FDC94_FE894[port] = stickY;
+    D_800F9D24_FA924[port] = arg4;
+    D_8010163C_10223C[port] = arg3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109BE0_12D3C0_DayAtTheRaces);
 
@@ -96,7 +110,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109DE4_12D5C4_DayAtTheRaces);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109DFC_12D5DC_DayAtTheRaces);
+void func_80109DFC_12D5DC_DayAtTheRaces(s16 arg0, s16 arg1) {
+    D_8010AE7C_12E65C_DayAtTheRaces[arg0] = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_DayAtTheRaces/12BE50", func_80109E14_12D5F4_DayAtTheRaces);
 

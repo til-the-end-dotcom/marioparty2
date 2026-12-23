@@ -1,6 +1,14 @@
 #include "common.h"
 #include "types.h"
 
+extern f32 D_80106A7C_1B8BCC_SpeedHockey;
+extern f32 D_80106A80_1B8BD0_SpeedHockey;
+
+void func_8010411C_1B626C_SpeedHockey(void);
+void func_8010443C_1B658C_SpeedHockey(void);
+
+void func_80029708_2A308(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_80102850_1B49A0_SpeedHockey);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_801028B8_1B4A08_SpeedHockey);
@@ -15,7 +23,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_8010308C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_80103488_1B55D8_SpeedHockey);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_8010389C_1B59EC_SpeedHockey);
+s32 func_8010389C_1B59EC_SpeedHockey(Vec *pos) {
+    if (pos->x < D_80106A7C_1B8BCC_SpeedHockey) {
+        return 3;
+    }
+    if (pos->x > D_80106A80_1B8BD0_SpeedHockey) {
+        return 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_801038E8_1B5A38_SpeedHockey);
 
@@ -39,7 +55,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_8010411C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_8010443C_1B658C_SpeedHockey);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_80104540_1B6690_SpeedHockey);
+void func_80104540_1B6690_SpeedHockey(void) {
+    func_8002D4D0_2E0D0(17);
+    func_8010411C_1B626C_SpeedHockey();
+    func_8010443C_1B658C_SpeedHockey();
+    func_8002CA48_2D648(0, 0, 0);
+    func_80029708_2A308(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B49A0", func_80104584_1B66D4_SpeedHockey);
 

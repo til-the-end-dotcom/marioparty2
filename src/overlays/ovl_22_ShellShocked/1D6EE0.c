@@ -64,7 +64,10 @@ Process *func_801038F8_1D7FD8_ShellShocked() {
     return D_8010D5B8_1E1C98_ShellShocked;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D6EE0", func_80103904_1D7FE4_ShellShocked);
+void func_80103904_1D7FE4_ShellShocked(void) {
+    D_8010D5BC_1E1C9C_ShellShocked = _CheckFlag(14);
+    D_8010D5C0_1E1CA0_ShellShocked = _CheckFlag(12);
+}
 
 Process *func_80103938_1D8018_ShellShocked() {
     return D_8010D5BC_1E1C9C_ShellShocked;

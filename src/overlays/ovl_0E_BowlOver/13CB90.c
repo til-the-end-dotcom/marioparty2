@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 
+extern s8 D_80109A20_143DB0_BowlOver;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109AC0_143E50_BowlOver);
 
 extern s32 D_80109A3C_143DCC_BowlOver;
@@ -35,7 +37,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80105EE4_14
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801063D0_140760_BowlOver);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106450_1407E0_BowlOver);
+void func_80106450_1407E0_BowlOver(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        if (D_80109A20_143DB0_BowlOver == 0) {
+            InitFadeOut(0, 20);
+            D_80109A20_143DB0_BowlOver = 1;
+        } else if (func_8008F618_90218() == 0) {
+            func_800794A8_7A0A8(40);
+            func_80069770_6A370();
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801064C8_140858_BowlOver);
 

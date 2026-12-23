@@ -2,6 +2,8 @@
 #include "types.h"
 
 void func_801081EC_29725C_DeepSeaSalvage(void);
+void func_801074E0_296550_DeepSeaSalvage(omObjData *);
+void func_80107A10_296A80_DeepSeaSalvage(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80102800_291870_DeepSeaSalvage);
 
@@ -21,7 +23,11 @@ void func_80103164_2921D4_DeepSeaSalvage(void) {
     func_801081EC_29725C_DeepSeaSalvage();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", func_80103180_2921F0_DeepSeaSalvage);
+void func_80103180_2921F0_DeepSeaSalvage(omObjData *obj) {
+    obj->model[0] = func_80018A98_19698(0x4C000C, 0x299);
+    func_801074E0_296550_DeepSeaSalvage(obj);
+    obj->func = func_80107A10_296A80_DeepSeaSalvage;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3C_DeepSeaSalvage/291870", D_80108678_2976E8_DeepSeaSalvage);
 

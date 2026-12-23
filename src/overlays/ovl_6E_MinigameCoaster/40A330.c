@@ -1,22 +1,22 @@
 #include "common.h"
 #include "game/board.h"
 
+extern void* D_80103E00_40B930_MinigameCoaster[];
+extern u8 D_01164160[];
+
+//?
 void func_8005E584_5F184(void);
 void func_80050AE0_516E0(void);
 void func_80050E1C_51A1C(void);
 void func_800581D0_58DD0(void);
 void func_80059704_5A304(void);
 void func_8005E260_5EE60(s16);
-
 void func_80103C98_40B7C8_MinigameCoaster(void);
 void func_80103DD4_40B904_MinigameCoaster(void);
 void func_80103C5C_40B78C_MinigameCoaster(void);
 void func_80103D34_40B864_MinigameCoaster(void);
 void func_80103360_40AE90_MinigameCoaster(void);
-void func_80103C18_40B748_MinigameCoaster(void);
-extern void* D_80103E00_40B930_MinigameCoaster[];
-
-extern u8 D_01164160[]; //?
+void func_80103C18_40B748_MinigameCoaster(omObjData *);
 
 void func_80102800_40A330(void) {
     GwSystem.current_board_index = 7;
@@ -52,7 +52,12 @@ void func_80103BCC_40B6FC_MinigameCoaster(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6E_MinigameCoaster/40A330", func_80103C18_40B748_MinigameCoaster);
+void func_80103C18_40B748_MinigameCoaster(omObjData *obj) {
+    if (D_801011FC_101DFC != 0) {
+        InitFadeOut(2, 16);
+        obj->func = func_80103BCC_40B6FC_MinigameCoaster;
+    }
+}
 
 void func_80103C5C_40B78C_MinigameCoaster(void) {
     func_800433D8_43FD8();

@@ -10,7 +10,6 @@ void func_80104D3C_41119C_Results(void);
 void func_801028A0_40ED00_Results(void);
 void func_80103DB4_410214_Results(void);
 void func_801041C8_410628_Results(void);
-
 void func_80059C28_5A828(void);
 void func_8005E2FC_5EEFC(void);
 void func_8004340C_4400C(void);
@@ -130,7 +129,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_70_Results/40EC60", func_80104418_410
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_70_Results/40EC60", func_80104458_4108B8_Results);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_70_Results/40EC60", func_80104498_4108F8_Results);
+void func_80104498_4108F8_Results(s16 group, s16 member, s32 mask) {
+    HuSprite *sprite = D_800FA1B0_FADB0[group]->members[member];
+
+    sprite->unk_5C &= mask;
+    sprite->unk_24 = sprite->unk_5C;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_70_Results/40EC60", func_801044D0_410930_Results);
 

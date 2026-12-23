@@ -6,6 +6,7 @@ extern s16 D_80106EC2_1B9012_SpeedHockey;
 
 s32 func_80106548_1B8698_SpeedHockey(void);
 s16 func_8010658C_1B86DC_SpeedHockey(void);
+void func_80105934_1B7A84_SpeedHockey(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_801057B0_1B7900_SpeedHockey);
 
@@ -29,7 +30,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_80105ED4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_80105F90_1B80E0_SpeedHockey);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_80106044_1B8194_SpeedHockey);
+void func_80106044_1B8194_SpeedHockey(void) {
+    if (D_80106EB0_1B9000_SpeedHockey != 2) {
+        func_80105934_1B7A84_SpeedHockey();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_80106074_1B81C4_SpeedHockey);
 
@@ -41,7 +46,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_801062EC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_801064A0_1B85F0_SpeedHockey);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_SpeedHockey/1B7900", func_8010650C_1B865C_SpeedHockey);
+void func_8010650C_1B865C_SpeedHockey(s32 port, s8 stickX, s8 stickY, u16 arg3, u16 arg4) {
+    D_800F870C_F930C[port] = stickX;
+    D_800FDC94_FE894[port] = stickY;
+    D_800F9D24_FA924[port] = arg4;
+    D_8010163C_10223C[port] = arg3;
+}
 
 s32 func_80106548_1B8698_SpeedHockey(void) {
     return D_80106EB0_1B9000_SpeedHockey;

@@ -3,10 +3,15 @@
 
 extern u8 D_801096A0_181450_FiletRelay;
 extern s16 D_801096B4_181464_FiletRelay;
+extern omObjData *D_801096D8_181488_FiletRelay;
+
 s32 func_80108990_180740_FiletRelay(void);
 s16 func_801089D4_180784_FiletRelay(void);
 s16 func_80108C20_1809D0_FiletRelay(s32 arg0);
 s16 func_8003DF08_3EB08(void *);
+void func_80108BCC_18097C_FiletRelay(void);
+void func_80023124_23D24(void);
+void func_8010729C_17F04C_FiletRelay(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_801071F0_17EFA0_FiletRelay);
 
@@ -20,7 +25,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80107380_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80107438_17F1E8_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_801074A0_17F250_FiletRelay);
+void func_801074A0_17F250_FiletRelay(void) {
+    func_80108BCC_18097C_FiletRelay();
+    omDelObj(D_801096D8_181488_FiletRelay);
+    func_80023124_23D24();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_801074D0_17F280_FiletRelay);
 
@@ -34,7 +43,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80107A3C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80107AF8_17F8A8_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80107BAC_17F95C_FiletRelay);
+void func_80107BAC_17F95C_FiletRelay(void) {
+    if (D_801096A0_181450_FiletRelay != 2) {
+        func_8010729C_17F04C_FiletRelay();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80107BDC_17F98C_FiletRelay);
 
@@ -54,7 +67,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80108458_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_8010860C_1803BC_FiletRelay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_80108678_180428_FiletRelay);
+void func_80108678_180428_FiletRelay(s32 port, s8 stickX, s8 stickY, u16 arg3, u16 arg4) {
+    D_800F870C_F930C[port] = stickX;
+    D_800FDC94_FE894[port] = stickY;
+    D_800F9D24_FA924[port] = arg4;
+    D_8010163C_10223C[port] = arg3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_FiletRelay/17EFA0", func_801086B4_180464_FiletRelay);
 

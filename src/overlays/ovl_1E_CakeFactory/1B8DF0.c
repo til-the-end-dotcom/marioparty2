@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 
+extern omObjData *D_80107DB4_1BE3A4_CakeFactory[2];
+
 void func_80025830_26430(f32 (*)[4], f32, f32, f32);
 void func_80025884_26484(f32 (*)[4], f32, f32, f32);
 void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
@@ -9,6 +11,8 @@ void func_80104388_1BA978_CakeFactory(omObjData *);
 void func_80103190_1B9780_CakeFactory();
 void func_801036E8_1B9CD8_CakeFactory(s32);
 void func_801043F0_1BA9E0_CakeFactory(omObjData *);
+void func_80105A80_1BC070_CakeFactory(omObjData *);
+void func_80105BE0_1BC1D0_CakeFactory(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80102800_1B8DF0_CakeFactory);
 
@@ -54,14 +58,20 @@ void func_80104388_1BA978_CakeFactory(omObjData *obj) {
     obj->func = (void *)func_801036E8_1B9CD8_CakeFactory;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_801043BC_1BA9AC_CakeFactory);
+void func_801043BC_1BA9AC_CakeFactory(omObjData *obj) {
+    func_80103190_1B9780_CakeFactory(obj, 1);
+    obj->func = func_801036E8_1B9CD8_CakeFactory;
+}
 
 void func_801043F0_1BA9E0_CakeFactory(omObjData *obj) {
     func_80103190_1B9780_CakeFactory(obj, 2);
     obj->func = (void *)func_801036E8_1B9CD8_CakeFactory;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80104424_1BAA14_CakeFactory);
+void func_80104424_1BAA14_CakeFactory(omObjData *obj) {
+    func_80103190_1B9780_CakeFactory(obj, 3);
+    obj->func = func_801036E8_1B9CD8_CakeFactory;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80104458_1BAA48_CakeFactory);
 
@@ -87,7 +97,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105A80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105BE0_1BC1D0_CakeFactory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", func_80105D40_1BC330_CakeFactory);
+void func_80105D40_1BC330_CakeFactory(void) {
+    D_80107DB4_1BE3A4_CakeFactory[0] = omAddObj(1, 4, 0, -1, func_80105A80_1BC070_CakeFactory);
+    D_80107DB4_1BE3A4_CakeFactory[1] = omAddObj(1, 4, 0, -1, func_80105BE0_1BC1D0_CakeFactory);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1E_CakeFactory/1B8DF0", D_80107CF4_1BE2E4_CakeFactory);
 

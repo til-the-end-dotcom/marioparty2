@@ -1,6 +1,16 @@
 #include "common.h"
 #include "types.h"
 
+extern s16 D_8010A25E_218BFE_BumperBalls;
+extern u16 D_8010A260_218C00_BumperBalls;
+extern u16 D_8010A264_218C04_BumperBalls;
+extern u16 D_8010A266_218C06_BumperBalls;
+extern s32 D_8010A294_218C34_BumperBalls;
+extern s32 D_8010A298_218C38_BumperBalls;
+extern u16 D_8010A562_218F02_BumperBalls;
+
+void func_80102CB0_211650_BumperBalls(omObjData *);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0A0_218A40_BumperBalls);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0AC_218A4C_BumperBalls);
@@ -38,7 +48,16 @@ f32 func_8002DB3C_2E73C(f32, f32, MinigameVtx16 *, MinigameVtx16 *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80102800_2111A0_BumperBalls);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80102C5C_2115FC_BumperBalls);
+void func_80102C5C_2115FC_BumperBalls(omObjData *obj) {
+    D_8010A562_218F02_BumperBalls = 0;
+    D_8010A298_218C38_BumperBalls = 0;
+    D_8010A294_218C34_BumperBalls = 0;
+    D_8010A266_218C06_BumperBalls = 60;
+    D_8010A264_218C04_BumperBalls = 30;
+    D_8010A25E_218BFE_BumperBalls = 0;
+    D_8010A260_218C00_BumperBalls = 4;
+    obj->func = func_80102CB0_211650_BumperBalls;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80102CB0_211650_BumperBalls);
 
@@ -50,7 +69,10 @@ void func_80103414_211DB4_BumperBalls(void *ptr) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80103430_211DD0_BumperBalls);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_8010351C_211EBC_BumperBalls);
+void func_8010351C_211EBC_BumperBalls(omObjData *obj) {
+    func_80018A98_19698(0x3A0007, 0x69D);
+    func_801035AC_211F4C_BumperBalls(obj, 0);
+}
 
 void func_80103558_211EF8_BumperBalls(omObjData *obj) {
     func_801035AC_211F4C_BumperBalls(obj, 1);
