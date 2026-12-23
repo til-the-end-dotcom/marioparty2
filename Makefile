@@ -129,6 +129,11 @@ $(BUILD_DIR)/src/936F0.c.o: OPTFLAGS := -O0 -Wa,-g
 # libm: IDO 5.3
 IDO_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,B7A90 B7B50 B7EB0 B81D0 B8490 B8640 B87C0 B8920 B8AC0 B8C00 B8C70 B8CD0 B8FC0)
 
+# libleo and driverom: IDO 5.3 with -mips2 (branch-likely instructions)
+LEO_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,978F0 995C0 99690 997E0 9B990 9BAF0 9BBE0 9BE10 9BFD0 9C410 9C540)
+$(IDO_OBJECTS): IDO_MIPS := -mips1
+$(LEO_OBJECTS): IDO_MIPS := -mips2
+
 all: $(ROM)
 
 -include $(DEPENDS)
@@ -169,11 +174,11 @@ $(BUILD_DIR)/src/%.c.o: src/%.c
 	@$(STRIP) $@ -N dummy-symbol-name
 
 # Compile the libm files with IDO 5.3
-$(IDO_OBJECTS): $(BUILD_DIR)/%.c.o: %.c
+$(IDO_OBJECTS) $(LEO_OBJECTS): $(BUILD_DIR)/%.c.o: %.c
 	@$(PRINT)$(GREEN)Compiling C file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
 	@mkdir -p $(dir $@)
 	@$(CC_HOST) $(CFLAGS_CHECK) $(CPPFLAGS) -MMD -MP -MT $@ -MF $@.d -I include/ $<
-	$(V)$(IDO_CC) -O2 -G0 -mips1 -non_shared -Xcpluscomm -Wab,-r4300_mul $(CPPFLAGS) -c -o $@ $<
+	$(V)$(IDO_CC) -O2 -G0 $(IDO_MIPS) -non_shared -Xcpluscomm -Wab,-r4300_mul $(CPPFLAGS) -c -o $@ $<
 
 # Assemble .s files with modern gnu as
 $(BUILD_DIR)/asm/%.s.o: asm/%.s
