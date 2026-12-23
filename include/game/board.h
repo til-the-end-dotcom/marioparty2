@@ -2,6 +2,8 @@
 #define _GAME_BOARD_H
 
 #include "common.h"
+#include "game/object.h"
+#include "functions.h"
 #include "math.h"
 #include "game/data.h"
 #include "game/malloc.h"
