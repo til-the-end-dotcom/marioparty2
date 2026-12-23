@@ -276,7 +276,7 @@ INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000BFF0_CBF0);
 
 INCLUDE_ASM("asm/nonmatchings/C8E0", func_8000C004_CC04);
 
-void func_8000C018_CC18(u8 arg0) {
+void func_8000C018_CC18(u16 arg0) {
     D_800BF794_C0394 = arg0;
 }
 
