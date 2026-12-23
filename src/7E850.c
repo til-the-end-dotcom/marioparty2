@@ -50,16 +50,14 @@ extern OSMesg D_800ECB20_ED720[];
 extern OSMesg D_800ECB28_ED728[];
 #define SCHED_STACK_SIZE 0x80 // in u64
 
-typedef struct {
-    /* 0x000 */ OSThread thread;
-    /* 0x1B0 */ u64 stack[SCHED_STACK_SIZE];
-} SchedThread; // size: 0x5B0
-
-extern SchedThread D_800EB9C0_EC5C0;
+extern OSThread D_800EB9C0_EC5C0;
+extern u64 D_800EBB70_EC770[SCHED_STACK_SIZE];
 void func_8007E638_7F238(void);
-extern SchedThread D_800EBF70_ECB70;
+extern OSThread D_800EBF70_ECB70;
+extern u64 D_800EC120_ECD20[SCHED_STACK_SIZE];
 extern s32 D_800CF0AC_CFCAC;
-extern SchedThread D_800EC520_ED120;
+extern OSThread D_800EC520_ED120;
+extern u64 D_800EC6D0_ED2D0[SCHED_STACK_SIZE];
 extern u8 D_800EB900_EC500;
 extern u8 D_800FD420_FE020[];
 
@@ -121,7 +119,37 @@ void func_8007E260_7EE60(void) {
     osSetEventMesg(OS_EVENT_PRENMI, &D_800EB918_EC518, (OSMesg)0x29D);
 }
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E2A0_7EEA0);
+void func_8007E2A0_7EEA0(u8 mode, u8 retrace) {
+    D_800FA6F8_FB2F8 = retrace;
+    D_800F9290_F9E90 = 0;
+    D_800FA65C_FB25C = 0;
+    D_800FDC6C_FE86C = 0;
+    D_800EB910_EC510 = NULL;
+    D_800ECAD0_ED6D0 = NULL;
+    D_800ECAD4_ED6D4 = NULL;
+    D_800ECAD8_ED6D8 = 0;
+    D_800ECB00_ED700 = 0;
+    osCreateViManager(OS_PRIORITY_VIMGR);
+    osViSetMode(&D_800CDF10_CEB10[mode]);
+    osViSetYScale(1.0f);
+    osViBlack(1);
+    osCreateMesgQueue(&D_800EB950_EC550, D_800EB968_EC568, 8);
+    osCreateMesgQueue(&D_800EB988_EC588, D_800EB9A0_EC5A0, 8);
+    osCreateMesgQueue(&D_800F8F68_F9B68, D_800ECAE0_ED6E0, 8);
+    osCreateMesgQueue(&D_800ECB08_ED708, D_800ECB20_ED720, 1);
+    osCreateMesgQueue(&D_800F8F40_F9B40, D_800ECB28_ED728, 8);
+    osViSetEvent(&D_800EB918_EC518, (OSMesg)0x29A, retrace);
+    osSetEventMesg(OS_EVENT_SP, &D_800EB950_EC550, (OSMesg)0x29B);
+    osSetEventMesg(OS_EVENT_DP, &D_800EB988_EC588, (OSMesg)0x29C);
+    osCreateThread(&D_800EB9C0_EC5C0, 0x13, (void (*)(void *))func_8007E638_7F238, NULL, D_800EBB70_EC770 + SCHED_STACK_SIZE, 0x78);
+    osStartThread(&D_800EB9C0_EC5C0);
+    while (D_800CF0AC_CFCAC != 0) {
+    }
+    osCreateThread(&D_800EBF70_ECB70, 0x12, (void (*)(void *))func_8007E754_7F354, NULL, D_800EC120_ECD20 + SCHED_STACK_SIZE, 0x6F);
+    osStartThread(&D_800EBF70_ECB70);
+    osCreateThread(&D_800EC520_ED120, 0x11, (void (*)(void *))func_8007E8D4_7F4D4, NULL, D_800EC6D0_ED2D0 + SCHED_STACK_SIZE, 0x65);
+    osStartThread(&D_800EC520_ED120);
+}
 
 void func_8007E4D4_7F0D4(SchedClient *c, OSMesgQueue *mq, s32 mask) {
     OSIntMask prevMask = osSetIntMask(1);
