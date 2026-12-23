@@ -1,17 +1,11 @@
 #include "common.h"
+#include "game/mgactor.h"
 #include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
 
 #define IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
 #define WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
-
-typedef struct UnkActor {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x2A];
-    /* 0x2E */ s16 unk2E;
-    /* 0x30 */ char unk30[0x18];
-} UnkActor;
 
 extern omObjData *D_80107AC0_126A00_RakinEmIn;
 extern omObjData *D_80107370_1262B0_RakinEmIn;

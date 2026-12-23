@@ -3,6 +3,7 @@
 #include "game/mgplayer.h"
 #include "game/mgobj.h"
 #include "types.h"
+#include "game/mgactor.h"
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
@@ -33,6 +34,7 @@ void func_80109538_1FDED8_RollCall(omObjData *obj);
 void func_80108D6C_1FD70C_RollCall(omObjData *obj);
 extern RollCallObj D_8010A5B0_1FEF50_RollCall[];
 extern const s16 D_8010A490_1FEE30_RollCall[];
+extern s16 D_8010A540_1FEEE0_RollCall[];
 
 void func_80102800_1F71A0_RollCall(void) {
     func_80109660_1FE000_RollCall();
@@ -399,6 +401,43 @@ void func_80109994_1FE334_RollCall(Vec *from, Vec *to, Vec *out) {
     out->x = len;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109D10_1FE6B0_RollCall);
+void func_80109D10_1FE6B0_RollCall(void) {
+    UnkActor *actor = D_8010A5B0_1FEF50_RollCall;
+    u32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80109D94_1FE734_RollCall);
+    for (i = 0; i < 100; i++, actor++) {
+        actor->obj = NULL;
+        actor->unk04 = 0;
+        actor->unk08 = 0.0f;
+        actor->unk0C = 0.0f;
+        actor->unk10 = 0.0f;
+        actor->unk14 = 0.0f;
+        actor->unk18 = 0.0f;
+        actor->unk1C = 0.0f;
+        actor->unk20[0] = 0;
+        actor->unk20[1] = 0;
+        actor->unk20[2] = 0;
+        actor->unk20[3] = 0;
+        actor->unk20[4] = 0;
+        actor->unk20[5] = 0;
+        actor->unk20[6] = 0;
+        actor->unk2E = 0;
+        actor->unk30[0] = 0;
+        actor->unk30[1] = 0;
+        actor->unk30[2] = 0;
+        actor->unk30[3] = 0;
+        actor->unk38[0] = 0;
+        actor->unk38[1] = 0;
+        actor->unk38[2] = 0;
+        actor->unk38[3] = 0;
+    }
+}
+
+void func_80109D94_1FE734_RollCall(void) {
+    s16 *anim = D_8010A540_1FEEE0_RollCall;
+    u32 i;
+
+    for (i = 0; i < 50; i++) {
+        *anim++ = -1;
+    }
+}

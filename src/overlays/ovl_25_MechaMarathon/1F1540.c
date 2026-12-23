@@ -1,11 +1,7 @@
 #include "common.h"
+#include "game/mgactor.h"
 #include "game/mgplayer.h"
 #include "engine/graphics.h"
-
-typedef struct UnkActor {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x44];
-} UnkActor;
 
 extern omObjData *D_80108758_1F7498_MechaMarathon;
 extern omObjData *D_801087A0_1F74E0_MechaMarathon;

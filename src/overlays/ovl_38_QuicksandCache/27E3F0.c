@@ -1,7 +1,10 @@
 #include "common.h"
 #include "game/mgobj.h"
+#include "game/mgactor.h"
 
 void func_80107410_27EF40_QuicksandCache(omObjData *);
+extern UnkActor D_801079E0_27F510_QuicksandCache[];
+extern s16 D_80107F80_27FAB0_QuicksandCache[];
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", D_80107910_27F440_QuicksandCache);
 
@@ -46,9 +49,46 @@ void func_80106F14_27EA44_QuicksandCache(omObjData *obj) {
     obj->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", func_80106FC4_27EAF4_QuicksandCache);
+void func_80106FC4_27EAF4_QuicksandCache(void) {
+    UnkActor *actor = D_801079E0_27F510_QuicksandCache;
+    u32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", func_80107048_27EB78_QuicksandCache);
+    for (i = 0; i < 20; i++, actor++) {
+        actor->obj = NULL;
+        actor->unk04 = 0;
+        actor->unk08 = 0.0f;
+        actor->unk0C = 0.0f;
+        actor->unk10 = 0.0f;
+        actor->unk14 = 0.0f;
+        actor->unk18 = 0.0f;
+        actor->unk1C = 0.0f;
+        actor->unk20[0] = 0;
+        actor->unk20[1] = 0;
+        actor->unk20[2] = 0;
+        actor->unk20[3] = 0;
+        actor->unk20[4] = 0;
+        actor->unk20[5] = 0;
+        actor->unk20[6] = 0;
+        actor->unk2E = 0;
+        actor->unk30[0] = 0;
+        actor->unk30[1] = 0;
+        actor->unk30[2] = 0;
+        actor->unk30[3] = 0;
+        actor->unk38[0] = 0;
+        actor->unk38[1] = 0;
+        actor->unk38[2] = 0;
+        actor->unk38[3] = 0;
+    }
+}
+
+void func_80107048_27EB78_QuicksandCache(void) {
+    s16 *anim = D_80107F80_27FAB0_QuicksandCache;
+    u32 i;
+
+    for (i = 0; i < 50; i++) {
+        *anim++ = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_QuicksandCache/27E3F0", func_80107074_27EBA4_QuicksandCache);
 

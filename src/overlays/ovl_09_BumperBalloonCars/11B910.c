@@ -3,6 +3,7 @@
 #include "engine/graphics.h"
 #include "types.h"
 #include "game/gamemes.h"
+#include "game/mgactor.h"
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
@@ -48,6 +49,8 @@ extern const s16 D_801085F0_121700_BumperBalloonCars[];
 void func_80107BB8_120CC8_BumperBalloonCars(omObjData *);
 void func_80106CEC_11FDFC_BumperBalloonCars(omObjData *);
 extern HuSprite_Unk84_Struct *D_801086C4_1217D4_BumperBalloonCars;
+extern UnkActorCar D_801086E0_1217F0_BumperBalloonCars[];
+extern s16 D_80108658_121768_BumperBalloonCars[];
 
 void func_80102800_11B910_BumperBalloonCars(void) {
     func_80107CCC_120DDC_BumperBalloonCars();
@@ -331,6 +334,55 @@ void func_80108084_121194_BumperBalloonCars(Vec *from, Vec *to, Vec *out) {
     out->x = len;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80108400_121510_BumperBalloonCars);
+void func_80108400_121510_BumperBalloonCars(void) {
+    UnkActorCar *actor = D_801086E0_1217F0_BumperBalloonCars;
+    u32 i;
+    u32 j;
+    u32 k;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801084F4_121604_BumperBalloonCars);
+    for (i = 0; i < 50; i++, actor++) {
+        actor->obj = NULL;
+        actor->unk04 = 0;
+        actor->unk08 = 0.0f;
+        actor->unk0C = 0.0f;
+        actor->unk10 = 0.0f;
+        actor->unk14 = 0.0f;
+        actor->unk18 = 0.0f;
+        actor->unk1C = 0.0f;
+        actor->unk70[0] = 0;
+        actor->unk70[1] = 0;
+        actor->unk70[2] = 0;
+        actor->unk70[3] = 0;
+        actor->unk70[4] = 0;
+        actor->unk70[5] = 0;
+        actor->unk70[6] = 0;
+        actor->unk7E = 0;
+        actor->unk80[0] = 0;
+        actor->unk80[1] = 0;
+        actor->unk80[2] = 0;
+        actor->unk80[3] = 0;
+        actor->unk88[0] = 0;
+        actor->unk88[1] = 0;
+        actor->unk88[2] = 0;
+        actor->unk88[3] = 0;
+        actor->unk2C = 0;
+        for (j = 0; j < 2; j++) {
+            actor->unk20[j] = 0;
+            actor->unk24[j] = 0;
+        }
+        for (j = 0; j < 4; j++) {
+            for (k = 0; k < 4; k++) {
+                actor->unk30[j][k] = 0.0f;
+            }
+        }
+    }
+}
+
+void func_801084F4_121604_BumperBalloonCars(void) {
+    s16 *anim = D_80108658_121768_BumperBalloonCars;
+    u32 i;
+
+    for (i = 0; i < 50; i++) {
+        *anim++ = -1;
+    }
+}
