@@ -31,7 +31,59 @@ ViCtxVM_ *__osViGetCurrentContext(void);
 void __osViSwapContext(void);
 void viMgrMain(void *arg);
 
-INCLUDE_ASM("asm/nonmatchings/A76B0", osCreateViManager);
+extern u32 D_800CDF0C_CEB0C;
+extern ViDevMgr_ D_800CDEF0_CEAF0;
+extern OSIoMesg D_800F5F38_F6B38;
+extern OSMesg D_800F5F08_F6B08[];
+extern OSMesgQueue D_800F5EF0_F6AF0;
+extern OSIoMesg D_800F5F20_F6B20;
+extern OSThread D_800F4D38_F5938;
+extern u64 D_800F4EF0_F5AF0[];
+
+void __osTimerServicesInit(void);
+void __osViInit(void);
+
+void osCreateViManager(OSPri pri) {
+    u32 savedMask;
+    OSPri oldPri;
+    OSPri myPri;
+
+    if (D_800CDEF0_CEAF0.active) {
+        return;
+    }
+    __osTimerServicesInit();
+    D_800CDF0C_CEB0C = 0;
+    osCreateMesgQueue(&D_800F5EF0_F6AF0, D_800F5F08_F6B08, 5);
+    D_800F5F20_F6B20.hdr.type = 13;
+    D_800F5F20_F6B20.hdr.pri = 0;
+    D_800F5F20_F6B20.hdr.retQueue = NULL;
+    D_800F5F38_F6B38.hdr.type = 14;
+    D_800F5F38_F6B38.hdr.pri = 0;
+    D_800F5F38_F6B38.hdr.retQueue = NULL;
+    osSetEventMesg(7, &D_800F5EF0_F6AF0, &D_800F5F20_F6B20);
+    osSetEventMesg(3, &D_800F5EF0_F6AF0, &D_800F5F38_F6B38);
+    oldPri = -1;
+    myPri = osGetThreadPri(NULL);
+    if (myPri < pri) {
+        oldPri = myPri;
+        osSetThreadPri(NULL, pri);
+    }
+    savedMask = __osDisableInt();
+    D_800CDEF0_CEAF0.active = 1;
+    D_800CDEF0_CEAF0.thread = &D_800F4D38_F5938;
+    D_800CDEF0_CEAF0.cmdQueue = &D_800F5EF0_F6AF0;
+    D_800CDEF0_CEAF0.evtQueue = &D_800F5EF0_F6AF0;
+    D_800CDEF0_CEAF0.acsQueue = NULL;
+    D_800CDEF0_CEAF0.dma = NULL;
+    D_800CDEF0_CEAF0.edma = NULL;
+    osCreateThread(&D_800F4D38_F5938, 0, viMgrMain, &D_800CDEF0_CEAF0, &D_800F4EF0_F5AF0[0x200], pri);
+    __osViInit();
+    osStartThread(&D_800F4D38_F5938);
+    __osRestoreInt(savedMask);
+    if (oldPri != -1) {
+        osSetThreadPri(NULL, oldPri);
+    }
+}
 
 void viMgrMain(void *arg) {
     ViCtxVM_ *vc;
