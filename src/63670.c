@@ -249,7 +249,35 @@ void func_80063950_64550(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/63670", func_80063BBC_647BC);
+void func_80063BBC_647BC(s16 arg0) {
+    switch (--arg0) {
+        case 3:
+            func_8007959C_7A19C(0x334);
+            break;
+        case 0:
+            func_8007959C_7A19C(0x316);
+            break;
+        case 1:
+            func_8007959C_7A19C(0x317);
+            break;
+        case 11:
+            func_8007959C_7A19C(0x344);
+            break;
+        case 4:
+        case 5:
+            func_8007959C_7A19C(0x371);
+            break;
+        case 8:
+            func_8007959C_7A19C(0x372);
+            break;
+        case 6:
+            func_8007959C_7A19C(0x373);
+            break;
+        case 13:
+            func_8007959C_7A19C(0x341);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/63670", func_80063C40_64840);
 
@@ -432,7 +460,33 @@ void func_800670BC_67CBC(Vec *arg0) {
     func_80053980_54580(temp_f22);
 }
 
-INCLUDE_ASM("asm/nonmatchings/63670", func_80067170_67D70);
+void func_80067170_67D70(s16 playerIndex, s16 vibrationStrength) {
+    if (playerIndex == CUR_PLAYER) {
+        playerIndex = GetCurrentPlayerIndex();
+    }
+    if (playerIndex != 4) {
+        switch (vibrationStrength) {
+            case 0:
+                func_80079D10_7A910(playerIndex, 5, 0, 5);
+                break;
+            case 1:
+                func_80079D10_7A910(playerIndex, 2, 3, 10);
+                break;
+            case 2:
+                func_80079D10_7A910(playerIndex, 10, 0, 10);
+                break;
+            case 3:
+                func_80079D10_7A910(playerIndex, 2, 2, 20);
+                break;
+            case 4:
+                func_80079D10_7A910(playerIndex, 20, 0, 20);
+                break;
+            case 5:
+                func_80079D10_7A910(playerIndex, 30, 0, 30);
+                break;
+        }
+    }
+}
 
 void func_8006727C_67E7C(void) {
     UnkVibrateProcess* temp_s0;
