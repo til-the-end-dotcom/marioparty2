@@ -35,7 +35,6 @@ void func_801036AC_11C7BC_BumperBalloonCars(omObjData *);
 void func_80103F6C_11D07C_BumperBalloonCars(omObjData *);
 void func_801028FC_11BA0C_BumperBalloonCars(omObjData *);
 void func_80103BDC_11CCEC_BumperBalloonCars(omObjData *obj);
-void func_8000C018_CC18(u16);
 
 extern CogsSlotFull84 D_80108FC8_1220D8_BumperBalloonCars[];
 extern omObjData *D_8010A59C_1236AC_BumperBalloonCars;

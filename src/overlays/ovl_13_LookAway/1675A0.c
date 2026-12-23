@@ -28,7 +28,6 @@ void func_80102CE8_167A88_LookAway(omObjData *);
 void func_80102FD8_167D78_LookAway(Gfx **gfxp);
 void func_80105D3C_16AADC_LookAway(omObjData *obj);
 void func_80105F4C_16ACEC_LookAway(omObjData *obj);
-void func_8000C018_CC18(u16);
 
 extern u16 D_8010163C_10223C[4];
 extern CogsSlotFull84 D_80106E38_16BBD8_LookAway[];

@@ -71,7 +71,6 @@ void func_801028FC_1C6CAC_MagnetCarta(omObjData *);
 void func_80103064_1C7414_MagnetCarta(omObjData *);
 void func_80104490_1C8840_MagnetCarta(omObjData *obj);
 void func_80104970_1C8D20_MagnetCarta(omObjData *);
-void func_8000C018_CC18(u16);
 
 extern CogsSlotFull84 D_8010D920_1D1CD0_MagnetCarta[];
 extern omObjData *D_8010DBC8_1D1F78_MagnetCarta;

@@ -49,7 +49,6 @@ void func_8010BEA4_179834_LightsOut(omObjData *);
 void func_801028FC_17028C_LightsOut(omObjData *);
 void func_80102CF0_170680_LightsOut(omObjData *);
 void func_8010AAAC_17843C_LightsOut(omObjData *obj);
-void func_8000C018_CC18(u16);
 
 extern CoconutConkWork D_8010D9C0_17B350_LightsOut[50];
 extern CoconutConkWork D_8010D138_17AAC8_LightsOut[50];

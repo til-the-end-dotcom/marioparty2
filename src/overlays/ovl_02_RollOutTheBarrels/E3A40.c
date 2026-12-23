@@ -60,7 +60,6 @@ void func_8010DD10_EEF50_RollOutTheBarrels(void);
 void func_8010E260_EF4A0_RollOutTheBarrels(void);
 void func_801039F0_E4C30_RollOutTheBarrels(void);
 void func_80105AD8_E6D18_RollOutTheBarrels(omObjData *);
-void func_8000C018_CC18(u8);
 
 extern omObjData *D_80112D3C_F3F7C_RollOutTheBarrels;
 extern s16 D_80112DBC_F3FFC_RollOutTheBarrels;
