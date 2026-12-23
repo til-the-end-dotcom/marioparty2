@@ -1,27 +1,275 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 #include "types.h"
-
-typedef s32 (*ALSetParam)(void *, s32, void *);
-
-typedef struct ALFilter_s {
-    /* 0x00 */ struct ALFilter_s *source;
-    /* 0x04 */ void *handler;
-    /* 0x08 */ ALSetParam setParam;
-    /* 0x0C */ s16 inp;
-    /* 0x0E */ s16 outp;
-    /* 0x10 */ s32 type;
-} ALFilter;
 
 f32 func_800AA74C_AB34C(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 inline f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr);
 s16 func_800AA4CC_AB0CC(f64 vol, f64 tgt, s32 count, u16 *ratel);
 
-INCLUDE_ASM("asm/nonmatchings/AA720", func_800A9B20_AA720);
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ void *state;
+    /* 0x18 */ s16 pan;
+    /* 0x1A */ s16 volume;
+    /* 0x1C */ s16 cvolL;
+    /* 0x1E */ s16 cvolR;
+    /* 0x20 */ s16 dryamt;
+    /* 0x22 */ s16 wetamt;
+    /* 0x24 */ u16 lratl;
+    /* 0x26 */ s16 lratm;
+    /* 0x28 */ s16 ltgt;
+    /* 0x2A */ u16 rratl;
+    /* 0x2C */ s16 rratm;
+    /* 0x2E */ s16 rtgt;
+    /* 0x30 */ s32 delta;
+    /* 0x34 */ s32 segEnd;
+    /* 0x38 */ s32 first;
+    /* 0x3C */ ALParam *ctrlList;
+    /* 0x40 */ ALParam *ctrlTail;
+    /* 0x44 */ ALFilter **sources;
+    /* 0x48 */ s32 motion;
+} ALEnvMixer;
 
-INCLUDE_ASM("asm/nonmatchings/AA720", func_800AA020_AAC20);
+extern s16 D_800CF250_CFE50[];
 
-INCLUDE_ASM("asm/nonmatchings/AA720", func_800AA0F4_AACF4);
+Acmd *func_800AA0F4_AACF4(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+
+void func_800A1418_A2018(ALParam *param);
+
+Acmd *func_800A9B20_AA720(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+    s16 inp;
+    s32 lastOffset;
+    s32 thisOffset = sampleOffset;
+    s32 samples;
+    s16 loutp = 0;
+    s32 fVol;
+    ALParam *thisParam;
+
+    inp = 0;
+
+    while (e->ctrlList != NULL) {
+        lastOffset = thisOffset;
+        thisOffset = e->ctrlList->delta;
+        samples = thisOffset - lastOffset;
+        if (samples > outCount) {
+            break;
+        }
+
+        switch (e->ctrlList->type) {
+            case AL_FILTER_START_VOICE_ALT: {
+                ALStartParamAlt *param = (ALStartParamAlt *)e->ctrlList;
+                ALFilter *f = (ALFilter *)e;
+                s32 tmp;
+
+                if (param->unity) {
+                    (*f->setParam)(f, AL_FILTER_SET_UNITY_PITCH, 0);
+                }
+
+                (*f->setParam)(f, AL_FILTER_SET_WAVETABLE, param->wave);
+                (*f->setParam)(f, AL_FILTER_START, 0);
+
+                e->first = 1;
+                e->delta = 0;
+                e->segEnd = param->samples;
+
+                tmp = ((s32)param->volume * (s32)param->volume) >> 15;
+                e->volume = (s16)tmp;
+                e->pan = param->pan;
+                e->dryamt = D_800CF250_CFE50[param->fxMix];
+                e->wetamt = D_800CF250_CFE50[128 - param->fxMix - 1];
+
+                if (param->samples) {
+                    e->cvolL = 1;
+                    e->cvolR = 1;
+                } else {
+                    e->cvolL = (e->volume * D_800CF250_CFE50[e->pan]) >> 15;
+                    e->cvolR = (e->volume * D_800CF250_CFE50[128 - e->pan - 1]) >> 15;
+                }
+
+                if (f->source) {
+                    union {
+                        f32 f;
+                        s32 i;
+                    } data;
+
+                    data.f = param->pitch;
+                    (*f->source->setParam)(f->source, AL_FILTER_SET_PITCH, (void *)data.i);
+                }
+            } break;
+
+            case AL_FILTER_SET_FXAMT:
+            case AL_FILTER_SET_PAN:
+            case AL_FILTER_SET_VOLUME:
+                ptr = func_800AA0F4_AACF4(e, &inp, &loutp, samples, sampleOffset, ptr);
+
+                if (e->delta >= e->segEnd) {
+                    e->ltgt = (e->volume * D_800CF250_CFE50[e->pan]) >> 15;
+                    e->rtgt = (e->volume * D_800CF250_CFE50[128 - e->pan - 1]) >> 15;
+                    e->delta = e->segEnd;
+                    e->cvolL = e->ltgt;
+                    e->cvolR = e->rtgt;
+                } else {
+                    e->cvolL = func_800AA74C_AB34C(e->cvolL, e->delta, e->lratm, e->lratl);
+                    e->cvolR = func_800AA74C_AB34C(e->cvolR, e->delta, e->rratm, e->rratl);
+                }
+
+                if (e->cvolL == 0) {
+                    e->cvolL = 1;
+                }
+                if (e->cvolR == 0) {
+                    e->cvolR = 1;
+                }
+
+                if (e->ctrlList->type == AL_FILTER_SET_PAN) {
+                    e->pan = (s16)e->ctrlList->data.i;
+                }
+
+                if (e->ctrlList->type == AL_FILTER_SET_VOLUME) {
+                    e->delta = 0;
+                    fVol = (e->ctrlList->data.i);
+                    fVol = (fVol * fVol) >> 15;
+                    e->volume = (s16)fVol;
+                    e->segEnd = e->ctrlList->moredata.i;
+                }
+
+                if (e->ctrlList->type == AL_FILTER_SET_FXAMT) {
+                    e->dryamt = D_800CF250_CFE50[e->ctrlList->data.i];
+                    e->wetamt = D_800CF250_CFE50[128 - e->ctrlList->data.i - 1];
+                }
+
+                e->first = 1;
+                break;
+
+            case AL_FILTER_START_VOICE: {
+                ALStartParam *sp = (ALStartParam *)e->ctrlList;
+
+                if (sp->unity) {
+                    (*e->filter.setParam)(&e->filter, AL_FILTER_SET_UNITY_PITCH, 0);
+                }
+
+                (*e->filter.setParam)(&e->filter, AL_FILTER_SET_WAVETABLE, sp->wave);
+                (*e->filter.setParam)(&e->filter, AL_FILTER_START, 0);
+            } break;
+
+            case AL_FILTER_STOP_VOICE:
+                ptr = func_800AA0F4_AACF4(e, &inp, &loutp, samples, sampleOffset, ptr);
+                (*e->filter.setParam)(&e->filter, AL_FILTER_RESET, 0);
+                break;
+
+            case AL_FILTER_FREE_VOICE: {
+                ALSynth *drvr = &D_800CDE50_CEA50->drvr;
+                ALFreeParam *param = (ALFreeParam *)e->ctrlList;
+
+                param->pvoice->offset = 0;
+                func_800A1484_A2084(drvr, param->pvoice);
+            } break;
+
+            default:
+                ptr = func_800AA0F4_AACF4(e, &inp, &loutp, samples, sampleOffset, ptr);
+                (*e->filter.setParam)(&e->filter, e->ctrlList->type, (void *)e->ctrlList->data.i);
+                break;
+        }
+
+        loutp += (samples << 1);
+        outCount -= samples;
+
+        thisParam = e->ctrlList;
+        e->ctrlList = e->ctrlList->next;
+        if (e->ctrlList == NULL) {
+            e->ctrlTail = NULL;
+        }
+
+        func_800A1418_A2018(thisParam);
+    }
+
+    ptr = func_800AA0F4_AACF4(e, &inp, &loutp, outCount, sampleOffset, ptr);
+
+    if (e->delta > e->segEnd) {
+        e->delta = e->segEnd;
+    }
+
+    return ptr;
+}
+
+s32 func_800AA020_AAC20(void *filter, s32 paramID, void *param) {
+    ALFilter *f = (ALFilter *)filter;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+
+    switch (paramID) {
+        case AL_FILTER_ADD_UPDATE:
+            if (e->ctrlTail) {
+                e->ctrlTail->next = (ALParam *)param;
+            } else {
+                e->ctrlList = (ALParam *)param;
+            }
+            e->ctrlTail = (ALParam *)param;
+            break;
+        case AL_FILTER_RESET:
+            e->first = 1;
+            e->motion = AL_STOPPED;
+            e->volume = 1;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_RESET, param);
+            }
+            break;
+        case AL_FILTER_START:
+            e->motion = AL_PLAYING;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_START, param);
+            }
+            break;
+        case AL_FILTER_SET_SOURCE:
+            f->source = (ALFilter *)param;
+            break;
+        default:
+            if (f->source) {
+                (*f->source->setParam)(f->source, paramID, param);
+            }
+            break;
+    }
+    return 0;
+}
+
+Acmd *func_800AA0F4_AACF4(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+    ALFilter *source = e->filter.source;
+
+    if (e->motion != AL_PLAYING || !outCount) {
+        return ptr;
+    }
+
+    ptr = (*source->handler)(source, inp, outCount, sampleOffset, p);
+
+    aSetBuffer(ptr++, A_MAIN, *inp, 0x440 + *outp, outCount << 1);
+    aSetBuffer(ptr++, A_AUX, 0x580 + *outp, 0x6C0 + *outp, 0x800 + *outp);
+
+    if (e->first) {
+        e->first = 0;
+
+        e->ltgt = (e->volume * D_800CF250_CFE50[e->pan]) >> 15;
+        e->lratm = func_800AA4CC_AB0CC((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &(e->lratl));
+        e->rtgt = (e->volume * D_800CF250_CFE50[128 - e->pan - 1]) >> 15;
+        e->rratm = func_800AA4CC_AB0CC((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &(e->rratl));
+
+        aSetVolume(ptr++, A_VOL | A_LEFT, e->cvolL, 0, 0);
+        aSetVolume(ptr++, A_VOL | A_RIGHT, e->cvolR, 0, 0);
+        aSetVolume(ptr++, A_RATE | A_LEFT, e->ltgt, e->lratm, e->lratl);
+        aSetVolume(ptr++, A_RATE | A_RIGHT, e->rtgt, e->rratm, e->rratl);
+        aSetVolume(ptr++, A_AUX, e->dryamt, 0, e->wetamt);
+        aEnvMixer(ptr++, A_INIT | A_AUX, osVirtualToPhysical(e->state));
+    } else {
+        aEnvMixer(ptr++, A_CONTINUE | A_AUX, osVirtualToPhysical(e->state));
+    }
+
+    *inp += (outCount << 1);
+    e->delta += outCount;
+
+    return ptr;
+}
 
 inline f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr) {
     f64 absvalue;

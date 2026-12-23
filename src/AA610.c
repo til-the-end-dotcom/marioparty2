@@ -1,23 +1,6 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 #include "types.h"
-
-typedef Acmd *(*ALCmdHandler)(void *, s16 *, s32, s32, Acmd *);
-
-typedef struct ALFilter_s {
-    /* 0x00 */ struct ALFilter_s *source;
-    /* 0x04 */ ALCmdHandler handler;
-    /* 0x08 */ void *setParam;
-    /* 0x0C */ s16 inp;
-    /* 0x0E */ s16 outp;
-    /* 0x10 */ s32 type;
-} ALFilter;
-
-typedef struct ALAuxBus_s {
-    /* 0x00 */ ALFilter filter;
-    /* 0x14 */ s32 sourceCount;
-    /* 0x18 */ s32 maxSources;
-    /* 0x1C */ ALFilter **sources;
-} ALAuxBus;
 
 #define AL_AUX_L_OUT 0x6C0
 

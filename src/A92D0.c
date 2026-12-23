@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 #include "types.h"
 
 typedef struct {
@@ -89,6 +90,54 @@ typedef struct {
     /* 0x2C */ s32 first;
 } ALLowPass;
 
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ void *state;
+    /* 0x18 */ f32 ratio;
+    /* 0x1C */ s32 upitch;
+    /* 0x20 */ f32 delta;
+    /* 0x24 */ s32 first;
+    /* 0x28 */ void *ctrlList;
+    /* 0x2C */ void *ctrlTail;
+    /* 0x30 */ s32 motion;
+} ALFxResampler;
+
+typedef struct {
+    /* 0x00 */ u32 input;
+    /* 0x04 */ u32 output;
+    /* 0x08 */ s16 ffcoef;
+    /* 0x0A */ s16 fbcoef;
+    /* 0x0C */ s16 gain;
+    /* 0x10 */ f32 rsinc;
+    /* 0x14 */ f32 rsval;
+    /* 0x18 */ f32 rsdelta;
+    /* 0x1C */ f32 rsgain;
+    /* 0x20 */ ALLowPass *lp;
+    /* 0x24 */ ALFxResampler *rs;
+} ALDelay;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s16 *base;
+    /* 0x18 */ s16 *input;
+    /* 0x1C */ u32 length;
+    /* 0x20 */ ALDelay *delay;
+    /* 0x24 */ u8 section_count;
+    /* 0x28 */ void *paramHdl;
+} ALFx;
+
+extern s32 D_800CF0C0_CFCC0[];
+extern s32 D_800CF128_CFD28[];
+extern s32 D_800CF1B0_CFDB0[];
+extern s32 D_800CF1D8_CFDD8[];
+extern s32 D_800CF200_CFE00[];
+extern s32 D_800CF228_CFE28[];
+
+inline void func_800A86D0_A92D0(ALLowPass *lp);
+Acmd *func_800AAC10_AB810(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+s32 func_800AAF84_ABB84(void *filter, s32 paramID, void *param);
+s32 func_800AAF98_ABB98(void *filter, s32 paramID, void *param);
+
 inline void func_800A86D0_A92D0(ALLowPass *lp) {
     s32 i, temp;
     s16 fc;
@@ -112,7 +161,87 @@ inline void func_800A86D0_A92D0(ALLowPass *lp) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/A92D0", func_800A8774_A9374);
+void func_800A8774_A9374(ALFx *r, ALSynConfig *c, ALHeap *hp) {
+    u16 i, j, k;
+    s32 *param = 0;
+    ALFilter *f = (ALFilter *)r;
+    ALDelay *d;
+
+    func_800AA7D0_AB3D0(r, 0, func_800AAF84_ABB84, AL_FX);
+    f->handler = func_800AAC10_AB810;
+    r->paramHdl = func_800AAF98_ABB98;
+
+    switch (c->fxType) {
+        case AL_FX_SMALLROOM:
+            param = D_800CF0C0_CFCC0;
+            break;
+        case AL_FX_BIGROOM:
+            param = D_800CF128_CFD28;
+            break;
+        case AL_FX_ECHO:
+            param = D_800CF1B0_CFDB0;
+            break;
+        case AL_FX_CHORUS:
+            param = D_800CF1D8_CFDD8;
+            break;
+        case AL_FX_FLANGE:
+            param = D_800CF200_CFE00;
+            break;
+        case AL_FX_CUSTOM:
+            param = c->params;
+            break;
+        default:
+            param = D_800CF228_CFE28;
+            break;
+    }
+
+    j = 0;
+
+    r->section_count = param[j++];
+    r->length = param[j++];
+
+    r->delay = func_8009EBB0_9F7B0(0, 0, hp, r->section_count, sizeof(ALDelay));
+    r->base = func_8009EBB0_9F7B0(0, 0, hp, r->length, sizeof(s16));
+    r->input = r->base;
+
+    for (k = 0; k < r->length; k++) {
+        r->base[k] = 0;
+    }
+
+    for (i = 0; i < r->section_count; i++) {
+        d = &r->delay[i];
+        d->input = param[j++];
+        d->output = param[j++];
+        d->fbcoef = param[j++];
+        d->ffcoef = param[j++];
+        d->gain = param[j++];
+
+        if (param[j]) {
+            d->rsinc = ((((f32)param[j++]) / 1000) * 2.0) / c->outputRate;
+            d->rsgain = (((f32)param[j++]) / 173123.404906676) * (d->output - d->input);
+            d->rsval = 1.0;
+            d->rsdelta = 0.0;
+            d->rs = func_8009EBB0_9F7B0(0, 0, hp, 1, sizeof(ALFxResampler));
+            d->rs->state = func_8009EBB0_9F7B0(0, 0, hp, 1, sizeof(RESAMPLE_STATE));
+            d->rs->delta = 0.0;
+            d->rs->first = 1;
+        } else {
+            d->rs = 0;
+            j++;
+            j++;
+        }
+
+        if (param[j]) {
+            d->lp = func_8009EBB0_9F7B0(0, 0, hp, 1, sizeof(ALLowPass));
+            d->lp->fstate = func_8009EBB0_9F7B0(0, 0, hp, 1, sizeof(POLEF_STATE));
+            d->lp->fc = param[j++];
+            func_800A86D0_A92D0(d->lp);
+        } else {
+            d->lp = 0;
+            j++;
+        }
+    }
+}
 
 void func_800A8C0C_A980C(ALEnvMixer *e, ALHeap *hp) {
     func_800AA7D0_AB3D0(e, func_800A9B20_AA720, func_800AA020_AAC20, 4);

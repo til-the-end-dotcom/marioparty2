@@ -1,3 +1,6 @@
 #include "common.h"
+#include "PR/viint.h"
 
-INCLUDE_ASM("asm/nonmatchings/AEDE0", __osViGetCurrentContext);
+__OSViContext *__osViGetCurrentContext(void) {
+    return D_800CF420_D0020;
+}

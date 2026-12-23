@@ -62,8 +62,8 @@ typedef struct
 } __OSViContext; // 0x30 bytes
 
 void __osViSwapContext(void);
-extern __OSViContext *__osViCurr;
-extern __OSViContext *__osViNext;
+extern __OSViContext *D_800CF420_D0020; // __osViCurr
+extern __OSViContext *D_800CF424_D0024; // __osViNext
 extern u32 __additional_scanline;
 __OSViContext *__osViGetCurrentContext(void);
 void __osViInit(void);

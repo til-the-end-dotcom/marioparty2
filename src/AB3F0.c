@@ -1,23 +1,6 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 #include "types.h"
-
-typedef Acmd *(*ALCmdHandler)(void *, s16 *, s32, s32, Acmd *);
-
-typedef struct ALFilter_s {
-    /* 0x00 */ struct ALFilter_s *source;
-    /* 0x04 */ ALCmdHandler handler;
-    /* 0x08 */ void *setParam;
-    /* 0x0C */ s16 inp;
-    /* 0x0E */ s16 outp;
-    /* 0x10 */ s32 type;
-} ALFilter;
-
-typedef struct ALMainBus_s {
-    /* 0x00 */ ALFilter filter;
-    /* 0x14 */ s32 sourceCount;
-    /* 0x18 */ s32 maxSources;
-    /* 0x1C */ ALFilter **sources;
-} ALMainBus;
 
 #define AL_AUX_L_OUT 0x6C0
 
@@ -108,4 +91,45 @@ Acmd *func_800AA960_AB560(void *filter, s16 *outp, s32 outCount, s32 sampleOffse
     return ptr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/AB3F0", func_800AAB4C_AB74C);
+s32 func_800AAB4C_AB74C(void *filter, s32 paramID, void *param) {
+    ALFilter *f = (ALFilter *)filter;
+    ALResampler *r = (ALResampler *)filter;
+    union {
+        f32 f;
+        s32 i;
+    } data;
+
+    switch (paramID) {
+        case AL_FILTER_SET_SOURCE:
+            f->source = (ALFilter *)param;
+            break;
+        case AL_FILTER_RESET:
+            r->delta = 0.0;
+            r->first = 1;
+            r->motion = AL_STOPPED;
+            r->upitch = 0;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_RESET, 0);
+            }
+            break;
+        case AL_FILTER_START:
+            r->motion = AL_PLAYING;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_START, 0);
+            }
+            break;
+        case AL_FILTER_SET_PITCH:
+            data.i = (s32)param;
+            r->ratio = data.f;
+            break;
+        case AL_FILTER_SET_UNITY_PITCH:
+            r->upitch = 1;
+            break;
+        default:
+            if (f->source) {
+                (*f->source->setParam)(f->source, paramID, param);
+            }
+            break;
+    }
+    return 0;
+}

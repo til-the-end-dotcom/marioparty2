@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 #include "types.h"
 
 typedef struct {
@@ -76,7 +77,42 @@ void func_800A1AE0_A26E0(ALSynth *synth, ALVoice *v, s16 volume, ALMicroTime t);
 void func_800A1BA0_A27A0(ALSynth *synth, ALVoice *v, u8 fxmix);
 void func_80092C90_93890(ALSynth *synth, ALVoice *v, u8 pan);
 
-INCLUDE_ASM("asm/nonmatchings/7FAE0", func_8007EEE0_7FAE0);
+typedef struct {
+    /* 0x00 */ s32 maxSounds;
+    /* 0x04 */ s32 maxEvents;
+    /* 0x08 */ ALHeap *heap;
+} UnkSndpConfig;
+
+void func_8009E770_9F370(ALEventQueue *evtq, UnkSndpEventListItem *items, s32 itemCount);
+void *func_8009EBB0_9F7B0(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+
+void func_8007EEE0_7FAE0(UnkSndPlayer *sndp, UnkSndpConfig *c) {
+    u8 *ptr;
+    UnkSndpEvent evt;
+    u32 i;
+
+    sndp->maxSounds = c->maxSounds;
+    sndp->target = -1;
+    sndp->frameTime = 16000;
+    ptr = func_8009EBB0_9F7B0(0, 0, c->heap, 1, c->maxSounds * sizeof(UnkSndState));
+    sndp->sndState = (UnkSndState *)ptr;
+    for (i = 0; i < c->maxSounds; i++) {
+        ((UnkSndState *)ptr)[i].sound = 0;
+    }
+
+    ptr = func_8009EBB0_9F7B0(0, 0, c->heap, 1, c->maxEvents * sizeof(UnkSndpEventListItem));
+    func_8009E770_9F370(&sndp->evtq, (UnkSndpEventListItem *)ptr, c->maxEvents);
+
+    sndp->drvr = &D_800CDE50_CEA50->drvr;
+    sndp->node.next = NULL;
+    sndp->node.handler = (ALVoiceHandler)func_8007F020_7FC20;
+    sndp->node.clientData = sndp;
+    func_800A15C0_A21C0(sndp->drvr, &sndp->node);
+
+    evt.type = 5;
+    func_8009E884_9F484(&sndp->evtq, &evt, sndp->frameTime);
+    sndp->nextDelta = func_8009E7EC_9F3EC(&sndp->evtq, &sndp->nextEvent);
+}
 
 s32 func_8007F020_7FC20(UnkSndPlayer *sndp) {
     UnkSndpEvent evt;

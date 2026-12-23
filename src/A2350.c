@@ -1,44 +1,6 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 #include "types.h"
-
-typedef s32 (*ALSetParam)(void *, s32, void *);
-
-typedef struct ALFilter_s {
-    /* 0x00 */ struct ALFilter_s *source;
-    /* 0x04 */ void *handler;
-    /* 0x08 */ ALSetParam setParam;
-    /* 0x0C */ s16 inp;
-    /* 0x0E */ s16 outp;
-    /* 0x10 */ s32 type;
-} ALFilter;
-
-typedef struct ALParam_s {
-    /* 0x00 */ struct ALParam_s *next;
-    /* 0x04 */ s32 delta;
-    /* 0x08 */ s16 type;
-    /* 0x0C */ union {
-        f32 f;
-        s32 i;
-    } data;
-    /* 0x10 */ union {
-        f32 f;
-        s32 i;
-    } moredata;
-} ALParam;
-
-typedef enum {
-    AL_FILTER_ADD_UPDATE = 3,
-    AL_FILTER_SET_VOLUME = 11,
-    AL_FILTER_STOP_VOICE = 15
-} ALFilterParamID;
-
-typedef struct PVoice_s {
-    /* 0x00 */ ALLink node;
-    /* 0x08 */ struct ALVoice_s *vvoice;
-    /* 0x0C */ ALFilter *channelKnob;
-    /* 0x10 */ char unk10[0xC8];
-    /* 0xD8 */ s32 offset;
-} PVoice;
 
 ALParam *func_800A13EC_A1FEC(void);
 s32 func_800A1878_A2478(ALSynth *drvr, PVoice **pvoice, s16 priority);
