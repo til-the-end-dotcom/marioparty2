@@ -21,7 +21,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102A4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102AA8_1E1EF8_CrazyCutters);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102B64_1E1FB4_CrazyCutters);
+void func_80102B64_1E1FB4_CrazyCutters(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
+    func_80018E30_19A30(1);
+    D_800FA610_FB210 = zoom;
+    D_800FD474_FE074.x = rotX;
+    D_800FD474_FE074.y = rotY;
+    D_800FD474_FE074.z = rotZ;
+    D_8010274C_10334C.x = x;
+    D_8010274C_10334C.y = y;
+    D_8010274C_10334C.z = z;
+    func_800202DC_20EDC(0, 10.0f, D_800C9B80_CA780->near, D_800C9B80_CA780->far);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_CrazyCutters/1E1C50", func_80102C18_1E2068_CrazyCutters);
 

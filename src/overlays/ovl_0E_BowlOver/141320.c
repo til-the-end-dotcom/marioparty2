@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/mgobj.h"
 #include "types.h"
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/141320", func_80106F90_141320_BowlOver);
@@ -11,7 +12,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/141320", D_80109BE8_14
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/141320", func_801070DC_14146C_BowlOver);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/141320", func_801072F0_141680_BowlOver);
+void func_801072F0_141680_BowlOver(omObjData *obj) {
+    MgObjWork *work = func_80027154_27D54(sizeof(MgObjWork), 0x7918);
+
+    obj->data = work;
+    func_800B0EF0_B1AF0(work, 0, sizeof(MgObjWork));
+    work->unk03 = 1;
+    work->unk04 = 1;
+    obj->model[0] = -1;
+    func_8000BF24_CB24(obj, 0.0f, -250.0f, -5000.0f, 250.0f, 500.0f);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/141320", func_80107390_141720_BowlOver);
 

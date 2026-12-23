@@ -2,8 +2,16 @@
 #include "game/mgplayer.h"
 #include "engine/graphics.h"
 
+typedef struct UnkActor {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x2A];
+    /* 0x2E */ s16 unk2E;
+    /* 0x30 */ char unk30[0x18];
+} UnkActor;
+
 extern omObjData *D_80108100_212050_TotemPolePound;
 extern omObjData *D_80107410_211360_TotemPolePound;
+extern UnkActor D_801072F0_211240_TotemPolePound[];
 
 void func_801069A0_2108F0_TotemPolePound(void);
 void func_801066EC_21063C_TotemPolePound(void);
@@ -12,6 +20,7 @@ void func_80102CB4_20CC04_TotemPolePound(omObjData *);
 void func_8010289C_20C7EC_TotemPolePound(omObjData *, s32);
 void func_80105558_20F4A8_TotemPolePound(omObjData *);
 void func_8000C018_CC18(u16);
+void func_801034A4_20D3F4_TotemPolePound(omObjData *);
 
 void func_80102800_20C750_TotemPolePound(void) {
     func_801069A0_2108F0_TotemPolePound();
@@ -67,7 +76,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80103
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801034A4_20D3F4_TotemPolePound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_8010363C_20D58C_TotemPolePound);
+void func_8010363C_20D58C_TotemPolePound(void) {
+    u32 i;
+
+    for (i = 0; i < 4; i++) {
+        UnkActor *actor = &D_801072F0_211240_TotemPolePound[(u16)(i + 5)];
+        omObjData *obj = omAddObj(100, 1, 0, -1, func_801034A4_20D3F4_TotemPolePound);
+
+        obj->work[0] = i + 5;
+        obj->work[1] = i;
+        actor->unk2E = i + 5;
+        actor->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801036DC_20D62C_TotemPolePound);
 
@@ -143,7 +164,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80104
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80105210_20F160_TotemPolePound);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_801052C8_20F218_TotemPolePound);
+void func_801052C8_20F218_TotemPolePound(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_800F94A8_FA0A8[i] = 2100.0f;
+        D_80102770_103370[i].x = 350.0f;
+        D_80102770_103370[i].y = 0.0f;
+        D_80102770_103370[i].z = 0.0f;
+        D_801013B0_101FB0[i].x = 0.0f;
+        D_801013B0_101FB0[i].y = 280.0f;
+        D_801013B0_101FB0[i].z = 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_TotemPolePound/20C750", func_80105368_20F2B8_TotemPolePound);
 

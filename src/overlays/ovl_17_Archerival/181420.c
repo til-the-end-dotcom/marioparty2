@@ -7,6 +7,8 @@ extern omObjData *D_80107BF0_186810_Archerival;
 extern void *D_801078F4_186514_Archerival;
 extern s16 D_80108732_187352_Archerival;
 extern void *D_801078F8_186518_Archerival[];
+extern s16 D_80107904_186524_Archerival;
+extern char *D_8010760C_18622C_Archerival[];
 
 void func_801070A8_185CC8_Archerival(void);
 void func_80103660_182280_Archerival(omObjData *);
@@ -97,7 +99,12 @@ void func_801036C8_1822E8_Archerival(void) {
     D_80107C38_186858_Archerival = omAddObj(200, 1, 0, -1, func_80103660_182280_Archerival);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_80103704_182324_Archerival);
+void func_80103704_182324_Archerival(omObjData *obj, u8 anim) {
+    s8 character = gPlayers[obj->work[0]].character;
+
+    func_8003E888_3F488(D_80107904_186524_Archerival);
+    D_80107904_186524_Archerival = func_8003D8F0_3E4F0(D_800FC834_FD434[obj->model[0]].hmf, D_801078F8_186518_Archerival[anim], 0, D_8010760C_18622C_Archerival[character]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_801037C4_1823E4_Archerival);
 

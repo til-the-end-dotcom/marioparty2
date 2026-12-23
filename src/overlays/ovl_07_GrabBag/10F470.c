@@ -1,6 +1,26 @@
 #include "common.h"
+#include "game/mgplayer.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_GrabBag/10F470", func_80105E60_10F470_GrabBag);
+extern s32 D_8010A7E0_113DF0_GrabBag;
+extern f32 D_800BF7A0_C03A0;
+
+void func_8000C460_D060(void);
+void func_80105F4C_10F55C_GrabBag(omObjData *);
+void func_80109940_112F50_GrabBag(omObjData *);
+
+void func_80105E60_10F470_GrabBag(void) {
+    s32 i;
+
+    D_8010A7E0_113DF0_GrabBag = rand8() & 3;
+    func_8000C460_D060();
+    D_800BF7A0_C03A0 = 0.2f;
+    D_800FC87A_FD47A = 0;
+    for (i = 0; i < 4; i++) {
+        D_800FFFD8_100BD8[D_800FC87A_FD47A++] = omAddObj(2, 11, 50, -1, func_80105F4C_10F55C_GrabBag);
+        omSetStatBit(D_800FFFD8_100BD8[i], 0xA0);
+    }
+    omAddObj(2, 0, 0, -1, func_80109940_112F50_GrabBag);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_GrabBag/10F470", func_80105F4C_10F55C_GrabBag);
 

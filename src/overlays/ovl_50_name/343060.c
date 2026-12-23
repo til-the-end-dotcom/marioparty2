@@ -1,4 +1,12 @@
 #include "common.h"
+#include "game/board.h"
+
+typedef struct UnkSparkleWork {
+    /* 0x00 */ f32 alpha;
+    /* 0x04 */ f32 scaleStep;
+    /* 0x08 */ f32 alphaStep;
+    /* 0x0C */ Object *obj;
+} UnkSparkleWork;
 
 extern omObjData *D_801125D4_352E34_name_50;
 extern omObjData *D_801125D8_352E38_name_50;
@@ -123,7 +131,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010B230_34BA90
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010CD24_34D584_name_50);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010CE28_34D688_name_50);
+void func_8010CE28_34D688_name_50(omObjData *arg0) {
+    UnkSparkleWork *work = arg0->data;
+    Object *obj = work->obj;
+    f32 scale = obj->scale.z + work->scaleStep;
+
+    obj->scale.z = scale;
+    obj->scale.y = scale;
+    obj->scale.x = scale;
+    work->alpha -= work->alphaStep;
+    if (work->alpha < 0.0f) {
+        work->alpha = 0.0f;
+        func_8004430C_44F0C(work->obj);
+        omDelObj(arg0);
+        return;
+    }
+    func_8002D0A0_2DCA0(obj->omObj1->model[0], work->alpha);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_50_name/343060", func_8010CF08_34D768_name_50);
 

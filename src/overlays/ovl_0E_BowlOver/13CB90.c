@@ -1,7 +1,10 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "types.h"
 
 extern s8 D_80109A20_143DB0_BowlOver;
+
+void func_8002C628_2D228(s16, s16, const char *);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", D_80109AC0_143E50_BowlOver);
 
@@ -54,7 +57,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_801064C8_14
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_8010655C_1408EC_BowlOver);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106648_1409D8_BowlOver);
+s32 func_80106648_1409D8_BowlOver(omObjData *obj, omObjData *other) {
+    MgPlayerData *work = obj->data;
+    MgPlayerData *otherWork = other->data;
+
+    if (!(otherWork->unk50 & 0x20)) {
+        return FALSE;
+    }
+    if (otherWork->unk50 & 0x10) {
+        return FALSE;
+    }
+    if (work->unk50 & 0x10) {
+        return FALSE;
+    }
+    work->unk50 |= 0x10;
+    otherWork->unk50 |= 0x10;
+    work->unkC8 = other;
+    func_8002C628_2D228(other->model[0], obj->model[0], "item_hook");
+    func_800298A4_2A4A4(other->model[0], 0x4000, 0x4000);
+    work->unkB4 = otherWork->unk74;
+    return TRUE;
+}
+
+/* start of a constant table; no code reads these three values */
+const f32 D_80109BA4_143F34_BowlOver[] = { 259.2260132f, -281.0872498f, -354.0884399f };
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_BowlOver/13CB90", func_80106704_140A94_BowlOver);
 

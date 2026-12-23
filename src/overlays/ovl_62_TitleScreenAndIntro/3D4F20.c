@@ -26,6 +26,13 @@ typedef struct OpeningSprSlot {
     /* 0x02 */ u8 id;
 } OpeningSprSlot;
 
+typedef struct UnkColor {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+} UnkColor;
+
 extern s32 D_80111D40_3E4260_TitleScreenAndIntro;
 extern u16 D_80111D48_3E4268_TitleScreenAndIntro;
 extern void **D_80111D44_3E4264_TitleScreenAndIntro;
@@ -41,6 +48,8 @@ extern OpeningSprSlot D_80101658_102258[];
 extern omObjData *D_8011265C_3E4B7C_TitleScreenAndIntro;
 extern omObjData *D_80112668_3E4B88_TitleScreenAndIntro;
 extern s32 D_80111D50_3E4270_TitleScreenAndIntro;
+extern UnkColor D_80111D5C_3E427C_TitleScreenAndIntro;
+extern Gfx D_80111040_3E3560_TitleScreenAndIntro[];
 
 void func_80102A38_3D4F58_TitleScreenAndIntro(void);
 void func_80103054_3D5574_TitleScreenAndIntro(void**, u16, u16);
@@ -173,7 +182,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_80103730_3D5C50_TitleScreenAndIntro);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_801037D0_3D5CF0_TitleScreenAndIntro);
+void func_801037D0_3D5CF0_TitleScreenAndIntro(Gfx **dl) {
+    gSPDisplayList((*dl)++, D_80111040_3E3560_TitleScreenAndIntro);
+    gDPSetRenderMode((*dl)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetCombineMode((*dl)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+    gDPSetPrimColor((*dl)++, 0, 0, D_80111D5C_3E427C_TitleScreenAndIntro.r, D_80111D5C_3E427C_TitleScreenAndIntro.g, D_80111D5C_3E427C_TitleScreenAndIntro.b, D_80111D5C_3E427C_TitleScreenAndIntro.a);
+    gDPFillRectangle((*dl)++, 0, 0, 320, 240);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4F20", func_801038A0_3D5DC0_TitleScreenAndIntro);
 

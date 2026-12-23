@@ -14,7 +14,7 @@ typedef struct UnkRopeEffect {
     /* 0x11 */ char unk11[0xF];
     /* 0x20 */ Vec unk20;
     /* 0x2C */ Vec unk2C;
-} UnkRopeEffect; // sizeof 0x38
+} UnkRopeEffect;
 
 extern void *D_801113A4_13CF94_HotRopeJump;
 extern void *D_801113A0_13CF90_HotRopeJump;
@@ -23,6 +23,9 @@ extern void func_800A4150_A4D50(float mf[4][4]);
 extern f32 D_801016D0_1022D0[][4][4];
 extern s16 D_800FD470_FE070;
 extern UnkRopeEffect *D_80111394_13CF84_HotRopeJump;
+extern void *D_801113BC_13CFAC_HotRopeJump[3];
+extern void *D_801113C8_13CFB8_HotRopeJump[3];
+extern void *D_801113AC_13CF9C_HotRopeJump[3];
 
 void func_80105694_131284_HotRopeJump(s16, s16, UnkStruct_80016784 *, s16);
 void func_80039B54_3A754(HmfData *, f32, D_800CCF58_main_Struct *, s32);
@@ -133,7 +136,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_801061B0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_80107424_133014_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010777C_13336C_HotRopeJump);
+void func_8010777C_13336C_HotRopeJump(void) {
+    s32 i;
+
+    HuMemMemoryFreePerm(D_80111394_13CF84_HotRopeJump);
+    for (i = 0; i < 3; i++) {
+        HuMemMemoryFreePerm(D_801113BC_13CFAC_HotRopeJump[i]);
+        HuMemMemoryFreePerm(D_801113C8_13CFB8_HotRopeJump[i]);
+        HuMemMemoryFreePerm(D_801113AC_13CF9C_HotRopeJump[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/12E3F0", func_8010781C_13340C_HotRopeJump);
 

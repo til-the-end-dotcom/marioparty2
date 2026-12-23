@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types.h"
 
+extern u8 D_800FDBE0_FE7E0;
+
 void func_80107350_1C2ED0_DungeonDash(s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1C2D40", func_801071C0_1C2D40_DungeonDash);
@@ -69,7 +71,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1C2D40", func_80109884
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1C2D40", func_80109958_1C54D8_DungeonDash);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1C2D40", func_8010A340_1C5EC0_DungeonDash);
+void func_8010A340_1C5EC0_DungeonDash(s16 modelId, HuSprite_Unk84_Struct *anim, s16 frame) {
+    HmfModel *model = &D_800FC834_FD434[modelId];
+    HmfData *hmf = model->hmf;
+    Gfx *gfx = hmf->unk3C->unk00[D_800FDBE0_FE7E0 + 1];
+
+    hmf->unk3C->unk00[0] = gfx;
+    gDPPipeSync(&gfx[0]);
+    gSPSegment(&gfx[1], 0x04, osVirtualToPhysical(anim->unk00[frame].unk00));
+    gSPSegment(&gfx[2], 0x01, osVirtualToPhysical(hmf->unk44[0]));
+    gSPDisplayList(&gfx[3], osVirtualToPhysical(hmf->unk3C->unk10));
+    gDPPipeSync(&gfx[4]);
+    gSPEndDisplayList(&gfx[5]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_DungeonDash/1C2D40", func_8010A430_1C5FB0_DungeonDash);
 

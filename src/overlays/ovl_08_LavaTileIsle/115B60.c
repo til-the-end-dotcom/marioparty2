@@ -1,6 +1,24 @@
 #include "common.h"
+#include "game/mgplayer.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_LavaTileIsle/115B60", func_801046E0_115B60_LavaTileIsle);
+extern u8 D_8010A4E3_11B963_LavaTileIsle;
+
+void func_8000C460_D060(void);
+void func_8010479C_115C1C_LavaTileIsle(omObjData *);
+
+void func_801046E0_115B60_LavaTileIsle(void) {
+    s32 i;
+    omObjData *obj;
+
+    D_8010A4E3_11B963_LavaTileIsle = (rand8() * 3u) / 32;
+    func_8000C460_D060();
+    D_800FC87A_FD47A = 0;
+    for (i = 0; i < 4; i++) {
+        obj = omAddObj(2, 13, 60, -1, func_8010479C_115C1C_LavaTileIsle);
+        D_800FFFD8_100BD8[D_800FC87A_FD47A++] = obj;
+        omSetStatBit(obj, 0xA0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_LavaTileIsle/115B60", func_8010479C_115C1C_LavaTileIsle);
 

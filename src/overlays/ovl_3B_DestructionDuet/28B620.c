@@ -1,4 +1,17 @@
 #include "common.h"
+#include "game/mgplayer.h"
+
+typedef struct UnkTeamPlayer {
+    /* 0x00 */ s8 character;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ s8 unk02;
+} UnkTeamPlayer;
+
+extern UnkTeamPlayer *D_80108AD0_2918F0_DestructionDuet[4];
+extern f32 D_80108420_291240_DestructionDuet[];
+
+void func_80105CFC_28EB1C_DestructionDuet(omObjData *, s32, s32, s32, f32, f32, f32);
+void func_801063CC_28F1EC_DestructionDuet(omObjData *);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", D_80108430_291250_DestructionDuet);
 
@@ -85,13 +98,45 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80105CFC_28EB1C_DestructionDuet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80106044_28EE64_DestructionDuet);
+void func_80106044_28EE64_DestructionDuet(omObjData *obj) {
+    UnkTeamPlayer *player = D_80108AD0_2918F0_DestructionDuet[0];
+    s32 motion = D_800CD438_CE038[player->character][2];
+    s32 model = D_800CD438_CE038[player->character][1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_801060E0_28EF00_DestructionDuet);
+    func_80105CFC_28EB1C_DestructionDuet(obj, model, motion, 0, D_80108420_291240_DestructionDuet[player->unk02], 0.0f, -350.0f);
+    ((MgPlayerData *)obj->data)->unk59 = 0;
+    obj->func = func_801063CC_28F1EC_DestructionDuet;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80106180_28EFA0_DestructionDuet);
+void func_801060E0_28EF00_DestructionDuet(omObjData *obj) {
+    UnkTeamPlayer *player = D_80108AD0_2918F0_DestructionDuet[1];
+    s32 motion = D_800CD438_CE038[player->character][2];
+    s32 model = D_800CD438_CE038[player->character][1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", func_80106220_28F040_DestructionDuet);
+    func_80105CFC_28EB1C_DestructionDuet(obj, model, motion, 1, D_80108420_291240_DestructionDuet[player->unk02], 0.0f, -350.0f);
+    ((MgPlayerData *)obj->data)->unk59 = 1;
+    obj->func = func_801063CC_28F1EC_DestructionDuet;
+}
+
+void func_80106180_28EFA0_DestructionDuet(omObjData *obj) {
+    UnkTeamPlayer *player = D_80108AD0_2918F0_DestructionDuet[2];
+    s32 motion = D_800CD438_CE038[player->character][2];
+    s32 model = D_800CD438_CE038[player->character][1];
+
+    func_80105CFC_28EB1C_DestructionDuet(obj, model, motion, 2, D_80108420_291240_DestructionDuet[player->unk02], 0.0f, -350.0f);
+    ((MgPlayerData *)obj->data)->unk59 = 2;
+    obj->func = func_801063CC_28F1EC_DestructionDuet;
+}
+
+void func_80106220_28F040_DestructionDuet(omObjData *obj) {
+    UnkTeamPlayer *player = D_80108AD0_2918F0_DestructionDuet[3];
+    s32 motion = D_800CD438_CE038[player->character][2];
+    s32 model = D_800CD438_CE038[player->character][1];
+
+    func_80105CFC_28EB1C_DestructionDuet(obj, model, motion, 3, D_80108420_291240_DestructionDuet[player->unk02], 0.0f, -350.0f);
+    ((MgPlayerData *)obj->data)->unk59 = 3;
+    obj->func = func_801063CC_28F1EC_DestructionDuet;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_DestructionDuet/28B620", D_80108810_291630_DestructionDuet);
 

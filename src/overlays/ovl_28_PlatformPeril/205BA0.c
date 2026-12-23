@@ -1,6 +1,11 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
+
+extern omObjData *D_800F9CE0_FA8E0[];
+extern u16 D_800FA606_FB206;
+extern s8 D_800BF795_C0395;
 
 void func_80107EEC_20B28C_PlatformPeril(void);
 void func_8010762C_20A9CC_PlatformPeril(void);
@@ -12,6 +17,9 @@ void func_801059E0_208D80_PlatformPeril(void);
 void func_80106314_2096B4_PlatformPeril(void);
 void func_80106FEC_20A38C_PlatformPeril(void);
 void func_8010707C_20A41C_PlatformPeril(omObjData *);
+void func_80106040_2093E0_PlatformPeril(omObjData *);
+void func_8000C460_D060(void);
+void func_80106CBC_20A05C_PlatformPeril(omObjData *);
 
 void func_80102800_205BA0_PlatformPeril(void) {
     func_80107EEC_20B28C_PlatformPeril();
@@ -101,7 +109,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80105D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106040_2093E0_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106314_2096B4_PlatformPeril);
+void func_80106314_2096B4_PlatformPeril(void) {
+    u8 i;
+
+    for (i = 0; i < 8; i++) {
+        D_800F9CE0_FA8E0[D_800FA606_FB206++] = omAddObj(400, 5, 5, -1, func_80106040_2093E0_PlatformPeril);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_801063A0_209740_PlatformPeril);
 
@@ -117,7 +131,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", D_801093
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106CBC_20A05C_PlatformPeril);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_80106FEC_20A38C_PlatformPeril);
+void func_80106FEC_20A38C_PlatformPeril(void) {
+    u8 i;
+
+    func_8000C460_D060();
+    func_8000C578_D178(0);
+    D_800BF795_C0395 = 0;
+    for (i = 0; i < 4; i++) {
+        D_800FFFD8_100BD8[i] = omAddObj(500, 10, 60, -1, func_80106CBC_20A05C_PlatformPeril);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_PlatformPeril/205BA0", func_8010707C_20A41C_PlatformPeril);
 

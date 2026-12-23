@@ -1,6 +1,11 @@
 #include "common.h"
 #include "types.h"
 
+typedef struct UnkTexSize {
+    /* 0x00 */ u16 width;
+    /* 0x02 */ u16 height;
+} UnkTexSize;
+
 extern s16 D_8010A25E_218BFE_BumperBalls;
 extern u16 D_8010A260_218C00_BumperBalls;
 extern u16 D_8010A264_218C04_BumperBalls;
@@ -8,8 +13,18 @@ extern u16 D_8010A266_218C06_BumperBalls;
 extern s32 D_8010A294_218C34_BumperBalls;
 extern s32 D_8010A298_218C38_BumperBalls;
 extern u16 D_8010A562_218F02_BumperBalls;
+extern UnkTexSize D_8010A280_218C20_BumperBalls;
+extern UnkTexSize D_8010A284_218C24_BumperBalls;
+extern u8 D_80102720_103320;
+extern f32 D_8010A278_218C18_BumperBalls;
+extern f32 D_8010A27C_218C1C_BumperBalls;
+extern u16 D_8010A272_218C12_BumperBalls;
+extern s16 D_8010A274_218C14_BumperBalls;
+extern u16 D_8010A564_218F04_BumperBalls;
 
 void func_80102CB0_211650_BumperBalls(omObjData *);
+s32 func_80078EA8_79AA8(void);
+void func_8002BED4_2CAD4(s16, f32, f32, s32, s32, const char *, s32);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", D_8010A0A0_218A40_BumperBalls);
 
@@ -67,7 +82,14 @@ void func_80103414_211DB4_BumperBalls(void *ptr) {
     func_80109868_218208_BumperBalls(ptr);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80103430_211DD0_BumperBalls);
+void func_80103430_211DD0_BumperBalls(omObjData *obj) {
+    if ((u16)func_80078EA8_79AA8() + D_80102720_103320 == 0) {
+        D_8010A278_218C18_BumperBalls += 0.1f;
+        D_8010A27C_218C1C_BumperBalls -= 0.1f;
+    }
+    func_8002BED4_2CAD4(obj->model[1], 0.0f, D_8010A278_218C18_BumperBalls, D_8010A280_218C20_BumperBalls.width, D_8010A280_218C20_BumperBalls.height, "152_02map-grid6_1", 0);
+    func_8002BED4_2CAD4(obj->model[1], 0.0f, D_8010A27C_218C1C_BumperBalls, D_8010A284_218C24_BumperBalls.width, D_8010A284_218C24_BumperBalls.height, "152_02map-grid6_1_1", 0);
+}
 
 void func_8010351C_211EBC_BumperBalls(omObjData *obj) {
     func_80018A98_19698(0x3A0007, 0x69D);
@@ -128,7 +150,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80105700
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80105948_2142E8_BumperBalls);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80105EBC_21485C_BumperBalls);
+void func_80105EBC_21485C_BumperBalls(omObjData *obj) {
+    switch (D_8010A564_218F04_BumperBalls) {
+        case 0:
+            D_8010A564_218F04_BumperBalls = 1;
+            break;
+        case 1:
+            if (func_8008F618_90218() == 0) {
+                D_8010A564_218F04_BumperBalls = 2;
+                func_800691FC_69DFC(0);
+                PlayMusic(30);
+            }
+            break;
+        case 2:
+            if (func_80069538_6A138() == 0) {
+                D_8010A562_218F02_BumperBalls = 1;
+                omDelObj(obj);
+                D_8010A294_218C34_BumperBalls = 0;
+                if (D_8010A272_218C12_BumperBalls == 0) {
+                    func_80079848_7A448(D_8010A274_218C14_BumperBalls);
+                }
+                func_800691FC_69DFC(10, D_8010A266_218C06_BumperBalls, 160, 32);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80105FB0_214950_BumperBalls);
 
@@ -199,7 +245,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80108074
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80108384_216D24_BumperBalls);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_80108410_216DB0_BumperBalls);
+void func_80108410_216DB0_BumperBalls(f32 fov, f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
+    func_80018E30_19A30(1);
+    func_80018E78_19A78();
+    D_800FA610_FB210 = zoom;
+    D_800FD474_FE074.x = rotX;
+    D_800FD474_FE074.y = rotY;
+    D_800FD474_FE074.z = rotZ;
+    D_8010274C_10334C.x = x;
+    D_8010274C_10334C.y = y;
+    D_8010274C_10334C.z = z;
+    D_800C9B80_CA780->fov = fov;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_BumperBalls/2111A0", func_801084C8_216E68_BumperBalls);
 

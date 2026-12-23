@@ -6,7 +6,6 @@ typedef struct UnkShell {
     /* 0x20 */ char unk20[0xB0];
 } UnkShell;
 
-// sizeof 0xD0
 extern UnkShell D_8010D740_1E1E20_ShellShocked[4];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_ShellShocked/1D9870", func_80105190_1D9870_ShellShocked);

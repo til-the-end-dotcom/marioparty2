@@ -12,6 +12,9 @@ extern s32 D_800CD2C4_CDEC4;
 extern s32 D_801062A0_40A0E0_FinalMinigameCoaster;
 extern s32 D_801062A4_40A0E4_FinalMinigameCoaster;
 extern s32 D_801062A8_40A0E8_FinalMinigameCoaster;
+extern u8 D_01164160[];
+extern s32 D_801064AC_40A2EC_FinalMinigameCoaster[];
+extern s8 D_800FD8AC;
 
 void func_8005E584_5F184(void);
 void func_80067E6C_68A6C(s32);
@@ -27,6 +30,10 @@ void func_80106214_40A054_FinalMinigameCoaster(void);
 void func_80106054_409E94_FinalMinigameCoaster(void);
 void func_80050AE0_516E0(void);
 void func_80050E1C_51A1C(void);
+s16 func_8005AAC0_5B6C0(s32, s32, s16, s16);
+void func_80057534_58134(s32);
+void func_80057730_58330(s32, s32);
+void func_8005762C_5822C(s32);
 
 void func_80102800_406640_FinalMinigameCoaster(void) {
     GwSystem.current_board_index = 7;
@@ -57,7 +64,18 @@ void func_801028E0_406720_FinalMinigameCoaster(s16 arg0) {
     func_8008D59C_8E19C(arg0, thing);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80102914_406754_FinalMinigameCoaster);
+void func_80102914_406754_FinalMinigameCoaster(s32 message, s32 x, s32 y) {
+    s16 size[2];
+    s16 window;
+
+    func_8008DACC_8E6CC(1, size, message);
+    window = func_8005AAC0_5B6C0((320 - size[0]) / 2 + x, y, size[0], size[1]);
+    func_800890CC_89CCC(window, message, -1, -1);
+    func_80089A48_8A648(window, 0);
+    func_80057534_58134(window);
+    func_80057730_58330(window, 0);
+    func_8005762C_5822C(window);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_801029C8_406808_FinalMinigameCoaster);
 
@@ -138,7 +156,13 @@ void func_80106018_409E58_FinalMinigameCoaster(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80106054_409E94_FinalMinigameCoaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6D_FinalMinigameCoaster/406640", func_80106160_409FA0_FinalMinigameCoaster);
+void func_80106160_409FA0_FinalMinigameCoaster(void) {
+    func_80018E30_19A30(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_80050A30_51630(D_01164160);
+    func_80050E00_51A00(D_801064AC_40A2EC_FinalMinigameCoaster[D_800FD8AC]);
+}
 
 void func_80106214_40A054_FinalMinigameCoaster(void) {
     func_80050E1C_51A1C();

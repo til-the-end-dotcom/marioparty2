@@ -1,7 +1,10 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "types.h"
 
 extern s8 D_80108490_10BC50_MalletGoRound;
+
+void func_8002C628_2D228(s16, s16, const char *);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", D_80108510_10BCD0_MalletGoRound);
 
@@ -48,7 +51,27 @@ void func_801050F0_1088B0_MalletGoRound(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105168_108928_MalletGoRound);
+s32 func_80105168_108928_MalletGoRound(omObjData *obj, omObjData *other) {
+    MgPlayerData *work = obj->data;
+    MgPlayerData *otherWork = other->data;
+
+    if (!(otherWork->unk50 & 0x20)) {
+        return FALSE;
+    }
+    if (otherWork->unk50 & 0x10) {
+        return FALSE;
+    }
+    if (work->unk50 & 0x10) {
+        return FALSE;
+    }
+    work->unk50 |= 0x10;
+    otherWork->unk50 |= 0x10;
+    work->unkC8 = other;
+    func_8002C628_2D228(other->model[0], obj->model[0], "item_hook");
+    func_800298A4_2A4A4(other->model[0], 0x4000, 0x4000);
+    work->unkB4 = otherWork->unk74;
+    return TRUE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_MalletGoRound/105FC0", func_80105224_1089E4_MalletGoRound);
 

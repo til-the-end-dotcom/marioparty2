@@ -5,7 +5,6 @@ typedef struct UnkEntry20 {
     /* 0x04 */ char unk04[0x1C];
 } UnkEntry20;
 
-// sizeof 0x20
 extern UnkEntry20 D_80112640_352EA0_name_50[4];
 extern UnkEntry20 D_801126C0_352F20_name_50[4];
 

@@ -4,6 +4,7 @@
 extern s16 D_8010DFE2_2243D2_BombsAway;
 extern s16 D_8010E520_224910_BombsAway;
 extern void *D_8010E524_224914_BombsAway;
+extern u8 D_800FDBE0_FE7E0;
 
 void func_80109164_21F554_BombsAway();
 f32 func_80108A4C_21EE3C_BombsAway(f32 x, f32 y);
@@ -29,9 +30,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010883C_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_80108868_21EC58_BombsAway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_801088FC_21ECEC_BombsAway);
+void func_801088FC_21ECEC_BombsAway(f32 m[4][4], f32 x, f32 y, f32 z, f32 *out) {
+    *out++ = x * m[0][0] + y * m[1][0] + z * m[2][0] + m[3][0];
+    *out++ = x * m[0][1] + y * m[1][1] + z * m[2][1] + m[3][1];
+    *out = x * m[0][2] + y * m[1][2] + z * m[2][2] + m[3][2];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_80108998_21ED88_BombsAway);
+void func_80108998_21ED88_BombsAway(Vec *vec) {
+    f32 length = vec->x * vec->x + vec->y * vec->y + vec->z * vec->z;
+
+    length = sqrtf(length);
+    if (length != 0.0f) {
+        length = 1.0 / length;
+        vec->x = length * vec->x;
+        vec->y = length * vec->y;
+        vec->z = length * vec->z;
+    }
+}
 
 f32 func_80108A4C_21EE3C_BombsAway(f32 x, f32 y) {
     f32 angle = func_800B75A8_B81A8(y, x);
@@ -108,7 +123,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_801099C4_2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_80109A68_21FE58_BombsAway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010A0D0_2204C0_BombsAway);
+void func_8010A0D0_2204C0_BombsAway(s32 modelId, HuSprite_Unk84_Struct *anim, s32 frame) {
+    HmfModel *model = &D_800FC834_FD434[modelId];
+    HmfData *hmf = model->hmf;
+    Gfx *gfx = hmf->unk3C->unk00[D_800FDBE0_FE7E0 + 1];
+
+    hmf->unk3C->unk00[0] = gfx;
+    gDPPipeSync(&gfx[0]);
+    gSPSegment(&gfx[1], 0x02, osVirtualToPhysical(anim->unk00[frame].unk00));
+    gSPDisplayList(&gfx[2], osVirtualToPhysical(hmf->unk3C->unk10));
+    gDPPipeSync(&gfx[3]);
+    gSPEndDisplayList(&gfx[4]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_BombsAway/21EA10", func_8010A198_220588_BombsAway);
 

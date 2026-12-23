@@ -1,10 +1,15 @@
 #include "common.h"
+#include "game/mgplayer.h"
 
 extern Vec D_80106F9C_13CCCC_HotBobOmb;
 extern Vec D_80106FBC_13CCEC_HotBobOmb;
 extern Vec D_80106FD8_13CD08_HotBobOmb;
+extern s32 D_80106C30_13C960_HotBobOmb;
+extern omObjData *D_80106ED4_13CC04_HotBobOmb;
 
 void func_80102D8C_138ABC_HotBobOmb(omObjData *);
+void func_8010349C_1391CC_HotBobOmb(omObjData *);
+void func_80105124_13AE54_HotBobOmb(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80102800_138530_HotBobOmb);
 
@@ -36,7 +41,16 @@ void func_80102FF0_138D20_HotBobOmb(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_80103034_138D64_HotBobOmb);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_8010322C_138F5C_HotBobOmb);
+void func_8010322C_138F5C_HotBobOmb(void) {
+    s32 i;
+
+    D_80106C30_13C960_HotBobOmb = 0;
+    D_800FC87A_FD47A = 0;
+    for (i = 0; i < 4; i++) {
+        D_800FFFD8_100BD8[D_800FC87A_FD47A++] = omAddObj(2, 1, 20, -1, func_8010349C_1391CC_HotBobOmb);
+    }
+    D_80106ED4_13CC04_HotBobOmb = omAddObj(2, 12, 10, -1, func_80105124_13AE54_HotBobOmb);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_HotBobOmb/138530", func_801032EC_13901C_HotBobOmb);
 

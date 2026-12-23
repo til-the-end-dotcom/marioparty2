@@ -13,7 +13,6 @@ typedef struct UnkWork4F {
     /* 0x930 */ Vec unk930;
 } UnkWork4F;
 
-// sizeof 0x20
 extern UnkEntry20 D_80110460_3430A0_name_4F[4];
 extern UnkEntry20 D_801104E0_343120_name_4F[4];
 

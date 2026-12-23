@@ -2,6 +2,8 @@
 
 extern s8 D_801076A1_413B01_Results;
 extern s8 D_801076A2_413B02_Results;
+extern u8 D_01164160[];
+extern s32 D_801077A8_413C08_Results[];
 
 void func_80104278_4106D8_Results(void);
 void func_8010492C_410D8C_Results(void);
@@ -116,7 +118,13 @@ void func_801042B4_410714_Results(void) {
     func_8005E2FC_5EEFC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_70_Results/40EC60", func_801042D8_410738_Results);
+void func_801042D8_410738_Results(void) {
+    func_80018E30_19A30(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    func_80050A30_51630(D_01164160);
+    func_80050E00_51A00(D_801077A8_413C08_Results[GwSystem.current_board_index]);
+}
 
 void func_8010438C_4107EC_Results(void) {
     func_80050E1C_51A1C();

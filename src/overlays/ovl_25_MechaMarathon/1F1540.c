@@ -1,10 +1,20 @@
 #include "common.h"
 #include "engine/graphics.h"
 
+typedef struct UnkActor {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x44];
+} UnkActor;
+
 extern omObjData *D_80108758_1F7498_MechaMarathon;
 extern omObjData *D_801087A0_1F74E0_MechaMarathon;
 extern omObjData *D_80108710_1F7450_MechaMarathon;
 extern s16 D_80108498_1F71D8_MechaMarathon[];
+extern s16 D_80108476_1F71B6_MechaMarathon;
+extern void *D_80108578_1F72B8_MechaMarathon[2];
+extern s16 D_80108580_1F72C0_MechaMarathon;
+extern char *D_801081A0_1F6EE0_MechaMarathon[];
+extern UnkActor D_80108878_1F75B8_MechaMarathon[];
 
 void func_80107D0C_1F6A4C_MechaMarathon(void);
 void func_801032B8_1F1FF8_MechaMarathon(omObjData *);
@@ -12,6 +22,7 @@ void func_8010384C_1F258C_MechaMarathon(omObjData *);
 void func_801076A4_1F63E4_MechaMarathon(omObjData *);
 void func_801052C0_1F4000_MechaMarathon(omObjData *);
 void func_80107808_1F6548_MechaMarathon(omObjData *);
+void func_801068A8_1F55E8_MechaMarathon(omObjData *);
 
 void func_80102800_1F1540_MechaMarathon(void) {
     func_80107D0C_1F6A4C_MechaMarathon();
@@ -71,7 +82,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801048
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80104BE0_1F3920_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80104D08_1F3A48_MechaMarathon);
+void func_80104D08_1F3A48_MechaMarathon(omObjData *obj, u8 anim) {
+    s8 character = gPlayers[obj->work[0]].character;
+
+    func_8003E888_3F488(D_80108580_1F72C0_MechaMarathon);
+    D_80108580_1F72C0_MechaMarathon = func_8003D8F0_3E4F0(D_800FC834_FD434[obj->model[0]].hmf, D_80108578_1F72B8_MechaMarathon[anim], 0, D_801081A0_1F6EE0_MechaMarathon[character]);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", D_801082E8_1F7028_MechaMarathon);
 
@@ -110,7 +126,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801057
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_801068A8_1F55E8_MechaMarathon);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80106CF4_1F5A34_MechaMarathon);
+void func_80106CF4_1F5A34_MechaMarathon(void) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        UnkActor *actor = &D_80108878_1F75B8_MechaMarathon[i];
+        omObjData *obj = omAddObj(300, 3, 4, -1, func_801068A8_1F55E8_MechaMarathon);
+
+        obj->work[0] = i + 9;
+        obj->work[1] = gPlayers[i].character;
+        actor->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80106DC0_1F5B00_MechaMarathon);
 
@@ -136,7 +163,18 @@ void func_801077E4_1F6524_MechaMarathon(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_MechaMarathon/1F1540", func_80107808_1F6548_MechaMarathon);
+void func_80107808_1F6548_MechaMarathon(omObjData *obj) {
+    s16 i;
+
+    if (func_8008F618_90218() == 0) {
+        if (D_80108476_1F71B6_MechaMarathon != -1) {
+            for (i = 0; i < 2; i++) {
+                DataClose(D_80108578_1F72B8_MechaMarathon[i]);
+            }
+        }
+        obj->func = func_801077E4_1F6524_MechaMarathon;
+    }
+}
 
 void func_8010789C_1F65DC_MechaMarathon(omObjData *obj) {
     if (D_801011FC_101DFC == 1) {

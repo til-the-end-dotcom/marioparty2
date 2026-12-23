@@ -17,6 +17,10 @@ void func_80103C5C_40B78C_MinigameCoaster(void);
 void func_80103D34_40B864_MinigameCoaster(void);
 void func_80103360_40AE90_MinigameCoaster(void);
 void func_80103C18_40B748_MinigameCoaster(omObjData *);
+s16 func_8005AAC0_5B6C0(s32, s32, s16, s16);
+void func_80057534_58134(s32);
+void func_80057730_58330(s32, s32);
+void func_8005762C_5822C(s32);
 
 void func_80102800_40A330(void) {
     GwSystem.current_board_index = 7;
@@ -38,7 +42,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6E_MinigameCoaster/40A330", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6E_MinigameCoaster/40A330", func_801028FC_40A42C_MinigameCoaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6E_MinigameCoaster/40A330", func_801032AC_40ADDC_MinigameCoaster);
+void func_801032AC_40ADDC_MinigameCoaster(s32 message, s32 x, s32 y) {
+    s16 size[2];
+    s16 window;
+
+    func_8008DACC_8E6CC(1, size, message);
+    window = func_8005AAC0_5B6C0((320 - size[0]) / 2 + x, y, size[0], size[1]);
+    func_800890CC_89CCC(window, message, -1, -1);
+    func_80089A48_8A648(window, 0);
+    func_80057534_58134(window);
+    func_80057730_58330(window, 0);
+    func_8005762C_5822C(window);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_6E_MinigameCoaster/40A330", func_80103360_40AE90_MinigameCoaster);
 

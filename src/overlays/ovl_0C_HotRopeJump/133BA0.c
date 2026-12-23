@@ -126,4 +126,8 @@ void func_8010BF8C_137B7C_HotRopeJump(f32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/133BA0", func_8010BF98_137B88_HotRopeJump);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_HotRopeJump/133BA0", func_8010C074_137C64_HotRopeJump);
+void func_8010C074_137C64_HotRopeJump(f32 m[4][4], f32 x, f32 y, f32 z, f32 *out) {
+    *out++ = x * m[0][0] + y * m[1][0] + z * m[2][0] + m[3][0];
+    *out++ = x * m[0][1] + y * m[1][1] + z * m[2][1] + m[3][1];
+    *out = x * m[0][2] + y * m[1][2] + z * m[2][2] + m[3][2];
+}

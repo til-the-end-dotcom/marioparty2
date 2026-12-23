@@ -3,8 +3,17 @@
 #include "engine/graphics.h"
 #include "types.h"
 
+typedef struct UnkActor {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x2A];
+    /* 0x2E */ s16 unk2E;
+    /* 0x30 */ char unk30[0x18];
+} UnkActor;
+
 extern omObjData *D_80107AC0_126A00_RakinEmIn;
 extern omObjData *D_80107370_1262B0_RakinEmIn;
+extern UnkActor D_801073B8_1262F8_RakinEmIn[];
+extern UnkActor D_80107520_126460_RakinEmIn[];
 
 void func_801069D8_125918_RakinEmIn(void);
 void func_801065BC_1254FC_RakinEmIn(void);
@@ -13,6 +22,8 @@ void func_801033B0_1222F0_RakinEmIn(omObjData *);
 void func_80106164_1250A4_RakinEmIn(omObjData *);
 void func_80103BB0_122AF0_RakinEmIn(omObjData *);
 void func_8000C018_CC18(u16);
+void func_801051D8_124118_RakinEmIn(omObjData *);
+void func_80105E98_124DD8_RakinEmIn(omObjData *);
 
 void func_80102800_121740_RakinEmIn(void) {
     func_801069D8_125918_RakinEmIn();
@@ -124,13 +135,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80104BCC_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801051D8_124118_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80105550_124490_RakinEmIn);
+void func_80105550_124490_RakinEmIn(void) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        UnkActor *actor = &D_801073B8_1262F8_RakinEmIn[i];
+        omObjData *obj = omAddObj(100, 1, 3, -1, func_801051D8_124118_RakinEmIn);
+
+        obj->work[0] = actor->unk2E = i + 5;
+        actor->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_801055F4_124534_RakinEmIn);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80105E98_124DD8_RakinEmIn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106060_124FA0_RakinEmIn);
+void func_80106060_124FA0_RakinEmIn(void) {
+    s16 i;
+
+    for (i = 0; i < 20; i++) {
+        UnkActor *actor = &D_80107520_126460_RakinEmIn[i];
+        omObjData *obj = omAddObj(300, 1, 0, -1, func_80105E98_124DD8_RakinEmIn);
+
+        obj->work[0] = actor->unk2E = i + 10;
+        actor->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_RakinEmIn/121740", func_80106104_125044_RakinEmIn);
 

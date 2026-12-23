@@ -6,6 +6,7 @@ extern s16 D_8010C19C_155CBC_CraneGame;
 extern void *D_8010CE30_156950_CraneGame[];
 extern s16 D_8010D234_156D54_CraneGame;
 extern s16 D_8010C17A_155C9A_CraneGame;
+extern s32 D_8010C1A4_155CC4_CraneGame;
 
 void func_80103F38_14DA58_CraneGame(void);
 void func_80108038_151B58_CraneGame(void);
@@ -51,7 +52,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80103974_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80103CB8_14D7D8_CraneGame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80103F38_14DA58_CraneGame);
+void func_80103F38_14DA58_CraneGame(void) {
+    HmfData *hmf = D_800FC834_FD434[D_8010C1A4_155CC4_CraneGame].hmf;
+    s16 i;
+
+    for (i = 0; i < D_800FDBCA_FE7CA; i++) {
+        func_800271D8_27DD8(hmf->unk44[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80103FC8_14DAE8_CraneGame);
 
@@ -75,7 +83,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80106568_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80106A28_150548_CraneGame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80106C98_1507B8_CraneGame);
+f32 func_80106C98_1507B8_CraneGame(f32 x, f32 y) {
+    f32 angle;
+
+    if (x == 0.0 && y == 0.0) {
+        angle = 0.0f;
+    } else {
+        angle = func_800B75A8_B81A8(y, x);
+        if (angle < 0.0) {
+            angle += 360.0;
+        } else if (angle >= 360.0) {
+            angle -= 360.0;
+        }
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_CraneGame/14C320", func_80106D58_150878_CraneGame);
 
