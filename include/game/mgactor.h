@@ -20,7 +20,7 @@ typedef struct UnkActor {
     /* 0x28 */ u16 unk28;
     /* 0x2A */ u16 unk2A;
     /* 0x2C */ u16 unk2C;
-    /* 0x2E */ s16 unk2E;
+    /* 0x2E */ u16 unk2E;
     /* 0x30 */ s16 unk30[4];
     /* 0x38 */ f32 unk38[4];
 } UnkActor; // sizeof 0x48
