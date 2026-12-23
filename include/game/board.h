@@ -129,8 +129,11 @@ typedef struct BoardStatus {
     /* 0x2C */ f32 unk_2C;
     /* 0x30 */ omObjData* unk30;
     /* 0x34 */ char pad34[2];
-    /* 0x36 */ s16 unk_36;
-    /* 0x38 */ u8 unk_38[12];
+    /* 0x36 */ s16 unk_36[2];
+    /* 0x3A */ s16 unk_3A;
+    /* 0x3C */ s16 unk_3C;
+    /* 0x3E */ char unk_3E[4];
+    /* 0x42 */ s16 unk_42;
     /* 0x44 */ s16 unk_44[2];
 } BoardStatus; // sizeof 0x48
 
@@ -253,7 +256,7 @@ Object *func_8005070C_5130C(void);
 void func_80055E90_56A90(s32 messageId);
 Process *func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3);
 void func_8006296C_6356C(s16 playerNo, f32 *x, f32 *y);
-void func_800629AC_635AC(s16 playerNo, s16 x, s16 y);
+void func_800629AC_635AC(s32 playerNo, s16 x, s16 y);
 void func_800636F8_642F8(s32 arg0);
 s16 func_800632FC_63EFC(void);
 

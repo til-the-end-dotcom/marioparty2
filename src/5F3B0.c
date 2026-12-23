@@ -3,6 +3,7 @@
 #include "enums.h"
 #include "game/sprite.h"
 
+#define ABSF(x) (((x) > 0.0f) ? (x) : (0.0f - (x)))
 #define ITEMS_POS_OFFSET_X 56
 #define ITEMS_POS_OFFSET_Y 19
 
@@ -20,7 +21,7 @@ void func_8005F604_60204(s32);
 void func_8005F6C0_602C0(s32);
 void func_8005F784_60384(s32);
 void func_8005F86C_6046C(s32);
-void func_80060034_60C34(s32, s32);
+void func_80060034_60C34(u32 playerNo, s32 spaceType);
 void func_800600F8_60CF8(s32, s16, s16);
 s32 func_80059FD0_5ABD0(s32);
 void func_8006135C_61F5C(s32 playerIndex, s32 coinAmount, s32 arg2);
@@ -36,6 +37,8 @@ void func_80062660_63260(s32 playerNo, s32 arg1);
 void func_8005DCC8_5E8C8(s32 playerNo, s32 amount);
 void func_8006110C_61D0C(omObjData *obj);
 void func_8005FAB4_606B4(void);
+s16 func_80062CCC_638CC(void);
+void func_800623C8_62FC8(s32 playerNo);
 
 extern s32 D_800CC990_CD590;
 extern s32 D_800CC994_CD594;
@@ -53,6 +56,13 @@ extern s16 D_800E1D28_E2928[];
 extern s16 D_800CC99A_CD59A;
 extern s16 D_800CC998_CD598;
 extern s16 D_800E1D40_E2940;
+extern u8 D_800CCB34_CD734[];
+extern s16 (*D_800CCBAC_CD7AC[])[2];
+extern s16 D_800CCAD4_CD6D4[][2];
+extern s32 D_800CCB9C_CD79C[];
+extern s32 D_800CCB84_CD784[];
+extern RGB D_800CCA7C_CD67C[];
+extern f32 D_800CCB50_CD750[];
 
 void func_8005E7B0_5F3B0(s32 arg0) {
     UnkCoinThing coinDigits;
@@ -200,7 +210,7 @@ void func_8005ED40_5F940(void) {
                         for (j = 0; j < 2; j++) {
                             SprAttrReset(sprite->spriteGroup, j, 0x8000);
                         }
-                        if (sprite->unk_36 != -1) {
+                        if (sprite->unk_36[0] != -1) {
                             SprAttrReset(sprite->spriteGroup, j, 0x8000);
                         }
                         if ((gPlayers[i].flags) & 1 && !(sprite->uiVisible & 1)) {
@@ -245,7 +255,17 @@ void func_8005ED40_5F940(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F210_5FE10);
+void func_8005F210_5FE10(s32 playerNo) {
+    BoardStatus *status = &D_80101510_102110[playerNo];
+    s16 group = status->spriteGroup;
+
+    SprAnimSet(group, 1, D_800E1D28_E2928[playerNo + 1], 0);
+    func_8008225C_82E5C(group, 1, 1);
+    SprPrioSet(group, 1, playerNo * 5 + 0x4790);
+    SprAttrSet(group, 1, 0x1000);
+    SprPosSet(group, 1, D_800CCAD4_CD6D4[1][0], D_800CCAD4_CD6D4[1][1]);
+    status->unk_05 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F2D8_5FED8);
 
@@ -262,13 +282,49 @@ void func_8005F604_60204(s32 playerNo) {
     SprPosSet(temp_v0, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F6C0_602C0);
+void func_8005F6C0_602C0(s32 playerNo) {
+    s16 group = D_80101510_102110[playerNo].spriteGroup;
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F784_60384);
+    SprAnimSet(group, 0xA, D_800E1D28_E2928[8], 0);
+    func_8008225C_82E5C(group, 0xA, 1);
+    func_800822A8_82EA8(group, 0xA, 0, 0);
+    SprPrioSet(group, 0xA, playerNo * 5 + 0x478F);
+    SprAttrSet(group, 0xA, 0x1000);
+    SprPosSet(group, 0xA, D_800CCAD4_CD6D4[10][0], D_800CCAD4_CD6D4[10][1]);
+}
+
+void func_8005F784_60384(s32 playerNo) {
+    s16 group = D_80101510_102110[playerNo].spriteGroup;
+
+    SprAnimSet(group, 9, D_800E1D28_E2928[9], 0);
+    func_8008225C_82E5C(group, 9, 1);
+    SprPrioSet(group, 9, playerNo * 5 + 0x478E);
+    SprAttrSet(group, 9, 0x1000);
+    SprPosSet(group, 9, D_800CCAD4_CD6D4[9][0], D_800CCAD4_CD6D4[9][1]);
+    if (!(gPlayers[playerNo].flags & 1)) {
+        SprAttrSet(group, 9, 0x8000);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F86C_6046C);
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F954_60554);
+void func_8005F954_60554(void) {
+    void *data;
+
+    if (D_800CC998_CD598 == -1) {
+        D_800CC998_CD598 = SprCreate(1, 5);
+    }
+    data = DataRead(D_800CCB9C_CD79C[D_800F8CE4_F98E4.data[0]]);
+    if (D_800CC99A_CD59A == -1) {
+        D_800CC99A_CD59A = SprAnimRead(data);
+    }
+    DataClose(data);
+    SprAnimSet(D_800CC998_CD598, 0, D_800CC99A_CD59A, 0);
+    func_8008225C_82E5C(D_800CC998_CD598, 0, 1);
+    SprPrioSet(D_800CC998_CD598, 0, 0x4790);
+    SprAttrSet(D_800CC998_CD598, 0, 0x1000);
+    SprPosSet(D_800CC998_CD598, 0, 0xA0, 0x24);
+}
 
 void func_8005FA50_60650(void) {
     if (D_800CC99A_CD59A != -1) {
@@ -281,9 +337,61 @@ void func_8005FA50_60650(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FAB4_606B4);
+void func_8005FAB4_606B4(void) {
+    void *data;
+    s32 i;
+    s16 *anims;
+    s32 files[2] = { 0xA0172, 0xA0171 };
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FC50_60850);
+    anims = D_800E1D28_E2928;
+    data = DataRead(0xA0166);
+    anims[0] = SprAnimRead(data);
+    DataClose(data);
+
+    // one sprite per player
+    for (i = 0; i < 4; i++) {
+        data = DataRead(D_800CCB84_CD784[gPlayers[i].character]);
+        anims[i + 1] = SprAnimRead(data);
+        DataClose(data);
+    }
+
+    // coin and star
+    for (i = 0; i < ARRAY_COUNT(files); i++) {
+        data = DataRead(files[i]);
+        anims[i + 5] = SprAnimRead(data);
+        DataClose(data);
+    }
+
+    // rank
+    data = DataRead(0xA0168);
+    anims[8] = SprAnimRead(data);
+    DataClose(data);
+
+    // COM text
+    data = DataRead(0xA0169);
+    anims[9] = SprAnimRead(data);
+    DataClose(data);
+
+    data = DataRead(0xA016A);
+    anims[10] = SprAnimRead(data);
+    DataClose(data);
+}
+
+void func_8005FC50_60850(void) {
+    s32 i;
+    s16 *anims = D_800E1D28_E2928;
+
+    SprAnimKill(anims[0]);
+    for (i = 0; i < 4; i++) {
+        SprAnimKill(anims[i + 1]);
+    }
+    for (i = 0; i < 2; i++) {
+        SprAnimKill(anims[i + 5]);
+    }
+    SprAnimKill(anims[8]);
+    SprAnimKill(anims[9]);
+    SprAnimKill(anims[10]);
+}
 
 void func_8005FCE8_608E8(s32 arg0) {
     BoardStatus* sprite;
@@ -317,9 +425,28 @@ INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FE10_60A10);
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FEDC_60ADC);
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FF9C_60B9C);
+void func_8005FF9C_60B9C(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80060034_60C34);
+    for (i = 0; i < 4; i++) {
+        func_8005FEDC_60ADC(i);
+    }
+    func_8005FC50_60850();
+    HuPrcKill(D_800E1D20_E2920);
+    func_80060D94_61994();
+    D_800CC990_CD590 = -1;
+    D_800CC994_CD594 = -1;
+    if (GwSystem.current_board_index == 2 && func_80062CCC_638CC() == 0) {
+        func_8005FA50_60650();
+    }
+}
+
+void func_80060034_60C34(u32 playerNo, s32 spaceType) {
+    if (playerNo < 4) {
+        func_80082450_83050(D_80101510_102110[playerNo].spriteGroup, 0, D_800CCA7C_CD67C[spaceType].r, D_800CCA7C_CD67C[spaceType].g, D_800CCA7C_CD67C[spaceType].b);
+        D_80101510_102110[playerNo].spaceType = spaceType;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_800600C0_60CC0);
 
@@ -349,9 +476,210 @@ void func_800601DC_60DDC(s32 playerNo, s32 arg1) {
     func_800600F8_60CF8(playerNo, D_800CC99C_CD59C[arg1][0], D_800CC99C_CD59C[arg1][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80060210_60E10);
+s32 func_80060210_60E10(s32 arg0) {
+    u8 slot[8];
+    u8 group1[8];
+    u8 group2[8];
+    BoardStatus *status;
+    s32 i;
+    u8 group1Count;
+    u8 group2Count;
+    u8 otherCount;
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_800609D8_615D8);
+    group1Count = 0;
+    group2Count = 0;
+
+    if (arg0 == 2) {
+        otherCount = 0;
+        group1Count = 0;
+        for (i = 0; i < 4; i++) {
+            switch (D_80101510_102110[i].spaceType) {
+            case 1:
+                group1[group1Count++] = i;
+                break;
+            case 2:
+                group2[group2Count++] = i;
+                break;
+            default:
+                otherCount++;
+                break;
+            }
+        }
+
+        if (otherCount != 0) {
+            for (i = 0; i < 5; i++) {
+                group1[i] = i;
+            }
+            group1Count = 5;
+            group2Count = 0;
+        }
+        otherCount = 0;
+        for (i = 0; i < group1Count; i++) {
+            slot[group1[i]] = otherCount++;
+        }
+        for (i = 0; i < group2Count; i++) {
+            slot[group2[i]] = otherCount++;
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        status = &D_80101510_102110[i];
+
+        /* Modes 10-13, 14-17 and 18-21 target one specific player only. */
+        if ((arg0 >= 10) && (arg0 <= 13) && (i != arg0 - 10)) continue;
+        if ((arg0 >= 14) && (arg0 <= 17) && (i != arg0 - 14)) continue;
+        if ((arg0 >= 18) && (arg0 <= 21) && (i != arg0 - 18)) continue;
+        if ((arg0 == 22) && (i != D_800CC990_CD590)) continue;
+        if ((arg0 == 23) && (i != D_800CC994_CD594)) continue;
+        if ((arg0 == 24) && (i != D_800CC994_CD594)) continue;
+
+        switch (arg0) {
+        case 0:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            func_800600F8_60CF8(i, D_800CC99C_CD59C[i + 4][0],
+                              D_800CC99C_CD59C[i + 4][1]);
+            break;
+        case 22:
+            func_800600F8_60CF8(D_800CC990_CD590,
+                           D_800CC99C_CD59C[4][0],
+                           D_800CC99C_CD59C[4][1]);
+            break;
+        case 23:
+            func_800600F8_60CF8(D_800CC994_CD594,
+                           D_800CC99C_CD59C[7][0],
+                           D_800CC99C_CD59C[7][1]);
+            break;
+        case 24:
+            func_800600F8_60CF8(D_800CC994_CD594,
+                           D_800CC99C_CD59C[5][0],
+                           D_800CC99C_CD59C[5][1]);
+            break;
+        }
+
+        status->unk_0C = 19;
+        switch (arg0) {
+        case 25:
+        case 26:
+            status->unk_0C = 5;
+            goto dummy;
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            status->unk_0C = 15;
+            goto dummy;
+        case 0:
+        case 1:
+        case 3:
+        case 4:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            dummy:
+            status->unk_18 = D_800CC99C_CD59C[D_800CCB34_CD734[arg0] + i][0];
+            status->unk_1C = D_800CC99C_CD59C[D_800CCB34_CD734[arg0] + i][1];
+            break;
+        case 2:
+            status->unk_18 = D_800CCBAC_CD7AC[group1Count][slot[i]][0];
+            status->unk_1C = D_800CCBAC_CD7AC[group1Count][slot[i]][1];
+            status->unk_0C = 9;
+            break;
+        case 5:
+            /* Slide off whichever side of the screen it is already on. */
+            if (status->xPos >= 160.0f) {
+                status->unk_18 = status->xPos + 1920.0f;
+            } else {
+                status->unk_18 = status->xPos - 1920.0f;
+            }
+            status->unk_1C = status->yPos;
+            status->unk_0C = 19;
+            break;
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+        case 21:
+            status->unk_18 = D_800CC99C_CD59C[D_800CCB34_CD734[arg0] + i][0];
+            status->unk_1C = status->yPos;
+            break;
+        case 22:
+            status->unk_18 = D_800CC99C_CD59C[0][0];
+            status->unk_1C = D_800CC99C_CD59C[0][1];
+            break;
+        case 23:
+            status->unk_18 = D_800CC99C_CD59C[3][0];
+            status->unk_1C = D_800CC99C_CD59C[3][1];
+            break;
+        case 24:
+            status->unk_18 = D_800CC99C_CD59C[1][0];
+            status->unk_1C = D_800CC99C_CD59C[1][1];
+            break;
+        }
+
+        status->unk_20 = status->unk_28 = (2.0f * (status->unk_18 - status->xPos)) / (f32) ((status->unk_0C + 1) * (status->unk_0C + 1));
+        status->unk_24 = status->unk_2C = (2.0f * (status->unk_1C - status->yPos)) / (f32) ((status->unk_0C + 1) * (status->unk_0C + 1));
+
+        if (arg0 == 5) {
+            D_800FD854_FE454.x = D_800FC990_FD590.x = 0.0f;
+            D_800FD854_FE454.y = D_800FC990_FD590.y = 2.0f;
+            D_800FA604_FB204 = status->unk_0C;
+        }
+    }
+
+    if ((arg0 == 2) && (group1Count != 5)) {
+        if ((group1Count == 4) || (group1Count == 0)) {
+            /* Free-for-all: everyone in their own group. */
+            for (i = 0; i < 4; i++) {
+                gPlayers[i].group = i;
+            }
+        } else if (group1Count == 3) {
+            for (i = 0; i < group1Count; i++) {
+                gPlayers[group1[i]].group = 1;
+            }
+            for (i = 0; i < group2Count; i++) {
+                gPlayers[group2[i]].group = 0;
+            }
+        } else {
+            for (i = 0; i < group1Count; i++) {
+                gPlayers[group1[i]].group = 0;
+            }
+            for (i = 0; i < group2Count; i++) {
+                gPlayers[group2[i]].group = 1;
+            }
+        }
+    }
+
+    if ((arg0 == 6) || (arg0 == 7) || (arg0 == 8) || (arg0 == 9)) {
+        for (i = 0; i < 4; i++) {
+            if (i == arg0 - 6) {
+                gPlayers[i].group = 0;
+            } else {
+                gPlayers[i].group = 1;
+            }
+        }
+    }
+
+    return 0;
+}
+
+s32 func_800609D8_615D8(void) {
+    s32 moving = FALSE;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (D_80101510_102110[i].unk_0C != -2) {
+            moving = TRUE;
+        }
+    }
+    return moving;
+}
 
 s32 func_80060A1C_6161C(void) {
     u8 type1Indices[4];
@@ -450,13 +778,66 @@ void func_80060D94_61994(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80060DF8_619F8);
+void func_80060DF8_619F8(omObjData *obj) {
+    BoardStatus *status = &D_80101510_102110[obj->work[0]];
+    f32 xScale;
+    f32 yScale;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        xScale = ABSF(func_800B83C0_B8FC0(obj->rot.x) * 0.15f) + D_800CCB50_CD750[i];
+        yScale = ABSF(func_800B83C0_B8FC0(obj->rot.x) * 0.15f) + D_800CCB50_CD750[i];
+        SprScaleSet(status->spriteGroup, i, xScale, yScale);
+    }
+    obj->rot.x += 10.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80060F90_61B90);
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80061078_61C78);
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8006110C_61D0C);
+void func_8006110C_61D0C(omObjData *obj) {
+    s32 played = 0;
+
+    while (obj->scale.y <= 0.0f) {
+        if (obj->trans.x > 0.0f) {
+            func_8005DCC8_5E8C8(obj->work[0], 1);
+            if (((obj->work[3] != 0) & (played == 0)) && (obj->scale.z >= 3.0f)) {
+                func_8007959C_7A19C(0x32B);
+                played = 1;
+                obj->scale.z -= 3.0f;
+            }
+            obj->trans.x -= 1.0f;
+
+        } else {
+            func_8005DCC8_5E8C8(obj->work[0], -1);
+            obj->trans.x += 1.0f;
+            if (obj->work[3] != 0) {
+                if ((played == 0) && (obj->scale.z >= 3.0f)) {
+                    func_8007959C_7A19C(0x33C);
+                    played = 1;
+                    obj->scale.z -= 3.0f;
+                }
+                if ((obj->trans.x == 0.0f) || (gPlayers[obj->work[0]].coins == 0)) {
+                    func_8007959C_7A19C(0x33D);
+                }
+            }
+        }
+
+        if ((obj->trans.x == 0.0f) || (gPlayers[obj->work[0]].coins == 0)) {
+            D_800E1D48_E2948[obj->work[0]] = NULL;
+            omDelObj(obj);
+            return;
+        }
+        obj->scale.y += obj->scale.x;
+    }
+
+    obj->scale.y -= 1.0f;
+    obj->scale.z += 2.0f;
+}
 
 void func_8006135C_61F5C(s32 playerIndex, s32 coinAmount, s32 arg2) {
     if (coinAmount != 0) {
@@ -586,7 +967,49 @@ INCLUDE_ASM("asm/nonmatchings/5F3B0", func_800623C8_62FC8);
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80062588_63188);
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80062660_63260);
+void func_80062660_63260(s32 playerNo, s32 arg1) {
+    BoardStatus *status;
+    s32 i;
+
+    status = &D_80101510_102110[playerNo];
+    if (status->unk_00 != arg1) {
+        status->unk_00 = arg1;
+        switch (arg1) {
+            case FALSE:
+                if (status->unk_36[0] != -1) {
+                    SprAnimKill(status->unk_36[0]);
+                    status->unk_36[0] = -1;
+                    SprAttrSet(status->spriteGroup, 2, 0x8000);
+                }
+                func_8005F2D8_5FED8(playerNo);
+                func_8005F454_60054(playerNo);
+                func_8005F6C0_602C0(playerNo);
+                func_8005F86C_6046C(playerNo);
+                break;
+
+            case TRUE:
+                for (i = 0; i < 2; i++) {
+                    status->unk_36[i] = -1;
+                    SprAttrSet(status->spriteGroup, i + 2, 0x8000);
+                    func_8008225C_82E5C(status->spriteGroup, i + 2, 0);
+                }
+                SprAnimKill(status->unk_3A);
+                for (i = 0; i < 5; i++) {
+                    SprAttrSet(status->spriteGroup, i + 4, 0x8000);
+                    func_8008225C_82E5C(status->spriteGroup, i + 4, 0);
+                }
+                status->unk_3A = -1;
+                SprAttrSet(status->spriteGroup, 0xA, 0x8000);
+                func_8008225C_82E5C(status->spriteGroup, 0xA, 0);
+                status->unk_3C = -1;
+                SprAttrSet(status->spriteGroup, 0xB, 0x8000);
+                func_8008225C_82E5C(status->spriteGroup, 0xB, 0);
+                status->unk_42 = -1;
+                func_800623C8_62FC8(playerNo);
+                break;
+        }
+    }
+}
 
 void func_80062824_63424(s32 arg0) {
     s32 i;
@@ -605,12 +1028,28 @@ void func_80062888_63488(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3) {
     *arg3 = sprite->unk_4C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_800628C0_634C0);
+void func_800628C0_634C0(s32 playerNo, f32 xOfs, f32 yOfs) {
+    f32 x;
+    f32 y;
+    s16 group;
+
+    group = D_80101510_102110[playerNo].spriteGroup;
+    func_80062888_63488(group, 2, &x, &y);
+    x += xOfs;
+    y += yOfs;
+    SprPosSet(group, 2, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8006296C_6356C);
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_800629AC_635AC);
+void func_800629AC_635AC(s32 playerNo, s16 x, s16 y) {
+    SprPosSet(D_80101510_102110[playerNo].spriteGroup, 2, x, y);
+}
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_800629F0_635F0);
+void func_800629F0_635F0(s32 playerNo, u16 arg1) {
+    func_80082488_83088(D_80101510_102110[playerNo].spriteGroup, 2, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_80062A28_63628);
+void func_80062A28_63628(s32 playerNo, f32 rot) {
+    SprRotSet(D_80101510_102110[playerNo].spriteGroup, 2, rot);
+}
