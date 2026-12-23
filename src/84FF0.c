@@ -194,6 +194,29 @@ extern u8 D_80102720_103320;
 s32 func_8008BCB8_8C8B8(s16);
 extern s32 D_800CDB98_CE798[];
 
+// A window with a sprite as its background.
+typedef struct WindowFrame {
+    /* 0x00 */ u32 file;
+    /* 0x04 */ s16 width;
+    /* 0x06 */ s16 height;
+    /* 0x08 */ s16 textX;
+    /* 0x0A */ s16 textY;
+    /* 0x0C */ s16 textWidth;
+    /* 0x0E */ s16 textHeight;
+    /* 0x10 */ s16 centerX;
+    /* 0x12 */ s16 centerY;
+    /* 0x14 */ u8 unk14;
+} WindowFrame; // Size 0x18
+
+typedef struct WindowDither {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+} WindowDither; // Size 0x2
+
+extern WindowDither D_800CDA90_CE690[4];
+extern WindowFrame D_800CDAC0_CE6C0[];
+HuSprite *func_80082550_83150(s16 group, s16 member);
+
 s32 SprDispCheck(HuSprite *sprite) {
     HuSprite_Unk84_Unk00_Struct *cel;
     f32 sinVal;
@@ -879,13 +902,31 @@ void func_80087170_87D70(omObjData *obj, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087270_87E70);
+void func_80087270_87E70(omObjData *obj, f32 value) {
+    MgModelObjWork *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008727C_87E7C);
+    work->unk1C = value;
+}
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80087290_87E90);
+void func_8008727C_87E7C(omObjData *obj, f32 x, f32 y, f32 z) {
+    MgModelObjWork *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008729C_87E9C);
+    work->unk10.x = x;
+    work->unk10.y = y;
+    work->unk10.z = z;
+}
+
+void func_80087290_87E90(omObjData *obj, s32 value) {
+    MgModelObjWork *work = obj->data;
+
+    work->unk20 = value;
+}
+
+s32 func_8008729C_87E9C(omObjData *obj) {
+    MgModelObjWork *work = obj->data;
+
+    return work->unk20;
+}
 
 void func_800872A8_87EA8(omObjData *obj, u16 mode) {
     MgModelObjWork *work;
@@ -2666,7 +2707,14 @@ void func_8008D4DC_8E0DC(u8 *dst, s32 arg1) {
     *dst = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008D530_8E130);
+void func_8008D530_8E130(s16 win, u8 r, u8 g, u8 b) {
+    TextWindow *window = &D_800F920C_F9E0C[win];
+
+    window->unk2D = r;
+    window->unk2E = g;
+    window->unk2F = b;
+    func_80082450_83050(window->unk_6C, 0, r, g, b);
+}
 
 void func_8008D59C_8E19C(s16 arg0, s16 arg1) {
     TextWindow *window = &D_800F920C_F9E0C[arg0];
@@ -2992,7 +3040,53 @@ void func_8008DF9C_8EB9C(s32 arg0, s16 arg1) {
     window->unkA6 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008DFC4_8EBC4);
+s32 func_8008DFC4_8EBC4(s16 x, s16 y, s32 type) {
+    WindowFrame *frame = &D_800CDAC0_CE6C0[type];
+    TextWindow *window;
+    HuSprite *sprite;
+    s32 win;
+    s32 member;
+    s32 i;
+
+    win = func_800888A8_894A8(x, y, frame->width, frame->height, 0, 12);
+    func_80089A48_8A648(win, 0);
+    func_80089CAC_8A8AC(win, 2, 0xFF, 0, 0);
+    func_80089CAC_8A8AC(win, 4, 0, 0x90, 0);
+    func_80089CAC_8A8AC(win, 5, 0, 0xB0, 0xC0);
+    func_80089CAC_8A8AC(win, 6, 0xFF, 0xAD, 0);
+    window = &D_800F920C_F9E0C[win];
+    window->unk54 = window->unk4C = frame->textX;
+    window->unk56 = window->unk4E = frame->textY;
+    window->unk50 = frame->textWidth;
+    window->unk52 = frame->textHeight;
+    func_800898F0_8A4F0(win, frame->centerX, frame->centerY);
+    window->unk58 = window->unk54 + frame->textWidth - window->unk27;
+    window->unk5A = window->unk56 + frame->textHeight - window->unk28;
+    if (type == 5) {
+        window->unk_29 = 0;
+    }
+    member = func_80089404_8A004(win, frame->file, 0, 0, 0);
+    window->unk274 = member;
+    SprPrioSet(window->unk_6C, member, 15000);
+    SprPosSet(window->unk_6C, member, 0, 0);
+    SprScaleSet(window->unk_6C, member, 0.0f, 0.0f);
+    sprite = func_80082550_83150(window->unk_6C, member);
+    for (i = 0; i < sprite->unk_84->unk12; i++) {
+        sprite->unk_84->unk00[i].unk08 = frame->centerX;
+        sprite->unk_84->unk00[i].unk0A = frame->centerY;
+    }
+    sprite = func_80082550_83150(window->unk_6C, member);
+    for (i = 0; i < sprite->unk_84->unk12; i++) {
+        sprite->unk_84->unk00[i].unk08 = frame->centerX;
+        sprite->unk_84->unk00[i].unk0A = frame->centerY;
+    }
+    window->unk_38 |= 0x2000;
+    func_80089B2C_8A72C(win, 0);
+    func_80089DA0_8A9A0(win, 0xC0, 0xC0, 0xC0);
+    func_80089C78_8A878(win, frame->unk14);
+    func_80089764_8A364(win, 0.0f, 0.0f);
+    return win;
+}
 
 void func_8008E2DC_8EEDC(s32 arg0, s32 playSe) {
     TextWindow *window = &D_800F920C_F9E0C[arg0];
@@ -3055,7 +3149,12 @@ void func_8008E4D0_8F0D0(s32 arg0, s32 playSe) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008E644_8F244);
+void func_8008E644_8F244(s32 win, s32 alpha) {
+    TextWindow *window = &D_800F920C_F9E0C[win];
+
+    SprAttrSet(window->unk_6C, window->unk274, 0x1000);
+    func_80082488_83088(window->unk_6C, window->unk274, (u8)alpha);
+}
 
 void func_8008E6AC_8F2AC(s16 arg0) {
     func_8008CCA8_8D8A8(arg0);
@@ -3108,9 +3207,64 @@ s32 func_8008E73C_8F33C(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 ar
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008E978_8F578);
+void func_8008E978_8F578(s16 win) {
+    TextWindow *window = &D_800F920C_F9E0C[win];
+    f32 scale;
+    f32 inv;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008EBE4_8F7E4);
+    func_8008D808_8E408(win, 1);
+    if (window->unk276 != -1) {
+        SprScaleSet(window->unk_6C, window->unk274, 0.0f, 0.0f);
+    }
+    func_8008D6F0_8E2F0(win);
+    for (i = 1; i < 5; i++) {
+        func_8008980C_8A40C(win, 1.0f, func_800B83C0_B8FC0(i * 18.0f));
+        HuPrcVSleep();
+    }
+    func_8008980C_8A40C(win, 1.0f, 1.0f);
+    if (window->unk276 != -1) {
+        for (i = 1; i < 5; i++) {
+            scale = func_800B83C0_B8FC0(i * 18.0f) * 1.2f;
+            inv = -(1.0f / scale);
+            SprPosSet(window->unk_6C, window->unk274, inv * ((s16)window->unk48 - 24), inv * ((s16)window->unk4A - 24));
+            SprScaleSet(window->unk_6C, window->unk274, scale, scale);
+            HuPrcVSleep();
+        }
+        SprPosSet(window->unk_6C, window->unk274, 24 - window->unk48, 24 - window->unk4A);
+        SprScaleSet(window->unk_6C, window->unk274, 1.0f, 1.0f);
+    }
+    func_8008D808_8E408(win, 0);
+}
+
+void func_8008EBE4_8F7E4(s16 win, s16 picture) {
+    TextWindow *window = &D_800F920C_F9E0C[win];
+    f32 scale;
+    s16 i;
+
+    func_8008D808_8E408(win, 1);
+    if (window->unk274 != -1) {
+        for (i = 1; i < 6; i++) {
+            scale = func_800B83C0_B8FC0(i * 18.0f + 90.0f);
+            if (scale != 0.0f) {
+                SprPosSet(window->unk_6C, window->unk274, 24 - window->unk48, -(1.0f / scale) * ((s16)window->unk4A - 24));
+            }
+            SprScaleSet(window->unk_6C, window->unk274, 1.0f, scale);
+            HuPrcVSleep();
+        }
+        func_80089544_8A144(win, window->unk274);
+    }
+    window->unk274 = func_80089404_8A004(win, D_800CDB98_CE798[picture], 24 - window->unk48, 24 - window->unk4A, 0);
+    for (i = 1; i < 5; i++) {
+        scale = func_800B83C0_B8FC0(i * 18.0f);
+        SprPosSet(window->unk_6C, window->unk274, 24 - window->unk48, -(1.0f / scale) * ((s16)window->unk4A - 24));
+        SprScaleSet(window->unk_6C, window->unk274, 1.0f, scale);
+        HuPrcVSleep();
+    }
+    SprPosSet(window->unk_6C, window->unk274, 24 - window->unk48, 24 - window->unk4A);
+    SprScaleSet(window->unk_6C, window->unk274, 1.0f, 1.0f);
+    func_8008D808_8E408(win, 0);
+}
 
 void func_8008EED8_8FAD8(s16 arg0, s16 arg1) {
     s16 i;

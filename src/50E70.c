@@ -13,7 +13,7 @@ extern s16 D_800DF99E_E059E;
 
 extern u8 D_800CC0E0_CCCE0[];
 extern s16 D_800DF99C_E059C;
-s16 func_8008DFC4_8EBC4(s32, s32, s32);
+s32 func_8008DFC4_8EBC4(s32, s32, s32);
 
 static void func_80050270_50E70(void) {
     func_800202DC_20EDC(1, 40.0f, 80.0f, 8000.0f);
