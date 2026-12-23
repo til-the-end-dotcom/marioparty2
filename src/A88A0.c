@@ -16,7 +16,7 @@ INCLUDE_ASM("asm/nonmatchings/A88A0", func_800A7CA0_A88A0);
 
 INCLUDE_ASM("asm/nonmatchings/A88A0", __osInitialize_common);
 
-inline void createSpeedParam(void) {
+void createSpeedParam(void) {
     D_800FCE0C_FDA0C = 7;
     D_800FCE0D_FDA0D = *(vu32 *)0xA4600014;
     D_800FCE10_FDA10 = *(vu32 *)0xA4600018;

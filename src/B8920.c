@@ -1,3 +1,37 @@
-#include "common.h"
+#include "libm.h"
 
-INCLUDE_ASM("asm/nonmatchings/B8920", func_800B7D20_B8920);
+f64 func_800B7D20_B8920(f64 x) {
+    f64 power;
+    f64 result;
+    f64 exponent;
+    f64 ratio;
+    f64 squared;
+    f64 term;
+    s32 i;
+
+    if (x == 1.) {
+        return 0;
+    }
+    if (x < 0.5) {
+        return -func_800B7D20_B8920(1 / x);
+    }
+    i = 3;
+    power = result = 1.;
+    exponent = 0.0;
+    while (x > M_E) {
+        x *= M_1_E;
+        exponent += 1.0;
+    }
+    ratio = (x - 1) / (x + 1);
+    squared = ratio * ratio;
+    for (; i < 100; i += 2) {
+        power *= squared;
+        term = D_800CF7B0_D03B0[i] * power;
+        result += term;
+        if (term <= D_800F6050_F6C50) {
+            break;
+        }
+    }
+    ratio = (x - 1) / (x + 1);
+    return (ratio + ratio) * result + exponent;
+}

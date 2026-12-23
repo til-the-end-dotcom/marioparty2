@@ -133,12 +133,12 @@ extern s32 D_800CF1D8_CFDD8[];
 extern s32 D_800CF200_CFE00[];
 extern s32 D_800CF228_CFE28[];
 
-inline void func_800A86D0_A92D0(ALLowPass *lp);
+void func_800A86D0_A92D0(ALLowPass *lp);
 Acmd *func_800AAC10_AB810(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32 func_800AAF84_ABB84(void *filter, s32 paramID, void *param);
 s32 func_800AAF98_ABB98(void *filter, s32 paramID, void *param);
 
-inline void func_800A86D0_A92D0(ALLowPass *lp) {
+void func_800A86D0_A92D0(ALLowPass *lp) {
     s32 i, temp;
     s16 fc;
     f64 ffc, fcoef;

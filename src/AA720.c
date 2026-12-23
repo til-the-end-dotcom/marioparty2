@@ -4,7 +4,7 @@
 
 f32 func_800AA74C_AB34C(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
-inline f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr);
+f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr);
 s16 func_800AA4CC_AB0CC(f64 vol, f64 tgt, s32 count, u16 *ratel);
 
 typedef struct {
@@ -271,7 +271,7 @@ Acmd *func_800AA0F4_AACF4(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 s
     return ptr;
 }
 
-inline f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr) {
+f64 func_800AA3C8_AAFC8(f64 value, s32 *eptr) {
     f64 absvalue;
 
     *eptr = 0;

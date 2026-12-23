@@ -2,7 +2,7 @@
 #include "types.h"
 
 void func_800A3D80_A4980(f32 m[4][4], f32 n[4][4], f32 r[4][4]);
-inline void func_800A4290_A4E90(float mf[4][4], float l, float r, float b, float t, float n, float f, float scale);
+void func_800A4290_A4E90(float mf[4][4], float l, float r, float b, float t, float n, float f, float scale);
 
 void func_800A3F10_A4B10(Mtx *m, Mtx *n, Mtx *res) {
     f32 m1[4][4], m2[4][4], m3[4][4];
@@ -23,7 +23,7 @@ INCLUDE_ASM("asm/nonmatchings/A4B10", func_800A4150_A4D50);
 
 INCLUDE_ASM("asm/nonmatchings/A4B10", func_800A41A0_A4DA0);
 
-inline void func_800A4290_A4E90(float mf[4][4], float l, float r, float b, float t, float n, float f, float scale) {
+void func_800A4290_A4E90(float mf[4][4], float l, float r, float b, float t, float n, float f, float scale) {
     int i, j;
 
     func_800A4150_A4D50(mf);

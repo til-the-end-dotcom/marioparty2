@@ -3,6 +3,10 @@
 
 #include "ultra64.h"
 
+#ifndef __GNUC__
+#define __attribute__(x) // libm is compiled with IDO, which has no attributes
+#endif
+
 typedef struct Vec{
     f32 x;
     f32 y;

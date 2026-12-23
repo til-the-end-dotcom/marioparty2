@@ -1,35 +1,18 @@
 #include "common.h"
+#include "PR/controller.h"
 #include "types.h"
-
-typedef struct {
-    /* 0x00 */ u32 repaired;
-    /* 0x04 */ u32 random;
-    /* 0x08 */ u64 serial_mid;
-    /* 0x10 */ u64 serial_low;
-    /* 0x18 */ u16 deviceid;
-    /* 0x1A */ u8 banks;
-    /* 0x1B */ u8 version;
-    /* 0x1C */ u16 checksum;
-    /* 0x1E */ u16 inverted_checksum;
-} __OSPackId;
-
-#define BLOCKSIZE 32
-
-#define DEF_DIR_PAGES 2
-
-#define PFS_ID_0AREA 1
-
-#define PFS_LABEL_AREA 7
-
-#define PFS_ONE_PAGE 8
 
 s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
-inline s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum);
+s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum);
 s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
 s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
 s32 __osCheckPackId(OSPfs *pfs, __OSPackId *check);
 void bcopy(const void *src, void *dst, int n);
+
+extern s32 D_800CF520_D0120;
+extern u8 D_800CF524_D0124;
+extern __OSInode D_80101200_101E00;
 
 u16 __osSumcalc(u8 *ptr, int length) {
     int i;
@@ -45,7 +28,7 @@ u16 __osSumcalc(u8 *ptr, int length) {
     return sum & 0xFFFF;
 }
 
-inline s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum) {
+s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum) {
     u16 data = 0;
     u32 j;
 
@@ -282,4 +265,58 @@ s32 __osCheckId(OSPfs *pfs) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/AF2E0", __osPfsRWInode);
+s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank) {
+    u8 sum;
+    int j;
+    s32 ret;
+    int offset;
+    u8 *addr;
+
+    if (flag == 0 && bank == D_800CF524_D0124 && pfs->channel == D_800CF520_D0120) {
+        bcopy(&D_80101200_101E00, inode, sizeof(__OSInode));
+        return 0;
+    }
+    if (pfs->activebank != 0) {
+        ret = __osPfsSelectBank(pfs, 0);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    offset = (bank > 0) ? 1 : pfs->inode_start_page;
+    if (flag == 1) {
+        inode->inode_page[0].inode_t.page = __osSumcalc((u8 *)&inode->inode_page[offset], (128 - offset) * 2);
+    }
+    for (j = 0; j < 8; j++) {
+        addr = ((u8 *)inode->inode_page + j * 32);
+        if (flag == 1) {
+            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, FALSE);
+            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, FALSE);
+        } else {
+            ret = __osContRamRead(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr);
+        }
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (flag == 0) {
+        sum = __osSumcalc((u8 *)&inode->inode_page[offset], (128 - offset) * 2);
+        if (sum != inode->inode_page[0].inode_t.page) {
+            for (j = 0; j < 8; j++) {
+                addr = ((u8 *)inode->inode_page + j * 32);
+                ret = __osContRamRead(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr);
+            }
+            sum = __osSumcalc((u8 *)&inode->inode_page[offset], (128 - offset) * 2);
+            if (sum != inode->inode_page[0].inode_t.page) {
+                return 3;
+            }
+            for (j = 0; j < 8; j++) {
+                addr = ((u8 *)inode->inode_page + j * 32);
+                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, FALSE);
+            }
+        }
+    }
+    D_800CF524_D0124 = bank;
+    bcopy(inode, &D_80101200_101E00, sizeof(__OSInode));
+    D_800CF520_D0120 = pfs->channel;
+    return 0;
+}
