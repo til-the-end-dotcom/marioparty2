@@ -41,6 +41,7 @@ N_ALVoiceState *func_800ACAF0_AD6F0(N_ALCSPlayer *seqp, u8 key, u8 chan);
 void func_80092C90_93890(ALSynth *synth, N_ALVoice *voice, u8 pan);
 void func_800A1BA0_A27A0(ALSynth *synth, N_ALVoice *voice, u8 fxmix);
 void func_800ACF68_ADB68(N_ALCSPlayer *seqp, ALInstrument *inst, u8 chan);
+void func_8009ED4C_9F94C(void *seq, N_ALEvent *evt);
 
 void func_8009F980_A0580(ALSeqPlayer *seqp, ALSeqpConfig *c) {
     s32 i;
@@ -251,7 +252,34 @@ void func_8009FFB8_A0BB8(N_ALCSPlayer *seqp) {
     func_8009E884_9F484((ALEventQueue *)&seqp->evtq, (ALEvent *)&evt, deltaTicks * seqp->uspt);
 }
 
-INCLUDE_ASM("asm/nonmatchings/A0580", func_800A002C_A0C2C);
+void func_800A002C_A0C2C(N_ALCSPlayer *seqp) {
+    N_ALEvent evt;
+
+    if (seqp->target == NULL) {
+        return;
+    }
+    func_8009ED4C_9F94C(seqp->target, &evt);
+    switch (evt.type) {
+        case AL_SEQ_MIDI_EVT:
+            func_800A012C_A0D2C(seqp, &evt);
+            func_8009FFB8_A0BB8(seqp);
+            break;
+        case AL_TEMPO_EVT:
+            func_800A0988_A1588(seqp, &evt);
+            func_8009FFB8_A0BB8(seqp);
+            break;
+        case AL_SEQ_END_EVT:
+            seqp->state = AL_STOPPING;
+            evt.type = AL_SEQP_STOP_EVT;
+            func_8009E884_9F484(&seqp->evtq, (ALEvent *)&evt, AL_EVTQ_END);
+            break;
+        case AL_TRACK_END:
+        case AL_CSP_LOOPSTART:
+        case AL_CSP_LOOPEND:
+            func_8009FFB8_A0BB8(seqp);
+            break;
+    }
+}
 
 void func_800A012C_A0D2C(N_ALCSPlayer *seqp, N_ALEvent *event) {
     N_ALVoice *voice;

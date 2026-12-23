@@ -1387,7 +1387,77 @@ void func_80088604_89204(s16 contId, s16 onTime, s16 offTime, s16 duration) {
 extern u8 D_01142DD0[]; // ROM address of the message data
 extern u8 D_800F851A_F911A;
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80088640_89240);
+// 1: Japanese, 2: English, 3 and 4: other languages
+#define LANGUAGE_SET(lang)         \
+    do {                           \
+        D_800CD851_CE451 = (lang); \
+    } while (0)
+
+void func_80088640_89240(void) {
+    Process *temp_v0_4;
+    void *temp_v0_6;
+    s16 i;
+
+    if (D_800CD850_CE450 == 0) {
+        D_800F920C_F9E0C = HuMemMemoryAllocTemp(sizeof(TextWindow) * 14);
+
+        for (i = 0; i < 14; i++) {
+            D_800F920C_F9E0C[i].unk5E = -1;
+        }
+
+        D_800F920C_F9E0C[0].unk62 = -1;
+        D_800F920C_F9E0C[0].unk64 = 1;
+        D_800F920C_F9E0C[0].unk5E = 0;
+        D_800F920C_F9E0C[1].unk62 = 0;
+        D_800F920C_F9E0C[1].unk64 = -1;
+        D_800F920C_F9E0C[1].unk5E = -0x218;
+        D_801026D4_1032D4 = 0;
+        D_800FD808_FE408 = 0;
+        D_800ED8B0_EE4B0 = 0x2710;
+        LANGUAGE_SET(2);
+
+        switch (D_800CD851_CE451) {
+            case 1:
+                func_80068C14_69814((u32)D_01142DD0);
+                D_800FD8C4_FE4C4 = DataReadTemp(53);
+                break;
+            case 2:
+                func_80068C14_69814((u32)D_01142DD0);
+                D_800FD8C4_FE4C4 = DataReadTemp(52);
+                break;
+            case 3:
+                D_800FD8C4_FE4C4 = DataReadTemp(54);
+                break;
+            case 4:
+                D_800FD8C4_FE4C4 = DataReadTemp(54);
+                break;
+        }
+
+        temp_v0_4 = omAddPrcObj(func_8008B6F4_8C2F4, 0x1001, 0x800, 0);
+        D_800FC87C_FD47C = temp_v0_4;
+        omPrcSetStatBit(temp_v0_4, 0xA0);
+
+        D_800CD850_CE450 = 1;
+        D_800F9512_FA112 = 0;
+        D_800F851A_F911A = 0;
+        D_800FFDF4_1009F4 = DataReadTemp(49);
+        D_800FA6F4_FB2F4 = DataReadTemp(50);
+
+        for (i = 0; i < 22; i++) {
+            D_800ED8B8_EE4B8[i] = -1;
+        }
+
+        temp_v0_6 = DataRead(90);
+        D_800ED8E4_EE4E4 = SprAnimRead(temp_v0_6);
+        DataClose(temp_v0_6);
+
+        for (i = 0; i < 5; i++) {
+            D_8010106E_101C6E[i] = 0;
+        }
+
+        D_801013FA_101FFA = 0xC;
+    }
+}
 
 s16 func_800888A8_894A8(s16 x, s16 y, s16 w, s16 h, s32 arg4, s16 flags) {
     TextWindow *window;
