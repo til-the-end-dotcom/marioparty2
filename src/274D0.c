@@ -1434,7 +1434,9 @@ void func_8002C9C0_2D5C0(s16 arg0, s16 arg1) {
     temp_v0->unk04 = 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_8002CA14_2D614);
+f32 func_8002CA14_2D614(s16 arg0) {
+    return D_800F92B4_F9EB4[arg0].unk02;
+}
 
 void func_8002CA48_2D648(s32 arg0, s32 arg1, s32 arg2) {
     D_800C9B70_CA770 = (u8)arg0;

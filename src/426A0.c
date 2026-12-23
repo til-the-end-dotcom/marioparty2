@@ -28,6 +28,7 @@ extern s16 D_800DF398_DFF98;
 
 static void func_80041C3C_4283C(void);
 static void func_8004232C_42F2C(void);
+UnkBoard8 *func_8005E688_5F288(s16 arg0, s16 arg1);
 
 void func_80041AA0_426A0(s32 arg0) {
     s32 i;
@@ -148,7 +149,32 @@ static void func_80041E0C_42A0C(UnkBoard8* arg0, s16 arg1) {
 
 void func_80042120_42D20(void);
 
-INCLUDE_ASM("asm/nonmatchings/426A0", func_80041F3C_42B3C);
+void func_80041F3C_42B3C(void) {
+    UnkBoard8* temp_s0;
+    s32 i;
+    void* temp_v0;
+    void* temp_v0_2;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        temp_s0 = func_8005E688_5F288(2, 0);
+        temp_v0 = DataRead(0xA00B4);
+        temp_s0->model[0] = SprAnimRead(temp_v0);
+        SprAnimSet(temp_s0->spriteGroup, 0, temp_s0->model[0], 0);
+        SprAttrSet(temp_s0->spriteGroup, 0, 0x01001808);
+        SprPrioSet(temp_s0->spriteGroup, 0, 2);
+        func_800824B4_830B4(temp_s0->spriteGroup, 0, 0, 0, 0xFF, 0x80);
+        DataClose(temp_v0);
+        temp_v0_2 = DataRead(0xA0018);
+        temp_s0->model[1] = SprAnimRead(temp_v0_2);
+        SprAnimSet(temp_s0->spriteGroup, 1, temp_s0->model[1], 0);
+        SprAttrSet(temp_s0->spriteGroup, 1, 0x01001808);
+        SprPrioSet(temp_s0->spriteGroup, 1, 2);
+        func_800824B4_830B4(temp_s0->spriteGroup, 1, 0, 0, 0xFF, 0x80);
+        DataClose(temp_v0_2);
+        func_80041E0C_42A0C(temp_s0, i);
+        D_800DF388_DFF88[i] = temp_s0;
+    }
+}
 
 void func_800420D0_42CD0(void) {
     s32 i;

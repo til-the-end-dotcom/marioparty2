@@ -93,6 +93,27 @@ typedef struct UnkVtx20A20 {
 
 s32 func_8002D9AC_2E5AC(Vec *v);
 f32 func_8002F648_30248(UnkVtx20A20 *v, s16 a, s16 b, s16 c, f32 *outX, f32 *outZ);
+typedef struct UnkHmfXform20A20 {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec rot;
+    /* 0x20 */ Vec scale;
+} UnkHmfXform20A20;
+extern s32 D_800F64C4_F70C4;
+extern void func_800A40A8_A4CA8(float mf[4][4], Mtx *m);
+extern HuCamera *D_800FD2A8_FDEA8;
+extern s16 D_800FFFD6_100BD6;
+void func_80025884_26484(f32 (*)[4], f32, f32, f32);
+void func_80025830_26430(f32 (*)[4], f32, f32, f32);
+void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+extern void func_800A4150_A4D50(float mf[4][4]);
+void func_800A3D80_A4980(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+extern void func_800A4010_A4C10(float mf[4][4], Mtx *m);
+typedef s32 (*Hu3DAnimHitFunc)();
+typedef struct Hu3DAnimCell {
+    /* 0x00 */ s32 offset;
+    /* 0x04 */ s16 count;
+} Hu3DAnimCell;
 
 void func_8002D4D0_2E0D0(s16 count) {
     s32 i;
@@ -262,7 +283,36 @@ s32 func_8002DCB4_2E8B4(f32 x, f32 z, s16 *face, UnkVec3s_8002048C *verts) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002DF2C_2EB2C);
+void func_8002DF2C_2EB2C(HmfModel *model, f32 (*mf)[4]) {
+    f32 tmp[4][4];
+    UnkHmfXform20A20 *xf;
+
+    D_800F64C4_F70C4 = model->unk18;
+    func_800A40A8_A4CA8(mf, &D_800FD2A8_FDEA8->mtxs[D_800FFFD6_100BD6].lookAtMtx);
+    if (model->pos.x != 0.0f || model->pos.y != 0.0f || model->pos.z != 0.0f) {
+        func_80025770_26370((Mtx *)mf, model->pos.x, model->pos.y, model->pos.z);
+    }
+    if (model->rot.x != 0.0f || model->rot.y != 0.0f || model->rot.z != 0.0f) {
+        func_80025884_26484(mf, model->rot.x, model->rot.y, model->rot.z);
+    }
+    if (model->scale.x != 1.0f || model->scale.y != 1.0f || model->scale.z != 1.0f) {
+        func_80025830_26430(mf, model->scale.x, model->scale.y, model->scale.z);
+    }
+    func_80025BA4_267A4((f32(*)[4])model->mtx, mf, mf);
+    xf = (UnkHmfXform20A20 *)model->hmf->unk68;
+    func_800A4150_A4D50(tmp);
+    if (xf->pos.x == 0.0f || xf->pos.y == 0.0f || xf->pos.z == 0.0f) {
+        func_80025770_26370((Mtx *)tmp, xf->pos.x, xf->pos.y, xf->pos.z);
+    }
+    if (xf->rot.x == 0.0f || xf->rot.y == 0.0f || xf->rot.z == 0.0f) {
+        func_80025884_26484(tmp, xf->rot.x, xf->rot.y, xf->rot.z);
+    }
+    if (xf->scale.x != 1.0f || xf->scale.y != 1.0f || xf->scale.z != 1.0f) {
+        func_80025830_26430(tmp, xf->scale.x, xf->scale.y, xf->scale.z);
+    }
+    func_800A3D80_A4980(tmp, mf, mf);
+    func_800A4010_A4C10(mf, &D_800FD83C_FE43C[D_800F928C_F9E8C]);
+}
 
 void func_8002E1F8_2EDF8(UnkCam20A20 *cam, HmfModel *model) {
     f32 mf[4][4];
@@ -528,7 +578,56 @@ void func_8002F290_2FE90(UnkList_800221CC *arg0, u16 arg1) {
     arg0->unk00 = func_80027154_27D54(arg1 * 4, 0x55F0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/2E0D0", func_8002F2C4_2FEC4);
+void func_8002F2C4_2FEC4(s16 model, UnkList_800221CC *list, Hu3DAnimHitFunc func, UnkStruct_80021E64 *arg3) {
+    s32 x0;
+    s32 x1;
+    s32 z0;
+    s32 z1;
+    s32 x;
+    s32 z;
+    s32 i;
+    HmfData *hmf;
+    Hu3DAnim *anim;
+    Hu3DAnimCell *cell;
+    u16 *p;
+    void **out;
+
+    list->unk06 = 0;
+    list->unk04 = 0;
+    hmf = D_800FC834_FD434[model].hmf;
+    anim = &D_800FD2B8_FDEB8[D_800FC834_FD434[model].unk10];
+    x = (anim->unk00 * anim->unk08 / 2.0f + arg3->pos.x) / anim->unk08;
+    z = (anim->unk04 * anim->unk0C / 2.0f + arg3->pos.z) / anim->unk0C;
+    x0 = x - 1;
+    x1 = x + 2;
+    z0 = z - 1;
+    z1 = z + 2;
+    x0 = (x0 < 0) ? 0 : x0;
+    z0 = (z0 < 0) ? 0 : z0;
+    if (anim->unk00 < x1) {
+        x1 = anim->unk00;
+    }
+    if (anim->unk04 < z1) {
+        z1 = anim->unk04;
+    }
+    out = list->unk00;
+    for (z = z0; z < z1; z++) {
+        for (x = x0; x < x1; x++) {
+            cell = &((Hu3DAnimCell *)anim->unk20)[z * anim->unk00 + x];
+            if (cell->count == 0) {
+                continue;
+            }
+            p = (u16 *)anim->unk10 + cell->offset;
+            for (i = 0; i < cell->count; i++) {
+                if (func((*p >> 14) + 2, (s16 *)(p + 1), hmf->unk50, arg3)) {
+                    *out++ = p;
+                    list->unk04++;
+                }
+                p += (*p >> 14) + 3;
+            }
+        }
+    }
+}
 
 s32 func_8002F514_30114(u16 arg0, s16 *arg1, void *arg2, UnkStruct_80021E64 *arg3) {
     f32 x;

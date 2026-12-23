@@ -302,4 +302,6 @@ void func_80062CD8_638D8(s16);
 
 void func_80029EDC_2AADC(s16, s16);
 
+void Hu3DModelScaleSet(s16 arg0, f32 x, f32 y, f32 z);
+
 #endif

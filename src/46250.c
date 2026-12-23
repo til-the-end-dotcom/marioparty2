@@ -785,7 +785,15 @@ static void func_800495E4_4A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_800496CC_4A2CC);
+void func_800496CC_4A2CC(s32 arg0) {
+    UnkDiceRelated* temp_a1 = &D_800DF4C0_E00C0[arg0];
+    
+    if (temp_a1->dice != NULL) {
+        temp_a1->dice->trans.x = gPlayers[arg0].player_obj->coords.x;
+        temp_a1->dice->trans.y = gPlayers[arg0].player_obj->coords.y + D_800DF640_E0240;
+        temp_a1->dice->trans.z = gPlayers[arg0].player_obj->coords.z;
+    }
+}
 
 static void func_80049760_4A360(void) {
     f32 var_f20 = 96.0f;

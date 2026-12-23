@@ -4,12 +4,13 @@
 
 typedef struct
 {
-    s32 unk0;
-    s16 sampleCount;
-    s32 unk8;
-    s32 colors[PROF_MAX_SAMPLES];     // 000C
-    u32 startTimes[PROF_MAX_SAMPLES]; // 0034
-    u32 endTimes[PROF_MAX_SAMPLES];
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s16 sampleCount;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 colors[PROF_MAX_SAMPLES];
+    /* 0x38 */ OSTime startTimes[PROF_MAX_SAMPLES];
+    /* 0x88 */ OSTime endTimes[PROF_MAX_SAMPLES];
 } ProfSampleBuff;
 
 extern ProfSampleBuff D_800E2228_E2E28;
@@ -79,7 +80,17 @@ void func_8007BDA0_7C9A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BEC4_7CAC4);
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BF0C_7CB0C);
+s16 func_8007BF0C_7CB0C(ProfSampleBuff *buffer, s32 red, s32 green, u32 blue) {
+
+    if (buffer->sampleCount >= PROF_MAX_SAMPLES) {
+        return -1;
+    }
+
+    buffer->startTimes[buffer->sampleCount] = osGetTime();
+    buffer->colors[buffer->sampleCount] = (((((red << 8) & 0xF800) | ((green * 8) & 0x7C0) | ((blue >> 2) & 0x3E)) | 1) << 0x10) | (((red << 8) & 0xF800) | ((green * 8) & 0x7C0) | ((blue >> 2) & 0x3E) | 1);
+
+    return buffer->sampleCount++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BFD4_7CBD4);
 
@@ -111,7 +122,13 @@ void func_8007C134_7CD34(s16 sampleIdx) {
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C184_7CD84);
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C1D0_7CDD0);
+void func_8007C1D0_7CDD0(void) {
+    u32 temp_s0;
+
+    temp_s0 = osSetIntMask(1);
+    bcopy(&D_800E2228_E2E28, &D_800E2150_E2D50, sizeof(ProfSampleBuff));
+    osSetIntMask(temp_s0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C218_7CE18);
 

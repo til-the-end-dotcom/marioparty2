@@ -3469,7 +3469,31 @@ void func_800157BC_163BC(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/ECE0", func_80015868_16468);
+void func_80015868_16468(s32 arg0) {
+    UnkAudio *audio = func_80014AFC_156FC();
+    UnkAudioEntry *entry;
+    s32 i;
+
+    if (audio != NULL) {
+        audio->unk34 = 1;
+        if (arg0 < 0) {
+            func_80014768_15368(0, 12, 0);
+            for (i = 0; i < audio->unk14; i++) {
+                entry = &audio->unk08[i];
+                if (entry->unk04 >= 2) {
+                    entry->unk04 = 1;
+                }
+            }
+        } else {
+            entry = &audio->unk08[arg0];
+            if (entry->unk04 >= 2) {
+                func_80014768_15368(arg0, 11, 0);
+                entry->unk04 = 1;
+            }
+        }
+        audio->unk34 = 0;
+    }
+}
 
 void func_80015950_16550(s32 arg0) {
     if (func_80014AFC_156FC() != NULL) {

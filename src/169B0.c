@@ -47,6 +47,7 @@ typedef struct DmaState {
 #define MAX_CONTROLLERS 4
 
 extern AudioManager D_800D7908_D8508;
+extern u32 D_800D7BB0_D87B0;
 extern u32 D_800D7B98_D8798;
 extern u32 D_800D7B9C_D879C;
 extern u32 D_800D7BA0_D87A0;
@@ -83,10 +84,147 @@ s32 func_80016320_16F20(AudioFrame *entry, AudioFrame *prev);
 void func_8001644C_1704C(AudioFrame *frame);
 s32 func_80016454_17054(s32 addr, s32 len, void *state);
 void *func_80016608_17208(void **arg0);
+typedef struct AudioInitConfig {
+    u8 padding00[0x1C];
+    u32 outputFrequency;
+    s32 maxVoices;
+    s32 maxUpdates;
+    u32 padding28;
+    s32 *fxParams;
+    s32 numAiBuffers;
+    s32 numDmaBuffers;
+    s32 dmaBufferSize;
+    s32 bufferLifetime;
+    s32 frequencyFactor;
+    s32 frequencyDivisor;
+    u32 flags;
+    u8 padding4C[0x10];
+    /* 0x5C */ s32 threadPriority;
+    /* 0x60 */ s32 threadId;
+    /* 0x64 */ void *unk64;
+    /* 0x68 */ void *piHandle;
+} AudioInitConfig;
+extern u32 D_800D7BB8_D87B8;
+extern u32 D_800D7BB4_D87B4;
+extern u32 D_800D7BAC_D87AC;
+void func_8009EAC0_9F6C0(ALGlobals *globals, ALSynConfig *config);
+void *func_8000EC10_F810(s32 size);
+extern OSMesg D_800D7F98_D8B98[];
 
-INCLUDE_ASM("asm/nonmatchings/169B0", func_80015DB0_169B0);
+s32 func_80015DB0_169B0(AudioInitConfig *config, ALHeap *heap) {
+    ALSynConfig synthConfig;
+    DmaNode *dmaNodes;
+    f32 sampleCount;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/169B0", func_800160FC_16CFC);
+    synthConfig.outputRate = osAiSetFrequency(config->outputFrequency);
+    D_800D7BB8_D87B8 = config->flags;
+
+    sampleCount = (f32)config->frequencyFactor * (f32)synthConfig.outputRate /
+                  (f32)config->frequencyDivisor;
+
+    D_800D7BB4_D87B4 = (s32)sampleCount;
+    if ((f32)D_800D7BB4_D87B4 < sampleCount) {
+        D_800D7BB4_D87B4++;
+    }
+
+    if (D_800D7BB4_D87B4 & 0xF) {
+        D_800D7BB4_D87B4 = (D_800D7BB4_D87B4 & ~0xF) + 16;
+    }
+    D_800D7BAC_D87AC = D_800D7BB4_D87B4 - 16;
+    D_800D7BB0_D87B0 = D_800D7BB4_D87B4 + D_800D7BB8_D87B8 + 16;
+
+    if (config->fxParams != NULL) {
+        synthConfig.fxType = AL_FX_CUSTOM;
+        synthConfig.params = config->fxParams;
+    } else {
+        synthConfig.fxType = AL_FX_NONE;
+        synthConfig.params = NULL;
+    }
+
+    synthConfig.maxVVoices = synthConfig.maxPVoices = config->maxVoices;
+    synthConfig.maxUpdates = config->maxUpdates;
+    synthConfig.dmaproc = (void *)func_80016608_17208;
+    synthConfig.heap = heap;
+    synthConfig.maxFXbusses = 0;
+    func_8009EAC0_9F6C0(&D_800D7908_D8508.globals, &synthConfig);
+
+    D_800D7BA8_D87A8 = 0;
+    D_800D7B9C_D879C = 0;
+    D_800D7B98_D8798 = 0;
+    D_800D7BA0_D87A0 = config->dmaBufferSize;
+    D_800D7BA4_D87A4 = config->bufferLifetime;
+
+    dmaNodes = func_8000EC10_F810(
+        config->numDmaBuffers * sizeof(DmaNode));
+    if (dmaNodes == NULL) {
+        return 1;
+    }
+
+    dmaNodes[config->numDmaBuffers - 1].link.next = NULL;
+    dmaNodes[0].link.next = NULL;
+    dmaNodes[0].link.prev = NULL;
+
+    for (i = 0; i < config->numDmaBuffers - 1; i++) {
+        func_8009EB1C_9F71C(&dmaNodes[i + 1].link, &dmaNodes[i].link);
+
+        dmaNodes[i].ramAddress =
+            (u32)func_8000EC10_F810(D_800D7BA0_D87A0);
+
+        if (dmaNodes[i].ramAddress == 0) {
+            return 1;
+        }
+    }
+
+    dmaNodes[i].ramAddress =
+        (u32)func_8000EC10_F810(D_800D7BA0_D87A0);
+
+    if (dmaNodes[i].ramAddress == 0) {
+        return 1;
+    }
+
+    D_800D7B90_D8790.active = NULL;
+    D_800D7B90_D8790.free = dmaNodes;
+    D_800D8038_D8C38 = config->piHandle;
+
+    for (i = 0; i < 2; i++) {
+        D_800D7908_D8508.commandLists[i] =
+            (u32)func_8000EC10_F810(config->numAiBuffers * 8);
+
+        if (D_800D7908_D8508.commandLists[i] == 0) {
+            return 2;
+        }
+    }
+
+    for (i = 0; i < 3; i++) {
+        D_800D7908_D8508.frames[i] = func_8000EC10_F810(
+            sizeof(AudioFrame));
+
+        if (D_800D7908_D8508.frames[i] == NULL) {
+            return 3;
+        }
+
+        D_800D7908_D8508.frames[i]->pendingCount = 0;
+        D_800D7908_D8508.frames[i]->self = D_800D7908_D8508.frames[i];
+
+        D_800D7908_D8508.frames[i]->commandList =
+            func_8000EC10_F810(D_800D7BB0_D87B0 * 4);
+
+        if (D_800D7908_D8508.frames[i]->commandList == NULL) {
+            return 4;
+        }
+    }
+
+    return 0;
+}
+
+void func_800160FC_16CFC(AudioInitConfig *config) {
+    osCreateMesgQueue(&D_800D7908_D8508.replyQueue, D_800D7908_D8508.replyMessages, 8);
+    osCreateMesgQueue(&D_800D7F80_D8B80, D_800D7F98_D8B98, 40);
+    func_80016734_17334(config->unk64, 0);
+    osCreateThread(&D_800D7908_D8508.thread, config->threadId, func_800161D4_16DD4, NULL, &D_800D7900_D8500, config->threadPriority);
+    osStartThread(&D_800D7908_D8508.thread);
+}
 
 void func_80016190_16D90(str800D5298 *arg0) {
     osDestroyThread(&D_800D7908_D8508.thread);
@@ -125,7 +263,29 @@ void func_800161D4_16DD4(void *arg) {
     func_8009EAEC_9F6EC(&D_800D7908_D8508.globals);
 }
 
-INCLUDE_ASM("asm/nonmatchings/169B0", func_80016320_16F20);
+s32 func_80016320_16F20(AudioFrame *frame, AudioFrame *prev) {
+    s32 cmdLen;
+    s16 *outBuf;
+    Acmd *cmdEnd;
+
+    func_80016620_17220();
+    outBuf = (s16 *)osVirtualToPhysical(frame->commandList);
+    if (prev != NULL) {
+        osAiSetNextBuffer(prev->commandList, prev->samples << 2);
+    }
+    frame->samples = ((D_800D7BB4_D87B4 - (osAiGetLength() >> 2) + D_800D7BB8_D87B8) & ~0xF) + 16;
+    if (frame->samples < D_800D7BAC_D87AC) {
+        frame->samples = D_800D7BAC_D87AC;
+    }
+    cmdEnd = func_800A123C_A1E3C((Acmd *)D_800D7908_D8508.commandLists[D_800D7BA8_D87A8], &cmdLen, outBuf, frame->samples);
+    if (cmdLen == 0) {
+        return 0;
+    }
+    func_8001679C_1739C(&frame->task, &frame->pendingCount, (u32)cmdEnd);
+    osSendMesg(D_800D7900_D8500, &frame->task, OS_MESG_BLOCK);
+    D_800D7BA8_D87A8 ^= 1;
+    return 1;
+}
 
 void func_8001644C_1704C(AudioFrame *frame) {
 }

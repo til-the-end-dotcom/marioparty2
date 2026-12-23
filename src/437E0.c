@@ -106,4 +106,17 @@ void func_80042F7C_43B7C(Vec* arg0, Vec* arg1, f32 arg2) {
               ((arg1->z * arg1->z + (1.0f - arg1->z * arg1->z) * func_800B7890_B8490(arg2)) * origPos.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/437E0", func_800431FC_43DFC);
+/// Angle between two vectors, in degrees.
+f32 func_800431FC_43DFC(Vec *a, Vec *b) {
+    f32 dot = func_800B3500_B4100(a, b);
+    f32 len = func_800B33B0_B3FB0(a) * func_800B33B0_B3FB0(b);
+    f32 angle;
+
+    if (len != 0.0f) {
+        angle = dot / len;
+        angle = func_800B0828_B1428(angle) / (M_PI / 180.0);
+    } else {
+        angle = 0.0f;
+    }
+    return angle;
+}

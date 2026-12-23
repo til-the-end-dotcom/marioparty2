@@ -426,4 +426,36 @@ void func_800187F4_193F4(DecodeStruct *decode) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/187C0", DecodeData);
+void DecodeData(void *src, void *dest, s32 len, EDecodeType decodeType) {
+    DecodeStruct decodeStruct;
+    DecodeStruct *decodePtr = &decodeStruct;
+    decodeStruct.src = (u32)src;
+    decodeStruct.dest = (u8 *)dest;
+    decodeStruct.len = len;
+    decodeStruct.chunkLen = 1024;
+
+    switch (decodeType) {
+        case DECODE_NONE:
+            func_80017BC0_187C0(decodePtr);
+            break;
+
+        case DECODE_LZ:
+            func_80017C5C_1885C(decodePtr);
+            break;
+
+        case DECODE_SLIDE:
+            func_80017ECC_18ACC(decodePtr);
+            break;
+
+        case DECODE_FSLIDE:
+            func_80018378_18F78(decodePtr);
+            break;
+
+        case DECODE_RLE:
+            func_800187F4_193F4(decodePtr);
+            break;
+
+        default:
+            break;
+    }
+}

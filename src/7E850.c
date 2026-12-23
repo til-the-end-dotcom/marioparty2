@@ -1,5 +1,6 @@
 #include "common.h"
 #include "engine/siman.h"
+#include "game/vibrator.h"
 
 typedef struct ScTask {
     /* 0x00 */ OSTask list;
@@ -29,6 +30,42 @@ extern void func_8007C134_7CD34(s16);
 extern void func_8007C254_7CE54(void);
 
 extern s32 D_800F9290_F9E90;
+enum {
+    FGRP_CAMERA,
+    FGRP_MINIGAME,
+    FGRP_NUTS_1,
+    FGRP_NUTS_2,
+    FGRP_PLAYER_1,
+    FGRP_PLAYER_2
+};
+void func_80075354_75F54(void);
+extern u32 D_800FA6F8_FB2F8;
+extern u32 D_800FA65C_FB25C;
+extern s32 D_800FDC6C_FE86C;
+extern OSViMode D_800CDF10_CEB10[];
+extern OSMesg D_800EB968_EC568[];
+extern OSMesg D_800EB9A0_EC5A0[];
+extern OSMesg D_800ECAE0_ED6E0[];
+extern OSMesg D_800ECB20_ED720[];
+extern OSMesg D_800ECB28_ED728[];
+#define SCHED_STACK_SIZE 0x80 // in u64
+
+typedef struct {
+    /* 0x000 */ OSThread thread;
+    /* 0x1B0 */ u64 stack[SCHED_STACK_SIZE];
+} SchedThread; // size: 0x5B0
+
+extern SchedThread D_800EB9C0_EC5C0;
+void func_8007E638_7F238(void);
+extern SchedThread D_800EBF70_ECB70;
+extern s32 D_800CF0AC_CFCAC;
+extern SchedThread D_800EC520_ED120;
+extern u8 D_800EB900_EC500;
+extern u8 D_800FD420_FE020[];
+
+void func_8007E0F8_7ECF8(void *data);
+extern void func_8007BEC4_7CAC4(void);
+extern void func_800A7C80_A8880(void);
 
 u16 func_8007DC50_7E850(void) {
     return GetSaveFileChecksum(0, (EEPROM_MAXBLOCKS * EEPROM_BLOCK_SIZE) - 0x10);
@@ -61,11 +98,19 @@ INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E070_7EC70);
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E0C8_7ECC8);
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E0F8_7ECF8);
+void func_8007E0F8_7ECF8(void *data) {
+    if (D_800EB900_EC500 != 0) {
+        func_8001B078_1BC78(462, data, 18);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E128_7ED28);
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E150_7ED50);
+void func_8007E150_7ED50(omObjData *object) {
+    func_8007E0F8_7ECF8(D_800FD420_FE020);
+    func_80075354_75F54();
+    func_8007E070_7EC70();
+}
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E180_7ED80);
 
@@ -125,7 +170,32 @@ void func_8007E5DC_7F1DC(s32 event) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E638_7F238);
+void func_8007E638_7F238(void) {
+    OSMesg msg;
+
+    while (1) {
+        osRecvMesg(&D_800EB918_EC518, &msg, OS_MESG_BLOCK);
+        switch ((s32)msg) {
+            case 0x29A:
+                D_800FDC6C_FE86C++;
+                func_8007BEC4_7CAC4();
+                func_8007E5DC_7F1DC(1);
+                if (D_800F9290_F9E90 != 0) {
+                    D_800FA65C_FB25C++;
+                    if (D_800FA65C_FB25C >= 36 / D_800FA6F8_FB2F8) {
+                        func_800A7C80_A8880();
+                    }
+                }
+                break;
+            case 0x29D:
+                osViSetYScale(1.0f);
+                osViBlack(1);
+                func_8007E5DC_7F1DC(2);
+                D_800F9290_F9E90 = 1;
+                break;
+        }
+    }
+}
 
 void func_8007E754_7F354(void) {
     SchedClient client;

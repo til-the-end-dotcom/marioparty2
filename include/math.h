@@ -64,7 +64,9 @@ f32 func_800B7EC0_B8AC0(f32 x);
 void func_800B3160_B3D60(Vec * out, f32 x, f32 y, f32 z);
 void func_800B3170_B3D70(Vec * out, Vec * a);
 f32 func_800B3380_B3F80(Vec * vec);
-f32 func_800B33B0_B3FB0(Vec * vec);
+f32 func_800B33B0_B3FB0(Vec *vec);
+f32 func_800B3500_B4100(Vec *a, Vec *b);
+f64 func_800B0828_B1428(f64 x); // acos
 
 f32 func_800B3470_B4070(Vec *a, Vec *b);
 f32 func_800B34B0_B40B0(Vec *a, Vec *b);

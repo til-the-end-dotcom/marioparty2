@@ -9,7 +9,6 @@ typedef enum
     DECODE_LZ,              // lzss
     DECODE_SLIDE,           // yaz0/szs
     DECODE_FSLIDE,          // yaz0/szs, no loopback
-    DECODE_FSLIDE_2,        // yaz0/szs, no loopback
     DECODE_RLE              // custom rle variant
 } EDecodeType;
 

@@ -186,8 +186,8 @@ void func_80041B40_42740(s32 arg0);
 void func_80041B60_42760(s8 arg0, Vec *arg1, s16 arg2, s16 arg3);
 s32 func_80041AEC_426EC(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
 f32 func_80042BE0_437E0(Vec *arg0);
-Object *func_80043510_44110(s32 modelId, s32 *motions);
-Object *MBModelFileCreate(s32 dirAndFile, s32 arg1, f32 arg2, f32 arg3, s32 arg4);
+Object *func_80043510_44110(u8 type, s32 *motions);
+Object *MBModelFileCreate(s32 dirAndFile, s32 arg1, f32 arg2, f32 arg3, s32 *arg4);
 void func_80056754_57354(Object *arg0);
 
 void func_80043DAC_449AC(Object *arg0);
@@ -251,7 +251,7 @@ f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
 
 void func_8005070C_5130C(void);
 void func_80055E90_56A90(s32 messageId);
-void func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s16 arg3);
+Process *func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3);
 void func_8006296C_6356C(s16 playerNo, f32 *x, f32 *y);
 void func_800629AC_635AC(s16 playerNo, s16 x, s16 y);
 void func_800636F8_642F8(s32 arg0);
@@ -269,11 +269,11 @@ typedef struct BoardData {
     /* 0x3C - 800F8D20 */ s16 unk_3C;
 } BoardData;
 extern BoardData D_800F8CE4_F98E4;
-void *func_80041A74_42674(s16 playerNo, s16 *links);
-void func_800417EC_423EC(void *arg0, s16 arg1, s16 arg2);
-s32 func_80041610_42210(void *arg0, s32 arg1);
-s32 func_800418D8_424D8(void *arg0);
-void func_8004108C_41C8C(void *arg0);
+UnkEA790Struct *func_80041A74_42674(s16 playerNo, s16 *links);
+s32 func_800417EC_423EC(UnkEA790Struct *arg0, s16 playerNo, s32 arg2);
+s32 func_80041610_42210(UnkEA790Struct *arg0, s32 arg1);
+s32 func_800418D8_424D8(UnkEA790Struct *arg0);
+void func_8004108C_41C8C(UnkEA790Struct *arg0);
 void func_80053AA0_546A0(s32 arg0);
 void func_8005734C_57F4C(s16 playerNo, s16 link, s16 idx);
 s32 func_8005DCA0_5E8A0(s16 playerNo);

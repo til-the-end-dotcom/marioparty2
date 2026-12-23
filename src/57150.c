@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game/board.h"
 #include "types.h"
+#include "enums.h"
 
 typedef struct UnkProcess {
     /* 0x00 */ Vec vec1;
@@ -18,6 +19,14 @@ typedef struct UnkVecStruct2 {
 
 extern s32 D_800CC5E0_CD1E0[];
 f32 func_800431FC_43DFC(Vec *vec_1, Vec *vec_2);
+typedef struct UnkVecStruct {
+    Vec unk_00;
+    Vec coords; //?
+    Vec* unk_18;
+    s32 unk_1C;
+} UnkVecStruct;
+void func_80056A68_57668(void);
+void func_80042D38_43938(Vec *vec);
 
 void func_80056550_57150(s16 playerNo, s16 spaceIdx, Vec* out) {
     SpaceData* space = GetSpaceData(spaceIdx);
@@ -29,7 +38,9 @@ void func_80056550_57150(s16 playerNo, s16 spaceIdx, Vec* out) {
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80056594_57194);
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_8005660C_5720C);
+void func_8005660C_5720C(s16 playerNo, s16 spaceIdx) {
+    func_80056550_57150(playerNo, spaceIdx, &gPlayers[playerNo].player_obj->coords);
+}
 
 void func_80056658_57258(Vec *arg0, Vec *arg1, Vec *arg2) {
     func_800B3200_B3E00(arg2, arg1, arg0);
@@ -71,7 +82,32 @@ void func_80056754_57354(Object* obj) {
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80056800_57400);
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056884_57484);
+void func_80056884_57484(s16 playerNo, s16 spaceType) {
+    GW_PLAYER* player = BoardPlayerGet(playerNo);
+    u8 newColor;
+
+    switch (spaceType) {
+    case SPACE_BLUE:
+        newColor = 1;
+        break;
+    case SPACE_RED:
+    case SPACE_BOWSER:
+        newColor = 2;
+        break;
+    case SPACE_NONE:
+    case SPACE_HAPPENING:
+    case SPACE_CHANCE_TIME:
+    case SPACE_ITEM:
+    case SPACE_BANK:
+    case SPACE_BATTLE:
+        newColor = 4;
+        break;
+    default:
+        newColor = 0;
+        break;
+    }
+    player->player_space_color = newColor;
+}
 
 s16 func_800568FC_574FC(void) {
     s32 starTotal = 0;
@@ -113,9 +149,26 @@ void func_80056A3C_5763C(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80056A68_57668);
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056B78_57778);
+Process* func_80056B78_57778(Vec* arg0, Vec* arg1, Vec* arg2, s32 arg3) {
+    Process* temp_v0 = omAddPrcObj(func_80056A68_57668, 0x4001U, 0, 0x50);
+    UnkVecStruct* temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkVecStruct));
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056C30_57830);
+    temp_v0->user_data = temp_v0_2;
+    func_800B3160_B3D60(&temp_v0_2->unk_00, arg0->x, 0.0f, arg0->z);
+    func_800B3160_B3D60(&temp_v0_2->coords, arg1->x, 0.0f, arg1->z);
+    temp_v0_2->unk_18 = arg2;
+    temp_v0_2->unk_1C = arg3;
+    return temp_v0;
+}
+
+void func_80056C30_57830(s16 playerNo, s32 arg1, s16 masuAbsIndex) {
+    GW_PLAYER* player = BoardPlayerGet(playerNo);
+    Vec sp10;
+
+    func_800B3200_B3E00(&sp10, &GetSpaceData(masuAbsIndex)->coords, &player->player_obj->coords);
+    func_80042D38_43938(&sp10);
+    func_80056B78_57778(&player->player_obj->rot, &sp10, &player->player_obj->rot, arg1);
+}
 
 void func_80056CB4_578B4(omObjData *obj) {
     UnkProcess *temp_s0 = HuPrcCurrentGet()->user_data;
@@ -132,9 +185,31 @@ void func_80056CB4_578B4(omObjData *obj) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056D80_57980);
+Process *func_80056D80_57980(Vec *arg0, Vec *arg1, Vec *outVec, s32 interpolationTime) {
+    Process *interpolationProcess = omAddPrcObj(func_80056CB4_578B4, 0x4001, 0, 0x50);
+    UnkProcess *temp_v0_2 = HuMemMemoryAlloc(interpolationProcess->heap, sizeof(UnkProcess));
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056E34_57A34);
+    interpolationProcess->user_data = temp_v0_2;
+    temp_v0_2->vec1 = *arg0;
+    temp_v0_2->vec2 = *arg1;
+    temp_v0_2->outVec = outVec;
+    temp_v0_2->interpolationTime = interpolationTime;
+    return interpolationProcess;
+}
+
+void func_80056E34_57A34(s16 playerNo, s32 interpolationFrameTotal) {
+    Vec sp10;
+    Vec sp20;
+    Process *temp_s0;
+    GW_PLAYER *player = BoardPlayerGet(playerNo);
+
+    func_80056550_57150(playerNo, func_80054BB0_557B0(player->cur_chain_index, player->cur_space_index), &sp10);
+    func_80056550_57150(playerNo, func_80054BB0_557B0(player->next_chain_index, player->next_space_index), &sp20);
+    func_80056658_57258(&sp10, &sp20, &player->player_obj->rot);
+    temp_s0 = func_80056D80_57980(&sp10, &sp20, &player->player_obj->coords, interpolationFrameTotal);
+    HuPrcChildLink(HuPrcCurrentGet(), temp_s0);
+    HuPrcChildWatch();
+}
 
 static void func_80056F0C_57B0C(void) {
     UnkVecStruct2* temp_s0 = HuPrcCurrentGet()->user_data;
@@ -154,7 +229,17 @@ static void func_80056F0C_57B0C(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056FD4_57BD4);
+Process* func_80056FD4_57BD4(Vec* arg0, Vec* arg1, Vec* arg2, f32 arg3) {
+    Process* temp_v0 = omAddPrcObj(func_80056F0C_57B0C, 0x4001, 0, 0x50);
+    UnkVecStruct2* temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkVecStruct2));
+
+    temp_v0->user_data = temp_v0_2;
+    temp_v0_2->unk_00 = *arg0;
+    temp_v0_2->coords = *arg1;
+    temp_v0_2->unk_18 = arg2;
+    temp_v0_2->unk_1C = arg3;
+    return temp_v0;
+}
 
 static void func_80057088_57C88(void) {
     UnkVecStruct2* temp_s0 = HuPrcCurrentGet()->user_data;
@@ -181,13 +266,45 @@ static void func_80057088_57C88(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80057150_57D50);
+Process* func_80057150_57D50(Vec* arg0, Vec* arg1, Vec* arg2, f32 arg3) {
+    Process* temp_v0 = omAddPrcObj(func_80057088_57C88, 0x4001, 0, 0x50);
+    UnkVecStruct2* temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkVecStruct2));
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80057204_57E04);
+    temp_v0->user_data = temp_v0_2;
+    temp_v0_2->unk_00 = *arg0;
+    temp_v0_2->coords = *arg1;
+    temp_v0_2->unk_18 = arg2;
+    temp_v0_2->unk_1C = arg3;
+    return temp_v0;
+}
+
+void func_80057204_57E04(s16 arg0, f32 arg1) {
+    Vec sp10;
+    Vec sp20;
+    GW_PLAYER* temp_v0;
+    Process* temp_s0;
+
+    temp_v0 = BoardPlayerGet(arg0);
+    func_80056550_57150(arg0, func_80054BB0_557B0(temp_v0->cur_chain_index, temp_v0->cur_space_index), &sp10);
+    func_80056550_57150(arg0, func_80054BB0_557B0(temp_v0->next_chain_index, temp_v0->next_space_index), &sp20);
+    func_80056658_57258(&sp10, &sp20, &temp_v0->player_obj->rot);
+    temp_s0 = func_80056FD4_57BD4(&sp10, &sp20, &temp_v0->player_obj->coords, arg1);
+    HuPrcChildLink(HuPrcCurrentGet(), temp_s0);
+    HuPrcChildWatch();
+}
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_800572E0_57EE0);
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_8005734C_57F4C);
+void func_8005734C_57F4C(s16 playerNo, s16 arg1, s16 arg2) {
+    GW_PLAYER* player = BoardPlayerGet(playerNo);
+
+    if (arg1 > -1) {
+        player->next_chain_index = arg1;
+    }
+    if (arg2> -1) {
+        player->next_space_index = arg2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_800573AC_57FAC);
 
