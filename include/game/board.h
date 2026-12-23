@@ -55,6 +55,21 @@ typedef struct Unk3 {
     char *unk_0C;
 } Unk3; // sizeof 0x10
 
+/* per-board progress, cleared when a board starts */
+typedef struct BoardData {
+    /* 0x00 - 800F8CE4 */ s16 data[23]; // meaning depends on the board
+    /* 0x2E - 800F8D12 */ s16 unk_2E;
+    /* 0x30 - 800F8D14 */ s16 unk_30;
+    /* 0x32 - 800F8D16 */ s16 unk_32;
+    /* 0x34 - 800F8D18 */ s16 unk_34;
+    /* 0x36 - 800F8D1A */ s16 unk_36;
+    /* 0x38 - 800F8D1C */ s16 unk_38;
+    /* 0x3A - 800F8D1E */ s16 unk_3A;
+    /* 0x3C - 800F8D20 */ s16 unk_3C;
+} BoardData;
+
+extern BoardData D_800F8CE4_F98E4;
+
 /* a loaded HMF model, indexed by omObjData model id */
 typedef struct HmfModelData {
     /* 0x00 */ char unk_00[0x74];
@@ -180,6 +195,17 @@ void SprScaleSet(s16 group, s16 member, f32 x, f32 y);
 void func_8008225C_82E5C(s16 group, s16 member, s32 arg2);
 void func_800822A8_82EA8(s16 group, s16 member, u16 arg2, s32 arg3);
 void func_80082488_83088(s16 group, s16 member, u16 alpha);
+
+void *func_80041A74_42674(s16 playerNo, s16 *links);
+void func_800417EC_423EC(void *arg0, s16 arg1, s16 arg2);
+s32 func_80041610_42210(void *arg0, s32 arg1);
+s32 func_800418D8_424D8(void *arg0);
+void func_8004108C_41C8C(void *arg0);
+void func_80053AA0_546A0(s32 arg0);
+void func_8005734C_57F4C(s16 playerNo, s16 link, s16 idx);
+s32 func_8005DCA0_5E8A0(s16 playerNo);
+void func_8005DD68_5E968(s16 playerNo, s16 motion, u16 arg2);
+void func_80020070_20C70(u32 camNum);
 
 void omPrcSetStatBit(Process *prc, s32 stat);
 void omPrcResetStatBit(Process *prc, s32 stat);
