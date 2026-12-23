@@ -1,3 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/AEAE0", __osSpRawWriteIo);
+s32 __osSpRawWriteIo(u32 devAddr, u32 data) {
+    if (func_800B0550_B1150()) {
+        return -1;
+    }
+    IO_WRITE(devAddr, data);
+    return 0;
+}
