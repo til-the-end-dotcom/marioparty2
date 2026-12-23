@@ -17,4 +17,6 @@ void func_80079848_7A448(s32 seNo);
 
 void func_80079D10_7A910(s16 player, s16 duration, s16 off, s16 on);
 
+void func_800799A4_7A5A4(s16, s16);
+
 #endif

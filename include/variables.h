@@ -45,5 +45,12 @@ extern s16 D_800CCC64_CD864;
 extern u8 D_800F851A_F911A;
 
 extern s16 D_80101058_101C58;
+extern s16 D_800E2112_E2D12;
+
+extern s16 D_800FA188_FAD88;
+
+extern u16 D_8010163C_10223C[4];
+
+extern char D_80101080_101C80[];
 
 #endif //_TYPES_H_

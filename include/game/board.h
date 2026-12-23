@@ -285,4 +285,7 @@ void func_80062E10_63A10(s16 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80055980_56580(s16 *arg0);
 void func_80044D98_45998(void *arg0);
 
+extern s32 D_800E210C_E2D0C;
+extern s16 D_800E2110_E2D10;
+
 #endif

@@ -141,4 +141,6 @@ s32 func_80011308_11F08(s32);
 void func_80061BD8_627D8(void);
 void func_80062294_62E94(void);
 
+void func_80011128_11D28(s32);
+
 #endif
