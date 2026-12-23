@@ -69,6 +69,15 @@ typedef struct Unk3 {
     char *unk_0C;
 } Unk3; // sizeof 0x10
 
+/* a loaded HMF model, indexed by omObjData model id */
+typedef struct HmfModelData {
+    /* 0x00 */ char unk_00[0x74];
+    /* 0x74 */ f32 mtx[4][4];
+    /* 0xB4 */ char unk_B4[0xC];
+} HmfModelData; // sizeof 0xC0
+
+extern HmfModelData *D_800FC834_FD434;
+extern Object *D_800CC1F0_CCDF0; // Bowser suit model
 extern s8 D_800CCC16;
 extern s16 D_800FA198_FAD98;
 extern s16 D_800FC734_FD334;
@@ -143,6 +152,28 @@ void func_800650BC_65CBC(void);
 void func_80078FF8_79BF8(void);
 void func_8008F624_90224(u8 r, u8 g, u8 b);
 void func_800115B4_121B4(s32 arg0);
+
+void func_800B3B80_B4780(f32 mtx[4][4], f32 angle);
+void func_8005070C_5130C(void);
+void func_80055E90_56A90(s32 messageId);
+void func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s16 arg3);
+void func_8006296C_6356C(s16 playerNo, f32 *x, f32 *y);
+void func_800629AC_635AC(s16 playerNo, s16 x, s16 y);
+void func_800636F8_642F8(s32 arg0);
+s16 func_800632FC_63EFC(void);
+
+s16 SprCreate(u16 count, u16 prio);
+s16 SprAnimRead(void *data);
+void SprAnimSet(s16 group, s16 member, s16 anim, u16 arg3);
+void SprPrioSet(s16 group, s16 member, u16 prio);
+void SprAttrSet(s16 group, s16 member, s32 attr);
+void SprKill(s16 group);
+void SprAnimKill(s16 anim);
+void SprPosSet(s16 group, s16 member, s16 x, s16 y);
+void SprScaleSet(s16 group, s16 member, f32 x, f32 y);
+void func_8008225C_82E5C(s16 group, s16 member, s32 arg2);
+void func_800822A8_82EA8(s16 group, s16 member, u16 arg2, s32 arg3);
+void func_80082488_83088(s16 group, s16 member, u16 alpha);
 
 void omPrcSetStatBit(Process *prc, s32 stat);
 void omPrcResetStatBit(Process *prc, s32 stat);

@@ -61,6 +61,18 @@ extern s16 D_80110B38_2BF3F8_name_41[][2];
 extern s16 D_80110B30_2BF3F0_name_41[][2];
 extern s16 D_800FA188_FAD88;
 extern VecTbl8 D_80111DB8_2C0678_name_41;
+/* 0.5 / 1.0 step constants, still in the overlay's rodata */
+extern const f64 D_80111E18_2C06D8_name_41;
+extern const f64 D_80111E20_2C06E0_name_41;
+extern const f64 D_80111E28_2C06E8_name_41;
+extern const f64 D_80111E30_2C06F0_name_41;
+extern const f64 D_80111D78_2C0638_name_41;
+extern s16 D_800F8D12_F9912;
+extern const f64 D_80111D80_2C0640_name_41;
+extern const f64 D_80111E48_2C0708_name_41;
+extern const f64 D_80111E50_2C0710_name_41;
+extern s32 D_801110D0_2BF990_name_41[];
+extern s16 D_800F8D16_F9916;
 
 void func_8005B338_5BF38(Object **arg0);
 void func_80105C9C_2B455C_name_41(s16 arg0);
@@ -72,6 +84,7 @@ void func_80104F7C_2B383C_name_41(void);
 s32 func_8010E574_2BCE34_name_41(s32 arg0);
 void func_8010AD04_2B95C4_name_41(omObjData *arg0);
 void func_8010BABC_2BA37C_name_41(void);
+void func_80105E28_2B46E8_name_41(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80102800_2B10C0_name_41);
 
@@ -487,7 +500,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010732C_2B5BEC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80107350_2B5C10_name_41);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80107374_2B5C34_name_41);
+void func_80107374_2B5C34_name_41(void) {
+    Object *smoke;
+    f32 scale;
+    f32 angle;
+
+    func_8007959C_7A19C(0x36C);
+    smoke = func_80043510_44110(0x6F, NULL);
+    func_800B3170_B3D70(&smoke->coords, &D_800F64C8_F70C8->coords);
+    smoke->coords.z += 20.0f;
+    smoke->coords.y += 30.0f;
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale += D_80111D78_2C0638_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_80105F10_2B47D0_name_41();
+    D_800F8D12_F9912 = 0;
+    func_800542B8_54EB8(0);
+    func_80105E28_2B46E8_name_41();
+
+    for (; scale >= 1.0f; scale -= D_80111D80_2C0640_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_8004430C_44F0C(smoke);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_80107574_2B5E34_name_41);
 
@@ -640,7 +685,33 @@ void func_8010B1B8_2B9A78_name_41(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010B228_2B9AE8_name_41);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010B414_2B9CD4_name_41);
+void func_8010B414_2B9CD4_name_41(void) {
+    Process *process = HuPrcCurrentGet();
+    WarpBlockSwapWork *work = process->user_data;
+    f32 deltaX;
+    f32 deltaY;
+    f32 spriteX;
+    f32 spriteY;
+    s32 i;
+
+    deltaX = (f32)(work->endX - work->startX) / (f32)work->duration;
+    deltaY = (f32)(work->endY - work->startY) / (f32)work->duration;
+    func_8006296C_6356C(GwSystem.current_player_index, &spriteX, &spriteY);
+
+    for (i = 1; i <= work->duration; i++) {
+        if (work->spriteGroup != -1) {
+            SprPosSet(work->spriteGroup, 0, work->startX + (deltaX * i), work->startY + (deltaY * i));
+        }
+        func_800629AC_635AC(GwSystem.current_player_index, spriteX + (deltaX * i), spriteY + (deltaY * i));
+        HuPrcVSleep();
+    }
+
+    if (work->spriteGroup != -1) {
+        SprPosSet(work->spriteGroup, 0, work->endX, work->endY);
+    }
+    func_800629AC_635AC(GwSystem.current_player_index, work->endX + spriteX - work->startX, work->endY + spriteY - work->startY);
+    omDelPrcObj(NULL);
+}
 
 Process *func_8010B660_2B9F20_name_41(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY, s16 duration) {
     Process *process;
@@ -668,15 +739,131 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010C134_2BA9F4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010C598_2BAE58_name_41);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010CB10_2BB3D0_name_41);
+void func_8010CB10_2BB3D0_name_41(void) {
+    GW_PLAYER *player;
+    Object *smoke;
+    f32 scale;
+    f32 angle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010CD80_2BB640_name_41);
+    player = BoardPlayerGet(CUR_PLAYER);
+    func_8005070C_5130C();
+    func_800442DC_44EDC(D_800CC1F0_CCDF0);
+    D_800CC1F0_CCDF0->omObj1->scale.x = 0.0f;
+    D_800CC1F0_CCDF0->omObj1->scale.y = 0.0f;
+    D_800CC1F0_CCDF0->omObj1->scale.z = 0.0f;
+    func_80067170_67D70(CUR_PLAYER, 3);
+    func_8007959C_7A19C(0x36C);
+
+    smoke = func_80043510_44110(0x6F, NULL);
+    func_800B3170_B3D70(&smoke->coords, &player->player_obj->coords);
+    smoke->coords.z += 20.0f;
+    smoke->coords.y += 30.0f;
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale += D_80111E18_2C06D8_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800442DC_44EDC(player->player_obj);
+    func_80044258_44E58(D_800CC1F0_CCDF0);
+
+    for (; scale >= 1.0f; scale -= D_80111E20_2C06E0_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_8004430C_44F0C(smoke);
+    HuPrcSleep(20);
+    func_800508E4_514E4(5, 2);
+    HuPrcSleep(40);
+    func_800508E4_514E4(-1, 2);
+    func_80055E90_56A90(0x1E6);
+}
+
+void func_8010CD80_2BB640_name_41(void) {
+    Vec forward;
+    GW_PLAYER *player;
+    Object *smoke;
+    f32 scale;
+    f32 angle;
+
+    player = BoardPlayerGet(CUR_PLAYER);
+    func_800508E4_514E4(-1, 2);
+    func_8005670C_5730C(&forward);
+    func_80056B78_57778(&player->player_obj->rot, &forward, &player->player_obj->rot, 8);
+    HuPrcSleep(8);
+    func_8007959C_7A19C(0x36C);
+
+    smoke = func_80043510_44110(0x6F, NULL);
+    func_800B3170_B3D70(&smoke->coords, &player->player_obj->coords);
+    smoke->coords.z += 20.0f;
+    smoke->coords.y += 30.0f;
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale += D_80111E28_2C06E8_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_80044258_44E58(player->player_obj);
+    func_80050860_51460();
+
+    for (; scale >= 1.0f; scale -= D_80111E30_2C06F0_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_8004430C_44F0C(smoke);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010CFB4_2BB874_name_41);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010D2C8_2BBB88_name_41);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010D93C_2BC1FC_name_41);
+void func_8010D93C_2BC1FC_name_41(void) {
+    Object *smoke;
+    f32 scale;
+    f32 angle;
+
+    func_800794A8_7A0A8(60);
+    func_8007959C_7A19C(0x36C);
+    smoke = func_80043510_44110(0x6F, NULL);
+    func_800B3170_B3D70(&smoke->coords, &D_800CC1F0_CCDF0->coords);
+    smoke->coords.z += 20.0f;
+    smoke->coords.y += 30.0f;
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale += D_80111E48_2C0708_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800636F8_642F8(3);
+    func_80050860_51460();
+
+    for (; scale >= 1.0f; scale -= D_80111E50_2C0710_name_41) {
+        func_800B3160_B3D60(&smoke->scale, scale, scale, scale);
+        func_800B3B80_B4780(D_800FC834_FD434[smoke->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_8004430C_44F0C(smoke);
+    PlayMusic(func_800632FC_63EFC());
+    func_80055E90_56A90(D_801110D0_2BF990_name_41[GwSystem.current_board_index] + 8);
+    D_800F8D16_F9916 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_name/2B10C0", func_8010DB70_2BC430_name_41);
 
