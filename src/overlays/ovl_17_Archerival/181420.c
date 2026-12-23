@@ -39,7 +39,22 @@ typedef struct ArcherDummyFiles {
     ArcherFile file[3];
 } ArcherDummyFiles;
 
+typedef struct ArcherSpeed {
+    s16 speed[3];
+} ArcherSpeed;
+
+typedef struct ArcherTarget {
+    /* 0x00 */ u16 dist;
+    /* 0x02 */ u16 no;
+} ArcherTarget;
+
 void func_8003E808_3F408(s16 arg0, f32 arg1);
+extern u8 D_801073C8_185FE8_Archerival[];
+extern u8 D_801073CC_185FEC_Archerival[];
+extern u8 D_801073D0_185FF0_Archerival[];
+extern s16 D_80107624_186244_Archerival;
+extern s16 D_80107870_186490_Archerival;
+extern ArcherTarget D_801078C8_1864E8_Archerival[];
 extern HuSprite_Unk84_Struct *D_801078F4_186514_Archerival;
 
 extern omObjData *D_80107C38_186858_Archerival;
@@ -352,7 +367,89 @@ u8 func_801037C4_1823E4_Archerival(u8 num, u8 *used) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_801038B4_1824D4_Archerival);
+u8 func_801038B4_1824D4_Archerival(omObjData *obj) {
+    u8 level = gPlayers[obj->work[0]].cpu_difficulty;
+    u8 hitCom = rand8() % 100 < D_801073C8_185FE8_Archerival[level];
+    u8 hitPlayer = rand8() % 100 < D_801073CC_185FEC_Archerival[level];
+    u8 random = rand8() % 100 < D_801073D0_185FF0_Archerival[level];
+    u8 comNum = 0;
+    u8 playerNum = 0;
+    u8 num = 0;
+    u16 bestDist = 0xFFFF;
+    u8 best = 0;
+    ArcherTarget *target;
+    UnkActor *actor;
+    u16 dist;
+    u16 i;
+    u16 j;
+    u16 distTemp;
+    u16 noTemp;
+    u16 distNext;
+    u16 noNext;
+
+    target = D_801078C8_1864E8_Archerival;
+    for (i = 0; i < 5; i++, target++) {
+        target->dist = bestDist;
+        target->no = best;
+    }
+    for (i = 1; i < 6; i++) {
+        actor = &D_80107920_186540_Archerival[i];
+        if (actor->unk26 == 0) {
+            if (i < 4) {
+                if (actor->unk2C == 0) {
+                    playerNum++;
+                }
+                comNum++;
+            }
+            num++;
+        }
+    }
+    if (num == 0) {
+        return 0;
+    }
+    hitPlayer = (playerNum != 0) ? hitPlayer : 0;
+    hitCom = (comNum != 0) ? hitCom : 0;
+    hitPlayer = (random == 1) ? 0 : hitPlayer;
+    for (i = 1; i < 6; i++) {
+        actor = &D_80107920_186540_Archerival[i];
+        if (actor->unk26 != 0) {
+            continue;
+        }
+        if (hitPlayer) {
+            if (actor->unk2C != 0) {
+                continue;
+            }
+        } else if (hitCom) {
+            if (i >= 4) {
+                continue;
+            }
+        }
+        dist = abs((s32)(obj->trans.x + D_801078EC_18650C_Archerival - actor->obj->trans.x));
+        if (bestDist > dist) {
+            bestDist = dist;
+            best = i;
+        }
+        target = D_801078C8_1864E8_Archerival;
+        for (j = 0; j < 5; j++, target++) {
+            if (dist < target->dist) {
+                distTemp = target->dist;
+                noTemp = target->no;
+                target->dist = dist;
+                target->no = i;
+                for (j++, target++; j < 5; j++, target++) {
+                    distNext = target->dist;
+                    noNext = target->no;
+                    target->dist = distTemp;
+                    target->no = noTemp;
+                    distTemp = distNext;
+                    noTemp = noNext;
+                }
+                break;
+            }
+        }
+    }
+    return best;
+}
 
 s16 func_80103C1C_18283C_Archerival(omObjData *obj, UnkActor *actor, s16 *dir, u8 *targetNo) {
     UnkActor *target;
@@ -375,7 +472,73 @@ void func_80103CF0_182910_Archerival(omObjData *obj, u16 motion, s16 start, s16 
     func_80029BF0_2A7F0(obj->model[0], func_80029E14_2AA14(obj->motion[motion]), start, time, speed);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_80103D7C_18299C_Archerival);
+static inline void PlayArcherWalkSe(omObjData *obj) {
+    if (D_80107624_186244_Archerival >= 0) {
+        func_80079848_7A448(D_80107624_186244_Archerival);
+    }
+    D_80107624_186244_Archerival = func_80079798_7A398(0x34, obj->work[0]);
+    D_80107870_186490_Archerival = 21;
+}
+
+void func_80103D7C_18299C_Archerival(omObjData *obj, s16 speed, s16 *state) {
+    u16 motion = 4;
+    u16 stopMotion;
+
+    if (D_801078E6_186506_Archerival == 0) {
+        motion = 1;
+    }
+    stopMotion = (D_801078E6_186506_Archerival != 0) ? 3 : 0;
+    if (speed != 0) {
+        switch (*state) {
+            case 0:
+                func_80103CF0_182910_Archerival(obj, motion, 0, 7, 1);
+                *state = 1;
+                PlayArcherWalkSe(obj);
+                break;
+            case 1:
+                if (func_80029E3C_2AA3C(obj->model[0]) == -1.0f) {
+                    func_80029B80_2A780(obj->model[0], obj->motion[motion]);
+                    func_80029C74_2A874(obj->model[0], 0.0f);
+                    if (speed > 0) {
+                        func_80029E80_2AA80(obj->model[0], 2, 2);
+                    } else {
+                        func_80029E80_2AA80(obj->model[0], 6, 6);
+                    }
+                    *state = 2;
+                }
+                if (--D_80107870_186490_Archerival == 0) {
+                    PlayArcherWalkSe(obj);
+                }
+                break;
+            case 2:
+                if (func_80029CE4_2A8E4(obj->model[0]) >= func_80029D0C_2A90C(obj->model[0])) {
+                    func_80029B80_2A780(obj->model[0], obj->motion[motion]);
+                    func_80029C74_2A874(obj->model[0], 0.0f);
+                    if (speed > 0) {
+                        func_80029E80_2AA80(obj->model[0], 2, 2);
+                    } else {
+                        func_80029E80_2AA80(obj->model[0], 6, 6);
+                    }
+                }
+                if (--D_80107870_186490_Archerival == 0) {
+                    PlayArcherWalkSe(obj);
+                }
+                break;
+        }
+        obj->trans.x += (speed > 0) ? 4.0f : -4.0f;
+        if (speed > 0 && obj->trans.x > 200.0f - D_801078EC_18650C_Archerival) {
+            obj->trans.x = 200.0f - D_801078EC_18650C_Archerival;
+        } else if (speed < 0 && obj->trans.x < -(D_801078EC_18650C_Archerival + 200.0f)) {
+            obj->trans.x = -(D_801078EC_18650C_Archerival + 200.0f);
+        }
+    } else if (*state != 0) {
+        func_80103CF0_182910_Archerival(obj, stopMotion, 0, 7, 1);
+        *state = 0;
+        if (D_80107624_186244_Archerival >= 0) {
+            func_80079848_7A448(D_80107624_186244_Archerival);
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_80107660_186280_Archerival);
 
@@ -519,11 +682,170 @@ void func_8010520C_183E2C_Archerival(omObjData *obj, UnkActor *actor, s16 dir) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_8010549C_1840BC_Archerival);
+s16 func_8010549C_1840BC_Archerival(omObjData *obj, UnkActor *actor, s16 speed) {
+    s16 left = obj->trans.x + speed - 27.0f;
+    s16 right = obj->trans.x + speed + 27.0f;
+    s16 blocked = 0;
+    s16 moved = speed;
+    UnkActor *arrowActor;
+    omObjData *other;
+    s16 otherLeft;
+    s16 otherRight;
+    s16 front;
+    s16 back;
+    f32 arrowZ;
+    s16 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_801077F0_186410_Archerival);
+    if (speed > 0 && obj->trans.x >= 200.0f) {
+        obj->trans.x = 200.0f;
+        blocked = speed;
+        speed = 0;
+        moved = 0;
+    } else if (speed < 0 && obj->trans.x <= -200.0f) {
+        obj->trans.x = -200.0f;
+        blocked = speed;
+        speed = 0;
+        moved = 0;
+    } else if (speed != 0) {
+        for (i = 1; i < 6; i++) {
+            actor = &D_80107920_186540_Archerival[i];
+            if (actor->unk2E == obj->work[0] || actor->unk26 != 0) {
+                continue;
+            }
+            other = actor->obj;
+            otherLeft = other->trans.x - 27.0f;
+            otherRight = other->trans.x + 27.0f;
+            if (speed > 0) {
+                if (right >= otherLeft && left < otherRight) {
+                    obj->trans.x = otherLeft - 27;
+                    blocked = speed;
+                    speed = 0;
+                    break;
+                }
+            } else {
+                if (otherRight >= left && otherLeft < right) {
+                    obj->trans.x = otherRight + 27;
+                    blocked = speed;
+                    speed = 0;
+                    break;
+                }
+            }
+        }
+        arrowActor = &D_80107920_186540_Archerival[11];
+        other = arrowActor->obj;
+        arrowZ = other->trans.z - 84.0f;
+        front = arrowZ + 11.75f + 1.0f;
+        back = arrowZ;
+        if (speed != 0) {
+            if ((u16)arrowActor->unk20 == 2) {
+                if ((!(obj->trans.z < front) || !(obj->trans.z > back)) && obj->trans.z >= back && obj->trans.z < other->trans.z + 10.0f) {
+                    if (other->trans.x >= left && other->trans.x <= right) {
+                        if (speed > 0) {
+                            if (obj->trans.x < other->trans.x) {
+                                speed = 0;
+                            }
+                        } else if (obj->trans.x > other->trans.x) {
+                            speed = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (speed != 0) {
+        obj->trans.x += speed;
+        if (speed <= 0) {
+            obj->rot.y = 180.0f;
+        } else {
+            obj->rot.y = 0.0f;
+        }
+    }
+    if (blocked != 0) {
+        if (blocked <= 0) {
+            obj->rot.y = 180.0f;
+        } else {
+            obj->rot.y = 0.0f;
+        }
+    }
+    return moved;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_80105878_184498_Archerival);
+void func_80105878_184498_Archerival(omObjData *obj, UnkActor *actor) {
+    ArcherSpeed speeds = { { 1, 2, 3 } };
+    UnkActor *arrowActor = &D_80107920_186540_Archerival[11];
+    omObjData *arrow = arrowActor->obj;
+    s16 front = arrow->trans.z - 84.0f + 11.75f + 1.0f;
+    s16 speed;
+    s16 left;
+    s16 right;
+    s16 dir;
+    s16 dodge;
+    s8 stick;
+    u8 level;
+    s32 pad[2]; // unused, but the stack frame has room for it
+
+    if (obj->work[0] < 4) {
+        level = gPlayers[obj->work[0]].cpu_difficulty;
+    } else {
+        level = 3;
+    }
+    if ((u16)arrowActor->unk20 == 0) {
+        actor->unk24 = 0;
+    } else if (actor->unk24 == 0) {
+        actor->unk24 = (rand8() % 100 < D_801073D4_185FF4_Archerival[level]) ? 1 : 2;
+    }
+    speed = 0;
+    dodge = FALSE;
+    if (D_801078DE_1864FE_Archerival == 2) {
+        if (actor->unk2C == 0) {
+            stick = D_800F870C_F930C[gPlayers[obj->work[0]].port];
+            speed = stick;
+            if (stick != 0) {
+                speed = (stick > 0) ? 2 : -2;
+                func_8010549C_1840BC_Archerival(obj, actor, speed);
+            }
+        } else {
+            if (actor->unk24 & 1) {
+                if (obj->trans.z <= front) {
+                    left = obj->trans.x - 27.0f;
+                    right = obj->trans.x + 27.0f;
+                    if (left <= arrow->trans.x && arrow->trans.x <= right) {
+                        if (arrow->trans.x - 27.0f <= -196.0f) {
+                            dir = 1;
+                        } else if (arrow->trans.x + 27.0f >= 196.0f) {
+                            dir = -1;
+                        } else {
+                            dir = obj->trans.x - arrow->trans.x;
+                        }
+                        speed = speeds.speed[actor->unk28];
+                        if (dir < 0) {
+                            speed = ~speed + 1;
+                        }
+                        dodge = TRUE;
+                    }
+                }
+            }
+            if (!dodge) {
+                if (--actor->unk2A != 0) {
+                    speed = actor->unk30[0];
+                } else {
+                    speed = speeds.speed[actor->unk28];
+                    if (rand8() & 1) {
+                        speed = ~speed + 1;
+                    }
+                    actor->unk2A = (rand8() % 5 + 1) * 15;
+                }
+            }
+            if (func_8010549C_1840BC_Archerival(obj, actor, speed) == 0) {
+                speed = ~speed + 1;
+            }
+            if (speed != 0) {
+                actor->unk30[0] = speed;
+            }
+        }
+    }
+    func_8010520C_183E2C_Archerival(obj, actor, speed);
+}
 
 void func_80105C84_1848A4_Archerival(omObjData *obj, UnkActor *actor) {
     switch (actor->unk26) {
