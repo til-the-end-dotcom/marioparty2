@@ -17,6 +17,7 @@ typedef struct UnkVecStruct2 {
 } UnkVecStruct2;
 
 extern s32 D_800CC5E0_CD1E0[];
+f32 func_800431FC_43DFC(Vec *vec_1, Vec *vec_2);
 
 void func_80056550_57150(s16 playerNo, s16 spaceIdx, Vec* out) {
     SpaceData* space = GetSpaceData(spaceIdx);
@@ -56,13 +57,31 @@ void func_80056728_57328(s16 playerNo) {
     func_8005670C_5730C(&BoardPlayerGet(playerNo)->player_obj->rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056754_57354);
+void func_80056754_57354(Object* obj) {
+    Vec sp10;
+    Vec sp20;
+
+    func_800B3200_B3E00(&sp10, &D_800C9B80_CA780->pos, &obj->coords);
+    func_800B3160_B3D60(&sp20, sp10.x, 0.0f, sp10.z);
+    obj->omObj1->rot.x = -func_800431FC_43DFC(&sp10, &sp20);
+    func_80056658_57258(&obj->coords, &D_800C9B80_CA780->pos, &sp10);
+    obj->omObj1->rot.y = func_80042BE0_437E0(&sp10);
+    obj->omObj1->rot.z = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80056800_57400);
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80056884_57484);
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_800568FC_574FC);
+s16 func_800568FC_574FC(void) {
+    s32 starTotal = 0;
+    s32 i;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        starTotal += BoardPlayerGet(i)->stars;
+    }
+    return starTotal;
+}
 
 s16 func_8005694C_5754C(s8 arg0) {
     u8 randByte = rand8();

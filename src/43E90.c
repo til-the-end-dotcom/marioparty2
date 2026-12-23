@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 extern s16 D_800DF3A8_DFFA8[128];
 extern Object* D_800DF3A0_DFFA0;
@@ -6,6 +7,7 @@ extern u16 D_800DF3A4_DFFA4;
 
 void func_80044204_44E04(Object *);
 void func_80044288_44E88(Object* arg0);
+void func_80044620_45220(omObjData* arg0);
 
 static void func_80043290_43E90(void) {
     s32 i;
@@ -169,4 +171,29 @@ INCLUDE_ASM("asm/nonmatchings/43E90", func_800445B8_451B8);
 
 INCLUDE_ASM("asm/nonmatchings/43E90", func_80044620_45220);
 
-INCLUDE_ASM("asm/nonmatchings/43E90", func_800446B4_452B4);
+omObjData* func_800446B4_452B4(Object* arg0, Vec* arg1, s32 arg2) {
+    Vec sp18;
+    f32 var_f20;
+    f32 var_f4;
+    omObjData* temp_v0;
+
+    func_80056658_57258(&arg0->coords, arg1, &sp18);
+    temp_v0 = omAddObj(0x1000, 0, 0, -1, func_80044620_45220);
+    temp_v0->work[1] = arg2;
+    temp_v0->rot.x = sp18.x;
+    temp_v0->rot.y = sp18.y;
+    temp_v0->rot.z = sp18.z;
+    var_f20 = func_80042BE0_437E0(&arg0->rot);
+    var_f4 = func_80042BE0_437E0(&sp18);
+    if ((var_f4 < var_f20)) {
+        if ((var_f20 - var_f4) >= 180.0f) {
+            var_f4 += 360.0f;
+        }
+    } else if ((var_f4 - var_f20 ) >= 180.0f) {
+        var_f20 += 360.0f;
+    }
+    temp_v0->scale.y = var_f20;
+    temp_v0->scale.x = (var_f4 - var_f20) / (f32) arg2;
+    temp_v0->data = arg0;
+    return temp_v0;
+}

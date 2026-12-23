@@ -36,6 +36,11 @@ static void func_80049800_4A400(void);
 static void func_80049760_4A360(void);
 
 static void func_80048AA8_496A8(void);
+extern s8 D_800DF63E_E023E;
+void func_800479E4_485E4(s32 arg0);
+void func_80059120_59D20(Object* arg0, f32 arg1, f32 arg2);
+void func_80047BB8_487B8(s32 arg0);
+void func_8005DDEC_5E9EC(s32 playerNo, s16 arg1, s16 arg2, s16 arg3, u16 arg4) ;
 
 INCLUDE_ASM("asm/nonmatchings/46250", func_80045650_46250);
 
@@ -255,7 +260,50 @@ static void func_80048E0C_49A0C(void* arg0) {
     D_800FC734_FD334 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/46250", func_80048E80_49A80);
+void func_80048E80_49A80(void) {
+    UnkCoinProc *work;
+    s32 timer;
+
+    work = HuPrcCurrentGet()->user_data;
+    timer = 0;
+
+    while (TRUE) {
+        switch (work->state) {
+            case 0:
+                D_800DF63E_E023E = 0;
+                func_800479E4_485E4(work->playerNo);
+                D_800DF63E_E023E = 1;
+                work->state++;
+                HuPrcSleep(20);
+                break;
+
+            case 1:
+                if (D_800DF63F_E023F == 0) {
+                    work->state++;
+                    func_8005DD68_5E968(work->playerNo, 2, 0);
+                    func_80059120_59D20(gPlayers[work->playerNo].player_obj, 2.0f, -0.3f);
+                    D_800FA198_FAD98 = 0;
+                    D_800FA1A4_FADA4 = 0;
+                }
+                break;
+
+            case 2:
+                timer++;
+                if (timer >= 5) {
+                    func_80047BB8_487B8(work->playerNo);
+                    func_8005DDEC_5E9EC(work->playerNo, -1, 0, 10, 2);
+                    work->state++;
+                }
+                break;
+
+            case 3:
+                func_80048E0C_49A0C(gPlayers[work->playerNo].player_obj);
+                omDelPrcObj(NULL);
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
 
 Process* func_80049028_49C28(s32 arg0) {
     Process* temp_v0;
