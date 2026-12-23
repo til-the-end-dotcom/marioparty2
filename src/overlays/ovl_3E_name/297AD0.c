@@ -3679,7 +3679,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_name/297AD0", func_8010FD84_2A5054
 void func_801104E0_2A57B0_name_3E(void) {
     s32 steps = 0;
     s16 keys[MAX_PLAYERS];
-    PadMaskTbl masks = { { 1, 2, 4, 8 } };
+    PadMaskTbl masks = D_80113590_2A8860_name_3E;
     s32 i;
     s32 j;
 
