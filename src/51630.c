@@ -27,7 +27,7 @@ typedef struct UnkModelStruct {
 typedef struct UnkBgAnim {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 *unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ u32 *unk_08;
 } UnkBgAnim; // sizeof 0xC
 
 void func_80050B20_51720(s32 arg0, s32 arg1);
@@ -86,7 +86,7 @@ extern f32 D_800E18BC_E24BC;
 extern f32 D_800E18A8_E24A8[2];
 extern u8 D_800CC20C_CCE0C;
 extern f32 D_800DF9BC_E05BC;
-extern omObjData *D_800CC220_CCE20;
+extern Process *D_800CC220_CCE20;
 extern OSPri D_800CC224_CCE24;
 extern Vec D_800FDC88_FE888;
 extern Vec D_800FDC74_FE874;
@@ -96,6 +96,18 @@ extern HvqHeader *D_800DF9D0_E05D0;
 extern UnkBgAnim *D_800DFE64_E0A64;
 extern s32 D_800DFE60_E0A60;
 extern Vec D_800E18C0_E24C0;
+
+extern u8 D_016EC470[];
+extern s32 *D_800CC21C_CCE1C;
+extern s32 D_800CC270_CCE70;
+extern u8 *D_800DFE54_E0A54;
+extern s32 D_800DFE58_E0A58;
+extern u8 D_800E14A0_E20A0[0x400];
+void func_80053F30_54B30(u16 arg0);
+
+#define ALIGN16(size) (((u32)((size) + 15) / 16) * 16)
+
+// Unpacks LZSS data with a window of 0x400 bytes.
 
 void func_80050A30_51630(u8 *romAddr) {
     HuArchive *archive;
@@ -246,7 +258,36 @@ void func_80051054_51C54(void) {
     osDestroyThread(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_800510CC_51CCC);
+void func_800510CC_51CCC(u8 *src, u8 *dst, s32 size) {
+    u16 flags = 0;
+    u16 pos = 0x3BE;
+    s32 offset;
+    s32 length;
+    s32 i;
+
+    func_800A5530_A6130(D_800E14A0_E20A0, sizeof(D_800E14A0_E20A0));
+    while (size != 0) {
+        flags >>= 1;
+        if (!(flags & 0x100)) {
+            flags = *src++ | 0xFF00;
+        }
+        if (flags & 1) {
+            D_800E14A0_E20A0[pos++] = *dst++ = *src++;
+            pos &= 0x3FF;
+            size--;
+        } else {
+            offset = *src++;
+            length = *src++;
+            offset |= (length & ~0x3F) << 2;
+            length = (length & 0x3F) + 3;
+            for (i = 0; i < length; i++) {
+                D_800E14A0_E20A0[pos++] = *dst++ = D_800E14A0_E20A0[(offset + i) & 0x3FF];
+                pos &= 0x3FF;
+            }
+            size -= i;
+        }
+    }
+}
 
 void func_80051204_51E04(u8 *input, u8 *output, s32 compressedSize) {
     u8 *src = input + 4;       // Skip metadata
@@ -524,7 +565,24 @@ OverlayBgEntry *func_800518B8_524B8(u16 arg0) {
     return slot;
 }
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80051A74_52674);
+void func_80051A74_52674(void) {
+    s32 x;
+    s32 y;
+    s32 i;
+    s32 j;
+
+    y = (D_800DF9C8_E05C8 + D_800DF9C4_E05C4 - 120) / 48;
+    for (j = 0; j < 6; j++, y++) {
+        x = (D_800DF9C6_E05C6 + D_800DF9C2_E05C2 - 160) / 64;
+        for (i = 0; i < 6; i++, x++) {
+            if (x < 0 || y < 0 || x >= D_800CC208_CCE08->unk8 || y >= D_800CC208_CCE08->unkC) {
+                D_800DFDC0_E09C0[i][j] = NULL;
+            } else {
+                D_800DFDC0_E09C0[i][j] = func_800518B8_524B8(func_80051834_52434(x, y));
+            }
+        }
+    }
+}
 
 void func_80051BCC_527CC(Gfx** arg0, u16* arg1, s16 arg2, s16 arg3) {
     f32 temp_f0;
@@ -862,30 +920,128 @@ s32 func_80053998_54598(void) {
     return D_800DF9C0_E05C0 & 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_800539A8_545A8);
+void func_800539A8_545A8(void) {
+    s32 delay = 16;
+    s32 frame = 0;
+    s16 x = D_800DF9C2_E05C2;
+    s16 y = D_800DF9C4_E05C4;
+
+    while (TRUE) {
+        if (x == D_800DF9C2_E05C2 && y == D_800DF9C4_E05C4 && D_800CC224_CCE24 == 1) {
+            if (--delay == 0) {
+                if (++frame > D_800DFE58_E0A58) {
+                    frame = 0;
+                }
+                func_80053F30_54B30(frame);
+                delay = 16;
+            }
+        }
+        x = D_800DF9C2_E05C2;
+        y = D_800DF9C4_E05C4;
+        HuPrcVSleep();
+    }
+}
 
 void func_80053A8C_5468C(void) {
     D_800DFE5C_E0A5C = 0;
     D_800CC220_CCE20 = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053AA0_546A0);
+void func_80053AA0_546A0(s32 index) {
+    s32 *header;
+    u8 *anim;
+    s32 headerSize;
+    s32 size;
+    s32 i;
+    s32 j;
+
+    D_800DFE54_E0A54 = D_016EC470;
+    D_800DFE60_E0A60 = 0;
+    D_800DFE5C_E0A5C = 0;
+    headerSize = (index + 1) * 16;
+    header = HuMemMemoryAllocTemp(headerSize);
+    dmaRead((u32)D_800DFE54_E0A54, (u8 *)header, headerSize);
+    if (header[0] < index - 1) {
+        return;
+    }
+    D_800DFE54_E0A54 += header[index + 1];
+    HuMemMemoryFreeTemp(header);
+    header = HuMemMemoryAllocTemp(16);
+    dmaRead((u32)D_800DFE54_E0A54, (u8 *)header, 16);
+    D_800DFE58_E0A58 = header[0];
+    size = D_800DFE58_E0A58 * 4;
+    size = ALIGN16(size);
+    D_800CC21C_CCE1C = HuMemMemoryAllocTemp(size);
+    dmaRead((u32)(D_800DFE54_E0A54 + 4), (u8 *)D_800CC21C_CCE1C, size);
+    D_800DFE64_E0A64 = HuMemMemoryAllocTemp(D_800DFE58_E0A58 * sizeof(UnkBgAnim));
+    for (i = 0; i < D_800DFE58_E0A58; i++) {
+        anim = D_800DFE54_E0A54 + D_800CC21C_CCE1C[i];
+        dmaRead((u32)anim, (u8 *)header, 16);
+        D_800DFE64_E0A64[i].unk_00 = header[0];
+        size = D_800DFE64_E0A64[i].unk_00 * 4;
+        size = ALIGN16(size);
+        D_800DFE64_E0A64[i].unk_08 = HuMemMemoryAllocTemp(size);
+        dmaRead((u32)(anim + 4), (u8 *)D_800DFE64_E0A64[i].unk_08, size);
+        for (j = 0; j < D_800DFE64_E0A64[i].unk_00; j++) {
+            D_800DFE64_E0A64[i].unk_08[j] += (u32)anim;
+        }
+        D_800DFE64_E0A64[i].unk_04 = HuMemMemoryAllocTemp(size);
+        for (j = 0; j < D_800DFE64_E0A64[i].unk_00 - 1; j++) {
+            dmaRead(D_800DFE64_E0A64[i].unk_08[j], (u8 *)header, 16);
+            D_800DFE64_E0A64[i].unk_04[j] = header[0];
+        }
+    }
+    HuMemMemoryFreeTemp(header);
+    D_800CC220_CCE20 = omAddPrcObj(func_800539A8_545A8, 0x1001, 0, 0);
+    omPrcSetStatBit(D_800CC220_CCE20, 0x80);
+    D_800CC224_CCE24 = 1;
+}
 
 void func_80053DD0_549D0(void) {
     func_80053DEC_549EC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053DEC_549EC);
+void func_80053DEC_549EC(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053EB0_54AB0);
+    if (D_800CC220_CCE20 != NULL) {
+        for (i = 0; i < D_800DFE58_E0A58; i++) {
+            HuMemMemoryFreeTemp(D_800DFE64_E0A64[i].unk_04);
+            HuMemMemoryFreeTemp(D_800DFE64_E0A64[i].unk_08);
+        }
+        HuMemMemoryFreeTemp(D_800DFE64_E0A64);
+        HuMemMemoryFreeTemp(D_800CC21C_CCE1C);
+        omDelPrcObj(D_800CC220_CCE20);
+        D_800CC220_CCE20 = NULL;
+    }
+    D_800DFE5C_E0A5C = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053EEC_54AEC);
+u32 func_80053EB0_54AB0(u16 arg0) {
+    return D_800DFE64_E0A64[D_800DFE60_E0A60].unk_08[arg0] + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053F30_54B30);
+s32 func_80053EEC_54AEC(u16 arg0) {
+    return D_800DFE64_E0A64[D_800DFE60_E0A60].unk_08[arg0 + 1] - D_800DFE64_E0A64[D_800DFE60_E0A60].unk_08[arg0] - 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053F54_54B54);
+void func_80053F30_54B30(u16 arg0) {
+    D_800DFE5C_E0A5C = arg0;
+    if (arg0 != 0) {
+        D_800DFE60_E0A60 = arg0 - 1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80053F7C_54B7C);
+void func_80053F54_54B54(void) {
+    D_800CC224_CCE24 = D_800CC270_CCE70;
+    func_800514F0_520F0();
+}
+
+void func_80053F7C_54B7C(void) {
+    D_800CC270_CCE70 = D_800CC224_CCE24;
+    D_800CC224_CCE24 = 0;
+    func_80051500_52100();
+}
 
 void func_80053FAC_54BAC(void) {
     D_800CC224_CCE24 = 1;

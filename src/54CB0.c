@@ -38,6 +38,8 @@ extern s32 D_800CC314_CCF14[18];
 extern s32 D_800CC350_CCF50[18];
 extern s32 D_800CC398_CCF98[18];
 
+extern s16 D_800F8D12_F9912;
+
 void func_800540B0_54CB0(s16 arg0) {
     s32 *files;
     s32 i;
@@ -80,7 +82,15 @@ void func_800541C0_54DC0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054228_54E28);
+void func_80054228_54E28(void) {
+    if (D_800F8D12_F9912 != 0) {
+        func_800540B0_54CB0(3);
+    } else {
+        func_800540B0_54CB0(0);
+    }
+    D_800CC280_CCE80 = NULL;
+    D_800E1960_E2560 = 0;
+}
 
 void func_80054268_54E68(f32 arg0) {
     if (D_800E1960_E2560 != 8) {
