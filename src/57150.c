@@ -34,6 +34,10 @@ void func_80067040_67C40(s32 arg0, s16 arg1, s16 arg2);
 extern s32 D_800CC5E0_CD1E0[];
 extern s16 D_800F8D12_F9912;
 
+extern f32 D_800CC5C0_CD1C0[][2];
+f32 func_80042BE0_437E0(Vec *);
+void func_80042E44_43A44(Vec *, f32);
+
 void func_80056550_57150(s16 playerNo, s16 spaceIdx, Vec* out) {
     SpaceData* space = GetSpaceData(spaceIdx);
 
@@ -42,7 +46,13 @@ void func_80056550_57150(s16 playerNo, s16 spaceIdx, Vec* out) {
     out->z = space->coords.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056594_57194);
+void func_80056594_57194(s16 corner, s16 spaceIdx, Vec *out) {
+    SpaceData *space = GetSpaceData(spaceIdx);
+
+    out->x = space->coords.x + D_800CC5C0_CD1C0[corner][0];
+    out->y = space->coords.y;
+    out->z = space->coords.z + D_800CC5C0_CD1C0[corner][1];
+}
 
 void func_8005660C_5720C(s16 playerNo, s16 spaceIdx) {
     func_80056550_57150(playerNo, spaceIdx, &gPlayers[playerNo].player_obj->coords);
@@ -86,7 +96,24 @@ void func_80056754_57354(Object* obj) {
     obj->omObj1->rot.z = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056800_57400);
+void func_80056800_57400(s16 playerNo1, s16 playerNo2) {
+    GW_PLAYER *player1 = BoardPlayerGet(playerNo1);
+    GW_PLAYER *player2 = BoardPlayerGet(playerNo2);
+    s16 temp;
+
+    temp = player1->cur_chain_index;
+    player1->cur_chain_index = player2->cur_chain_index;
+    player2->cur_chain_index = temp;
+    temp = player1->cur_space_index;
+    player1->cur_space_index = player2->cur_space_index;
+    player2->cur_space_index = temp;
+    temp = player1->next_chain_index;
+    player1->next_chain_index = player2->next_chain_index;
+    player2->next_chain_index = temp;
+    temp = player1->next_space_index;
+    player1->next_space_index = player2->next_space_index;
+    player2->next_space_index = temp;
+}
 
 void func_80056884_57484(s16 playerNo, s16 spaceType) {
     GW_PLAYER* player = BoardPlayerGet(playerNo);
@@ -131,7 +158,11 @@ s16 func_8005694C_5754C(s8 arg0) {
     return (randByte * 99 >> 8) < chance;
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056994_57594);
+s16 func_80056994_57594(void) {
+    GW_SYSTEM *system = &GwSystem;
+
+    return system->total_turns - system->current_turn + 1;
+}
 
 s32 func_800569B8_575B8(s16 arg0, f32 arg1) {
     Vec sp10;
@@ -153,7 +184,33 @@ void func_80056A3C_5763C(s16 arg0) {
     func_800576F8_582F8(D_800CC5E0_CD1E0[arg0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056A68_57668);
+void func_80056A68_57668(void) {
+    UnkProcess *work = HuPrcCurrentGet()->user_data;
+    s32 time = work->interpolationTime;
+    f32 diff;
+    f32 step;
+    f32 angle;
+
+    angle = func_80042BE0_437E0(&work->vec1);
+    diff = func_80042BE0_437E0(&work->vec2) - angle;
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    step = func_800431FC_43DFC(&work->vec1, &work->vec2) / time;
+    if (!(diff < 180.0f)) {
+        step = -step;
+    }
+    angle = 0.0f;
+    diff = step;
+    while (work->interpolationTime != 0) {
+        func_800B3170_B3D70(work->outVec, &work->vec1);
+        angle += diff;
+        func_80042E44_43A44(work->outVec, angle);
+        work->interpolationTime--;
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 Process* func_80056B78_57778(Vec* arg0, Vec* arg1, Vec* arg2, s32 arg3) {
     Process* temp_v0 = omAddPrcObj(func_80056A68_57668, 0x4001U, 0, 0x50);
@@ -299,7 +356,18 @@ void func_80057204_57E04(s16 arg0, f32 arg1) {
     HuPrcChildWatch();
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_800572E0_57EE0);
+void func_800572E0_57EE0(s16 playerNo, s16 link, s16 idx) {
+    GW_PLAYER *player = BoardPlayerGet(playerNo);
+
+    if (link >= 0) {
+        player->cur_chain_index = link;
+        player->next_chain_index = link;
+    }
+    if (idx >= 0) {
+        player->cur_space_index = idx;
+        player->next_space_index = idx + 1;
+    }
+}
 
 void func_8005734C_57F4C(s16 playerNo, s16 arg1, s16 arg2) {
     GW_PLAYER* player = BoardPlayerGet(playerNo);
@@ -330,4 +398,8 @@ s32 func_800573AC_57FAC(void) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80057448_58048);
+void func_80057448_58048(void) {
+    _SetFlag(GwSystem.unk_1A);
+    _SetFlag(0x4D);
+    D_800F8D12_F9912 = 1;
+}
