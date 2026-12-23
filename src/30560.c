@@ -401,12 +401,6 @@ extern s16 D_80102758_103358[];
 extern s32 D_800CA098_CAC98[];
 extern Gfx *D_800FDBCC_FE7CC;
 extern Gfx D_800CA030_CAC30[];
-extern const char D_800D2230_D2E30[]; // "Vertex Over!\n"
-extern const char D_800D2240_D2E40[]; // "Texture Anime Over\n"
-extern const char D_800D2254_D2E54[]; // "Mtx Over\n"
-extern const char D_800D2260_D2E60[]; // "GfxMax Over\n"
-extern const char D_800D2270_D2E70[]; // "Model Object Entry Over!! UCODE%d\n"
-extern const char D_800D2294_D2E94[]; // "Can't find ObjName %s\n"
 extern u32 D_800FD84C_FE44C;
 extern u16 D_800DEFC0_DFBC0;
 extern u16 D_800DEFC2_DFBC2;
@@ -636,7 +630,7 @@ void func_8002FD38_30938(HmfData *hmf) {
         func_8003BB58_3C758(hmf);
     }
     if (hmf->unk1C * 4 + hmf->unk10 * 8 < D_800FA61C_FB21C) {
-        osSyncPrintf(D_800D2230_D2E30);
+        osSyncPrintf("Vertex Over!\n");
     }
     func_800271D8_27DD8(D_80101170_101D70);
     func_800271D8_27DD8(gfxBuf);
@@ -726,7 +720,7 @@ void func_8003076C_3136C(HmfData *arg0) {
             }
 
             if (textureIndex > 16) {
-                osSyncPrintf(D_800D2240_D2E40);
+                osSyncPrintf("Texture Anime Over\n");
                 return;
             }
         }
@@ -832,7 +826,7 @@ void func_80030A78_31678(HmfData *hmf, f32 (*arg1)[4], f32 (*arg2)[4]) {
         }
     }
     if (D_800F60A0_F6CA0 <= D_800F928C_F9E8C) {
-        osSyncPrintf(D_800D2254_D2E54);
+        osSyncPrintf("Mtx Over\n");
     }
 }
 
@@ -1028,7 +1022,7 @@ void func_800319EC_325EC(HmfData *hmf, s16 idx, UnkHmfDrawArg *arg2) {
         func_800329E8_335E8(hmf, idx);
     }
     if (D_800FDBCC_FE7CC >= D_800FDBD0_FE7D0 + D_8010116E_101D6E * 8) {
-        osSyncPrintf(D_800D2260_D2E60);
+        osSyncPrintf("GfxMax Over\n");
     }
 }
 
@@ -1054,7 +1048,7 @@ void func_80031FD8_32BD8(HmfData *hmf, s16 arg1, Mtx *arg2, Mtx *arg3) {
     kind = hmf->unk00;
     count = D_80102758_103358[kind];
     if (count >= D_800CA080_CAC80[kind]) {
-        osSyncPrintf(D_800D2270_D2E70, kind);
+        osSyncPrintf("Model Object Entry Over!! UCODE%d\n", kind);
         return;
     }
     nodes = (HmfSortNode *)D_800FDC48_FE848[kind];
@@ -1450,7 +1444,7 @@ s16 func_80038398_38F98(HmfData *hmf, const char *name) {
         }
     }
     if (i == hmf->unk10) {
-        osSyncPrintf(D_800D2294_D2E94, name);
+        osSyncPrintf("Can't find ObjName %s\n", name);
         return -1;
     }
     return i;
