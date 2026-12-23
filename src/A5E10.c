@@ -24,7 +24,7 @@ unsigned int func_800A5610_A6210(const char *s) {
     return sc - s;
 }
 
-void *func_800A5634_A6234(void *s1, const void *s2, unsigned int n) {
+void *memcpy(void *s1, const void *s2, unsigned int n) {
     char *su1 = (char *)s1;
     const char *su2 = (const char *)s2;
     while (n > 0) {

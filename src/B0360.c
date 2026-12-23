@@ -56,7 +56,7 @@ void _Litob(_Pft *args, char type) {
     }
 
     args->n1 = BUFF_LEN - i;
-    func_800A5634_A6234(args->s, buff + i, args->n1);
+    memcpy(args->s, buff + i, args->n1);
 
     if (args->n1 < args->prec) {
         args->nz0 = args->prec - args->n1;
@@ -90,8 +90,8 @@ void _Ldtob(_Pft *px, char code) {
     }
     err = func_800AFF0C_B0B0C(&xexp, px);
     if (err > 0) {
-        // memcpy (func_800A5634_A6234) with a constant length: GCC writes it inline
-        __builtin_memcpy(px->s, err == 2 ? "NaN" : "Inf", px->n1 = 3);
+        // memcpy with a constant length: GCC writes it inline
+        memcpy(px->s, err == 2 ? "NaN" : "Inf", px->n1 = 3);
         return;
     } else if (err == 0) {
         nsig = 0;
@@ -227,10 +227,10 @@ void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp) {
             if (px->prec < nsig) {
                 nsig = px->prec;
             }
-            func_800A5634_A6234(&px->s[px->n1], p, px->n2 = nsig);
+            memcpy(&px->s[px->n1], p, px->n2 = nsig);
             px->nz2 = px->prec - nsig;
         } else if (nsig < xexp) {
-            func_800A5634_A6234(&px->s[px->n1], p, nsig);
+            memcpy(&px->s[px->n1], p, nsig);
             px->n1 += nsig;
             px->nz1 = xexp - nsig;
             if (0 < px->prec || px->flags & FLAGS_HASH) {
@@ -238,7 +238,7 @@ void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp) {
             }
             px->nz2 = px->prec;
         } else {
-            func_800A5634_A6234(&px->s[px->n1], p, xexp);
+            memcpy(&px->s[px->n1], p, xexp);
             px->n1 += xexp;
             nsig -= xexp;
             if (0 < px->prec || px->flags & FLAGS_HASH) {
@@ -247,7 +247,7 @@ void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp) {
             if (px->prec < nsig) {
                 nsig = px->prec;
             }
-            func_800A5634_A6234(&px->s[px->n1], p + xexp, nsig);
+            memcpy(&px->s[px->n1], p + xexp, nsig);
             px->n1 += nsig;
             px->nz1 = px->prec - nsig;
         }
@@ -269,7 +269,7 @@ void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp) {
             if (px->prec < --nsig) {
                 nsig = px->prec;
             }
-            func_800A5634_A6234(&px->s[px->n1], p, nsig);
+            memcpy(&px->s[px->n1], p, nsig);
             px->n1 += nsig;
             px->nz1 = px->prec - nsig;
         }

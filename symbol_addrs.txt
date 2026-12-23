@@ -363,3 +363,4 @@ D_80101510_102110 = 0x80101510; // size:0x120 rom:0x102110
 sinf = 0x800A4FA0; // type:func rom:0xA5BA0
 cosf = 0x800A24D0; // type:func rom:0xA30D0
 sqrtf = 0x800AD230; // type:func rom:0xADE30
+memcpy = 0x800A5634; // type:func rom:0xA6234

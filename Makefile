@@ -136,6 +136,7 @@ O2_OBJECTS := \
 	build/src/A5110.c.o \
 	build/src/A5490.c.o \
 	build/src/A54C0.c.o \
+	build/src/A5BA0.c.o \
 	build/src/A5E10.c.o \
 	build/src/A6260.c.o \
 	build/src/A6350.c.o \
@@ -225,7 +226,7 @@ O2_OBJECTS := \
 	build/src/B77A0.c.o \
 	build/src/B7920.c.o
 $(O2_OBJECTS): OPTFLAGS := -O2
-build/src/ADE30.c.o build/src/B2420.c.o build/src/B2430.c.o: OPTFLAGS := -O2 -ffast-math
+build/src/ADE30.c.o build/src/B1BC0.c.o build/src/B2420.c.o build/src/B2430.c.o: OPTFLAGS := -O2 -ffast-math
 
 all: $(ROM)
 
