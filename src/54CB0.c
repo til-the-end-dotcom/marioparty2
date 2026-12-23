@@ -31,8 +31,43 @@ extern LinkData* D_800E18D8_E24D8;
 extern u16 D_800FCE90_FDA90;
 extern s32 D_800E193C_E253C;
 extern u8* D_800E18E0_E24E0[18];
+extern s16 D_800E1928_E2528;
+extern s32 D_800CC284_CCE84[18];
+extern s32 D_800CC2CC_CCECC[18];
+extern s32 D_800CC314_CCF14[18];
+extern s32 D_800CC350_CCF50[18];
+extern s32 D_800CC398_CCF98[18];
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_800540B0_54CB0);
+void func_800540B0_54CB0(s16 arg0) {
+    s32 *files;
+    s32 i;
+
+    D_800E1928_E2528 = arg0;
+    switch (arg0) {
+        case 0:
+            files = D_800CC284_CCE84;
+            break;
+        case 1:
+            files = D_800CC2CC_CCECC;
+            break;
+        default:
+            files = D_800CC314_CCF14;
+            break;
+        case 3:
+            files = D_800CC350_CCF50;
+            break;
+        case 4:
+            files = D_800CC398_CCF98;
+            break;
+    }
+    for (i = 0; i < ARRAY_COUNT(D_800E18E0_E24E0); i++) {
+        if (files[i] != 0) {
+            D_800E18E0_E24E0[i] = DataRead(files[i]);
+        } else {
+            D_800E18E0_E24E0[i] = NULL;
+        }
+    }
+}
 
 void func_800541C0_54DC0(void) {
     s32 i;
@@ -134,7 +169,22 @@ s32 func_8005485C_5545C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054AE8_556E8);
+void func_80054AE8_556E8(void) {
+    LinkData *link;
+    s32 i;
+
+    if (D_800CC280_CCE80 != NULL) {
+        D_800CC280_CCE80 = NULL;
+        D_800FCE90_FDA90 = 0;
+        HuMemMemoryFreeTemp(D_800E18D4_E24D4);
+        link = D_800E18D8_E24D8;
+        for (i = 0; i < D_800E18D2_E24D2; i++, link++) {
+            HuMemMemoryFreeTemp(link->spaces);
+        }
+        HuMemMemoryFreeTemp(D_800E18D8_E24D8);
+        func_8002D018_2DC18(1, NULL);
+    }
+}
 
 SpaceData *GetSpaceData(s16 arg0) {
     return &D_800E18D4_E24D4[arg0];
@@ -174,7 +224,23 @@ void func_80054C78_55878(s16 spaceIdx, s16 *link, s16 *index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054D3C_5593C);
+s32 func_80054D3C_5593C(s16 arg0, s16 *arg1, s16 *arg2) {
+    s16 link;
+    s32 i;
+
+    for (i = 0; i < D_800E18D2_E24D2; i++) {
+        if (*arg1 == i) {
+            continue;
+        }
+        link = func_80054BF8_557F8(arg0, i);
+        if (link != -1) {
+            *arg1 = i;
+            *arg2 = link;
+            return 0;
+        }
+    }
+    return -1;
+}
 
 void func_80054DEC_559EC(void) {
     LinkData *chain;
@@ -338,13 +404,53 @@ void func_800553A8_55FA8(s16 arg0) {
     omAddPrcObj(func_800552E8_55EE8, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_800553EC_55FEC);
+void func_800553EC_55FEC(void) {
+    Process *process = HuPrcCurrentGet();
+    SpaceData *space = GetSpaceData((s16)(s32)process->user_data);
+    f32 scale = 1.0f;
+
+    if (D_800CC280_CCE80 != NULL) {
+        while (1) {
+            HuPrcVSleep();
+            scale -= 0.1f;
+            if (scale <= 0.0f) {
+                scale = 0.0f;
+            }
+            space->rot.x = scale;
+            space->rot.z = scale;
+            if (scale <= 0.0f || D_800CC280_CCE80 == NULL) {
+                break;
+            }
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_800554A8_560A8(s16 arg0) {
     omAddPrcObj(func_800553EC_55FEC, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/54CB0", func_800554EC_560EC);
+void func_800554EC_560EC(void) {
+    Process *process = HuPrcCurrentGet();
+    SpaceData *space = GetSpaceData((s16)(s32)process->user_data);
+    f32 scale = 0.0f;
+
+    if (D_800CC280_CCE80 != NULL) {
+        while (1) {
+            HuPrcVSleep();
+            scale += 0.1f;
+            if (scale >= 1.0f) {
+                scale = 1.0f;
+            }
+            space->rot.x = scale;
+            space->rot.z = scale;
+            if (scale >= 1.0f || D_800CC280_CCE80 == NULL) {
+                break;
+            }
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_800555A8_561A8(s16 arg0) {
     omAddPrcObj(func_800554EC_560EC, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;

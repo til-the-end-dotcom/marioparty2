@@ -38,11 +38,14 @@ void func_80075688_76288(omObjData *);
 s16 func_8007C7F4_7D3F4(s32, s32, s32, s32, s32);
 void func_8007C898_7D498(s16);
 void func_80026D50_27950(s16 arg0, u8 arg1, u8 arg2);
+void func_80075144_75D44(void);
+s32 func_80075390_75F90(s32 flag);
+void func_80073EA0_74AA0(s32 overlay, s16 event, u16 stat);
 
 extern u16 D_8010163C_10223C[];
 extern Vec D_800E2114_E2D14;
-extern u8 D_800FD8AD_FE4AD[];
-extern u8 D_800FD425_FE025[];
+extern s8 D_800FD8AD_FE4AD[];
+extern s8 D_800FD425_FE025[];
 extern s16 D_800E20D0_E2CD0;
 extern s32 D_800CD2C0_CDEC0;
 extern s16 D_800FD2A2_FDEA2;
@@ -64,12 +67,45 @@ extern s16 D_800CD314_CDF14;
 extern s32 D_800F8420_F9020;
 extern DbgRect D_800F8FE8_F9BE8[];
 extern s8 D_800CD31A_CDF1A;
+extern u8 D_800FD420_FE020[];
+extern u8 D_800FD8A8_FE4A8[];
+extern s16 D_800E20D4_E2CD4;
+extern omOvlHisData D_800E20D8_E2CD8[];
+extern s32 D_800CD2D4_CDED4[];
+extern s8 D_800FD8AA_FE4AA;
+extern s16 D_800E20D2_E2CD2;
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80073EA0_74AA0);
+void func_80073EA0_74AA0(s32 overlay, s16 event, u16 stat) {
+    omOvlHisData *his = &D_800E20D8_E2CD8[D_800E20D4_E2CD4++];
+
+    his->overlayID = overlay;
+    his->event = event;
+    his->stat = stat;
+    if (D_800E20D4_E2CD4 >= 5) {
+        D_800E20D4_E2CD4 = 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/74AA0", func_80073EF8_74AF8);
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80073FE0_74BE0);
+void func_80073FE0_74BE0(void) {
+    omOvlHisData *overlay;
+
+    if (D_800E20D4_E2CD4 != 0) {
+        D_800E20D4_E2CD4--;
+        overlay = &D_800E20D8_E2CD8[D_800E20D4_E2CD4];
+        omOvlCallEx(overlay->overlayID, overlay->event, overlay->stat);
+    } else if (D_800E20D0_E2CD0 != 0) {
+        if (func_80075390_75F90(7) != 0) {
+            func_80075424_76024(7);
+        }
+        omOvlCallEx(D_800CD2D4_CDED4[D_800FD8AA_FE4AA], D_800E20D2_E2CD2, 0x192);
+        D_800E20D2_E2CD2 = 2;
+    } else {
+        _ClearFlag(0xC);
+        omOvlReturnEx(1);
+    }
+}
 
 void func_800740AC_74CAC(void) {
     D_800E20D0_E2CD0 = 0;
@@ -121,7 +157,41 @@ void func_80074638_75238(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_8007468C_7528C);
+void func_8007468C_7528C(void) {
+    do {
+        HuPrcVSleep();
+    } while (func_8008F618_90218() != 0);
+
+    while (1) {
+        HuPrcVSleep();
+        if (D_801011FC_101DFC == 0 && D_800E2104_E2D04 < 0) {
+            continue;
+        }
+        while (func_8008F618_90218() != 0) {
+            HuPrcVSleep();
+        }
+        if (D_800E2108_E2D08 != 0) {
+            func_800794A8_7A0A8(0x5A);
+        }
+        InitFadeOut(D_800E2106_E2D06, 0x10);
+        HuPrcSleep(0x11);
+        func_800744C0_750C0();
+        if (D_800E2104_E2D04 & 0x10) {
+            func_800740AC_74CAC();
+        }
+        if (D_800E2104_E2D04 & 1) {
+            func_80073EA0_74AA0(D_800CD2D4_CDED4[D_800FD8AA_FE4AA], 3, 0x192);
+            func_80073EA0_74AA0((s16)func_8003F6F0_402F0(GwSystem.chosenMinigameIndex), 0, 0x94);
+        }
+        if (D_800E2104_E2D04 & 2) {
+            func_80073EA0_74AA0(D_800E210C_E2D0C, D_800E2110_E2D10, 0x192);
+        }
+        _ClearFlag(0x45);
+        omOvlReturnEx(1);
+        omOvlKill();
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/74AA0", func_80074808_75408);
 
@@ -158,9 +228,15 @@ INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075144_75D44);
 
 INCLUDE_ASM("asm/nonmatchings/74AA0", func_800751E0_75DE0);
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075354_75F54);
+void func_80075354_75F54(void) {
+    bcopy(D_800FD420_FE020, D_800FD8A8_FE4A8, 0x12);
+    func_80075144_75D44();
+    func_80075424_76024(0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075390_75F90);
+s32 func_80075390_75F90(s32 flag) {
+    return D_800FD8AD_FE4AD[flag / 8] & (1 << flag % 8);
+}
 
 void func_800753D4_75FD4(s32 flag) {
     D_800FD8AD_FE4AD[flag / 8] |= (1 << flag % 8);
@@ -170,7 +246,9 @@ void func_80075424_76024(s32 flag) {
     D_800FD8AD_FE4AD[flag / 8] &= ~(1 << flag % 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/74AA0", func_80075478_76078);
+s32 func_80075478_76078(s32 flag) {
+    return D_800FD425_FE025[flag / 8] & (1 << flag % 8);
+}
 
 void func_800754BC_760BC(s32 flag) {
     D_800FD425_FE025[flag / 8] |= (1 << flag % 8);

@@ -51,7 +51,7 @@ void func_8005E2B8_5EEB8(void);
 s32 func_8003F6F0_402F0(s16);
 
 void func_800727F0_733F0(void);
-void PlayMusic(s16);
+s16 PlayMusic(s16 musId);
 s32 func_80018E78_19A78(void); //get current cam index
 
 s32 func_80078EC8_79AC8(void);

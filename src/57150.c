@@ -17,16 +17,22 @@ typedef struct UnkVecStruct2 {
     f32 unk_1C;
 } UnkVecStruct2;
 
-extern s32 D_800CC5E0_CD1E0[];
-f32 func_800431FC_43DFC(Vec *vec_1, Vec *vec_2);
 typedef struct UnkVecStruct {
     Vec unk_00;
     Vec coords; //?
     Vec* unk_18;
     s32 unk_1C;
 } UnkVecStruct;
+
+f32 func_800431FC_43DFC(Vec *vec_1, Vec *vec_2);
 void func_80056A68_57668(void);
 void func_80042D38_43938(Vec *vec);
+void func_800576F8_582F8(s32 arg0);
+s16 func_80062CCC_638CC(void);
+void func_80067040_67C40(s32 arg0, s16 arg1, s16 arg2);
+
+extern s32 D_800CC5E0_CD1E0[];
+extern s16 D_800F8D12_F9912;
 
 void func_80056550_57150(s16 playerNo, s16 spaceIdx, Vec* out) {
     SpaceData* space = GetSpaceData(spaceIdx);
@@ -306,6 +312,22 @@ void func_8005734C_57F4C(s16 playerNo, s16 arg1, s16 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_800573AC_57FAC);
+s32 func_800573AC_57FAC(void) {
+    s32 ret = 0;
+
+    _SetFlag(GwSystem.unk_1A);
+    _SetFlag(0x4D);
+    D_800F8D12_F9912 = 0;
+    if (func_80062CCC_638CC() == 1) {
+        if (_CheckFlag(0x43) != 0) {
+            func_80062A70_63670(-2, 4, 0x192);
+            ret = 1;
+        }
+    } else if (_CheckFlag(0x43) != 0) {
+        func_80067040_67C40(-2, 4, 2);
+        ret = 1;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80057448_58048);

@@ -15,7 +15,10 @@ typedef struct GwCommon_s {
 /* 0x02 */ u16 mgRecord[13];
 /* 0x1C */ u8 mgUnlock[9];
 /* 0x25 */ u8 unk_25[9]; //second set of minigame flags, indexed like mgUnlock
-/* 0x2E */ char unk_2E[0x4A];
+/* 0x2E */ u8 boardRecord[8][8]; //first two bytes: play count in the low 10 bits; then one count per character
+/* 0x6E */ char unk_6E[2];
+/* 0x70 */ s32 unk_70;
+/* 0x74 */ char unk_74[4];
 } GW_COMMON; //sizeof 0x78
 
 extern GW_COMMON D_800F8C60;
