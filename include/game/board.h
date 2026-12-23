@@ -264,7 +264,7 @@ f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
 Object *func_8005070C_5130C(void);
 void func_80055E90_56A90(s32 messageId);
 Process *func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3);
-void func_8006296C_6356C(s16 playerNo, f32 *x, f32 *y);
+void func_8006296C_6356C(s32 playerNo, f32 *x, f32 *y);
 void func_800629AC_635AC(s32 playerNo, s16 x, s16 y);
 void func_800636F8_642F8(s32 arg0);
 s16 func_800632FC_63EFC(void);
