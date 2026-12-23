@@ -9,6 +9,32 @@ void func_80029708_2A308(s32);
 void func_8002F1A4_2FDA4(void);
 void func_80069698_6A298(void);
 
+typedef struct unkProcessStruct {
+    u16 stat;
+    s16 unk2;
+    Process *processInstance;
+    void (*destructor)();
+} unkProcessStruct;
+
+typedef struct {
+    u16 next_idx;
+    u16 max_objs;
+    u16 num_objs;
+    u16 *next;
+    omObjData **objs;
+} omObjGroup;
+
+extern unkProcessStruct *D_800CD42C_CE02C;
+extern omObjGroup D_800F9400_FA000[];
+extern s16 D_800CD424_CE024;
+extern s16 D_800CD426_CE026;
+extern s16 D_800CD428_CE028;
+extern s8 D_800FD7F5_FE3F5;
+
+void func_80076CA0_778A0(u16 group, omObjData *obj);
+void func_80076D10_77910(omObjData *obj);
+void omDestroyPrcObj(void);
+
 INCLUDE_ASM("asm/nonmatchings/objmain", omInitObjMan);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omDestroyObjMan);
@@ -21,49 +47,199 @@ INCLUDE_ASM("asm/nonmatchings/objmain", omInsertObj);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omDelObj);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omSetStat);
+void omSetStat(omObjData *obj, u16 stat) {
+    obj->stat = stat;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omSetStatBit);
+void omSetStatBit(omObjData *obj, u16 stat) {
+    obj->stat |= stat;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omResetStatBit);
+void omResetStatBit(omObjData *obj, u16 stat) {
+    obj->stat &= ~stat;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omPrcSetStat);
+void omPrcSetStat(Process *prc, s32 stat) {
+    D_800CD42C_CE02C[prc->dtor_idx].stat = stat;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omPrcSetStatBit);
+void omPrcSetStatBit(Process *prc, s32 stat) {
+    D_800CD42C_CE02C[prc->dtor_idx].stat |= stat;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omPrcResetStatBit);
+void omPrcResetStatBit(Process *prc, s32 stat) {
+    D_800CD42C_CE02C[prc->dtor_idx].stat &= ~stat;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omSetTra);
+void omSetTra(omObjData *obj, f32 x, f32 y, f32 z) {
+    obj->trans.x = x;
+    obj->trans.y = y;
+    obj->trans.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omSetRot);
+void omSetRot(omObjData *obj, f32 x, f32 y, f32 z) {
+    obj->rot.x = x;
+    obj->rot.y = y;
+    obj->rot.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omSetSca);
+void omSetSca(omObjData *obj, f32 x, f32 y, f32 z) {
+    obj->scale.x = x;
+    obj->scale.y = y;
+    obj->scale.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076BD0_777D0);
+void func_80076BD0_777D0(u16 group, u16 max_objs) {
+    omObjGroup *grp = &D_800F9400_FA000[group];
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076CA0_778A0);
+    if (grp->objs != NULL) {
+        HuMemMemoryFreeTemp(grp->objs);
+    }
+    if (grp->next != NULL) {
+        HuMemMemoryFreeTemp(grp->next);
+    }
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076D10_77910);
+    grp->next_idx = 0;
+    grp->max_objs = max_objs;
+    grp->num_objs = 0;
+    grp->objs = HuMemMemoryAllocTemp(max_objs * sizeof(omObjData *));
+    grp->next = HuMemMemoryAllocTemp(max_objs * sizeof(u16));
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076D80_77980);
+    for (i = 0; i < max_objs; i++) {
+        grp->objs[i] = NULL;
+        grp->next[i] = i + 1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076D98_77998);
+void func_80076CA0_778A0(u16 group, omObjData *obj) {
+    omObjGroup *group_ptr = &D_800F9400_FA000[group];
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076DC0_779C0);
+    if (group_ptr->num_objs != group_ptr->max_objs) {
+        obj->group = group;
+        obj->group_idx = group_ptr->next_idx;
+        group_ptr->objs[group_ptr->next_idx] = obj;
+        group_ptr->next_idx = group_ptr->next[group_ptr->next_idx];
+        ++group_ptr->num_objs;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076E20_77A20);
+void func_80076D10_77910(omObjData *obj) {
+    omObjGroup *grp;
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076E54_77A54);
+    if (obj->group != -1) {
+        grp = &D_800F9400_FA000[obj->group];
+        grp->objs[obj->group_idx] = NULL;
+        grp->next[obj->group_idx] = grp->next_idx;
+        grp->next_idx = obj->group_idx;
+        obj->group = -1;
+        grp->num_objs--;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omAddPrcObj);
+omObjData **func_80076D80_77980(s16 arg0) {
+    return D_800F9400_FA000[arg0].objs;
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80076F14_77B14);
+omObjData *func_80076D98_77998(s16 arg0, u16 arg1) {
+    return D_800F9400_FA000[arg0].objs[arg1];
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omDelPrcObj);
+void func_80076DC0_779C0(s16 group, u32 stat) {
+    omObjGroup *grp = &D_800F9400_FA000[group];
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omDestroyPrcObj);
+    for (i = 0; i < grp->max_objs; i++) {
+        if (grp->objs[i] != NULL) {
+            grp->objs[i]->unk10 |= stat;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/objmain", omPrcSetDestructor);
+void func_80076E20_77A20(s16 group, u16 idx, s32 flags) {
+    D_800F9400_FA000[group].objs[idx]->unk10 |= flags;
+}
+
+void func_80076E54_77A54(omObjData *obj, s32 arg1) {
+    obj->unk10 |= arg1;
+}
+
+Process *omAddPrcObj(process_func func, u16 priority, s32 stackSize, s32 extDataSize) {
+    s16 prevIdx;
+    Process *newPrc;
+    unkProcessStruct *temp_s0;
+
+    if (D_800CD426_CE026 == D_800CD424_CE024) {
+        return NULL;
+    }
+
+    prevIdx = D_800CD428_CE028;
+    temp_s0 = &D_800CD42C_CE02C[D_800CD428_CE028];
+    temp_s0->stat = 4;
+    D_800CD428_CE028 = temp_s0->unk2;
+
+    newPrc = HuPrcCreate(func, priority, stackSize, extDataSize);
+
+    temp_s0->processInstance = newPrc;
+    newPrc->dtor_idx = prevIdx;
+    HuPrcDestructorSet2(temp_s0->processInstance, omDestroyPrcObj);
+
+    temp_s0->destructor = NULL;
+    ++D_800CD426_CE026;
+
+    return temp_s0->processInstance;
+}
+
+Process *func_80076F14_77B14(process_func func, s32 priority, s32 stack_size, s32 extra_data_size, Process *parent) {
+    unkProcessStruct *prcInfo;
+    Process *process;
+    s16 prevIdx;
+
+    if (D_800CD426_CE026 == D_800CD424_CE024) {
+        return NULL;
+    }
+
+    prevIdx = D_800CD428_CE028;
+    prcInfo = &D_800CD42C_CE02C[D_800CD428_CE028];
+    prcInfo->stat = 4;
+    D_800CD428_CE028 = prcInfo->unk2;
+    process = HuPrcChildCreate(func, priority, stack_size, extra_data_size, parent);
+    prcInfo->processInstance = process;
+    process->dtor_idx = prevIdx;
+    HuPrcDestructorSet2(prcInfo->processInstance, omDestroyPrcObj);
+    prcInfo->destructor = NULL;
+    D_800CD426_CE026++;
+    return prcInfo->processInstance;
+}
+
+s32 omDelPrcObj(Process *arg0) {
+    if (arg0 != NULL) {
+        return HuPrcKill(arg0);
+    } else if (HuPrcKill(HuPrcCurrentGet()) == 0) {
+        HuPrcVSleep();
+    }
+    return -1;
+}
+
+void omDestroyPrcObj(void) {
+    Process *currPrc;
+    unkProcessStruct *temp_s0;
+
+    currPrc = HuPrcCurrentGet();
+    temp_s0 = &D_800CD42C_CE02C[currPrc->dtor_idx];
+    if (temp_s0->destructor != NULL) {
+        temp_s0->destructor();
+    }
+    temp_s0->stat = 1;
+    temp_s0->unk2 = D_800CD428_CE028;
+    D_800CD428_CE028 = currPrc->dtor_idx;
+    --D_800CD426_CE026;
+}
+
+void omPrcSetDestructor(s32 arg0, void *arg1) {
+    unkProcessStruct *unk = &D_800CD42C_CE02C[HuPrcCurrentGet()->dtor_idx];
+    unk->destructor = arg1;
+}
 
 s32 omOvlCallEx(s32 overlayID, s16 event, u16 stat) {
     omOvlHisData* history;
@@ -226,7 +402,11 @@ INCLUDE_ASM("asm/nonmatchings/objmain", func_80079128_79D28);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80079294_79E94);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80079338_79F38);
+void func_80079338_79F38(s32 arg0) {
+    D_800CD430_CE030 = 1;
+    D_800FCE84_FDA84 = 4;
+    D_800FD7F5_FE3F5 = arg0;
+}
 
 void func_8007935C_79F5C(s16 arg0, s16 arg1, s16 arg2) {
     D_800FFDF2_1009F2 = arg0;

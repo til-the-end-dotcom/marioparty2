@@ -1,10 +1,126 @@
 #include "common.h"
 
+#define HUSPR_READ16(p) (((p)[0] << 8) + (p)[1])
+
+#define HUSPR_READ32(p) (((p)[0] << 24) + ((p)[1] << 16) + ((p)[2] << 8) + (p)[3])
+
+typedef struct {
+    u8 image[2];
+    u8 duration[2];
+    u8 unk04;
+    u8 unk05;
+    u8 unk06;
+} HuSprFileFrame;
+
+typedef struct {
+    u8 images[4];
+    u8 animations[4];
+    u8 pixels[4];
+    u8 palette[4];
+    u8 imageCount[2];
+    u8 animationCount[2];
+    u8 width[2];
+    u8 height[2];
+    u8 pixelBits[2];
+    u8 paletteCount;
+} HuSprFileHeader;
+
+typedef struct {
+    u8 pixels[4];
+    u8 width[2];
+    u8 height[2];
+    u8 centerX[2];
+    u8 centerY[2];
+} HuSprFileImage;
+
+typedef struct UnkSprAnmKey {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} UnkSprAnmKey;
+
+typedef struct UnkSprAnmSub {
+    /* 0x00 */ u16 unk00;
+    /* 0x04 */ UnkSprAnmKey *unk04;
+} UnkSprAnmSub;
+
+typedef struct UnkSprPalCel {
+    /* 0x00 */ s16 time;
+    /* 0x04 */ UnkSprAnmKey *keys;
+} UnkSprPalCel;
+
+typedef struct UnkSprPalGrp {
+    /* 0x00 */ u16 keyNum;
+    /* 0x02 */ u16 celNum;
+    /* 0x04 */ UnkSprPalCel **cels;
+} UnkSprPalGrp;
+
+typedef struct UnkSprPalDesc {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 grpNum;
+    /* 0x04 */ UnkSprPalGrp **grps;
+    /* 0x08 */ u16 palNum;
+    /* 0x0C */ u16 *pal;
+} UnkSprPalDesc;
+
+typedef struct UnkSprPalWork {
+    /* 0x00 */ UnkSprPalDesc *desc;
+    /* 0x04 */ u16 cel[16];
+    /* 0x24 */ f32 time[16];
+    /* 0x64 */ f32 speed;
+    /* 0x68 */ u16 bufNo;
+    /* 0x6C */ u16 *cur;
+    /* 0x70 */ u16 *buf[3];
+} UnkSprPalWork;
+
+extern void *D_800FA5F8_FB1F8[3];
+extern s32 D_800FD8BC_FE4BC;
+extern u8 D_800FDBE0_FE7E0;
+extern void *D_801016C0_1022C0;
+extern HuSprite_Unk84_Struct *D_800F60B0_F6CB0[];
+extern u16 D_800F8F88_F9B88;
+extern HuSprite_Unk84_Struct *D_800FCEA0_FDAA0[];
+extern u16 D_80101630_102230;
+
+void SprFree(HuSprite *arg0);
+void func_800B30D0_B3CD0(Mtx *, Mtx *);
+HuSprite_Unk84_Struct *SprAnimGet(s16 arg0);
+void SprAnimInit(void);
+void InitAnimState(HuSprAnm *arg0);
+void func_80082FE4_83BE4(HuSprAnm *arg0, s16 arg1, u16 arg2, u16 arg3);
+s16 func_800832FC_83EFC(HuSprAnm *arg0);
+void AnimateSprite(HuSprAnm *arg0);
+void SprClose(void);
+void SprAnimKillAll(void);
+void func_80084148_84D48(void);
+f64 func_800B0D98_B1998(f64, f64);
+void func_800A5140_A5D40(f32 mf[4][4], f32, f32, f32);
+void func_800A3F10_A4B10(f32 a[4][4], f32 b[4][4], f32 c[4][4]);
+void func_80083CC0_848C0(void);
+u16 func_80083C64_84864(u8 **arg0);
+u32 func_80083C88_84888(u8 **arg0);
+void func_80083F70_84B70(s16 arg0);
+void func_800841B8_84DB8(HuSprAnmDesc **arg0);
+
 INCLUDE_ASM("asm/nonmatchings/80230", func_8007F630_80230);
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprAlloc);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprFree);
+void SprFree(HuSprite *arg0) {
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (arg0->unk_128[i] != NULL) {
+            func_80027340_27F40(arg0->unk_128[i]);
+        }
+        if (arg0->unk_134[i] != NULL) {
+            func_80027340_27F40(arg0->unk_134[i]);
+        }
+        if (arg0->unk_108[i] != NULL) {
+            func_80027340_27F40(arg0->unk_108[i]);
+        }
+    }
+    func_80027340_27F40(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprKill);
 
@@ -16,9 +132,33 @@ INCLUDE_ASM("asm/nonmatchings/80230", func_8007FBB4_807B4);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_8007FD58_80958);
 
-INCLUDE_ASM("asm/nonmatchings/80230", InitAnimState);
+void InitAnimState(HuSprAnm *arg0) {
+    arg0->unk00 = NULL;
+    arg0->unk04 = 0;
+    arg0->unk06 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0A = 0;
+    arg0->unk0C = 0.0f;
+    arg0->unk10 = 1.0f;
+    arg0->unk14 = 0;
+    arg0->unk16 = 0;
+    arg0->unk18 = 0;
+    arg0->unk17 = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", RestoreAnimState);
+void RestoreAnimState(HuSprite *arg0) {
+    arg0->unk_68.unk00 = arg0->unk_84;
+    arg0->unk_68.unk04 = arg0->unk_88;
+    arg0->unk_68.unk06 = arg0->unk_0E;
+    arg0->unk_68.unk0A = arg0->unk_8A;
+    arg0->unk_68.unk08 = arg0->unk_0C;
+    arg0->unk_68.unk0C = arg0->unk_8C;
+    arg0->unk_68.unk10 = arg0->unk_10;
+    arg0->unk_68.unk16 = arg0->unk_92;
+    arg0->unk_68.unk14 = arg0->unk_90;
+    arg0->unk_68.unk18 = 0;
+    arg0->unk_68.unk17 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", InitData);
 
@@ -28,11 +168,30 @@ INCLUDE_ASM("asm/nonmatchings/80230", GetFirstSprite);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80080698_81298);
 
-INCLUDE_ASM("asm/nonmatchings/80230", CalcGroupCenter);
+void CalcGroupCenter(f32 a0[][2], f32 a1[][2], f32 a2[][2]) {
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        a2[i][0] = a0[i][0] * a1[0][0] + a0[i][1] * a1[1][0];
+        a2[i][1] = a0[i][0] * a1[0][1] + a0[i][1] * a1[1][1];
+    }
+    a2[2][0] += a1[2][0];
+    a2[2][1] += a1[2][1];
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprBegin);
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80081378_81F78);
+void func_80081378_81F78(void) {
+    if (D_800FA5F8_FB1F8[D_800FDBE0_FE7E0] != NULL) {
+        func_800271D8_27DD8(D_800FA5F8_FB1F8[D_800FDBE0_FE7E0]);
+    }
+    if (D_800FD8BC_FE4BC != NULL) {
+        D_800FA5F8_FB1F8[D_800FDBE0_FE7E0] = func_80027138_27D38(D_800FD8BC_FE4BC);
+    } else {
+        D_800FA5F8_FB1F8[D_800FDBE0_FE7E0] = NULL;
+    }
+    D_801016C0_1022C0 = D_800FA5F8_FB1F8[D_800FDBE0_FE7E0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprExec);
 
@@ -42,7 +201,15 @@ INCLUDE_ASM("asm/nonmatchings/80230", SprPosSet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80081B28_82728);
 
-INCLUDE_ASM("asm/nonmatchings/80230", TransformPoint);
+void TransformPoint(Mtx *m, f32 x, f32 y, f32 z, f32 w, f32 *ox, f32 *oy, f32 *oz, f32 *ow) {
+    f32 mf[4][4];
+
+    func_800B30D0_B3CD0((Mtx *)mf, m);
+    *ox = x * mf[0][0] + y * mf[1][0] + z * mf[2][0] + mf[3][0];
+    *oy = x * mf[0][1] + y * mf[1][1] + z * mf[2][1] + mf[3][1];
+    *oz = x * mf[0][2] + y * mf[1][2] + z * mf[2][2] + mf[3][2];
+    *ow = x * mf[0][3] + y * mf[1][3] + z * mf[2][3] + mf[3][3];
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprPos3DSet);
 
@@ -58,7 +225,9 @@ INCLUDE_ASM("asm/nonmatchings/80230", func_8008225C_82E5C);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_800822A8_82EA8);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimGet);
+HuSprite_Unk84_Struct *SprAnimGet(s16 arg0) {
+    return D_800F60B0_F6CB0[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80082314_82F14);
 
@@ -90,70 +259,636 @@ INCLUDE_ASM("asm/nonmatchings/80230", func_800825B8_831B8);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_800825E8_831E8);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimInit);
+void SprAnimInit(void) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimKill);
+    D_800F8F88_F9B88 = 0;
+    for (i = 0; i < 0x100; i++) {
+        D_800F60B0_F6CB0[i] = NULL;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimKillAll);
+void SprAnimKill(s16 arg0) {
+    HuSprite_Unk84_Struct *desc = D_800F60B0_F6CB0[arg0];
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimRead);
+    if (desc->unk04 != NULL) {
+        HuSprCelAnm *cel = *desc->unk04;
+        if (cel != NULL) {
+            for (i = 0; i < desc->unk12; i++) {
+                func_800271D8_27DD8(cel->unk04);
+                cel++;
+            }
+        }
+        func_800271D8_27DD8(*desc->unk04);
+        func_800271D8_27DD8(desc->unk04);
+    }
+    func_80027340_27F40(desc->unk0C);
+    {
+        HuSprite_Unk84_Unk00_Struct *cel = desc->unk00;
+        for (i = 0; i < desc->unk10; i++) {
+            func_80027340_27F40(cel->unk00);
+            cel++;
+        }
+    }
+    func_800271D8_27DD8(desc->unk00);
+    func_800271D8_27DD8(desc);
+    D_800F60B0_F6CB0[arg0] = NULL;
+    D_800F8F88_F9B88--;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimMake);
+void SprAnimKillAll(void) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80082FE4_83BE4);
+    for (i = 0; i < 0x100; i++) {
+        if (D_800F60B0_F6CB0[i] != NULL) {
+            SprAnimKill(i);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083044_83C44);
+s16 SprAnimRead(void *arg0) {
+    HuSprCelFrame *frames[0x100];
+    HuSprite_Unk84_Struct *desc;
+    HuSprite_Unk84_Unk00_Struct *image;
+    HuSprCelAnm **animations;
+    HuSprCelAnm *animation;
+    HuSprCelFrame *frame;
+    HuSprFileHeader *header = arg0;
+    HuSprFileImage *fileImage;
+    u8(*animationOffsets)[4];
+    u8 *pixels;
+    u8 *palette;
+    u8 *dest;
+    u8 *src;
+    s32 size;
+    u32 j;
+    s16 i;
+    s16 slot;
+    s16 k;
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimBmpDirectGet);
+    for (i = 0; i < 0x100 && D_800F60B0_F6CB0[i] != NULL; i++) {
+    }
+    if (i == 0x100) {
+        return -1;
+    }
+    slot = i;
+    desc = func_80027138_27D38(sizeof(*desc));
+    if (desc == NULL) {
+        return -1;
+    }
+    fileImage = (HuSprFileImage *)((u8 *)header + HUSPR_READ32(header->images));
+    animationOffsets = (u8(*)[4])((u8 *)header + HUSPR_READ32(header->animations));
+    pixels = (u8 *)header + HUSPR_READ32(header->pixels);
+    palette = (u8 *)header + HUSPR_READ32(header->palette);
+    desc->unk10 = HUSPR_READ16(header->imageCount);
+    desc->unk12 = HUSPR_READ16(header->animationCount);
+    desc->unk14 = HUSPR_READ16(header->width);
+    desc->unk16 = HUSPR_READ16(header->height);
+    desc->unk18 = HUSPR_READ16(header->pixelBits);
+    desc->unk1A = header->paletteCount;
+    // A zero palette count represents 256 colors for 8-bit images.
+    if (desc->unk18 == 8 && desc->unk1A == 0) {
+        desc->unk1A = 0x100;
+    }
+    desc->unk00 = NULL;
+    desc->unk04 = NULL;
+    desc->unk08 = NULL;
+    desc->unk0C = NULL;
+    D_800F60B0_F6CB0[slot] = desc;
+    D_800F8F88_F9B88++;
+    image = func_80027138_27D38(desc->unk10 * sizeof(*image));
+    if (image != NULL) {
+        desc->unk00 = image;
+    } else {
+        SprAnimKill(slot);
+        return -1;
+    }
+    for (i = 0; i < desc->unk10; i++) {
+        image->unk04 = HUSPR_READ16(fileImage->width);
+        image->unk06 = HUSPR_READ16(fileImage->height);
+        image->unk08 = HUSPR_READ16(fileImage->centerX);
+        image->unk0A = HUSPR_READ16(fileImage->centerY);
+        size = image->unk04 * image->unk06 * (desc->unk18 & 0x7FFF) / 8;
+        image->unk00 = func_80027138_27D38(size);
+        if (image->unk00 == NULL) {
+            desc->unk10 = i;
+            SprAnimKill(slot);
+            return -1;
+        }
+        for (j = 0; j < size; j++) {
+            ((u8 *)image->unk00)[j] = *pixels++;
+        }
+        fileImage++;
+        if (i == 0) {
+            desc->unk08 = image->unk00;
+        }
+        image++;
+    }
+    if (desc->unk1A != 0) {
+        dest = func_80027138_27D38(desc->unk1A * 2);
+        if (dest != NULL) {
+            desc->unk0C = dest;
+        } else {
+            SprAnimKill(slot);
+            return -1;
+        }
+        for (i = 0; i < desc->unk1A; i++) {
+            *dest++ = palette[i * 2];
+            *dest++ = palette[i * 2 + 1];
+        }
+    }
+    if (desc->unk12 == 0) {
+        return slot;
+    }
+    animations = func_80027138_27D38(desc->unk12 * (s32)sizeof(*animations));
+    if (animations != NULL) {
+        desc->unk04 = animations;
+    } else {
+        SprAnimKill(slot);
+        return -1;
+    }
+    animation = func_80027138_27D38(desc->unk12 * (s32)sizeof(*animation));
+    if (animation == NULL) {
+        SprAnimKill(slot);
+        return -1;
+    }
+    for (i = 0; i < desc->unk12; i++) {
+        // The original loader scales this index by the record size twice.
+        animations[i] = &animation[i * sizeof(*animation)];
+    }
+    for (k = 0; k < desc->unk12; k++) {
+        src = (u8 *)header + HUSPR_READ32(animationOffsets[k]);
+        animation->unk00 = HUSPR_READ16(src);
+        src += 2;
+        frames[k] = func_80027138_27D38(animation->unk00 * sizeof(*frame));
+        if (frames[k] == NULL) {
+            desc->unk12 = k;
+            SprAnimKill(slot);
+            return -1;
+        }
+        animation->unk04 = frames[k];
+        frame = frames[k];
+        for (i = 0; i < animation->unk00; i++) {
+            frame->unk00 = HUSPR_READ16(((HuSprFileFrame *)src)->image);
+            frame->unk02 = HUSPR_READ16(((HuSprFileFrame *)src)->duration);
+            frame->unk04 = ((HuSprFileFrame *)src)->unk04;
+            frame->unk05 = ((HuSprFileFrame *)src)->unk05;
+            frame->unk06 = ((HuSprFileFrame *)src)->unk06;
+            src += sizeof(HuSprFileFrame);
+            frame++;
+        }
+        animation++;
+    }
+    return slot;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimBmpGet);
+s32 SprAnimMake(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
+    HuSprite_Unk84_Struct *desc;
+    HuSprite_Unk84_Unk00_Struct *cel;
+    s16 i;
+    s16 slot;
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_800830F8_83CF8);
+    for (i = 0; i < 0x100 && D_800F60B0_F6CB0[i] != NULL; i++) {
+    }
+    if (i == 0x100) {
+        return -1;
+    }
+    slot = i;
+    desc = func_80027138_27D38(0x1C);
+    if (desc == NULL) {
+        return -1;
+    }
+    desc->unk10 = arg4;
+    desc->unk12 = 0;
+    desc->unk14 = arg0;
+    desc->unk16 = arg1 * arg4;
+    desc->unk18 = arg2;
+    desc->unk1A = arg3;
+    desc->unk00 = NULL;
+    desc->unk04 = 0;
+    desc->unk08 = NULL;
+    desc->unk0C = NULL;
+    D_800F60B0_F6CB0[slot] = desc;
+    D_800F8F88_F9B88++;
+    cel = func_80027138_27D38(desc->unk10 * 0xC);
+    if (cel != NULL) {
+        desc->unk00 = cel;
+    } else {
+        SprAnimKill(slot);
+        return -1;
+    }
+    for (i = 0; i < desc->unk10; i++) {
+        s32 size;
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimBmpDataDirectGet);
+        cel->unk04 = arg0;
+        cel->unk06 = arg1;
+        cel->unk08 = arg0 >> 1;
+        cel->unk0A = arg1 >> 1;
+        size = cel->unk04 * cel->unk06 * (desc->unk18 & 0x7FFF);
+        cel->unk00 = func_80027138_27D38(size / 8);
+        if (cel->unk00 == NULL) {
+            desc->unk10 = i;
+            SprAnimKill(slot);
+            return -1;
+        }
+        if (i == 0) {
+            desc->unk08 = cel->unk00;
+        }
+        cel++;
+    }
+    if (desc->unk1A != 0) {
+        void *pal = func_80027138_27D38(desc->unk1A * 2);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimBmpDataGet);
+        if (pal != NULL) {
+            desc->unk0C = pal;
+        } else {
+            SprAnimKill(slot);
+            return -1;
+        }
+    }
+    return slot;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083170_83D70);
+void func_80082FE4_83BE4(HuSprAnm *arg0, s16 arg1, u16 arg2, u16 arg3) {
+    InitAnimState(arg0);
+    arg0->unk06 = arg3;
+    arg0->unk08 = arg2;
+    arg0->unk00 = SprAnimGet(arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_800831C0_83DC0);
+s16 func_80083044_83C44(void *arg0, HuSprAnm *arg1, u16 arg2, u16 arg3) {
+    s16 temp = SprAnimRead(arg0);
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083220_83E20);
+    func_80082FE4_83BE4(arg1, temp, arg2, arg3);
+    return temp;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimBmpPalDirectGet);
+HuSprite_Unk84_Unk00_Struct *SprAnimBmpDirectGet(HuSprite_Unk84_Struct **arg0, u16 arg1) {
+    return &(*arg0)->unk00[arg1];
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimBmpPalGet);
+HuSprite_Unk84_Unk00_Struct *SprAnimBmpGet(s16 arg0, u16 arg1) {
+    return &D_800F60B0_F6CB0[arg0]->unk00[arg1];
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_8008326C_83E6C);
+HuSprite_Unk84_Unk00_Struct *func_800830F8_83CF8(HuSprAnm *arg0) {
+    return &arg0->unk00->unk00[arg0->unk14];
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_800832AC_83EAC);
+void *SprAnimBmpDataDirectGet(HuSprite_Unk84_Struct **arg0, u16 arg1) {
+    HuSprite_Unk84_Unk00_Struct *entry = &(*arg0)->unk00[arg1];
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_800832FC_83EFC);
+    return entry->unk00;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", AnimateSprite);
+void *SprAnimBmpDataGet(s16 arg0, u16 arg1) {
+    HuSprite_Unk84_Unk00_Struct *entry = &D_800F60B0_F6CB0[arg0]->unk00[arg1];
+
+    return entry->unk00;
+}
+
+void func_80083170_83D70(HuSprite_Unk84_Struct **arg0, u16 arg1, void *arg2) {
+    HuSprite_Unk84_Unk00_Struct *entry = &(*arg0)->unk00[arg1];
+
+    func_80027340_27F40(entry->unk00);
+    entry->unk00 = arg2;
+}
+
+void func_800831C0_83DC0(s16 arg0, u16 arg1, void *arg2) {
+    HuSprite_Unk84_Unk00_Struct *entry = &D_800F60B0_F6CB0[arg0]->unk00[arg1];
+
+    func_80027340_27F40(entry->unk00);
+    entry->unk00 = arg2;
+}
+
+void *func_80083220_83E20(HuSprAnm *arg0) {
+    HuSprite_Unk84_Unk00_Struct *entry = &arg0->unk00->unk00[arg0->unk14];
+
+    return entry->unk00;
+}
+
+void *SprAnimBmpPalDirectGet(HuSprite_Unk84_Struct **arg0) {
+    return (*arg0)->unk0C;
+}
+
+void *SprAnimBmpPalGet(s16 arg0) {
+    return D_800F60B0_F6CB0[arg0]->unk0C;
+}
+
+void func_8008326C_83E6C(HuSprite_Unk84_Struct **arg0, void *arg1) {
+    func_80027340_27F40((*arg0)->unk0C);
+    (*arg0)->unk0C = arg1;
+}
+
+void func_800832AC_83EAC(s16 arg0, void *arg1) {
+    func_80027340_27F40(D_800F60B0_F6CB0[arg0]->unk0C);
+    D_800F60B0_F6CB0[arg0]->unk0C = arg1;
+}
+
+s16 func_800832FC_83EFC(HuSprAnm *arg0) {
+    HuSprite_Unk84_Struct *desc = arg0->unk00;
+
+    if (desc == NULL) {
+        return -1;
+    }
+    if (arg0->unk06 == 1) {
+        HuSprCelAnm *cel;
+        HuSprCelFrame *frame;
+
+        if (desc->unk04 == NULL) {
+            return 0;
+        }
+        cel = &(*desc->unk04)[arg0->unk08];
+        frame = &cel->unk04[arg0->unk0A];
+        arg0->unk14 = frame->unk00;
+        arg0->unk17 = frame->unk04;
+        arg0->unk18 = frame->unk05;
+        arg0->unk16 = frame->unk06;
+    } else if (arg0->unk06 >= 2) {
+        if (arg0->unk06 < 4) {
+            arg0->unk14 = arg0->unk0A;
+        }
+    }
+    return 0;
+}
+
+void AnimateSprite(HuSprAnm *anm) {
+    HuSprite_Unk84_Struct *desc = anm->unk00;
+    HuSprCelAnm *cel;
+    HuSprCelFrame *frame;
+    s16 old;
+
+    if (desc != NULL) {
+        anm->unk04 &= 0x80;
+        switch (anm->unk06) {
+            case 0:
+                break;
+            case 1:
+                if (desc->unk04 != NULL) {
+                    cel = &(*desc->unk04)[anm->unk08];
+                    frame = &cel->unk04[anm->unk0A];
+                    anm->unk0C += anm->unk10;
+                    if ((s16)anm->unk0C > (s16)frame->unk02) {
+                        anm->unk0C = 0.0f;
+                        anm->unk0A++;
+                        anm->unk04 |= 4;
+                        if (anm->unk0A >= cel->unk00) {
+                            anm->unk06 = 0;
+                            anm->unk04 |= 2;
+                        } else if ((s16)cel->unk04[anm->unk0A].unk02 < 0) {
+                            anm->unk0A = 0;
+                            anm->unk04 |= 8;
+                        }
+                    }
+                    anm->unk14 = frame->unk00;
+                    anm->unk17 = frame->unk04;
+                    anm->unk18 = frame->unk05;
+                    anm->unk16 = frame->unk06;
+                    anm->unk04 |= 1;
+                }
+                break;
+            case 2:
+                old = anm->unk0A;
+                anm->unk0C += anm->unk10;
+                anm->unk0A = (s32)anm->unk0C + anm->unk0A;
+                if (anm->unk0A != old) {
+                    anm->unk0C -= anm->unk0A - old;
+                    anm->unk04 |= 4;
+                }
+                if (anm->unk0A >= anm->unk00->unk10) {
+                    anm->unk0A = 0;
+                    anm->unk0C = 0.0f;
+                    anm->unk04 |= 8;
+                }
+                anm->unk14 = anm->unk0A;
+                anm->unk04 |= 1;
+                break;
+            case 3:
+                old = anm->unk0A;
+                anm->unk0C += anm->unk10;
+                anm->unk0A = (s32)anm->unk0C + anm->unk0A;
+                if (anm->unk0A != old) {
+                    anm->unk0C -= anm->unk0A - old;
+                    anm->unk04 |= 8;
+                }
+                if (anm->unk0A < 0 || anm->unk0A >= anm->unk00->unk10) {
+                    anm->unk0A = (anm->unk10 < 0.0f) ? 1 : anm->unk00->unk10 - 2;
+                    anm->unk0C = 0.0f;
+                    anm->unk10 = -anm->unk10;
+                    anm->unk04 |= 8;
+                }
+                anm->unk14 = anm->unk0A;
+                anm->unk04 |= 1;
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprFinish);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80083748_84348);
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083B9C_8479C);
+void func_80083B9C_8479C(void) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083C18_84818);
+    SprClose();
+    SprAnimKillAll();
+    func_80084148_84D48();
+    for (i = 0; i < 3; i++) {
+        if (D_800FA5F8_FB1F8[i] != NULL) {
+            func_800271D8_27DD8(D_800FA5F8_FB1F8[i]);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083C64_84864);
+void func_80083C18_84818(void) {
+    f32 sp10[4][4];
+    f32 sp50[4][4];
+    f32 sp90[4][4];
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083C88_84888);
+    func_800B0D98_B1998(0.0, 0.0);
+    func_800A5140_A5D40(sp10, 0.0f, 0.0f, 0.0f);
+    func_800A3F10_A4B10(sp50, sp90, sp50);
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083CC0_848C0);
+u16 func_80083C64_84864(u8 **arg0) {
+    u8 *p = *arg0;
+    u16 val = (p[0] << 8) + p[1];
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083D08_84908);
+    *arg0 = p + 2;
+    return val;
+}
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80083F70_84B70);
+u32 func_80083C88_84888(u8 **arg0) {
+    u8 *p = *arg0;
+    u32 val = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
+
+    *arg0 = p + 4;
+    return val;
+}
+
+void func_80083CC0_848C0(void) {
+    s16 i;
+
+    D_80101630_102230 = 0;
+    for (i = 0; i < 0x100; i++) {
+        D_800FCEA0_FDAA0[i] = NULL;
+    }
+}
+
+s16 func_80083D08_84908(u8 *data) {
+    u8 *base = data;
+    u8 *p;
+    HuSprAnmDesc *desc;
+    HuSprAnmEntry *grp;
+    UnkSprAnmSub *sub;
+    UnkSprAnmKey *key;
+    s32 slot;
+    s32 i, j, k;
+
+    for (k = 0; k < 0x100; k++) {
+        if (D_800FCEA0_FDAA0[k] == NULL) {
+            break;
+        }
+    }
+    if (k == 0x100) {
+        return -1;
+    }
+    slot = k;
+    desc = func_80027138_27D38(sizeof(HuSprAnmDesc));
+    desc->unk00 = func_80083C64_84864(&data);
+    desc->unk02 = func_80083C64_84864(&data);
+    desc->unk04 = func_80027138_27D38(desc->unk02 * 4);
+    for (i = 0; i < desc->unk02; i++) {
+        desc->unk04[i] = grp = func_80027138_27D38(sizeof(HuSprAnmEntry));
+        p = base + func_80083C88_84888(&data);
+        grp->unk00 = func_80083C64_84864(&p);
+        if (grp->unk00 != 0) {
+            grp->unk02 = func_80083C64_84864(&p);
+            grp->unk04 = func_80027138_27D38(grp->unk02 * 4);
+            for (j = 0; j < grp->unk02; j++) {
+                sub = func_80027138_27D38(sizeof(UnkSprAnmSub));
+                grp->unk04[j] = (HuSprAnmEntry *)sub;
+                sub->unk00 = func_80083C64_84864(&p);
+                key = func_80027138_27D38(grp->unk00 * 4);
+                sub->unk04 = key;
+                for (k = 0; k < grp->unk00; k++, key++) {
+                    key->unk00 = func_80083C64_84864(&p);
+                    key->unk02 = func_80083C64_84864(&p);
+                }
+            }
+        }
+    }
+    desc->unk08 = func_80083C64_84864(&data);
+    desc->unk0C = func_80027138_27D38(desc->unk08 * 2);
+    for (k = 0; k < desc->unk08; k++) {
+        ((u16 *)desc->unk0C)[k] = func_80083C64_84864(&data);
+    }
+    D_800FCEA0_FDAA0[slot] = desc;
+    D_80101630_102230++;
+    return slot;
+}
+
+void func_80083F70_84B70(s16 arg0) {
+    HuSprAnmDesc *desc = D_800FCEA0_FDAA0[arg0];
+    s32 i;
+
+    for (i = 0; i < desc->unk02; i++) {
+        HuSprAnmEntry *group = desc->unk04[i];
+
+        if (group->unk00 != 0) {
+            s32 j;
+
+            for (j = 0; j < group->unk02; j++) {
+                HuSprAnmEntry *cel = group->unk04[j];
+
+                func_800271D8_27DD8(cel->unk04);
+                func_800271D8_27DD8(cel);
+            }
+            func_800271D8_27DD8(group->unk04);
+        }
+        func_800271D8_27DD8(group);
+    }
+    func_800271D8_27DD8(desc->unk04);
+    func_800271D8_27DD8(desc->unk0C);
+    func_800271D8_27DD8(desc);
+    D_800FCEA0_FDAA0[arg0] = NULL;
+    D_80101630_102230--;
+}
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80084098_84C98);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_8008411C_84D1C);
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_80084148_84D48);
+void func_80084148_84D48(void) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/80230", func_800841B8_84DB8);
+    for (i = 0; i < 0x100; i++) {
+        if (D_800FCEA0_FDAA0[i] != NULL) {
+            func_80083F70_84B70(i);
+        }
+    }
+}
+
+void func_800841B8_84DB8(HuSprAnmDesc **arg0) {
+    UnkSprPalWork *work = (UnkSprPalWork *)arg0;
+    UnkSprPalDesc *desc;
+    UnkSprPalGrp *grp;
+    UnkSprAnmKey *key;
+    s32 changed;
+    s32 i;
+    s32 j;
+    s32 t;
+    UnkSprPalCel *cel;
+
+    changed = 0;
+    desc = work->desc;
+    for (j = 0; j < desc->grpNum; j++) {
+        grp = desc->grps[j];
+        if (grp->keyNum == 0) {
+            continue;
+        }
+        work->time[j] -= work->speed;
+        do {
+            if (work->time[j] <= 0.0f) {
+                work->cel[j]++;
+                if (work->cel[j] >= grp->celNum) {
+                    work->cel[j] = 0;
+                    cel = grp->cels[0];
+                } else {
+                    cel = grp->cels[work->cel[j]];
+                    if (cel->time <= 0) {
+                        work->cel[j] = 0;
+                        cel = grp->cels[0];
+                    }
+                }
+                work->time[j] += cel->time;
+                changed = 1;
+            }
+        } while (work->time[j] < 0.0f);
+    }
+    if (changed) {
+        if (work->buf[work->bufNo] == NULL) {
+            work->buf[work->bufNo] = func_80027138_27D38(desc->palNum * 2);
+        }
+        work->cur = work->buf[work->bufNo];
+        bcopy(desc->pal, work->cur, desc->palNum * 2);
+        work->bufNo++;
+        if (work->bufNo >= 3) {
+            work->bufNo = 0;
+        }
+        for (i = 0; i < desc->grpNum; i++) {
+            grp = desc->grps[i];
+            if (grp->keyNum == 0) {
+                continue;
+            }
+            cel = grp->cels[work->cel[i]];
+            key = cel->keys;
+            for (j = 0; j < grp->keyNum; j++) {
+                work->cur[key->unk00] = key->unk02;
+                key++;
+            }
+        }
+    }
+}

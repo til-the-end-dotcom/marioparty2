@@ -1,5 +1,36 @@
 #include "common.h"
 
+#define PROF_MAX_SAMPLES 10
+
+typedef struct
+{
+    s32 unk0;
+    s16 sampleCount;
+    s32 unk8;
+    s32 colors[PROF_MAX_SAMPLES];     // 000C
+    u32 startTimes[PROF_MAX_SAMPLES]; // 0034
+    u32 endTimes[PROF_MAX_SAMPLES];
+} ProfSampleBuff;
+
+extern ProfSampleBuff D_800E2228_E2E28;
+extern ProfSampleBuff D_800E2300_E2F00;
+extern ProfSampleBuff D_800E2150_E2D50;
+extern OSMesg D_800E2408_E3008;
+extern u64 *D_800E2428_E3028;
+extern s32 D_800E2430_E3030;
+extern s32 D_800E2434_E3034;
+extern s32 D_800E2440_E3040;
+extern Gfx D_800E2450_E3050[];
+extern OSMesgQueue D_800F8F68_F9B68;
+extern u64 *D_800FC730_FD330;
+extern s32 D_800FC98C_FD58C;
+extern s32 D_800F8430_F9030;
+extern s32 D_800FA638_FB238;
+
+s16 func_8007BF0C_7CB0C(ProfSampleBuff *buffer, s32 red, s32 green, u32 blue);
+OSTime func_8007BFD4_7CBD4(ProfSampleBuff *buffer, s16 sampleIdx);
+Gfx *func_8007C24C_7CE4C(ProfSampleBuff *arg1, Gfx *arg2, s32 arg3);
+
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BDA0_7C9A0);
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BEC4_7CAC4);
@@ -8,13 +39,31 @@ INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BF0C_7CB0C);
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BFD4_7CBD4);
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C058_7CC58);
+s16 func_8007C058_7CC58(u8 red, u8 green, u8 blue) {
+    return func_8007BF0C_7CB0C(&D_800E2228_E2E28, red, green, blue);
+}
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C094_7CC94);
+void func_8007C094_7CC94(s16 sampleIdx) {
+    func_8007BFD4_7CBD4(&D_800E2228_E2E28, sampleIdx);
+}
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C0BC_7CCBC);
+s16 func_8007C0BC_7CCBC(u8 arg0, u8 arg1, u8 arg2) {
+    s16 temp_s0;
+    u32 temp_s3;
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C134_7CD34);
+    temp_s3 = osSetIntMask(1U);
+    temp_s0 = func_8007BF0C_7CB0C(&D_800E2300_E2F00, arg0, arg1, arg2);
+    osSetIntMask(temp_s3);
+    return temp_s0;
+}
+
+void func_8007C134_7CD34(s16 sampleIdx) {
+    u32 temp_s1;
+
+    temp_s1 = osSetIntMask(1U);
+    func_8007BFD4_7CBD4(&D_800E2300_E2F00, sampleIdx);
+    osSetIntMask(temp_s1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C184_7CD84);
 
@@ -25,6 +74,24 @@ INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C218_7CE18);
 void func_8007C244_7CE44(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C24C_7CE4C);
+// profiler rendering code was stubbed out
+Gfx *func_8007C24C_7CE4C(ProfSampleBuff *arg1, Gfx *arg2, s32 arg3) {
+    return arg2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007C254_7CE54);
+void func_8007C254_7CE54(void) {
+    Gfx *gfx = D_800E2450_E3050;
+
+    D_800E2428_E3028 = D_800FC730_FD330;
+    D_800E2440_E3040 = D_800FA638_FB238;
+    D_800E2430_E3030 = D_800FC98C_FD58C;
+    D_800E2434_E3034 = D_800F8430_F9030;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_FILL);
+    gDPSetRenderMode(gfx++, G_RM_NOOP, G_RM_NOOP2);
+    gfx = func_8007C24C_7CE4C(&D_800E2150_E2D50, gfx, 0);
+    gfx = func_8007C24C_7CE4C(&D_800E2300_E2F00, gfx, 2);
+    gDPFullSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    osJamMesg(&D_800F8F68_F9B68, &D_800E2408_E3008, 0);
+}
