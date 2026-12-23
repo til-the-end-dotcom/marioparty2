@@ -50,7 +50,7 @@ extern f32 D_800CC428_CD028[];
 extern s16 D_800F928C_F9E8C;
 extern Mtx *D_800FD83C_FE43C;
 void func_80025830_26430(Mtx *, f32, f32, f32);
-void func_80053754_54354(Vec *);
+void func_80053754_54354(Vec2f *);
 void func_800B30D0_B3CD0(Mtx *, Mtx *);
 
 void func_800540B0_54CB0(s16 arg0) {
@@ -127,7 +127,7 @@ void func_800542E8_54EE8(s32 arg0, s16 arg1) {
 void func_800542FC_54EFC(Gfx **dl, Mtx *arg1, u8 camIndex) {
     GW_SYSTEM *system = &GwSystem;
     Mtx mtx;
-    f32 vec[2];
+    Vec2f vec;
     Vtx *vtx;
     f32 *scales;
     f32 scale;
