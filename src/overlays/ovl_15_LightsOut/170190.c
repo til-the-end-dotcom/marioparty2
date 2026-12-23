@@ -1,12 +1,61 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
+#include "game/gamemes.h"
+
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork;
 
 void func_8010B1C8_178B58_LightsOut(void);
 f32 func_80103DFC_17178C_LightsOut(f32 x, f32 z);
 s32 func_80105AF8_173488_LightsOut(void);
 void func_8010ADA4_178734_LightsOut(void);
 void func_8010ADC8_178758_LightsOut(omObjData *obj);
+void func_80102B58_1704E8_LightsOut(omObjData *);
+void func_80109F58_1778E8_LightsOut(omObjData *);
+void func_8010BEA4_179834_LightsOut(omObjData *);
+void func_801028FC_17028C_LightsOut(omObjData *);
+void func_80102CF0_170680_LightsOut(omObjData *);
+void func_8010AAAC_17843C_LightsOut(omObjData *obj);
+void func_8000C018_CC18(u16);
+
+extern CoconutConkWork D_8010D9C0_17B350_LightsOut[50];
+extern CoconutConkWork D_8010D138_17AAC8_LightsOut[50];
+extern CoconutConkWork D_8010D1D4_17AB64_LightsOut[50];
+extern s16 D_8010CD08_17A698_LightsOut;
+extern omObjData *D_8010D30C_17AC9C_LightsOut;
 
 void func_80102800_170190_LightsOut(void) {
     func_8010B1C8_178B58_LightsOut();
@@ -19,17 +68,38 @@ void func_80102B50_1704E0_LightsOut(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102B58_1704E8_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102BDC_17056C_LightsOut);
+void func_80102BDC_17056C_LightsOut(void) {
+    D_8010D9C0_17B350_LightsOut[0].obj = omAddObj(400, 0, 0, -1, func_80102B58_1704E8_LightsOut);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102C18_1705A8_LightsOut);
+void func_80102C18_1705A8_LightsOut(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_800F94A8_FA0A8[i] = 2120.0f;
+        D_80102770_103370[i].x = 333.55f;
+        D_80102770_103370[i].y = 0.0f;
+        D_80102770_103370[i].z = 0.0f;
+        D_801013B0_101FB0[i].x = 0.0f;
+        D_801013B0_101FB0[i].y = 57.5f;
+        D_801013B0_101FB0[i].z = -105.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102CC4_170654_LightsOut);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102CF0_170680_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102EB8_170848_LightsOut);
+void func_80102EB8_170848_LightsOut(void) {
+    func_8000C018_CC18(D_800F8FE0_F9BE0);
+    D_8010D30C_17AC9C_LightsOut = omAddObj(10, 2, 0, -1, func_80102CF0_170680_LightsOut);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102F00_170890_LightsOut);
+void func_80102F00_170890_LightsOut(HuMtx4F mtx, f32 x, f32 y, f32 z, f32 *out) {
+    *out++ = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0] + mtx[3][0];
+    *out++ = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+    *out = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2] + mtx[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80102F9C_17092C_LightsOut);
 
@@ -149,7 +219,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80109C30_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_80109F58_1778E8_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010A090_177A20_LightsOut);
+void func_8010A090_177A20_LightsOut(void) {
+    D_8010D138_17AAC8_LightsOut[0].obj = omAddObj(200, 1, 0, -1, func_80109F58_1778E8_LightsOut);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010A0CC_177A5C_LightsOut);
 
@@ -165,7 +237,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010A980_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010AAAC_17843C_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010ACD0_178660_LightsOut);
+void func_8010ACD0_178660_LightsOut(omObjData *obj) {
+    func_800691FC_69DFC(0xA, 30, 160, 28);
+    D_8010CD08_17A698_LightsOut = 901;
+    obj->func = func_8010AAAC_17843C_LightsOut;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010AD1C_1786AC_LightsOut);
 
@@ -180,7 +256,14 @@ void func_8010ADC8_178758_LightsOut(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010AE00_178790_LightsOut);
+void func_8010AE00_178790_LightsOut(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_8010ADC8_178758_LightsOut;
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010AE58_1787E8_LightsOut);
 
@@ -200,4 +283,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010BDE8_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010BEA4_179834_LightsOut);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_LightsOut/170190", func_8010C070_179A00_LightsOut);
+void func_8010C070_179A00_LightsOut(void) {
+    D_8010D1D4_17AB64_LightsOut[0].obj = omAddObj(500, 0, 0, -1, func_8010BEA4_179834_LightsOut);
+}

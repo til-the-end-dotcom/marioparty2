@@ -78,7 +78,7 @@ typedef struct {
     /* 0x158 */ s32 unk158;
 } MgPlayerData;
 
-extern s16 D_800F8FE0_F9BE0;
+extern u16 D_800F8FE0_F9BE0;
 extern omObjData *D_800FC7B0_FD3B0[];
 
 extern s32 D_800CD438_CE038[][6];

@@ -7,6 +7,12 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", D_8010A200_
 
 f32 func_801038B8_2471C8_ShyGuySays(f32 x, f32 z);
 s32 func_80106258_249B68_ShyGuySays(s32 arg0);
+extern s32 D_80109DC4_24D6D4_ShyGuySays;
+void func_80102BE4_2464F4_ShyGuySays(void);
+extern s16 D_80109DC6_24D6D6_ShyGuySays[];
+
+void func_8010369C_246FAC_ShyGuySays(void);
+void func_80106250_249B60_ShyGuySays(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102800_246110_ShyGuySays);
 
@@ -14,7 +20,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102A04_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102AFC_24640C_ShyGuySays);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102BE4_2464F4_ShyGuySays);
+void func_80102BE4_2464F4_ShyGuySays(void) {
+    func_8010369C_246FAC_ShyGuySays();
+    func_80106250_249B60_ShyGuySays();
+    func_80079464_7A064();
+    omOvlReturnEx(1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", D_8010A20C_24DB1C_ShyGuySays);
 
@@ -22,9 +33,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102C18_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80102F7C_24688C_ShyGuySays);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80103104_246A14_ShyGuySays);
+void func_80103104_246A14_ShyGuySays(omObjData *obj) {
+    if (D_80109DC4_24D6D4_ShyGuySays != 0) {
+        if (D_80109DC4_24D6D4_ShyGuySays == 1) {
+            obj->func = (void (*)(omObjData *))func_80102BE4_2464F4_ShyGuySays;
+        }
+        D_80109DC4_24D6D4_ShyGuySays--;
+        return;
+    }
+    if (D_801011FC_101DFC == 1 && func_8008F618_90218() == 0) {
+        D_80109DC4_24D6D4_ShyGuySays = 20;
+        InitFadeOut(0, D_80109DC6_24D6D6_ShyGuySays[0]);
+        func_800794A8_7A0A8(D_80109DC6_24D6D6_ShyGuySays[0]);
+        func_80079614_7A214(D_80109DC6_24D6D6_ShyGuySays[0]);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_801031AC_246ABC_ShyGuySays);
+void func_801031AC_246ABC_ShyGuySays(void) {
+    D_800FD474_FE074.x = -14.5f;
+    D_800FD474_FE074.y = 0.0f;
+    D_800FD474_FE074.z = 0.0f;
+    D_8010274C_10334C.x = 0.0f;
+    D_8010274C_10334C.y = 241.2f;
+    D_8010274C_10334C.z = 0.2f;
+    D_800FA610_FB210 = 1069.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_ShyGuySays/246110", func_80103218_246B28_ShyGuySays);
 

@@ -1,13 +1,18 @@
 #include "common.h"
 #include "types.h"
 
-extern s16 D_8010DB60_335520_name_4E;
-extern s16 D_8010DB62_335522_name_4E;
-
 void func_8010760C_32EFCC_name_4E(s32);
 s32 func_80107638_32EFF8_name_4E();
 void func_801076E4_32F0A4_name_4E(void);
 void func_8008D904_8E504(s16 win_id, u32 arg1, s8 arg2);
+
+extern s16 D_8010DB60_335520_name_4E;
+extern s16 D_8010DB62_335522_name_4E;
+extern s16 D_8010DC22_3355E2_name_4E;
+extern s16 D_8010DC24_3355E4_name_4E;
+extern s16 D_8010DC26_3355E6_name_4E;
+extern s16 D_8010DC28_3355E8_name_4E;
+extern s8 D_8010DC21_3355E1_name_4E;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80102800_32A1C0_name_4E);
 
@@ -22,7 +27,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80103608_32AFC8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_80103CD0_32B690_name_4E);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801047B8_32C178_name_4E);
+void func_801047B8_32C178_name_4E(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    D_8010DC22_3355E2_name_4E = arg0;
+    D_8010DC24_3355E4_name_4E = arg2;
+    D_8010DC26_3355E6_name_4E = arg1;
+    D_8010DC28_3355E8_name_4E = arg3;
+    D_8010DC21_3355E1_name_4E = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4E_name/32A1C0", func_801047E8_32C1A8_name_4E);
 

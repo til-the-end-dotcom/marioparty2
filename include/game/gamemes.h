@@ -86,4 +86,6 @@ void func_8006D4D0_6E0D0(s16);
 void func_8006D518_6E118(void);
 void func_8007273C_7333C(const s16*, s32);
 
+s16 func_800691FC_69DFC(s16 mesNo, ...);
+
 #endif

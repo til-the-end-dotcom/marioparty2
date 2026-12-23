@@ -2,8 +2,17 @@
 #include "game/board.h"
 
 void func_801028DC_32539C_name_4B(void);
+void func_80102C6C_32572C_name_4B(s16 arg0);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102830_3252F0_name_4B);
+extern Object *D_80103108_325BC8_name_4B;
+extern Object *D_80103110_325BD0_name_4B[];
+
+void func_80102830_3252F0_name_4B(void) {
+    GwSystem.current_board_index = 6;
+    _SetFlag(13);
+    omInitObjMan(10, 0);
+    omOvlGotoEx(0x3D, 0, 0x192);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102874_325334_name_4B);
 
@@ -27,7 +36,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102B0C_3255CC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102C6C_32572C_name_4B);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102D64_325824_name_4B);
+void func_80102D64_325824_name_4B(void) {
+    s32 i;
+
+    D_80103108_325BC8_name_4B = NULL;
+    for (i = 0; i < 9; i++) {
+        D_80103110_325BD0_name_4B[i] = 0;
+        func_80102C6C_32572C_name_4B(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102DC4_325884_name_4B);
 

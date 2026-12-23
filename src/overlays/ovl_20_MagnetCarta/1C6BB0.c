@@ -1,30 +1,113 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
+#include "game/gamemes.h"
+
+#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+typedef struct CogsSlotFull84 {
+    omObjData *obj;
+    s16 unk4[10];
+    f32 unk18[10];
+    s16 unk40;
+    s16 unk42;
+    Vec unk44;
+    Vec unk50;
+    Vec unk5C;
+    f32 unk68;
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    Vec unk78;
+} CogsSlotFull84;
+
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork;
 
 void func_8010ACB4_1CF064_MagnetCarta(void);
 void func_80108A10_1CCDC0_MagnetCarta(void);
 void func_80108A34_1CCDE4_MagnetCarta(omObjData *obj);
 f32 func_8010AEE0_1CF290_MagnetCarta(f32 x, f32 z);
-
-#define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
-
-#define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
-
 f32 func_8010AF58_1CF308_MagnetCarta(f32 x);
 void func_8010B0A8_1CF458_MagnetCarta(Vec *from, Vec *to, Vec *out);
+void func_80102E1C_1C71CC_MagnetCarta(omObjData *);
+void func_80103494_1C7844_MagnetCarta(omObjData *);
+void func_80103894_1C7C44_MagnetCarta(omObjData *);
+void func_80103F34_1C82E4_MagnetCarta(omObjData *);
+void func_801028FC_1C6CAC_MagnetCarta(omObjData *);
+void func_80103064_1C7414_MagnetCarta(omObjData *);
+void func_80104490_1C8840_MagnetCarta(omObjData *obj);
+void func_80104970_1C8D20_MagnetCarta(omObjData *);
+void func_8000C018_CC18(u16);
+
+extern CogsSlotFull84 D_8010D920_1D1CD0_MagnetCarta[];
+extern omObjData *D_8010DBC8_1D1F78_MagnetCarta;
+extern omObjData *D_8010DBB0_1D1F60_MagnetCarta;
+extern omObjData *D_8010D590_1D1940_MagnetCarta;
+extern omObjData *D_8010D888_1D1C38_MagnetCarta;
+extern CoconutConkWork D_8010CFA0_1D1350_MagnetCarta[50];
+extern s16 D_8010DBB8_1D1F68_MagnetCarta;
+extern omObjData *D_8010C030_1D03E0_MagnetCarta;
 
 void func_80102800_1C6BB0_MagnetCarta(void) {
     func_8010ACB4_1CF064_MagnetCarta();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010281C_1C6BCC_MagnetCarta);
+void func_8010281C_1C6BCC_MagnetCarta(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_800F94A8_FA0A8[i] = 3037.9253f;
+        D_80102770_103370[i].x = 317.74857f;
+        D_80102770_103370[i].y = 0;
+        D_80102770_103370[i].z = 0;
+        D_801013B0_101FB0[i].x = 0.0f;
+        D_801013B0_101FB0[i].y = 52.65f;
+        D_801013B0_101FB0[i].z = -82.55f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801028D0_1C6C80_MagnetCarta);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801028FC_1C6CAC_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102AB0_1C6E60_MagnetCarta);
+void func_80102AB0_1C6E60_MagnetCarta(void) {
+    func_8000C018_CC18(D_800F8FE0_F9BE0);
+    D_8010D888_1D1C38_MagnetCarta = omAddObj(10, 2, 0, -1, func_801028FC_1C6CAC_MagnetCarta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102AF8_1C6EA8_MagnetCarta);
 
@@ -33,7 +116,9 @@ void func_80102E14_1C71C4_MagnetCarta(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102E1C_1C71CC_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102EA0_1C7250_MagnetCarta);
+void func_80102EA0_1C7250_MagnetCarta(void) {
+    D_8010D920_1D1CD0_MagnetCarta[0].obj = omAddObj(300, 0, 0, -1, func_80102E1C_1C71CC_MagnetCarta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80102EDC_1C728C_MagnetCarta);
 
@@ -41,13 +126,20 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", D_8010B660
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103064_1C7414_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103284_1C7634_MagnetCarta);
+void func_80103284_1C7634_MagnetCarta(void) {
+    omObjData *obj = omAddObj(500, 4, 1, -1, func_80103064_1C7414_MagnetCarta);
+
+    obj->work[0] = 30;
+    D_8010CFA0_1D1350_MagnetCarta[0].obj = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801032C8_1C7678_MagnetCarta);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103494_1C7844_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801035B4_1C7964_MagnetCarta);
+void func_801035B4_1C7964_MagnetCarta(void) {
+    D_8010DBC8_1D1F78_MagnetCarta = omAddObj(600, 0, 0, -1, func_80103494_1C7844_MagnetCarta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801035F0_1C79A0_MagnetCarta);
 
@@ -55,7 +147,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103760
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103894_1C7C44_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801039B4_1C7D64_MagnetCarta);
+void func_801039B4_1C7D64_MagnetCarta(void) {
+    D_8010DBB0_1D1F60_MagnetCarta = omAddObj(600, 0, 0, -1, func_80103894_1C7C44_MagnetCarta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801039F0_1C7DA0_MagnetCarta);
 
@@ -69,7 +163,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103B70
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80103F34_1C82E4_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801041F0_1C85A0_MagnetCarta);
+void func_801041F0_1C85A0_MagnetCarta(void) {
+    D_8010D590_1D1940_MagnetCarta = omAddObj(600, 2, 1, -1, func_80103F34_1C82E4_MagnetCarta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_8010422C_1C85DC_MagnetCarta);
 
@@ -79,7 +175,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80104360
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80104490_1C8840_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801045F4_1C89A4_MagnetCarta);
+void func_801045F4_1C89A4_MagnetCarta(omObjData *obj) {
+    func_800691FC_69DFC(0xA, 30, 160, 28);
+    D_8010DBB8_1D1F68_MagnetCarta = 901;
+    obj->func = func_80104490_1C8840_MagnetCarta;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80104640_1C89F0_MagnetCarta);
 
@@ -87,7 +187,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_801046C8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80104970_1C8D20_MagnetCarta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80104B70_1C8F20_MagnetCarta);
+void func_80104B70_1C8F20_MagnetCarta(void) {
+    omObjData *obj = omAddObj(500, 2, 1, -1, func_80104970_1C8D20_MagnetCarta);
+
+    obj->work[0] = 4;
+    D_8010C030_1D03E0_MagnetCarta = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80104BB4_1C8F64_MagnetCarta);
 
@@ -126,7 +231,14 @@ void func_80108A34_1CCDE4_MagnetCarta(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108A6C_1CCE1C_MagnetCarta);
+void func_80108A6C_1CCE1C_MagnetCarta(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_80108A34_1CCDE4_MagnetCarta;
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_MagnetCarta/1C6BB0", func_80108AC4_1CCE74_MagnetCarta);
 

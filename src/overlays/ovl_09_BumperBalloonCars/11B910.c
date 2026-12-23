@@ -1,30 +1,75 @@
 #include "common.h"
+#include "game/mgplayer.h"
 #include "engine/graphics.h"
 #include "types.h"
+#include "game/gamemes.h"
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
-
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+typedef struct CogsSlotFull84 {
+    omObjData *obj;
+    s16 unk4[10];
+    f32 unk18[10];
+    s16 unk40;
+    s16 unk42;
+    Vec unk44;
+    Vec unk50;
+    Vec unk5C;
+    f32 unk68;
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    Vec unk78;
+} CogsSlotFull84;
 
 void func_80107CCC_120DDC_BumperBalloonCars(void);
 void func_80106C90_11FDA0_BumperBalloonCars(void);
 void func_80106CB4_11FDC4_BumperBalloonCars(omObjData *obj);
 f32 func_80107F34_121044_BumperBalloonCars(f32 x);
 void func_80108084_121194_BumperBalloonCars(Vec *from, Vec *to, Vec *out);
-
 f32 func_80107EBC_120FCC_BumperBalloonCars(f32 x, f32 z);
+void func_80102E30_11BF40_BumperBalloonCars(omObjData *);
+void func_80103024_11C134_BumperBalloonCars(omObjData *);
+void func_801036AC_11C7BC_BumperBalloonCars(omObjData *);
+void func_80103F6C_11D07C_BumperBalloonCars(omObjData *);
+void func_801028FC_11BA0C_BumperBalloonCars(omObjData *);
+void func_80103BDC_11CCEC_BumperBalloonCars(omObjData *obj);
+void func_8000C018_CC18(u16);
+
+extern CogsSlotFull84 D_80108FC8_1220D8_BumperBalloonCars[];
+extern omObjData *D_8010A59C_1236AC_BumperBalloonCars;
+extern omObjData *D_801089D8_121AE8_BumperBalloonCars;
+extern omObjData *D_8010A598_1236A8_BumperBalloonCars;
+extern omObjData *D_80108CD0_121DE0_BumperBalloonCars;
+extern s16 D_80108652_121762_BumperBalloonCars;
 
 void func_80102800_11B910_BumperBalloonCars(void) {
     func_80107CCC_120DDC_BumperBalloonCars();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_8010281C_11B92C_BumperBalloonCars);
+void func_8010281C_11B92C_BumperBalloonCars(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_800F94A8_FA0A8[i] = 2300.0f;
+        D_80102770_103370[i].x = 325.06723f;
+        D_80102770_103370[i].y = 0;
+        D_80102770_103370[i].z = 0;
+        D_801013B0_101FB0[i].x = 0.0f;
+        D_801013B0_101FB0[i].y = 76.375f;
+        D_801013B0_101FB0[i].z = 62.166f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801028D0_11B9E0_BumperBalloonCars);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801028FC_11BA0C_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80102AB4_11BBC4_BumperBalloonCars);
+void func_80102AB4_11BBC4_BumperBalloonCars(void) {
+    func_8000C018_CC18(D_800F8FE0_F9BE0);
+    D_80108CD0_121DE0_BumperBalloonCars = omAddObj(10, 2, 0, -1, func_801028FC_11BA0C_BumperBalloonCars);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80102AFC_11BC0C_BumperBalloonCars);
 
@@ -33,13 +78,17 @@ void func_80102E28_11BF38_BumperBalloonCars(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80102E30_11BF40_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80102EB4_11BFC4_BumperBalloonCars);
+void func_80102EB4_11BFC4_BumperBalloonCars(void) {
+    D_80108FC8_1220D8_BumperBalloonCars[0].obj = omAddObj(400, 0, 0, -1, func_80102E30_11BF40_BumperBalloonCars);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80102EF0_11C000_BumperBalloonCars);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103024_11C134_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103144_11C254_BumperBalloonCars);
+void func_80103144_11C254_BumperBalloonCars(void) {
+    D_8010A59C_1236AC_BumperBalloonCars = omAddObj(600, 0, 0, -1, func_80103024_11C134_BumperBalloonCars);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103180_11C290_BumperBalloonCars);
 
@@ -53,7 +102,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801036AC_11C7BC_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103968_11CA78_BumperBalloonCars);
+void func_80103968_11CA78_BumperBalloonCars(void) {
+    D_801089D8_121AE8_BumperBalloonCars = omAddObj(600, 2, 1, -1, func_801036AC_11C7BC_BumperBalloonCars);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801039A4_11CAB4_BumperBalloonCars);
 
@@ -63,7 +114,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103BDC_11CCEC_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103D64_11CE74_BumperBalloonCars);
+void func_80103D64_11CE74_BumperBalloonCars(omObjData *obj) {
+    func_800691FC_69DFC(0xA, 30, 160, 28);
+    D_80108652_121762_BumperBalloonCars = 901;
+    obj->func = func_80103BDC_11CCEC_BumperBalloonCars;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103DB0_11CEC0_BumperBalloonCars);
 
@@ -71,7 +126,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80103F6C_11D07C_BumperBalloonCars);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_8010408C_11D19C_BumperBalloonCars);
+void func_8010408C_11D19C_BumperBalloonCars(void) {
+    D_8010A598_1236A8_BumperBalloonCars = omAddObj(600, 0, 0, -1, func_80103F6C_11D07C_BumperBalloonCars);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_801040C8_11D1D8_BumperBalloonCars);
 
@@ -100,7 +157,14 @@ void func_80106CB4_11FDC4_BumperBalloonCars(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80106CEC_11FDFC_BumperBalloonCars);
+void func_80106CEC_11FDFC_BumperBalloonCars(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_80106CB4_11FDC4_BumperBalloonCars;
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_BumperBalloonCars/11B910", func_80106D44_11FE54_BumperBalloonCars);
 

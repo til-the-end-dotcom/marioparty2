@@ -7,6 +7,13 @@ extern u16 D_8010B34C_1B49DC_SkyPilots[];
 
 void func_80102D3C_1AC3CC_SkyPilots(void);
 void func_8010608C_1AF71C_SkyPilots(s16, s16);
+extern s16 D_8010B344_1B49D4_SkyPilots;
+extern s16 D_8010B346_1B49D6_SkyPilots;
+void func_8001A340_1AF40(s16 id, f32 r, f32 g, f32 b);
+
+extern f32 D_8010B2C0_1B4950_SkyPilots;
+extern f32 D_8010B2C8_1B4958_SkyPilots;
+extern u16 D_8010B34E_1B49DE_SkyPilots[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80102800_1ABE90_SkyPilots);
 
@@ -34,7 +41,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80103E34_1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_8010413C_1AD7CC_SkyPilots);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80104454_1ADAE4_SkyPilots);
+void func_80104454_1ADAE4_SkyPilots(f32 x, f32 y, f32 z, f32 speed) {
+    Vec dir;
+
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
+    func_8002D9AC_2E5AC(&dir);
+    D_8010B2C0_1B4950_SkyPilots += speed * dir.x;
+    D_8010B2C0_1B4950_SkyPilots += speed * dir.y;
+    D_8010B2C8_1B4958_SkyPilots += speed * dir.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_801044D4_1ADB64_SkyPilots);
 
@@ -107,13 +124,80 @@ void func_8010608C_1AF71C_SkyPilots(s16 index, s16 time) {
     func_8008225C_82E5C(grp, 6, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_80106384_1AFA14_SkyPilots);
+void func_80106384_1AFA14_SkyPilots(void) {
+    void *temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_801063C4_1AFA54_SkyPilots);
+    temp_v0 = DataRead(0x43);
+    D_8010B344_1B49D4_SkyPilots = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_8010641C_1AFAAC_SkyPilots);
+void func_801063C4_1AFA54_SkyPilots(void) {
+    void *data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_801065CC_1AFC5C_SkyPilots);
+    data = DataRead(0x43);
+    D_8010B346_1B49D6_SkyPilots = SprAnimRead(data);
+    DataClose(data);
+    func_8001A340_1AF40(D_8010B346_1B49D6_SkyPilots, 0.0f, 1.0f, 0.0f);
+}
+
+s16 func_8010641C_1AFAAC_SkyPilots(s32 x, s32 y) {
+    s16 grp;
+    s16 pos;
+    s16 i;
+
+    grp = D_8010B34C_1B49DC_SkyPilots[0] = SprCreate(7, 5);
+    SprAnimSet(grp, 0, D_8010B344_1B49D4_SkyPilots, 0);
+    SprAttrReset(grp, 0, 0xFFFF);
+    SprAttrSet(grp, 0, 0x8000);
+    SprPosSet(grp, 0, x - 16, y);
+    SprPrioSet(grp, 0, 1);
+    pos = 4;
+    for (i = 1; i < 7; i++) {
+        SprPrioSet(grp, i, 1);
+        SprAnimSet(grp, i, D_8010B344_1B49D4_SkyPilots, 0);
+        SprPosSet(grp, i, pos, 0);
+        SprAttrReset(grp, i, 0xFFFF);
+        SprAttrSet(grp, i, 0x8000);
+        if (i == 3) {
+            pos += 8;
+        } else {
+            pos += 12;
+        }
+        func_800824F4_830F4(grp, i, 0);
+    }
+    SprAttrReset(grp, 2, 0x8000);
+    return grp;
+}
+
+s16 func_801065CC_1AFC5C_SkyPilots(s32 x, s32 y) {
+    s16 grp;
+    s16 pos;
+    s16 i;
+
+    grp = D_8010B34E_1B49DE_SkyPilots[0] = SprCreate(7, 5);
+    SprAnimSet(grp, 0, D_8010B346_1B49D6_SkyPilots, 0);
+    SprAttrReset(grp, 0, 0xFFFF);
+    SprAttrSet(grp, 0, 0x8000);
+    SprPosSet(grp, 0, x - 16, y);
+    SprPrioSet(grp, 0, 1);
+    pos = 4;
+    for (i = 1; i < 7; i++) {
+        SprPrioSet(grp, i, 1);
+        SprAnimSet(grp, i, D_8010B346_1B49D6_SkyPilots, 0);
+        SprPosSet(grp, i, pos, 0);
+        SprAttrReset(grp, i, 0xFFFF);
+        SprAttrSet(grp, i, 0x8000);
+        if (i == 3) {
+            pos += 8;
+        } else {
+            pos += 12;
+        }
+        func_800824F4_830F4(grp, i, 0);
+    }
+    SprAttrReset(grp, 2, 0x8000);
+    return grp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_SkyPilots/1ABE90", func_8010677C_1AFE0C_SkyPilots);
 

@@ -3,14 +3,38 @@
 #include "types.h"
 
 #define ST_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
-
 #define ST_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+typedef struct CogsSlotFull84 {
+    omObjData *obj;
+    s16 unk4[10];
+    f32 unk18[10];
+    s16 unk40;
+    s16 unk42;
+    Vec unk44;
+    Vec unk50;
+    Vec unk5C;
+    f32 unk68;
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    Vec unk78;
+} CogsSlotFull84;
 
 void func_80109660_1FE000_RollCall(void);
 void func_80108D10_1FD6B0_RollCall(void);
 void func_80108D34_1FD6D4_RollCall(omObjData *obj);
 f32 func_80109844_1FE1E4_RollCall(f32 x);
 void func_80109994_1FE334_RollCall(Vec *from, Vec *to, Vec *out);
+void func_80102994_1F7334_RollCall(omObjData *);
+void func_80102C58_1F75F8_RollCall(omObjData *);
+void func_801031C0_1F7B60_RollCall(omObjData *obj);
+void func_8010327C_1F7C1C_RollCall(omObjData *obj);
+
+extern u16 D_8010163C_10223C[4];
+extern CogsSlotFull84 D_8010A6D0_1FF070_RollCall[];
+extern CogsSlotFull84 D_8010A760_1FF100_RollCall[];
+extern s16 D_8010A4C8_1FEE68_RollCall;
 
 void func_80102800_1F71A0_RollCall(void) {
     func_80109660_1FE000_RollCall();
@@ -22,13 +46,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102968_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102994_1F7334_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102A9C_1F743C_RollCall);
+void func_80102A9C_1F743C_RollCall(void) {
+    D_8010A6D0_1FF070_RollCall[0].obj = omAddObj(10, 1, 0, -1, func_80102994_1F7334_RollCall);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102AD8_1F7478_RollCall);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102C58_1F75F8_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102DD8_1F7778_RollCall);
+void func_80102DD8_1F7778_RollCall(void) {
+    D_8010A760_1FF100_RollCall[0].obj = omAddObj(500, 0, 0, -1, func_80102C58_1F75F8_RollCall);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80102E14_1F77B4_RollCall);
 
@@ -38,11 +66,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80103168_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801031C0_1F7B60_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80103238_1F7BD8_RollCall);
+void func_80103238_1F7BD8_RollCall(omObjData *obj) {
+    if (func_80069538_6A138() == 0) {
+        D_8010A4C8_1FEE68_RollCall = 60;
+        func_8006D518_6E118();
+        obj->func = func_801031C0_1F7B60_RollCall;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010327C_1F7C1C_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010331C_1F7CBC_RollCall);
+void func_8010331C_1F7CBC_RollCall(omObjData *obj) {
+    func_800691FC_69DFC(0xA, 30, 160, 28);
+    D_8010A4C8_1FEE68_RollCall = 901;
+    obj->func = func_8010327C_1F7C1C_RollCall;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80103368_1F7D08_RollCall);
 
@@ -114,7 +152,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010759C_1F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_801077EC_1FC18C_RollCall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010789C_1FC23C_RollCall);
+void func_8010789C_1FC23C_RollCall(s32 arg0) {
+    D_800F9D24_FA924[gPlayers[arg0].port] = 0;
+    D_8010163C_10223C[gPlayers[arg0].port] = 0;
+    D_800F870C_F930C[gPlayers[arg0].port] = 0;
+    D_800FDC94_FE894[gPlayers[arg0].port] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_8010791C_1FC2BC_RollCall);
 
@@ -155,7 +198,14 @@ void func_80108D34_1FD6D4_RollCall(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108D6C_1FD70C_RollCall);
+void func_80108D6C_1FD70C_RollCall(omObjData *obj) {
+    if (D_801011FC_101DFC == 1) {
+        InitFadeOut(0, 20);
+        obj->func = func_80108D34_1FD6D4_RollCall;
+        func_800794A8_7A0A8(40);
+        func_80079614_7A214(40);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_RollCall/1F71A0", func_80108DC4_1FD764_RollCall);
 

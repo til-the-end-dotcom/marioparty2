@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types.h"
+#include "game/mgplayer.h"
 
 typedef struct LogJamCamSave {
     /* 0x00 */ Vec center;
@@ -9,27 +10,43 @@ typedef struct LogJamCamSave {
     /* 0x20 */ f32 unk20;
 } LogJamCamSave;
 
-extern LogJamCamSave D_8010AFC0_26FF70_LooneyLumberjacks[];
-extern s32 D_8010B008_26FFB8_LooneyLumberjacks;
-extern s32 D_8010B00C_26FFBC_LooneyLumberjacks;
+typedef union RockinRacewayColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} RockinRacewayColor;
 
 void func_80103054_268004_LooneyLumberjacks(void);
 void func_80103ED8_268E88_LooneyLumberjacks(s32);
 void func_801040C4_269074_LooneyLumberjacks(f32, f32, f32, f32, f32, f32, f32, s32);
 void func_8000C460_D060(void);
 void func_80106C0C_26BBBC_LooneyLumberjacks(omObjData *object);
-void func_8000C578_D178(s8 groupId);
+void func_8000C578_D178(u8 groupId);
 s32 func_80107D50_26CD00_LooneyLumberjacks(s32 arg0);
 void func_801088FC_26D8AC_LooneyLumberjacks(f32 *from, f32 *to, f32 *out, f32 t);
 f64 func_800B0D98_B1998(f64, f64);
 f32 func_801089C0_26D970_LooneyLumberjacks(f32, f32, f32);
+f32 func_8010C49C_log_jam(f32 arg0, f32 arg1, f32 arg2);
+f32 func_8010C4B4_log_jam(f32 a, f32 b, f32 c);
+void func_80103A88_268A38_LooneyLumberjacks(void);
+void func_80107CE4_26CC94_LooneyLumberjacks(omObjData *);
 
+extern LogJamCamSave D_8010AFC0_26FF70_LooneyLumberjacks[];
+extern s32 D_8010B008_26FFB8_LooneyLumberjacks;
+extern s32 D_8010B00C_26FFBC_LooneyLumberjacks;
 extern u16 D_8010163C_10223C[4];
 extern s32 D_800F8FD0_F9BD0;
 extern s32 D_8010A718_26F6C8_LooneyLumberjacks;
 extern s32 D_8010A71C_26F6CC_LooneyLumberjacks;
 extern s32 D_8010A720_26F6D0_LooneyLumberjacks;
 extern s32 D_800F8420_F9020;
+extern s32 D_8010A714_26F6C4_LooneyLumberjacks;
+extern s32 D_8010B010_26FFC0_LooneyLumberjacks;
+extern s8 D_8010AFA8_26FF58_LooneyLumberjacks[3];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80102800_2677B0_LooneyLumberjacks);
 
@@ -46,9 +63,47 @@ void func_80103054_268004_LooneyLumberjacks(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103078_268028_LooneyLumberjacks);
+void func_80103078_268028_LooneyLumberjacks(omObjData *obj) {
+    if (D_8010A714_26F6C4_LooneyLumberjacks != 0) {
+        if (D_8010A714_26F6C4_LooneyLumberjacks == 1) {
+            obj->func = (omObjFunc)func_80103054_268004_LooneyLumberjacks;
+        }
+        D_8010A714_26F6C4_LooneyLumberjacks--;
+    } else if (D_801011FC_101DFC == 1 && func_8008F618_90218() == 0) {
+        D_8010A714_26F6C4_LooneyLumberjacks = 20;
+        InitFadeOut(0, D_8010A714_26F6C4_LooneyLumberjacks);
+        func_800794A8_7A0A8(D_8010A714_26F6C4_LooneyLumberjacks);
+        func_80079614_7A214(D_8010A714_26F6C4_LooneyLumberjacks);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80103120_2680D0_LooneyLumberjacks);
+void func_80103120_2680D0_LooneyLumberjacks(void) {
+    HuCamera *cam;
+    s32 i;
+
+    D_8010274C_10334C.x = 0.0f;
+    D_8010274C_10334C.y = 251.2f;
+    D_8010274C_10334C.z = 10.2f;
+    D_800FD474_FE074.x = 318.38f;
+    D_800FD474_FE074.y = 0.0f;
+    D_800FD474_FE074.z = 0.0f;
+    D_800FA610_FB210 = 876.0f;
+    func_80103ED8_268E88_LooneyLumberjacks(0);
+    func_80103ED8_268E88_LooneyLumberjacks(1);
+    D_8010B010_26FFC0_LooneyLumberjacks = 0;
+    D_8010B00C_26FFBC_LooneyLumberjacks = 0;
+    D_8010B008_26FFB8_LooneyLumberjacks = 0;
+    omAddObj(0x1F, 0, 0, -1, func_80103A88_268A38_LooneyLumberjacks);
+    cam = D_800C9B80_CA780;
+    for (i = 1; i < D_800FDBCA_FE7CA; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 void func_8010324C_2681FC_LooneyLumberjacks(void) {
     f32 v[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
@@ -228,7 +283,21 @@ void func_801040C4_269074_LooneyLumberjacks(f32 x, f32 y, f32 z, f32 rx, f32 ry,
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_801042B4_269264_LooneyLumberjacks);
+void func_801042B4_269264_LooneyLumberjacks(s32 camIndex) {
+    HuCamera *camera = &D_800C9B80_CA780[camIndex];
+    f32 rx = D_800FD474_FE074.x;
+    f32 ry = D_800FD474_FE074.y;
+
+    camera->pos.x = D_8010274C_10334C.x + func_800B83C0_B8FC0(ry) * func_800B7890_B8490(rx) * D_800FA610_FB210;
+    camera->pos.y = D_8010274C_10334C.y + -func_800B83C0_B8FC0(rx) * D_800FA610_FB210;
+    camera->pos.z = D_8010274C_10334C.z + func_800B7890_B8490(ry) * func_800B7890_B8490(rx) * D_800FA610_FB210;
+    camera->at.x = D_8010274C_10334C.x;
+    camera->at.y = D_8010274C_10334C.y;
+    camera->at.z = D_8010274C_10334C.z;
+    camera->up.x = func_800B83C0_B8FC0(ry) * func_800B83C0_B8FC0(rx);
+    camera->up.y = func_800B7890_B8490(rx);
+    camera->up.z = func_800B7890_B8490(ry) * func_800B83C0_B8FC0(rx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80104410_2693C0_LooneyLumberjacks);
 
@@ -285,7 +354,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80107C3C_26CBEC_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80107C8C_26CC3C_LooneyLumberjacks);
+void func_80107C8C_26CC3C_LooneyLumberjacks(void) {
+    omObjData *obj = omAddObj(1, 3, 0, -1, func_80107CE4_26CC94_LooneyLumberjacks);
+
+    D_800FC7B0_FD3B0[D_800F8FE0_F9BE0++] = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80107CE4_26CC94_LooneyLumberjacks);
 
@@ -369,7 +442,15 @@ f32 func_801089C0_26D970_LooneyLumberjacks(f32 a, f32 b, f32 step) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80108B80_26DB30_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80108BA0_26DB50_LooneyLumberjacks);
+u32 func_80108BA0_26DB50_LooneyLumberjacks(omObjData *obj) {
+    RockinRacewayColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80108BF4_26DBA4_LooneyLumberjacks);
 
@@ -385,6 +466,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_8010A014_26EFC4_LooneyLumberjacks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_8010A1E4_26F194_LooneyLumberjacks);
+void func_8010A1E4_26F194_LooneyLumberjacks(s8 r, s8 g, s8 b) {
+    D_8010AFA8_26FF58_LooneyLumberjacks[0] = r;
+    D_8010AFA8_26FF58_LooneyLumberjacks[1] = g;
+    D_8010AFA8_26FF58_LooneyLumberjacks[2] = b;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_LooneyLumberjacks/2677B0", func_8010A1FC_26F1AC_LooneyLumberjacks);

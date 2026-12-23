@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types.h"
+#include "game/object.h"
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", D_8010FC50_245B30_SlotCarDerby);
 
@@ -176,7 +177,11 @@ void func_80106750_23C630_SlotCarDerby(Vec *dir, f32 *out) {
     *out = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_801067D8_23C6B8_SlotCarDerby);
+void func_801067D8_23C6B8_SlotCarDerby(HuMtx4F mtx, f32 x, f32 y, f32 z, f32 *out) {
+    *out++ = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0] + mtx[3][0];
+    *out++ = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+    *out = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2] + mtx[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80106874_23C754_SlotCarDerby);
 
@@ -206,7 +211,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80107E7
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80107F48_23DE28_SlotCarDerby);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80108D48_23EC28_SlotCarDerby);
+void func_80108D48_23EC28_SlotCarDerby(void) {
+    func_80079464_7A064();
+    func_80109140_23F020_SlotCarDerby(6);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_SlotCarDerby/2386E0", func_80108D6C_23EC4C_SlotCarDerby);
 

@@ -7,6 +7,10 @@ extern u16 D_8010C9FA_19B59A_BobsledRun[];
 
 void func_80102D4C_1918EC_BobsledRun(void);
 void func_801059F8_194598_BobsledRun(s16, s16);
+extern s16 D_8010C9F6_19B596_BobsledRun;
+extern s16 D_8010C9F8_19B598_BobsledRun;
+void func_8001A340_1AF40(s16 id, f32 r, f32 g, f32 b);
+extern u16 D_8010C9FC_19B59C_BobsledRun[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80102800_1913A0_BobsledRun);
 
@@ -97,13 +101,80 @@ void func_801059F8_194598_BobsledRun(s16 index, s16 time) {
     func_8008225C_82E5C(grp, 6, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105CF0_194890_BobsledRun);
+void func_80105CF0_194890_BobsledRun(void) {
+    void *temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105D30_1948D0_BobsledRun);
+    temp_v0 = DataRead(0x43);
+    D_8010C9F6_19B596_BobsledRun = SprAnimRead(temp_v0);
+    DataClose(temp_v0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105D88_194928_BobsledRun);
+void func_80105D30_1948D0_BobsledRun(void) {
+    void *data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_80105F38_194AD8_BobsledRun);
+    data = DataRead(0x43);
+    D_8010C9F8_19B598_BobsledRun = SprAnimRead(data);
+    DataClose(data);
+    func_8001A340_1AF40(D_8010C9F8_19B598_BobsledRun, 0.0f, 1.0f, 0.0f);
+}
+
+s16 func_80105D88_194928_BobsledRun(s32 x, s32 y) {
+    s16 grp;
+    s16 pos;
+    s16 i;
+
+    grp = D_8010C9FA_19B59A_BobsledRun[0] = SprCreate(7, 5);
+    SprAnimSet(grp, 0, D_8010C9F6_19B596_BobsledRun, 0);
+    SprAttrReset(grp, 0, 0xFFFF);
+    SprAttrSet(grp, 0, 0x8000);
+    SprPosSet(grp, 0, x - 16, y);
+    SprPrioSet(grp, 0, 1);
+    pos = 4;
+    for (i = 1; i < 7; i++) {
+        SprPrioSet(grp, i, 1);
+        SprAnimSet(grp, i, D_8010C9F6_19B596_BobsledRun, 0);
+        SprPosSet(grp, i, pos, 0);
+        SprAttrReset(grp, i, 0xFFFF);
+        SprAttrSet(grp, i, 0x8000);
+        if (i == 3) {
+            pos += 8;
+        } else {
+            pos += 12;
+        }
+        func_800824F4_830F4(grp, i, 0);
+    }
+    SprAttrReset(grp, 2, 0x8000);
+    return grp;
+}
+
+s16 func_80105F38_194AD8_BobsledRun(s32 x, s32 y) {
+    s16 grp;
+    s16 pos;
+    s16 i;
+
+    grp = D_8010C9FC_19B59C_BobsledRun[0] = SprCreate(7, 5);
+    SprAnimSet(grp, 0, D_8010C9F8_19B598_BobsledRun, 0);
+    SprAttrReset(grp, 0, 0xFFFF);
+    SprAttrSet(grp, 0, 0x8000);
+    SprPosSet(grp, 0, x - 16, y);
+    SprPrioSet(grp, 0, 1);
+    pos = 4;
+    for (i = 1; i < 7; i++) {
+        SprPrioSet(grp, i, 1);
+        SprAnimSet(grp, i, D_8010C9F8_19B598_BobsledRun, 0);
+        SprPosSet(grp, i, pos, 0);
+        SprAttrReset(grp, i, 0xFFFF);
+        SprAttrSet(grp, i, 0x8000);
+        if (i == 3) {
+            pos += 8;
+        } else {
+            pos += 12;
+        }
+        func_800824F4_830F4(grp, i, 0);
+    }
+    SprAttrReset(grp, 2, 0x8000);
+    return grp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_BobsledRun/1913A0", func_801060E8_194C88_BobsledRun);
 
