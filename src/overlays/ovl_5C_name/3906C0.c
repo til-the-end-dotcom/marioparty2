@@ -18,24 +18,6 @@ typedef struct MgmodePair {
     /* 0x02 */ u16 unk02;
 } MgmodePair;
 
-typedef struct {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04; // gid?
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA; // x center
-    /* 0x0C */ s16 unkC; // y center
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[4];
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ s16 unk1E;
-    /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[2];
-} D_800CD1DC_main_Struct;
-
 typedef struct SharksModelPose {
     /* 0x00 */ s32 file;
     /* 0x04 */ s32 attr;
@@ -73,7 +55,6 @@ extern MgmodePair *D_80112370_3A0230_name_5C;
 extern s16 D_80112376_3A0236_name_5C;
 extern s16 D_8011237A_3A023A_name_5C;
 extern s16 D_80112378_3A0238_name_5C;
-extern D_800CD1DC_main_Struct *D_800F93FC_F9FFC;
 extern s16 D_8011237C_3A023C_name_5C;
 extern s16 D_8011237E_3A023E_name_5C;
 extern u16 *D_80112384_3A0244_name_5C[3];

@@ -1,23 +1,50 @@
 #include "common.h"
 #include "game/data.h"
 #include "game/malloc.h"
+#include "game/hvq.h"
+#include "game/board.h"
 
+#define UNK_SIZE 4
+
+typedef struct InstPoly {
+    u8 count;
+    char unk01[3];
+    s16 idx[24];
+} InstPoly;
+
+typedef struct InstPos {
+    s16 x;
+    s16 y;
+    s16 z;
+} InstPos;
+
+typedef struct {
+    /* 0x00 */ f32 angle;
+} UnkAngleWork;
+
+void func_80104E98_3AE038_name_5F(s32 arg0);
 void func_80102A14_3ABBB4_name_5F(void);
 void func_80102AF0_3ABC90_name_5F(void);
 void func_801085A0_3B1740_name_5F(s32);
+void func_80105B94_3AED34_name_5F(void);
+void func_8010A2B0_3B3450_name_5F(void *ptr);
+void func_80109988_3B2B28_name_5F(void *ptr);
+void func_80109A04_3B2BA4_name_5F(void *ptr);
+s16 func_80038398_38F98(HmfData *, const char *);
+void func_80104490_3AD630_name_5F(omObjData *obj);
+
 extern s16 D_80114DC4_3BDF64_name_5F;
 extern s16 D_80114F70_3BE110_name_5F;
-void func_80105B94_3AED34_name_5F(void);
 extern s16 D_80114DC0_3BDF60_name_5F;
 extern s16 D_80114DC2_3BDF62_name_5F;
 extern s16 D_80114E4A_3BDFEA_name_5F;
 extern void* D_80114E4C_3BDFEC_name_5F;
 extern void* D_80114E50_3BDFF0_name_5F;
 extern void* D_80114E54_3BDFF4_name_5F;
-#define UNK_SIZE 4
-void func_80104E98_3AE038_name_5F(s32 arg0);
-
+extern const char D_801147DC_3BD97C_name_5F[];
+// "gamen"
 extern OvlEntrypoint D_80113700_3BC8A0_name_5F;
+extern s16 D_80114E2E_3BDFCE_name_5F[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80102800_3AB9A0_name_5F);
 
@@ -92,11 +119,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80104280_3AD420
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010433C_3AD4DC_name_5F);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80104490_3AD630_name_5F);
+void func_80104490_3AD630_name_5F(omObjData *obj) {
+    UnkAngleWork *work = obj->data;
+    D_800CD1DC_main_Struct *sprite = &D_800F93FC_F9FFC[obj->work[0]];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_8010456C_3AD70C_name_5F);
+    sprite->unkA += func_800B83C0_B8FC0(work->angle) * 20.0f;
+    sprite->unkC += func_800B7890_B8490(work->angle) * 20.0f;
+    if (sprite->unkA < -100) {
+        omDelObj(obj);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80104650_3AD7F0_name_5F);
+void func_8010456C_3AD70C_name_5F(s32 arg0, s32 arg1) {
+    omObjData *obj;
+    UnkAngleWork *work;
+    D_800CD1DC_main_Struct *sprite;
+    Vec pos;
+
+    obj = omAddObj(100, 0, 0, -1, func_80104490_3AD630_name_5F);
+    obj->data = func_80027154_27D54(sizeof(UnkAngleWork), 0x7918);
+    func_800B0EF0_B1AF0(obj->data, 0, sizeof(UnkAngleWork));
+    work = obj->data;
+    sprite = &D_800F93FC_F9FFC[arg1];
+    func_800B3160_B3D60(&pos, sprite->unkA - 160, 0.0f, sprite->unkC - 120);
+    work->angle = func_800B75A8_B81A8(pos.x, pos.z);
+    obj->work[0] = arg1;
+}
+
+void func_80104650_3AD7F0_name_5F(void) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        func_8010456C_3AD70C_name_5F(i, D_80114E2E_3BDFCE_name_5F[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_801046A4_3AD844_name_5F);
 
@@ -138,7 +194,140 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80105AB8_3AEC58
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80105B94_3AED34_name_5F);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_801072C8_3B0468_name_5F);
+void func_801072C8_3B0468_name_5F(s16 model, void *decodeData, void *imageData, u8 *alphaData) {
+    HmfData *hmf;
+    u16 *pixels;
+    u8 *work;
+    u8 *tex;
+    u8 *alpha;
+    HmfModelData_Unk64_Unk60_Struct *obj;
+    Vtx *vtx;
+    Vtx *vtxStart;
+    Gfx *gfx;
+    s16 w;
+    s16 h;
+    s16 i;
+    s16 j;
+    s16 objIdx;
+    f32 x;
+    f32 y;
+    f32 minX, maxX, minY, maxY;
+    f32 lminX, lmaxX, lminY, lmaxY;
+    f32 rangeX, rangeY;
+    s16 uls, lrs, ult, lrt;
+    s16 vi;
+    f32 ox, oy;
+    u16 c;
+
+    w = 0x80;
+    h = 0x60;
+    hmf = D_800FC834_FD434[model].hmf;
+    pixels = HuMemMemoryAllocPerm(0x6000);
+    func_80096C10_97810(0xFF);
+    func_80096708_97308(decodeData);
+    work = HuMemMemoryAllocPerm(0xC00);
+    func_80096188_96D88(imageData, pixels, 0x80, work);
+    HuMemMemoryFreePerm(work);
+    tex = func_80027154_27D54(0xC000, hmf->unk0E);
+    alphaData += (alphaData[10] << 16) + alphaData[11];
+    y = 0.0f;
+    i = 0;
+    for (; y < h; y += 1.0f) {
+        for (x = 0.0f; x < w; x += 1.0f) {
+            c = pixels[i];
+            tex[i * 4 + 0] = (c >> 8) & 0xF8;
+            tex[i * 4 + 1] = (c >> 3) & 0xF8;
+            tex[i * 4 + 2] = (c << 2) & ~7;
+            tex[i * 4 + 3] = alphaData[i];
+            i++;
+        }
+    }
+    HuMemMemoryFreePerm(pixels);
+    objIdx = func_80038398_38F98(hmf, D_801147DC_3BD97C_name_5F);
+    obj = &hmf->unk60[objIdx];
+    vtx = func_80027154_27D54(0x500, hmf->unk0E);
+    hmf->unk3C->unk00[objIdx] = gfx = func_80027154_27D54(0x1000, hmf->unk0E);
+    obj->unk50 |= 0x10000;
+    gDPSetCombineLERP(gfx++, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0);
+    gDPSetRenderMode(gfx++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+    gSPClearGeometryMode(gfx++, G_LIGHTING);
+    gDPSetTextureFilter(gfx++, G_TF_BILERP);
+    gSPTexture(gfx++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+    maxX = maxY = -100000.0f;
+    minX = minY = 100000.0f;
+    for (i = 0; i < obj->unk22; i++) {
+        for (j = 0; j < ((InstPoly *)obj->unk54)[i].count; j++) {
+            vi = ((InstPoly *)obj->unk54)[i].idx[j];
+            if (((InstPos *)hmf->unk50)[((InstPoly *)obj->unk54)[i].idx[j]].x < minX) {
+                minX = ((InstPos *)hmf->unk50)[vi].x;
+            }
+            if (maxX < ((InstPos *)hmf->unk50)[vi].x) {
+                maxX = ((InstPos *)hmf->unk50)[vi].x;
+            }
+            if (((InstPos *)hmf->unk50)[vi].y < minY) {
+                minY = ((InstPos *)hmf->unk50)[vi].y;
+            }
+            if (maxY < ((InstPos *)hmf->unk50)[vi].y) {
+                maxY = ((InstPos *)hmf->unk50)[vi].y;
+            }
+        }
+    }
+    rangeX = maxX - minX;
+    rangeY = maxY - minY;
+    ox = minX;
+    oy = minY;
+    for (i = 0; i < obj->unk22; i++) {
+        vtxStart = vtx;
+        maxX = maxY = -100000.0f;
+        minX = minY = 100000.0f;
+        for (j = 0; j < ((InstPoly *)obj->unk54)[i].count; j++) {
+            vi = ((InstPoly *)obj->unk54)[i].idx[j];
+            x = vtx->v.ob[0] = ((InstPos *)hmf->unk50)[vi].x;
+            y = vtx->v.ob[1] = ((InstPos *)hmf->unk50)[vi].y;
+            vtx->v.ob[2] = ((InstPos *)hmf->unk50)[vi].z;
+            if (x < minX) {
+                minX = x;
+            }
+            if (maxX < x) {
+                maxX = x;
+            }
+            if (y < minY) {
+                minY = y;
+            }
+            if (maxY < y) {
+                maxY = y;
+            }
+            vtx->n.n[0] = vtx->n.n[1] = vtx->n.n[2] = -1;
+            x = w - w * ((-x - ox) / rangeX);
+            y = h * ((-y - oy) / rangeY);
+            vtx->v.tc[0] = x * 32.0f;
+            vtx->v.tc[1] = y * 32.0f;
+            vtx->v.cn[3] = 0xFF;
+            vtx++;
+        }
+        minX = (minX - ox) / rangeX * w;
+        maxX = (maxX - ox) / rangeX * w;
+        minY = h - (minY - oy) / rangeY * h;
+        if (minY == h) {
+            minY = h - 0.1f;
+        }
+        maxY = h - (maxY - oy) / rangeY * h;
+        ult = maxY;
+        lrt = minY;
+        lrs = maxX;
+        uls = minX;
+        gDPSetTextureLUT(gfx++, G_TT_NONE);
+        gDPLoadTextureTile(gfx++, tex, G_IM_FMT_RGBA, G_IM_SIZ_32b, w, h, uls, ult, lrs, lrt, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gSPVertex(gfx++, vtxStart, ((InstPoly *)obj->unk54)[i].count, 0);
+        if (((InstPoly *)obj->unk54)[i].count == 3) {
+            gSP1Triangle(gfx++, 0, 1, 2, 0);
+        } else {
+            gSP1Quadrangle(gfx++, 0, 1, 2, 3, 0);
+        }
+    }
+    gSPEndDisplayList(gfx++);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80107C84_3B0E24_name_5F);
 

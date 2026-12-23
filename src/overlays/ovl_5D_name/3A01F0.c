@@ -5,7 +5,6 @@
 #define MG_ROT_X(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * func_800B7890_B8490(a)) + (vy) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) - (z) * func_800B83C0_B8FC0(a)) + (vz) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) + (y) * func_800B83C0_B8FC0(a)))
 #define MG_ROT_Y(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) + (z) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * func_800B7890_B8490(a)) + (vz) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) - (x) * func_800B83C0_B8FC0(a)))
 #define MG_ROT_Z(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) - (y) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) + (x) * func_800B83C0_B8FC0(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * func_800B7890_B8490(a)))
-
 typedef struct SharksPathPoint {
     /* 0x00 */ Vec pos;
     /* 0x0C */ Vec rot;
@@ -17,24 +16,6 @@ typedef struct MgmodePair {
     /* 0x02 */ u16 unk02;
 } MgmodePair;
 
-typedef struct {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04; // gid?
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA; // x center
-    /* 0x0C */ s16 unkC; // y center
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[4];
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ s16 unk1E;
-    /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[2];
-} D_800CD1DC_main_Struct;
-
 typedef struct SharksModelPose {
     /* 0x00 */ s32 file;
     /* 0x04 */ s32 attr;
@@ -44,17 +25,6 @@ typedef struct SharksModelPose {
     /* 0x10 */ Vec rot;
     /* 0x1C */ Vec scale;
 } SharksModelPose;
-
-void func_8001A6BC_1B2BC(u16, s16);
-void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
-void func_80025884_26484(f32 (*)[4], f32, f32, f32);
-void func_80025830_26430(f32 (*)[4], f32, f32, f32);
-void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
-void func_8010A230_3A7C20_name_5D(SharksModelPose *poses, s16 index, s16 model);
-s16 func_80029E14_2AA14(s16);
-void func_80107FE4_3A59D4_name_5D(omObjData *);
-void func_80109398_3A6D88_name_5D(void);
-void func_80104224_3A1C14_name_5D(void *ptr);
 
 extern s16 D_8010CC8C_3AA67C_name_5D;
 extern s16 D_8010CC8E_3AA67E_name_5D;
@@ -68,7 +38,6 @@ extern MgmodePair *D_8010CCA0_3AA690_name_5D;
 extern s16 D_8010CCA6_3AA696_name_5D;
 extern s16 D_8010CCAA_3AA69A_name_5D;
 extern s16 D_8010CCA8_3AA698_name_5D;
-extern D_800CD1DC_main_Struct *D_800F93FC_F9FFC;
 extern s16 D_8010CCAE_3AA69E_name_5D;
 extern void *D_8010CCC0_3AA6B0_name_5D;
 extern s16 D_8010CCAC_3AA69C_name_5D;
@@ -99,6 +68,17 @@ extern s16 D_8010CE28_3AA818_name_5D;
 extern s16 D_8010CDF4_3AA7E4_name_5D;
 extern s16 D_8010CDB8_3AA7A8_name_5D;
 extern s16 D_8010CC4E_3AA63E_name_5D;
+
+void func_8001A6BC_1B2BC(u16, s16);
+void func_800B1F50_B2B50(f32 (*)[4], f32, f32, f32);
+void func_80025884_26484(f32 (*)[4], f32, f32, f32);
+void func_80025830_26430(f32 (*)[4], f32, f32, f32);
+void func_80025BA4_267A4(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_8010A230_3A7C20_name_5D(SharksModelPose *poses, s16 index, s16 model);
+s16 func_80029E14_2AA14(s16);
+void func_80107FE4_3A59D4_name_5D(omObjData *);
+void func_80109398_3A6D88_name_5D(void);
+void func_80104224_3A1C14_name_5D(void *ptr);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5D_name/3A01F0", func_80102800_3A01F0_name_5D);
 

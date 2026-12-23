@@ -1,11 +1,27 @@
 #include "common.h"
+#include "game/board.h"
+
 extern s32 D_80108CF0_325330_name_4A;
+
+void func_80050E1C_51A1C(void);
+void func_80050AE0_516E0(void);
+void func_801061C4_322804_name_4A(omObjData *obj);
+void func_80069764_6A364(s16 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80102800_31EE40_name_4A);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_8010298C_31EFCC_name_4A);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80102BC0_31F200_name_4A);
+void func_80102BC0_31F200_name_4A(omObjData *obj) {
+    if (D_801011FC_101DFC != 0) {
+        func_80050E1C_51A1C();
+        func_80050AE0_516E0();
+        func_80059400_5A000();
+        func_80069770_6A370();
+        func_8008CE5C_8DA5C();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80102C14_31F254_name_4A);
 
@@ -21,11 +37,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80105DB8_3223F8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_801060F0_322730_name_4A);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80106188_3227C8_name_4A);
+void func_80106188_3227C8_name_4A(void) {
+    omAddObj(0x10, 0, 0, -1, func_801061C4_322804_name_4A);
+    func_80069764_6A364(60);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_801061C4_322804_name_4A);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_8010621C_32285C_name_4A);
+void func_8010621C_32285C_name_4A(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        func_80050E1C_51A1C();
+        func_80050AE0_516E0();
+        func_80059400_5A000();
+        func_80069770_6A370();
+        func_8008CE5C_8DA5C();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4A_name/31EE40", func_80106270_3228B0_name_4A);
 

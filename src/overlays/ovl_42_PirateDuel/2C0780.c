@@ -1,11 +1,27 @@
 #include "common.h"
+#include "game/board.h"
+
 extern s32 D_80109DE8_2C7D68_PirateDuel;
+
+void func_80069764_6A364(s16 arg0);
+void func_801055E8_2C3568_PirateDuel(omObjData *obj);
+void func_80050E1C_51A1C(void);
+void func_80050AE0_516E0(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80102800_2C0780_PirateDuel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_8010298C_2C090C_PirateDuel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80102BC0_2C0B40_PirateDuel);
+void func_80102BC0_2C0B40_PirateDuel(omObjData *obj) {
+    if (D_801011FC_101DFC != 0) {
+        func_80050E1C_51A1C();
+        func_80050AE0_516E0();
+        func_80059400_5A000();
+        func_80069770_6A370();
+        func_8008CE5C_8DA5C();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80102C14_2C0B94_PirateDuel);
 
@@ -21,11 +37,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_801051DC_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80105514_2C3494_PirateDuel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_801055AC_2C352C_PirateDuel);
+void func_801055AC_2C352C_PirateDuel(void) {
+    func_80069764_6A364(60);
+    omAddObj(0x10, 0, 0, -1, func_801055E8_2C3568_PirateDuel);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_801055E8_2C3568_PirateDuel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80105640_2C35C0_PirateDuel);
+void func_80105640_2C35C0_PirateDuel(omObjData *obj) {
+    if (func_8008F618_90218() == 0) {
+        func_80050E1C_51A1C();
+        func_80050AE0_516E0();
+        func_80059400_5A000();
+        func_80069770_6A370();
+        func_8008CE5C_8DA5C();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_PirateDuel/2C0780", func_80105694_2C3614_PirateDuel);
 

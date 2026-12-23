@@ -4,7 +4,6 @@
 #define MG_ROT_X(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * func_800B7890_B8490(a)) + (vy) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) - (z) * func_800B83C0_B8FC0(a)) + (vz) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) + (y) * func_800B83C0_B8FC0(a)))
 #define MG_ROT_Y(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (y) * (1.0f - func_800B7890_B8490(a)) + (z) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * func_800B7890_B8490(a)) + (vz) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) - (x) * func_800B83C0_B8FC0(a)))
 #define MG_ROT_Z(x,y,z,a,vx,vy,vz) ((vx) * ((x) * (z) * (1.0f - func_800B7890_B8490(a)) - (y) * func_800B83C0_B8FC0(a)) + (vy) * ((y) * (z) * (1.0f - func_800B7890_B8490(a)) + (x) * func_800B83C0_B8FC0(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * func_800B7890_B8490(a)))
-
 typedef struct SharksPathPoint {
     /* 0x00 */ Vec pos;
     /* 0x0C */ Vec rot;
@@ -15,35 +14,6 @@ typedef struct MgmodePair {
     /* 0x00 */ u16 unk00;
     /* 0x02 */ u16 unk02;
 } MgmodePair;
-
-typedef struct {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04; // gid?
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA; // x center
-    /* 0x0C */ s16 unkC; // y center
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[4];
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ s16 unk1E;
-    /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[2];
-} D_800CD1DC_main_Struct;
-
-void func_80104B90_3AB7F0_name_5E(void);
-void func_8001A6BC_1B2BC(u16, s16);
-void func_801041E4_3AAE44_name_5E(void);
-void func_80103174_3A9DD4_name_5E(void);
-s16 func_80104964_3AB5C4_name_5E(void);
-void func_80104A5C_3AB6BC_name_5E(s16 arg0);
-void func_80103A1C_3AA67C_name_5E(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
-void func_80103C7C_3AA8DC_name_5E(void);
-void func_8010331C_3A9F7C_name_5E(u8 *str);
-void func_80103E98_3AAAF8_name_5E(omObjData *obj);
 
 extern s16 D_80104D9E_3AB9FE_name_5E;
 extern s16 D_80104DA0_3ABA00_name_5E;
@@ -60,7 +30,6 @@ extern MgmodePair *D_80104DB0_3ABA10_name_5E;
 extern s16 D_80104DB6_3ABA16_name_5E;
 extern s16 D_80104DBA_3ABA1A_name_5E;
 extern s16 D_80104DB8_3ABA18_name_5E;
-extern D_800CD1DC_main_Struct *D_800F93FC_F9FFC;
 extern s16 D_80104DBE_3ABA1E_name_5E;
 extern void *D_80104DD0_3ABA30_name_5E;
 extern s16 D_80104DBC_3ABA1C_name_5E;
@@ -81,6 +50,18 @@ extern u16 D_8010163C_10223C[];
 extern s16 D_80104DF4_3ABA54_name_5E;
 extern u16 D_80104C70_3AB8D0_name_5E;
 extern s16 D_80104C72_3AB8D2_name_5E;
+extern s16 D_80104D90_3AB9F0_name_5E;
+
+void func_80104B90_3AB7F0_name_5E(void);
+void func_8001A6BC_1B2BC(u16, s16);
+void func_801041E4_3AAE44_name_5E(void);
+void func_80103174_3A9DD4_name_5E(void);
+s16 func_80104964_3AB5C4_name_5E(void);
+void func_80104A5C_3AB6BC_name_5E(s16 arg0);
+void func_80103A1C_3AA67C_name_5E(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
+void func_80103C7C_3AA8DC_name_5E(void);
+void func_8010331C_3A9F7C_name_5E(u8 *str);
+void func_80103E98_3AAAF8_name_5E(omObjData *obj);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80102800_3A9460_name_5E);
 
@@ -198,7 +179,67 @@ void func_80103A1C_3AA67C_name_5E(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     D_80104D8E_3AB9EE_name_5E = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5E_name/3A9460", func_80103A4C_3AA6AC_name_5E);
+void func_80103A4C_3AA6AC_name_5E(void) {
+    s8 cur = 0;
+    s16 active = 0;
+    u16 spr1;
+    u16 spr2;
+    s16 alpha;
+    s16 prev;
+    s16 delta;
+    s16 id1;
+    s16 id2;
+
+    D_80104D90_3AB9F0_name_5E = 0;
+    D_80104D8E_3AB9EE_name_5E = 0;
+    id1 = func_8001A2F8_1AEF8(0x900C7);
+    id2 = func_8001A2F8_1AEF8(0x900C8);
+    spr1 = func_8001AAAC_1B6AC(id1, 0, 1);
+    spr2 = func_8001AAAC_1B6AC(id2, 0, 1);
+    func_8001A788_1B388(spr1, 0x4800);
+    func_8001A788_1B388(spr2, 0x4800);
+    espPosSet(spr1, 160, 120);
+    espPosSet(spr2, 160, 120);
+    espDispOff(spr1);
+    espDispOff(spr2);
+    alpha = 0;
+    delta = 0;
+    while (1) {
+        HuPrcVSleep();
+        if (cur != D_80104D90_3AB9F0_name_5E) {
+            cur = D_80104D90_3AB9F0_name_5E;
+            active = 1;
+            delta = (D_80104D90_3AB9F0_name_5E != 0) ? 63 : -63;
+        }
+        if (active) {
+            prev = alpha;
+            alpha += delta;
+            if (alpha >= 255) {
+                active = 0;
+                alpha = 255;
+            } else if (alpha <= 0) {
+                active = 0;
+                alpha = 0;
+            }
+            if (alpha != 0) {
+                if (prev == 0) {
+                    espDispOn(spr1);
+                    espDispOn(spr2);
+                }
+                func_8001A6BC_1B2BC(spr1, alpha);
+                func_8001A6BC_1B2BC(spr2, alpha);
+            } else {
+                espDispOff(spr1);
+                espDispOff(spr2);
+            }
+        }
+        if (D_80104D8E_3AB9EE_name_5E != 0) {
+            espPosSet(spr1, D_80104D9E_3AB9FE_name_5E, D_80104DA2_3ABA02_name_5E);
+            espPosSet(spr2, D_80104DA0_3ABA00_name_5E, D_80104DA4_3ABA04_name_5E);
+            D_80104D8E_3AB9EE_name_5E = 0;
+        }
+    }
+}
 
 void func_80103C7C_3AA8DC_name_5E(void) {
     s16 type = D_800CAD90[D_80104D96_3AB9F6_name_5E].type;
