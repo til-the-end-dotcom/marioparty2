@@ -8,6 +8,17 @@ void func_80103DB8_36C9D8_name_56(void);
 extern u16 D_80103EC0_36CAE0_name_56;
 extern Vec D_80104E80_36DAA0_name_56;
 
+typedef struct CharMotion {
+    /* 0x00 */ s32 current;
+    /* 0x04 */ s32 previous;
+} CharMotion;
+
+extern s16 D_80103EC4_36CAE4_name_56[];
+extern s16 D_80104214_36CE34_name_56;
+extern s16 D_80104218_36CE38_name_56;
+extern s32 D_80104E90_36DAB0_name_56[][3];
+extern CharMotion D_80104ED8_36DAF8_name_56[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80102800_36B420_name_56);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80102954_36B574_name_56);
@@ -434,7 +445,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80102A8C_36B6AC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_801034E4_36C104_name_56);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80103778_36C398_name_56);
+void func_80103778_36C398_name_56(s16 arg0) {
+    void *data;
+    s16 i;
+
+    for (i = 0; i < 6; i++) {
+        if (D_80104ED8_36DAF8_name_56[i].previous != -1) {
+            func_80039018_39C18(D_80104ED8_36DAF8_name_56[i].previous);
+        }
+        D_80104ED8_36DAF8_name_56[i].previous = D_80104ED8_36DAF8_name_56[i].current;
+        data = DataReadTemp((D_80103EC4_36CAE4_name_56[i] << 16) | arg0);
+        D_80104ED8_36DAF8_name_56[i].current = func_8002C8B8_2D4B8(data, 0);
+        DataCloseTemp(data);
+    }
+    func_80029BF0_2A7F0(D_80104E90_36DAB0_name_56[D_80104214_36CE34_name_56][D_80104218_36CE38_name_56], D_80104ED8_36DAF8_name_56[D_80104214_36CE34_name_56].current, 0, 10, 2);
+}
 
 void func_801038D4_36C4F4_name_56(omObjData *obj) {
     f32 rx;
@@ -497,7 +522,14 @@ void func_801038D4_36C4F4_name_56(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_56_name/36B420", func_80103DB8_36C9D8_name_56);
+void func_80103DB8_36C9D8_name_56(void) {
+    D_80104E80_36DAA0_name_56.x = D_80104E80_36DAA0_name_56.y = D_80104E80_36DAA0_name_56.z = 0.0f;
+    D_800FD474_FE074.x = D_800FD474_FE074.y = D_800FD474_FE074.z = 0.0f;
+    D_800FA610_FB210 = 400.0f;
+    D_8010274C_10334C.x = D_8010274C_10334C.z = 0.0f;
+    D_8010274C_10334C.y = 64.0f;
+    D_800C9B80_CA780->fov = 45.0f;
+}
 
 void func_80103E34_36CA54_name_56(omObjData *obj) {
     if (D_80103EC0_36CAE0_name_56 != 0 || D_801011FC_101DFC != 0) {

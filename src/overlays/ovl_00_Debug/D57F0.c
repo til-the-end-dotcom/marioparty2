@@ -34,10 +34,6 @@ typedef struct UnkDebug3 {
     s16 unk_02;
 } UnkDebug3;
 
-typedef struct UnkDebug4 {
-    s16 unk_00;
-    s16 unk_02;
-} UnkDebug4;
 typedef struct DebugOverlayData {
     u8 unk0;
     u8 overlayID;
@@ -123,7 +119,7 @@ extern s32 D_801069EC_D99DC_Debug;
 extern s32 D_801069F0_D99E0_Debug;
 extern u8 D_800CD40E;
 extern u16 D_8010163C_10223C[];
-extern UnkDebug4 D_80106934_D9924_Debug[];
+extern u16 D_80106934_D9924_Debug[][2];
 extern s32 D_801069CC_D99BC_Debug[];
 extern u8 D_801069D8_D99C8_Debug;
 extern s16 D_801072B2_DA2A2_Debug;
@@ -460,89 +456,6 @@ void func_80103594_D6584_Debug(omObjData* arg0) {
     arg0->func = &func_80103838_D6828_Debug;
 }
 
-#ifdef NON_MATCHING
-void func_80103838_D6828_Debug(omObjData* arg0) {
-    UnkDebug4* var_v1;
-    DebugOverlayData* var_s1;
-    s32 i;
-
-    rand8();
-    var_s1 = &debug_ovl_table[D_801072A0_DA290_Debug * ROWS];
-    for (i = 0; i < ROWS; i++, var_s1++) {
-        sprintf(D_80101080_101C80, var_s1->name);
-        func_800A5610_A6210(D_80101080_101C80);
-        
-        if (debug_ovl_table[(D_801072A0_DA290_Debug * ROWS) + i].unk0 == 0) {
-            var_v1 = &D_80106934_D9924_Debug[0];
-        } else {
-            var_v1 = &D_80106934_D9924_Debug[1];
-        }
-        
-        if (D_801072A2_DA292_Debug == i) {
-            func_80105B5C_D8B4C_Debug(0x40, (i + 0xA) * 9, D_80101080_101C80, var_v1->unk_02, var_v1->unk_00);
-        } else {
-            func_80105B5C_D8B4C_Debug(0x40, (i + 0xA) * 9, D_80101080_101C80, var_v1->unk_00, 0);
-        }
-    }
-
-    sprintf(D_80101080_101C80, "PAGE:%d/%d", D_801072A0_DA290_Debug + 1, 7);
-    func_80105B5C_D8B4C_Debug(0x80U, 0x40U, D_80101080_101C80, 0xFU, 7U);
-    sprintf(D_80101080_101C80, "MODE:%s", D_801069CC_D99BC_Debug[D_800CD40E]);
-    func_80105B5C_D8B4C_Debug(0x80U, 0x48U, D_80101080_101C80, 0xEU, 6U);
-    espPosSet(D_80107406_DA3F6_Debug, 0x3C, (s16) (((D_801072A2_DA292_Debug + 0xB) * 9) - 1));
-    for (i = 0; i < 4; i++) {
-        if (HuGetPadInserted(i) != 0) {
-            if ((D_80107470_DA460_Debug[i] & 0x90) && (debug_ovl_table[(D_801072A0_DA290_Debug * ROWS) + D_801072A2_DA292_Debug].unk0 == 0)) {
-                if (D_801069D8_D99C8_Debug == 0) {
-                    omAddObj(2, 0U, 0U, -1, &func_80104FA4_D7F94_Debug);
-                    D_801069D8_D99C8_Debug = 1;
-                    espDispOff(D_80107406_DA3F6_Debug);
-                    arg0->func = &func_80104ADC_D7ACC_Debug;
-                    func_80105964_D8954_Debug(1);
-                }
-            } else {
-                if (D_80107470_DA460_Debug[i] & 1) {
-                    func_801059B0_D89A0_Debug(-1);
-                    func_80105BDC_D8BCC_Debug();
-                    func_80105964_D8954_Debug(0);
-                } else if (D_80107470_DA460_Debug[i] & 2) {
-                    func_801059B0_D89A0_Debug(1);
-                    func_80105BDC_D8BCC_Debug();
-                    func_80105964_D8954_Debug(0);                    
-                }
-                else {
-                    if (D_80107470_DA460_Debug[i] & 4) {
-                        func_80105A2C_D8A1C_Debug(-1);
-                        func_80105BDC_D8BCC_Debug();
-                        func_80105964_D8954_Debug(4);
-                    } else if (D_80107470_DA460_Debug[i] & 8) {
-                        func_80105A2C_D8A1C_Debug(1);
-                        func_80105BDC_D8BCC_Debug();
-                        func_80105964_D8954_Debug(4);                        
-                    } else {
-                        if (D_80107470_DA460_Debug[i] & 0x40) {
-                            D_801072B2_DA2A2_Debug = 0;
-                            D_801072B4_DA2A4_Debug = 0;
-                            D_801072B6_DA2A6_Debug = 0;
-                            arg0->func = &func_80103E50_D6E40_Debug;
-                        }
-                        else if (D_8010163C_10223C[i] & 0x10) {
-                            if (++D_800CD40E >= 3U) {
-                                D_800CD40E = 0;
-                            }
-                        } else {
-                            if (D_80107470_DA460_Debug[i] & 0x20) {
-                                espDispOff(D_80107406_DA3F6_Debug);
-                                arg0->func = &func_80103C4C_D6C3C_Debug;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } 
-}
-#else
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A00_D99F0_Debug);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_80106A0C_D99FC_Debug);
@@ -771,8 +684,83 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071E8_DA1D8_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", D_801071F0_DA1E0_Debug);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_00_Debug/D57F0", func_80103838_D6828_Debug);
-#endif
+void func_80103838_D6828_Debug(omObjData* arg0) {
+    u16* colors;
+    DebugOverlayData* var_s1;
+    s32 i;
+    s32 x;
+
+    rand8();
+    var_s1 = &debug_ovl_table[D_801072A0_DA290_Debug * ROWS];
+    for (i = 0; i < ROWS; i++, var_s1++) {
+        sprintf(D_80101080_101C80, var_s1->name);
+        x = func_800A5610_A6210(D_80101080_101C80); // the length is not used
+        x = 0x40;
+        colors = (debug_ovl_table[(D_801072A0_DA290_Debug * ROWS) + i].unk0 == 0) ? D_80106934_D9924_Debug[0] : D_80106934_D9924_Debug[1];
+        if (D_801072A2_DA292_Debug == i) {
+            func_80105B5C_D8B4C_Debug(x, (i + 0xA) * 9, D_80101080_101C80, colors[1], colors[0]);
+        } else {
+            func_80105B5C_D8B4C_Debug(x, (i + 0xA) * 9, D_80101080_101C80, colors[0], 0);
+        }
+    }
+
+    sprintf(D_80101080_101C80, "PAGE:%d/%d", D_801072A0_DA290_Debug + 1, 7);
+    func_80105B5C_D8B4C_Debug(0x80U, 0x40U, D_80101080_101C80, 0xFU, 7U);
+    sprintf(D_80101080_101C80, "MODE:%s", D_801069CC_D99BC_Debug[D_800CD40E]);
+    func_80105B5C_D8B4C_Debug(0x80U, 0x48U, D_80101080_101C80, 0xEU, 6U);
+    espPosSet(D_80107406_DA3F6_Debug, 0x3C, (s16) (((D_801072A2_DA292_Debug + 0xB) * 9) - 1));
+    for (i = 0; i < 4; i++) {
+        if (HuGetPadInserted(i) != 0) {
+            if ((D_80107470_DA460_Debug[i] & 0x90) && (debug_ovl_table[(D_801072A0_DA290_Debug * ROWS) + D_801072A2_DA292_Debug].unk0 == 0)) {
+                if (D_801069D8_D99C8_Debug == 0) {
+                    omAddObj(2, 0U, 0U, -1, &func_80104FA4_D7F94_Debug);
+                    D_801069D8_D99C8_Debug = 1;
+                    espDispOff(D_80107406_DA3F6_Debug);
+                    arg0->func = &func_80104ADC_D7ACC_Debug;
+                    func_80105964_D8954_Debug(1);
+                }
+            } else {
+                if (D_80107470_DA460_Debug[i] & 1) {
+                    func_801059B0_D89A0_Debug(-1);
+                    func_80105BDC_D8BCC_Debug();
+                    func_80105964_D8954_Debug(0);
+                } else if (D_80107470_DA460_Debug[i] & 2) {
+                    func_801059B0_D89A0_Debug(1);
+                    func_80105BDC_D8BCC_Debug();
+                    func_80105964_D8954_Debug(0);                    
+                }
+                else {
+                    if (D_80107470_DA460_Debug[i] & 4) {
+                        func_80105A2C_D8A1C_Debug(-1);
+                        func_80105BDC_D8BCC_Debug();
+                        func_80105964_D8954_Debug(4);
+                    } else if (D_80107470_DA460_Debug[i] & 8) {
+                        func_80105A2C_D8A1C_Debug(1);
+                        func_80105BDC_D8BCC_Debug();
+                        func_80105964_D8954_Debug(4);                        
+                    } else {
+                        if (D_80107470_DA460_Debug[i] & 0x40) {
+                            D_801072B2_DA2A2_Debug = 0;
+                            D_801072B4_DA2A4_Debug = 0;
+                            D_801072B6_DA2A6_Debug = 0;
+                            arg0->func = &func_80103E50_D6E40_Debug;
+                        }
+                        else if (D_8010163C_10223C[i] & 0x10) {
+                            if (++D_800CD40E >= 3U) {
+                                D_800CD40E = 0;
+                            }
+                        } else {
+                            if (D_80107470_DA460_Debug[i] & 0x20) {
+                                espDispOff(D_80107406_DA3F6_Debug);
+                                arg0->func = &func_80103C4C_D6C3C_Debug;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } 
+}
 
 void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
     s32 i;

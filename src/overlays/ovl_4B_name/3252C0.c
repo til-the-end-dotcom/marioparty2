@@ -7,6 +7,10 @@ void func_80102C6C_32572C_name_4B(s16 arg0);
 extern Object *D_80103108_325BC8_name_4B;
 extern Object *D_80103110_325BD0_name_4B[];
 
+void func_801029BC_32547C_name_4B(void);
+void func_80102A2C_3254EC_name_4B(void);
+void func_80102D64_325824_name_4B(void);
+
 void func_80102830_3252F0_name_4B(void) {
     GwSystem.current_board_index = 6;
     _SetFlag(13);
@@ -16,7 +20,15 @@ void func_80102830_3252F0_name_4B(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102874_325334_name_4B);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_801028DC_32539C_name_4B);
+void func_801028DC_32539C_name_4B(void) {
+    omInitObjMan(160, 80);
+    func_80026DAC_279AC(1, 100, 100, 100);
+    func_80026DAC_279AC(2, 200, 200, 200);
+    func_80062E10_63A10(43, 70, 45, 0);
+    func_801029BC_32547C_name_4B();
+    func_80102A2C_3254EC_name_4B();
+    func_80102D64_325824_name_4B();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_4B_name/3252C0", func_80102950_325410_name_4B);
 
