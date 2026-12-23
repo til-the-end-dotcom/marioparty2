@@ -521,7 +521,212 @@ void CalcGroupCenter(f32 a0[][2], f32 a1[][2], f32 a2[][2]) {
     a2[2][1] += a1[2][1];
 }
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprBegin);
+void SprBegin(void) {
+    f32 mtx[SPRITE_STACK_MAX][3][2];
+    f32 a[3][2];
+    f32 b[3][2];
+    s16 stack[SPRITE_STACK_MAX];
+    HuSprGrp *grp;
+    HuSprite *sprite;
+    HuSprite *parent;
+    u16 depth;
+    s16 cur;
+    s16 i;
+    f32 angle;
+
+    depth = 0;
+    for (grp = D_800F64B4_F70B4; grp != NULL; grp = grp->prev) {
+        switch ((u16)grp->unk_08) {
+            case 0:
+                for (cur = 0; cur < grp->unk_0A; cur++) {
+                    sprite = grp->members[cur];
+                    SprFinish(sprite);
+                    sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                    sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                    sprite->unk_20 = sprite->unk_58;
+                    func_80083748_84348(sprite);
+                }
+                break;
+            case 1:
+                cur = func_80080698_81298(grp);
+                for (i = 0; i < grp->unk_0A; i++) {
+                    sprite = grp->members[cur];
+                    SprFinish(sprite);
+                    if (sprite->unk_2E < 0) {
+                        sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                        sprite->unk_20 = sprite->unk_58;
+                    } else {
+                        parent = grp->members[sprite->unk_2E];
+                        sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                        sprite->unk_20 = parent->unk_20 + sprite->unk_58;
+                    }
+                    func_80083748_84348(sprite);
+                    if (sprite->unk_116 >= 0) {
+                        stack[depth++] = cur;
+                        cur = sprite->unk_116;
+                        depth %= SPRITE_STACK_MAX;
+                    } else {
+                        while (sprite->unk_114 < 0 && depth != 0) {
+                            cur = stack[--depth];
+                            depth %= SPRITE_STACK_MAX;
+                            sprite = grp->members[cur];
+                        }
+                        cur = sprite->unk_114;
+                    }
+                }
+                break;
+            case 2:
+                cur = func_80080698_81298(grp);
+                for (i = 0; i < grp->unk_0A; i++) {
+                    sprite = grp->members[cur];
+                    SprFinish(sprite);
+                    if (sprite->unk_2E < 0) {
+                        sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                    } else {
+                        parent = grp->members[sprite->unk_2E];
+                        sprite->unk_04 = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18 + parent->unk_04;
+                        sprite->unk_08 = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C + parent->unk_08;
+                    }
+                    sprite->unk_20 = sprite->unk_58;
+                    func_80083748_84348(sprite);
+                    if (sprite->unk_116 >= 0) {
+                        stack[depth++] = cur;
+                        cur = sprite->unk_116;
+                        depth %= SPRITE_STACK_MAX;
+                    } else {
+                        while (sprite->unk_114 < 0 && depth != 0) {
+                            cur = stack[--depth];
+                            depth %= SPRITE_STACK_MAX;
+                            sprite = grp->members[cur];
+                        }
+                        cur = sprite->unk_114;
+                    }
+                }
+                break;
+            case 3:
+                cur = func_80080698_81298(grp);
+                for (i = 0; i < grp->unk_0A; i++) {
+                    sprite = grp->members[cur];
+                    SprFinish(sprite);
+                    if (sprite->unk_2E < 0) {
+                        sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                        sprite->unk_20 = sprite->unk_58;
+                    } else {
+                        parent = grp->members[sprite->unk_2E];
+                        sprite->unk_04 = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18 + parent->unk_04;
+                        sprite->unk_08 = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C + parent->unk_08;
+                        sprite->unk_20 = parent->unk_20 + sprite->unk_58;
+                    }
+                    func_80083748_84348(sprite);
+                    if (sprite->unk_116 >= 0) {
+                        stack[depth++] = cur;
+                        cur = sprite->unk_116;
+                        depth %= SPRITE_STACK_MAX;
+                    } else {
+                        while (sprite->unk_114 < 0 && depth != 0) {
+                            cur = stack[--depth];
+                            depth %= SPRITE_STACK_MAX;
+                            sprite = grp->members[cur];
+                        }
+                        cur = sprite->unk_114;
+                    }
+                }
+                break;
+            case 4:
+                cur = func_80080698_81298(grp);
+                for (i = 0; i < grp->unk_0A; i++) {
+                    sprite = grp->members[cur];
+                    SprFinish(sprite);
+                    if (sprite->unk_2E < 0) {
+                        a[0][0] = a[1][1] = 1.0f;
+                        a[0][1] = a[1][0] = 0.0f;
+                        a[2][0] = sprite->unk_93 + sprite->unk_48;
+                        a[2][1] = sprite->unk_94 + sprite->unk_4C;
+                        sprite->unk_04 = sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_4C;
+                    } else {
+                        b[0][0] = b[1][1] = 1.0f;
+                        b[0][1] = b[1][0] = 0.0f;
+                        b[2][0] = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18;
+                        b[2][1] = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C;
+                        CalcGroupCenter(b, mtx[sprite->unk_2E], a);
+                        sprite->unk_04 = (s16)a[2][0];
+                        sprite->unk_08 = (s16)a[2][1];
+                    }
+                    sprite->unk_20 = sprite->unk_58;
+                    angle = -sprite->unk_58 * (3.141592654 / 180.0);
+                    b[0][0] = b[1][1] = cosf(angle);
+                    b[0][1] = sinf(angle);
+                    b[1][0] = -b[0][1];
+                    b[2][0] = b[2][1] = 0.0f;
+                    CalcGroupCenter(b, a, mtx[sprite->unk_00]);
+                    func_80083748_84348(sprite);
+                    if (sprite->unk_116 >= 0) {
+                        stack[depth++] = cur;
+                        cur = sprite->unk_116;
+                        depth %= SPRITE_STACK_MAX;
+                    } else {
+                        while (sprite->unk_114 < 0 && depth != 0) {
+                            cur = stack[--depth];
+                            depth %= SPRITE_STACK_MAX;
+                            sprite = grp->members[cur];
+                        }
+                        cur = sprite->unk_114;
+                    }
+                }
+                break;
+            case 5:
+                cur = func_80080698_81298(grp);
+                for (i = 0; i < grp->unk_0A; i++) {
+                    sprite = grp->members[cur];
+                    SprFinish(sprite);
+                    if (sprite->unk_2E < 0) {
+                        a[0][0] = a[1][1] = 1.0f;
+                        a[0][1] = a[1][0] = 0.0f;
+                        a[2][0] = sprite->unk_93 + sprite->unk_48;
+                        a[2][1] = sprite->unk_94 + sprite->unk_4C;
+                        sprite->unk_04 = sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_4C;
+                        sprite->unk_20 = sprite->unk_58;
+                    } else {
+                        parent = grp->members[sprite->unk_2E];
+                        b[0][0] = b[1][1] = 1.0f;
+                        b[0][1] = b[1][0] = 0.0f;
+                        b[2][0] = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18;
+                        b[2][1] = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C;
+                        CalcGroupCenter(b, mtx[sprite->unk_2E], a);
+                        sprite->unk_04 = (s16)a[2][0];
+                        sprite->unk_08 = (s16)a[2][1];
+                        sprite->unk_20 = parent->unk_20 + sprite->unk_58;
+                    }
+                    angle = -sprite->unk_58 * (3.141592654 / 180.0);
+                    b[0][0] = b[1][1] = cosf(angle);
+                    b[0][1] = sinf(angle);
+                    b[1][0] = -b[0][1];
+                    b[2][0] = b[2][1] = 0.0f;
+                    CalcGroupCenter(b, a, mtx[sprite->unk_00]);
+                    func_80083748_84348(sprite);
+                    if (sprite->unk_116 >= 0) {
+                        stack[depth++] = cur;
+                        cur = sprite->unk_116;
+                        depth %= SPRITE_STACK_MAX;
+                    } else {
+                        while (sprite->unk_114 < 0 && depth != 0) {
+                            cur = stack[--depth];
+                            depth %= SPRITE_STACK_MAX;
+                            sprite = grp->members[cur];
+                        }
+                        cur = sprite->unk_114;
+                    }
+                }
+                break;
+        }
+    }
+}
 
 void func_80081378_81F78(void) {
     if (D_800FA5F8_FB1F8[D_800FDBE0_FE7E0] != NULL) {
