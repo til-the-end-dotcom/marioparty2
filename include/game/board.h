@@ -2,6 +2,8 @@
 #define _GAME_BOARD_H
 
 #include "common.h"
+#include "math.h"
+#include "game/data.h"
 #include "game/malloc.h"
 
 typedef struct event_list_entry {
@@ -188,9 +190,6 @@ void func_8008D854_8E454(s16 winId, s16 choice);
 s32 func_80057718_58318(void);
 s16 func_8007959C_7A19C(s16 seId);
 void func_80079848_7A448(s32 seNo);
-void *DataRead(s32 dirAndFile);
-void DataClose(void *data);
-
 void func_800B31C0_B3DC0(Vec *out, Vec *a, Vec *b);
 void func_800B3200_B3E00(Vec *out, Vec *a, Vec *b);
 void func_800B3240_B3E40(Vec *out, f32 scalar, Vec *a);

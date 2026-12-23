@@ -21,26 +21,7 @@ typedef struct DlgKeyWork {
     /* 0x04 */ s16 winId;
 } DlgKeyWork;
 
-typedef struct UnkBoard4 {
-    /* 0x00 */ struct UnkBoard4 *unk_00; // TODO: is this correct?
-    /* 0x04 */ struct UnkBoard4 *unk_04; // TODO: is this correct?
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 *unk_0C;
-    /* 0x10 */ f32 *unk_10;
-    /* 0x14 */ f32 *unk_14;
-    /* 0x18 */ s16 *unk_18;
-    /* 0x1C */ s16 *unk_1C;
-} UnkBoard4;
-
-s16 SprAnimRead(void*);
-s32 SprAnimSet(s16, s16, s16, s32);
-s32 SprPosSet(s16, s16, s16, s16);
-s32 SprPrioSet(s16, s16, s32);
-s32 SprScaleSet(s16, s32, f32, f32);
 void SprAttrReset(s16, s16, u16);
-void SprAttrSet(s16, s16, u32);
-s32 _CheckFlag(s32);
 void func_8005B518_5C118(s16, s32);
 s32 func_8005C6DC_5D2DC(GW_PLAYER*, s16);
 s32 func_8005C78C_5D38C(GW_PLAYER *, s16);
@@ -88,7 +69,6 @@ extern u16 D_800CC7C4_CD3C4[22][1];
 extern s16 *D_800E1CF0_E28F0;
 extern u16 D_800F6098_F6C98[]; // unknown size
 extern u16 D_8010163C_10223C[]; // unknown size
-extern GW_PLAYER gPlayers[];
 extern s32 D_800CC5F4_CD1F4;
 extern s32 D_800CC5F0_CD1F0;
 extern omObjData *D_80101178_101D78[32];
