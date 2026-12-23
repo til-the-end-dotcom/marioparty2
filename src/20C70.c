@@ -1,8 +1,13 @@
 #include "common.h"
 
+extern u8 D_800FDBE0_FE7E0;
+extern s16 D_800FFFD6_100BD6;
+
 INCLUDE_ASM("asm/nonmatchings/20C70", func_80020070_20C70);
 
-INCLUDE_ASM("asm/nonmatchings/20C70", func_8002024C_20E4C);
+void func_8002024C_20E4C(void) {
+    D_800FFFD6_100BD6 = D_800FDBE0_FE7E0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20C70", func_80020260_20E60);
 
