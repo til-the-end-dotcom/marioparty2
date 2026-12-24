@@ -54,6 +54,12 @@ typedef struct ArcherMotionFile {
 } ArcherMotionFile;
 
 void func_8003E808_3F408(s16 arg0, f32 arg1);
+extern s16 D_80107626_186246_Archerival;
+extern u8 D_80107628_186248_Archerival;
+extern u8 D_80107629_186249_Archerival;
+extern u8 D_8010762A_18624A_Archerival;
+extern u8 D_8010762B_18624B_Archerival;
+extern s16 D_80107906_186526_Archerival;
 void func_800B1F50_B2B50(f32 *, f32, f32, f32);
 void func_8000C024_CC24(omObjData *obj, u8 index, s8 value);
 void func_80018CCC_198CC(omObjData *obj, u16 index, s32 file);
@@ -592,11 +598,219 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_80107784_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_80107790_1863B0_Archerival);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_Archerival/181420", func_801040B0_182CD0_Archerival);
+void func_801040B0_182CD0_Archerival(omObjData *obj) {
+    UnkActor *actor = D_80107920_186540_Archerival;
+    UnkActor *arrowActor = &actor[11];
+    omObjData *arrow = arrowActor->obj;
+    s16 dir = 0;
+    s16 done = FALSE;
+    s16 i;
+    u8 used;
+    u8 no;
+    f32 offset;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", D_801077B8_1863D8_Archerival);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_Archerival/181420", jtbl_801077D0_1863F0_Archerival);
+    switch (D_801078E6_186506_Archerival) {
+        case 0:
+            if (D_801078DE_1864FE_Archerival == 2) {
+                if (actor->unk2C == 0) {
+                    if ((u16)arrowActor->unk20 == 0 && (D_8010163C_10223C[gPlayers[obj->work[0]].port] & 0x8000)) {
+                        done = TRUE;
+                    } else {
+                        dir = D_800F870C_F930C[gPlayers[obj->work[0]].port];
+                    }
+                } else if ((u16)arrowActor->unk20 == 0) {
+                    done = func_80103C1C_18283C_Archerival(obj, actor, &dir, &D_80107628_186248_Archerival);
+                }
+                if (done) {
+                    func_80103CF0_182910_Archerival(obj, 2, 0, 5, 1);
+                    D_801078E6_186506_Archerival = 1;
+                } else {
+                    func_80103D7C_18299C_Archerival(obj, dir, &D_80107626_186246_Archerival);
+                }
+            } else if (D_801078DE_1864FE_Archerival == 3) {
+                func_80103CF0_182910_Archerival(obj, 0, 0, 5, 1);
+                if (_CheckFlag(12)) {
+                    D_801078E6_186506_Archerival = 9;
+                } else {
+                    D_801078E6_186506_Archerival = 7;
+                    actor->unk30[0] = (obj->trans.x <= 0.0f) ? -20 : 20;
+                }
+            }
+            break;
+        case 1:
+            if (func_80029E3C_2AA3C(obj->model[0]) == -1.0f) {
+                func_80029B80_2A780(obj->model[0], obj->motion[2]);
+                func_80029C74_2A874(obj->model[0], 0.0f);
+                D_801078E6_186506_Archerival = 2;
+                if (arrow != NULL) {
+                    func_80029EDC_2AADC(arrow->model[0], 2);
+                    func_800298A4_2A4A4(arrow->model[0], 4, 0);
+                    func_800298A4_2A4A4(arrow->model[0], 0x4000, 0x4000);
+                    func_8002C628_2D228(arrow->model[0], obj->model[0], "item_hook");
+                }
+            }
+            break;
+        case 2:
+            if (func_80029CE4_2A8E4(obj->model[0]) == 56.0f) {
+                func_8007959C_7A19C(0x1D7);
+            }
+            if (func_80029CE4_2A8E4(obj->model[0]) >= func_80029D0C_2A90C(obj->model[0])) {
+                D_801078E6_186506_Archerival = 3;
+                D_80107626_186246_Archerival = 0;
+                D_80107629_186249_Archerival = 0;
+                if (actor->unk2C != 0) {
+                    if (rand8() % 100 < 50) {
+                        D_80107628_186248_Archerival = 0;
+                    }
+                    if (gPlayers[obj->work[0]].cpu_difficulty == 0) {
+                        for (i = 0; i < 5; i++) {
+                            if (D_801078C8_1864E8_Archerival[i].no == 0) {
+                                break;
+                            }
+                        }
+                        if (i >= 2) {
+                            if (i < 3) {
+                                D_8010762A_18624A_Archerival = i;
+                            } else {
+                                D_8010762A_18624A_Archerival = 3;
+                            }
+                            D_8010762B_18624B_Archerival = 0;
+                            D_80107628_186248_Archerival = D_801078C8_1864E8_Archerival[func_801037C4_1823E4_Archerival(D_8010762A_18624A_Archerival, &D_8010762B_18624B_Archerival)].no;
+                            D_80107629_186249_Archerival = rand8() % 3;
+                        }
+                    }
+                }
+            }
+            break;
+        case 3:
+            if (D_801078DE_1864FE_Archerival != 3) {
+                if (actor->unk2C == 0) {
+                    if (D_8010163C_10223C[gPlayers[obj->work[0]].port] & 0x8000) {
+                        done = TRUE;
+                    } else {
+                        dir = D_800F870C_F930C[gPlayers[obj->work[0]].port];
+                    }
+                } else {
+                    done = func_80103C1C_18283C_Archerival(obj, actor, &dir, &D_80107628_186248_Archerival);
+                    if (done && D_80107629_186249_Archerival != 0) {
+                        used = D_8010762B_18624B_Archerival;
+                        no = func_801037C4_1823E4_Archerival(D_8010762A_18624A_Archerival, &D_8010762B_18624B_Archerival);
+                        D_8010762B_18624B_Archerival = used ^ D_8010762B_18624B_Archerival;
+                        D_80107628_186248_Archerival = D_801078C8_1864E8_Archerival[no].no;
+                        D_80107629_186249_Archerival--;
+                        done = FALSE;
+                    }
+                }
+            } else {
+                done = TRUE;
+            }
+            if (done) {
+                func_80103CF0_182910_Archerival(obj, 3, 0, 1, 1);
+                D_801078E6_186506_Archerival = 4;
+            } else {
+                func_80103D7C_18299C_Archerival(obj, dir, &D_80107626_186246_Archerival);
+            }
+            break;
+        case 4:
+            if (func_80029E3C_2AA3C(obj->model[0]) == -1.0f) {
+                func_80029B80_2A780(obj->model[0], obj->motion[3]);
+                func_80029C74_2A874(obj->model[0], 0.0f);
+                func_80079798_7A398(0x1D8, obj->work[0]);
+                if (actor->unk2C == 0) {
+                    func_80079D10_7A910(obj->work[0], 20, 0, 20);
+                }
+                D_801078E6_186506_Archerival = 5;
+                if (arrow != NULL) {
+                    func_800298A4_2A4A4(arrow->model[0], 0x4000, 0);
+                    arrowActor->unk20 = 1;
+                    arrow->trans.x = obj->trans.x + D_801078EC_18650C_Archerival;
+                    arrow->trans.y = obj->trans.y + 100.0f;
+                    arrow->trans.z = obj->trans.z;
+                    arrow->rot.y = obj->rot.y;
+                }
+            }
+            break;
+        case 5:
+            if (func_80029CE4_2A8E4(obj->model[0]) >= func_80029D0C_2A90C(obj->model[0])) {
+                func_80103CF0_182910_Archerival(obj, 0, 0, 20, 1);
+                D_801078E6_186506_Archerival = 6;
+            }
+            break;
+        case 6:
+            if (func_80029E3C_2AA3C(obj->model[0]) == -1.0f) {
+                func_80029B80_2A780(obj->model[0], obj->motion[0]);
+                func_80029C74_2A874(obj->model[0], 0.0f);
+                func_80029E80_2AA80(obj->model[0], 2, 2);
+                D_801078E6_186506_Archerival = 0;
+                D_80107626_186246_Archerival = 0;
+                D_80107628_186248_Archerival = 0;
+            }
+            break;
+        case 7:
+            if (obj->rot.y == 0.0f) {
+                done = TRUE;
+            } else {
+                obj->rot.y += actor->unk30[0];
+                if (obj->rot.y >= 360.0f || obj->rot.y <= 0.0f) {
+                    obj->rot.y = 0.0f;
+                    done = TRUE;
+                }
+            }
+            if (done && func_80029E3C_2AA3C(obj->model[0]) == -1.0f) {
+                D_801078E6_186506_Archerival = 8;
+            }
+            break;
+        case 8:
+            if (D_801078E0_186500_Archerival == 1) {
+                func_80029B80_2A780(obj->model[0], obj->motion[5]);
+                func_80029C74_2A874(obj->model[0], 0.0f);
+                func_80103704_182324_Archerival(obj, 1);
+                switch (gPlayers[obj->work[0]].character) {
+                    case 0:
+                        D_80107906_186526_Archerival = 49;
+                        break;
+                    case 1:
+                        D_80107906_186526_Archerival = 58;
+                        break;
+                    case 2:
+                        D_80107906_186526_Archerival = 53;
+                        break;
+                    case 3:
+                        D_80107906_186526_Archerival = 38;
+                        break;
+                    case 4:
+                        D_80107906_186526_Archerival = 45;
+                        break;
+                    case 5:
+                        D_80107906_186526_Archerival = 27;
+                        break;
+                }
+                PlayMusic(0x51);
+                D_801078E6_186506_Archerival = 9;
+            } else if (D_801078E0_186500_Archerival == 2) {
+                func_80029B80_2A780(obj->model[0], obj->motion[6]);
+                func_80029C74_2A874(obj->model[0], 0.0f);
+                func_80103704_182324_Archerival(obj, 2);
+                PlayMusic(0x52);
+                D_801078E6_186506_Archerival = 9;
+            }
+            break;
+        case 9:
+            if (D_801078E0_186500_Archerival == 1 && D_80107906_186526_Archerival > 0) {
+                if (--D_80107906_186526_Archerival == 0) {
+                    func_800797DC_7A3DC(0x103, obj->work[0]);
+                }
+            }
+            break;
+    }
+    if (D_801078F0_186510_Archerival) {
+        offset = (D_801078E6_186506_Archerival < 7) ? 50.0f : 0.0f;
+    } else {
+        offset = 15.0f;
+    }
+    offset += obj->trans.z;
+    func_80029714_2A314(obj->model[1], obj->trans.x, actor->unk38[0], offset);
+}
 
 void func_80104AEC_18370C_Archerival(omObjData *obj) {
     s8 character;
