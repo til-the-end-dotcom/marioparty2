@@ -15,9 +15,10 @@ typedef struct CoasterWork {
     /* 0x0E */ s8 chainIndex;
     /* 0x0F */ s8 spaceIndex;
     /* 0x10 */ s8 minigame;
-    /* 0x11 */ s8 unk_11;
+    /* 0x11 */ s8 mgLevel;
 } CoasterWork; // sizeof 0x12
 
-extern CoasterWork D_800FD8A8_FE4A8;
+extern CoasterWork coasterWork;
+extern CoasterWork coasterWorkSave; // copy of coasterWork that is written to the EEPROM
 
 #endif

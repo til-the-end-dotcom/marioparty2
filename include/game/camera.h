@@ -8,6 +8,9 @@
 // Forward declaration to prevent issues with hmfman.h.
 struct HmfModel;
 
+// Called for each model with a grid. view is the shape that the camera sees: a HmfGridCone or a HmfGridCircle.
+typedef void (*Hu3DCamModelHook)(void *view, struct HmfModel *model);
+
 typedef struct {
     Mtx perspMtx;
     Mtx lookAtMtx;
@@ -32,10 +35,10 @@ typedef struct HuCamera {
     /* 0x09C */ f32 screenTop;
     /* 0x0A0 */ f32 screenRight;
     /* 0x0A4 */ f32 screenBottom;
-    /* 0x0A8 */ void (*unkA8)(void*, struct HmfModel*); // TODO: unsure about first arg type.
-    /* 0x0AC */ void* unkAC;
-    /* 0x0B0 */ void (*unkB0)(s16);
-    /* 0x0B4 */ void (*unkB4)(s16);
+    /* 0x0A8 */ Hu3DCamModelHook modelHook;
+    /* 0x0AC */ void *modelHookData;
+    /* 0x0B0 */ void (*preDrawHook)(s16);
+    /* 0x0B4 */ void (*postDrawHook)(s16);
     /* 0x0B8 */ HuCamMtxs mtxs[4];
 } HuCamera; // sizeof 0x2B8 (MP3: 0x230)
 
@@ -46,19 +49,56 @@ typedef struct RectF {
 /* 0x0C */ f32 y2;
 } RectF; //sizeof 0x10
 
-void func_80020070_20C70(u32 arg0);
-void func_80020260_20E60(s16 camIndex, Vec* pos, Vec* at, Vec* up);
-void func_800202DC_20EDC(s16 camIndex, f32 fov, f32 near, f32 far);
-void CameraScissorSet(s16 camIndex, RectF* arg1);
-void CameraViewportSet(s16 camIndex, Vec* arg1, Vec* arg2);
-void func_800203DC_20FDC(s16 camIndex);
+/* a strip of sprites in the background that follows the camera */
+typedef struct HuScrollBg {
+    /* 0x00 */ s16 sprite;
+    /* 0x04 */ f32 scaleX;
+    /* 0x08 */ f32 scaleY;
+    /* 0x0C */ f32 baseScaleX;
+    /* 0x10 */ f32 baseScaleY;
+    /* 0x14 */ f32 zoom;
+    /* 0x18 */ f32 x;
+    /* 0x1C */ f32 y;
+    /* 0x20 */ Vec pos;
+    /* 0x2C */ void (*draw)(struct HuScrollBg *);
+    /* 0x30 */ HuCamera *cam;
+} HuScrollBg;
 
-void func_80020718_21318(s16 camIndex, void (*arg1)(void*, struct HmfModel*), void* arg2);
+extern HuCamera* gCameraList;
+extern HuCamera *Hu3DCameraCur;
 
-extern HuCamera* D_800C9B80_CA780;
-extern HuCamera *D_800FD2A8_FDEA8;
+// src/7AA60.c
+void omOutView(omObjData *object);
+void omOutViewMulti(omObjData *object);
+void HuScrollBgCreate(s32 arg0, s16 arg1, void (*arg2)(HuScrollBg *), f32 arg3, Vec *arg4, Vec *arg5);
+void HuScrollBgCreateOnPlane(s32 arg0, s16 arg1, void (*arg2)(HuScrollBg *), f32 arg3, Vec *arg4, Vec *arg5);
+void HuScrollBgDraw(HuScrollBg *bg);
+void HuCamOrbitFromEye(Vec *eye, Vec *target, f32 *zoom, Vec *rot, Vec *center);
+void omPracticeQuitCreate(void);
+void HuAudFadeCreate(void);
 
-void func_800204C0_210C0(s16 camIndex, Gfx** dispList);
-void func_8002064C_2124C(s16 camIndex, Gfx** dispList);
+// src/20C70.c
+void Hu3DCamInit(u32 mode);
+void Hu3DCamBufSync(void);
+void Hu3DCamSetPositionOrientation(s16 camIndex, Vec *pos, Vec *at, Vec *up);
+void Hu3DCamSetPerspective(s16 camIndex, f32 fov, f32 near, f32 far);
+void CameraScissorSet(s16 camIndex, RectF *rect);
+void CameraViewportSet(s16 camIndex, Vec *scale, Vec *pos);
+void Hu3DCamUpdateMtx(s16 camIndex);
+void Hu3DCamDisplayListSet(s16 camIndex, Gfx **dispList);
+void Hu3DCamScissorApply(s16 camIndex, Gfx **dispList);
+void Hu3DCamModelHookSet(s16 camIndex, Hu3DCamModelHook func, void *data);
+void Hu3DCam3DToScreen(s16 camIndex, Vec *worldPos, Vec2f *outPos);
+void Hu3DCam3DToViewport(s16 camIndex, Vec *worldPos, Vec2f *outPos);
+
+extern s16 HuAudFXChanNum;
+extern f32 omOutViewBack;
+extern f32 omOutViewDistM[];
+extern HmfGridCone omOutViewDataSingle; // area of the camera without split screen
+extern HmfGridCone omOutViewData[]; // of each camera in split screen
+extern s16 Hu3DCamBufNo;
+extern f32 omOutViewBackM[];
+extern f32 omOutViewDist;
+extern Vec HuScrollBgWork;
 
 #endif

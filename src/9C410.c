@@ -1,65 +1,43 @@
+/* libleo (64DD disk drive): command that writes blocks. */
 #include "ultra64.h"
+#include "PR/leo_internal.h"
 
-typedef struct LEOCmd {
-    /* 0x00 */ u8 command;
-    /* 0x01 */ u8 reserved1;
-    /* 0x02 */ u8 control;
-    /* 0x03 */ u8 reserved3;
-    /* 0x04 */ u8 status;
-    /* 0x05 */ u8 sense;
-    /* 0x06 */ u8 reserved6;
-    /* 0x07 */ u8 reserved7;
-    /* 0x08 */ OSMesgQueue *post;
-    /* 0x0C */ u32 data0;
-    /* 0x10 */ u32 data1;
-    /* 0x14 */ u32 data2;
-} LEOCmd;
+extern u16 LEORAM_START_LBA[]; // first block that can be written, by disk type
+extern OSThread LEOinterruptThread;
 
-extern LEOCmd *D_800F2060_F2C60;
-extern u16 D_800D3CC8_D48C8[];
-extern OSThread D_800F1620_F2220;
-extern OSMesgQueue D_800F2000_F2C00;
-extern u16 D_800F206E_F2C6E;
-extern u16 D_800F2070_F2C70;
-extern u8 D_800F207C_F2C7C;
-
-void func_8009B810_9C410(void) {
+// Command: writes blocks.
+void leoWrite(void) {
     OSMesg mesg;
     u32 lba;
     u32 count;
-    u32 pad[2];
+    u32 pad[2]; // NO-EFFECT-REVIEW: never used. Only the size of the stack frame in the ROM asks for it.
 
-    lba = D_800F2060_F2C60->data0;
-    count = D_800F2060_F2C60->data1;
-    if ((lba | count) >> 16) {
-        goto bad;
-    }
-    lba += 24;
-    if (lba >= 0x10DC || lba + count >= 0x10DD) {
-bad:
-        D_800F2060_F2C60->sense = 0x20;
-        D_800F2060_F2C60->status = 2;
+    // on one line, because this compiler orders the two loads by line number
+    count = LEOcur_command->data1; lba = LEOcur_command->data0;
+    if (((lba | count) >> 16) || (lba += LEO_SYSTEM_BLOCKS, lba >= LEO_BLOCKS) || lba + count > LEO_BLOCKS) {
+        LEOcur_command->sense = LEO_SENSE_LBA_OUT_OF_RANGE;
+        LEOcur_command->status = LEO_STATUS_CHECK_CONDITION;
         return;
     }
-    if (lba < D_800D3CC8_D48C8[D_800F207C_F2C7C]) {
-        D_800F2060_F2C60->sense = 0x21;
-        D_800F2060_F2C60->status = 2;
+    if (lba < LEORAM_START_LBA[LEOdisk_type]) {
+        LEOcur_command->sense = LEO_SENSE_WRITE_PROTECT_ERROR;
+        LEOcur_command->status = LEO_STATUS_CHECK_CONDITION;
         return;
     }
     if (count == 0) {
-        D_800F2060_F2C60->sense = 0;
-        D_800F2060_F2C60->status = 0;
+        LEOcur_command->sense = 0;
+        LEOcur_command->status = LEO_STATUS_GOOD;
         return;
     }
-    D_800F206E_F2C6E = 0x8000;
-    D_800F2070_F2C70 = lba;
-    osStartThread(&D_800F1620_F2220);
-    osRecvMesg(&D_800F2000_F2C00, &mesg, OS_MESG_BLOCK);
-    if ((u32)mesg != 0x90000) {
-        D_800F2060_F2C60->sense = (u8)(u32)mesg;
-        D_800F2060_F2C60->status = 2;
+    *(u16 *)&LEOrw_flags = LEO_RW_WRITE; // not volatile: the interrupt thread is not running yet
+    LEOtgt_param.lba = lba;
+    osStartThread(&LEOinterruptThread);
+    osRecvMesg(&LEOcontrol_que, &mesg, OS_MESG_BLOCK);
+    if ((u32)mesg != LEO_MESG_DONE) {
+        LEOcur_command->sense = (u8)(u32)mesg;
+        LEOcur_command->status = LEO_STATUS_CHECK_CONDITION;
         return;
     }
-    D_800F2060_F2C60->sense = 0;
-    D_800F2060_F2C60->status = 0;
+    LEOcur_command->sense = 0;
+    LEOcur_command->status = LEO_STATUS_GOOD;
 }

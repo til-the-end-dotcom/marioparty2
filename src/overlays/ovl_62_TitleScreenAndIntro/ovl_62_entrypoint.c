@@ -1,7 +1,12 @@
+/*
+ * Entry of the title screen: picks the start function by the event number.
+ */
 #include "common.h"
+#include "game/board.h"
 
-extern OvlEntrypoint D_80111010_3E3530_TitleScreenAndIntro[];
+extern OvlEntrypoint opening_OvlEntryTbl[]; // entries of the overlay
 
-void func_80102800_3D4D20_TitleScreenAndIntro(void) {
-    func_80066F6C_67B6C(D_80111010_3E3530_TitleScreenAndIntro, D_800CD414_CE014);
+// First function of the overlay: calls the entry that was asked for.
+void opening_OvlEntry(void) {
+    ovlEventCall(opening_OvlEntryTbl, omovlevtno);
 }

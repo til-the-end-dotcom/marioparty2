@@ -1,1 +1,2 @@
-
+/* start of the overlay that is loaded */
+func_80102800 = 0x80102800;

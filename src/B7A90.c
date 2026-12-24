@@ -1,6 +1,8 @@
+/* Math library (libm): precision.c (Mario Party 3: src/libm). */
 #include "libm.h"
 
-void func_800B6E90_B7A90(s32 precision) {
+// Set how many decimal places sind and cosd work to (1 to 15).
+void HuTrigPrecisionSet(s32 precision) {
     f64 tolerance = 1.0;
     s32 i;
 
@@ -13,5 +15,5 @@ void func_800B6E90_B7A90(s32 precision) {
     for (i = 0; i < precision; i++) {
         tolerance /= 10.0;
     }
-    D_800F6050_F6C50 = tolerance;
+    HuTrigTolerance = tolerance;
 }

@@ -4,6 +4,9 @@
 #include "game/mgsetup.h"
 #include "game/object.h"
 
+/* mode of the game */
+enum { GAME_INTRO, GAME_COUNT, GAME_PLAY, GAME_RESULT, GAME_LEAVE };
+
 typedef struct HockeyRect {
     /* 0x00 */ f32 minX;
     /* 0x04 */ f32 maxX;
@@ -32,5 +35,25 @@ typedef struct HockeyWork {
     /* 0x3C */ f32 speed;
     /* 0x40 */ f32 rotSpeed;
 } HockeyWork; // sizeof 0x44
+
+void speedHockey_StageInit(void);
+void speedHockey_StageKill(void);
+void speedHockey_PaddleOwnerSet(s32 no, omObjData *obj);
+void speedHockey_PuckGet(Vec *dir, Vec *pos, Vec *prevPos);
+s32 speedHockey_PaddleHitCheck(omObjData *obj);
+s32 speedHockey_LeaderGet(void);
+void speedHockey_PlayersCreate(void);
+void speedHockey_PlayersKill(void);
+void speedHockey_VecNormalize(Vec *vec);
+void speedHockey_SystemInit(void);
+void speedHockey_CameraCreate(void);
+void speedHockey_LightInit(void);
+void speedHockey_GameCreate(void);
+void speedHockey_PadSet(s32 port, s8 stickX, s8 stickY, u16 press, u16 hold);
+u8 speedHockey_ModeGet(void);
+void speedHockey_ModeSet(u8 mode);
+void speedHockey_WinnerSideSet(s16 side);
+s16 speedHockey_WinnerSideGet(void);
+void speedHockey_WinnerAdd(s16 player);
 
 #endif

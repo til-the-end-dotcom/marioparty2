@@ -1,6 +1,9 @@
+/* Math library (libm): atan2f.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-f32 func_800B72B0_B7EB0(f32 y, f32 x) {
+// Angle of the point (x, y) in radians, in float.
+f32 atan2f(f32 y, f32 x) {
     f32 ratio;
     f32 factor;
     f32 power;
@@ -24,7 +27,7 @@ f32 func_800B72B0_B7EB0(f32 y, f32 x) {
         return x > 0.0f ? -M_PI_4f : 3 * M_PI_4f;
     }
     if (ratio > 1.0f || ratio < -1.0f) {
-        angle = func_800B72B0_B7EB0(x, y);
+        angle = atan2f(x, y);
         if (x > 0.0f) {
             return M_PI_2f - angle;
         }
@@ -43,12 +46,13 @@ f32 func_800B72B0_B7EB0(f32 y, f32 x) {
         if (term <= tolerance) {
             break;
         }
-        term *= power * i * D_800CFAD0_D06D0[i + 1];
+        term *= power * i * libmReciprocalTbl[i + 1];
     }
     result *= ratio * factor;
     return x > 0.0f ? result : (y > 0.0f ? M_PIf + result : -M_PIf + result);
 }
 
-f32 func_800B75A8_B81A8(f32 y, f32 x) {
-    return func_800B72B0_B7EB0(y, x) * M_RTODf;
+// Angle of the point (x, y) in degrees, in float.
+f32 atan2df(f32 y, f32 x) {
+    return atan2f(y, x) * M_RTODf;
 }

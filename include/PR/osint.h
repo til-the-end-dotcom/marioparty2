@@ -10,7 +10,7 @@ extern struct __osThreadTail
 {
     OSThread *next;
     OSPri priority;
-} D_800CDEC0_CEAC0; // __osThreadTail
+} __osThreadTail; // __osThreadTail
 
 //maybe should be in exceptasm.h?
 extern void __osEnqueueAndYield(OSThread **);

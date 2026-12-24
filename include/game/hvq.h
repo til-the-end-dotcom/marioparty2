@@ -24,9 +24,11 @@ typedef struct HvqImageHeader {
     u32 rawOffsets[3];
 } HvqImageHeader;
 
-void func_80096C10_97810(u8 alpha);
-void func_80096708_97308(void *data);
 /* output contains RGBA5551 pixels; stride is measured in pixels. */
-void func_80096188_96D88(void *data, u16 *output, s32 stride, u8 *work);
+
+// src/93A80.c
+void hvqMpsDecode1(void *data, u16 *output, s32 stride, u8 *workBuffer);
+void hvqMpsDecodeStart1(void *data);
+void hvqMpsInit1(u8 alpha);
 
 #endif

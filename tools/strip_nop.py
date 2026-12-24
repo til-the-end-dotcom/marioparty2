@@ -7,7 +7,7 @@ Delete the blank line(s) that follow a reorder-restore pair:
                            <- removed
                            <- removed
 
-Nothing else is touched.
+mark_calls() then adds a blank line behind some calls. Nothing else is touched.
 
 Usage: strip_nop.py [--quiet] file.s [file.s ...]
 
@@ -43,6 +43,27 @@ def strip(lines):
     return out, removed
 
 
+def mark_calls(lines):
+    """Add a blank line behind a call whose delay slot is filled by the assembler when the instruction in front of the
+    call is a multiply. The assembler then puts its multiply fix in front of a multiply that follows the call."""
+    out = []
+    after_mul = False
+    reorder = True
+    for line in lines:
+        out.append(line)
+        w = words(line)
+        if not w or w[0].endswith(":"):
+            continue
+        if w[0] == ".set":
+            if w[1] in ("reorder", "noreorder"):
+                reorder = w[1] == "reorder"
+            continue
+        if w[0] == "jal" and reorder and after_mul:
+            out.append("\n")
+        after_mul = w[0] in ("mul.s", "mul.d")
+    return out
+
+
 def main(argv):
     quiet = "--quiet" in argv
     paths = [arg for arg in argv if arg != "--quiet"]
@@ -50,7 +71,8 @@ def main(argv):
         with open(path) as f:
             lines = f.readlines()
         out, removed = strip(lines)
-        if removed:
+        out = mark_calls(out)
+        if out != lines:
             with open(path, "w") as f:
                 f.writelines(out)
         if not quiet:

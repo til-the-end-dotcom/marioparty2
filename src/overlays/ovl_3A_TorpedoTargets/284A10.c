@@ -1,102 +1,81 @@
 #include "common.h"
 
-extern f32 D_8010941C_28B62C_TorpedoTargets;
-extern f32 D_80109424_28B634_TorpedoTargets;
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_OvlEntry);
 
-void func_8002D9AC_2E5AC(Vec *);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Exit);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_WaterShow);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", D_801093D0_28B5E0_TorpedoTargets);
 
-void func_80102BC4_284DD4_TorpedoTargets(void);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Main);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102800_284A10_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_StageCreate);
 
-void func_80102BC4_284DD4_TorpedoTargets(void) {
-    if (func_8008F618_90218() == 0) {
-        omOvlReturnEx(1);
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Sub1Create);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102BF0_284E00_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Sub2Create);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80102E54_285064_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_DriverCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80103634_285844_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_GunnerCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80103828_285A38_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Player1Create);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80103B2C_285D3C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Player2Create);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80103E40_286050_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Player3Create);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801040F0_286300_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_Player4Create);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801043AC_2865BC_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_MtxRotAxis);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80104464_286674_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_CameraMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80104524_286734_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_CameraFollow);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801045E4_2867F4_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_DriverMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801046A4_2868B4_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_GunnerMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_8010478C_28699C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_PushAdd);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80104B9C_286DAC_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitFloor);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80104EB0_2870C0_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitWall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105124_287334_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitRocks);
 
-void func_80105398_2875A8_TorpedoTargets(f32 x, f32 y, f32 z, f32 scale) {
-    Vec dir;
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitSub);
 
-    dir.x = x;
-    dir.y = y;
-    dir.z = z;
-    func_8002D9AC_2E5AC(&dir);
-    D_8010941C_28B62C_TorpedoTargets += scale * dir.x;
-    D_8010941C_28B62C_TorpedoTargets += scale * dir.y;
-    D_80109424_28B634_TorpedoTargets += scale * dir.z;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitAll);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105418_287628_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_TorpedoHit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_8010552C_28773C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_TorpedoSteer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801055F4_287804_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_TorpedoMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_8010578C_28799C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_TurnAverage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801058A8_287AB8_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_PitchAverage);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105A54_287C64_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_SubRoll);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105D0C_287F1C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_SubElevator);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80105D70_287F80_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_SubLimitHeight);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_8010667C_28888C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_SubSpeed);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801066E4_2888F4_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_SubMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_8010674C_28895C_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_ScoreLoad);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_8010689C_288AAC_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitPicCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_801069E4_288BF4_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_HitPicFlash);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80106AAC_288CBC_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_ScoreCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80106DEC_288FFC_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107368_289578_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107410_289620_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107494_2896A4_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107580_289790_TorpedoTargets);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", func_80107764_289974_TorpedoTargets);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_TorpedoTargets/284A10", torpedoTargets_ScoreShow);

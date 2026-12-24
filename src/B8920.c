@@ -1,6 +1,9 @@
+/* Math library (libm): log.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-f64 func_800B7D20_B8920(f64 x) {
+// Natural logarithm.
+f64 log(f64 x) {
     f64 power;
     f64 result;
     f64 exponent;
@@ -13,7 +16,7 @@ f64 func_800B7D20_B8920(f64 x) {
         return 0;
     }
     if (x < 0.5) {
-        return -func_800B7D20_B8920(1 / x);
+        return -log(1 / x);
     }
     i = 3;
     power = result = 1.;
@@ -26,9 +29,9 @@ f64 func_800B7D20_B8920(f64 x) {
     squared = ratio * ratio;
     for (; i < 100; i += 2) {
         power *= squared;
-        term = D_800CF7B0_D03B0[i] * power;
+        term = libmRecipTbl[i] * power;
         result += term;
-        if (term <= D_800F6050_F6C50) {
+        if (term <= HuTrigTolerance) {
             break;
         }
     }

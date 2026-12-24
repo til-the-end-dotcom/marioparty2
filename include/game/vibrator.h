@@ -4,8 +4,20 @@
 #include "common.h"
 #include "engine/siman.h"
 
-extern void func_800882BC_88EBC();
-extern s32 func_8008830C_88F0C();
+// VibratorState.stat
+enum {
+    VIB_STAT_NONE, // no Rumble Pak
+    VIB_STAT_OFF,
+    VIB_STAT_ON
+};
+
+// VibratorState.mode: what the next retrace does.
+enum {
+    VIB_MODE_NONE,
+    VIB_MODE_STOP,
+    VIB_MODE_START,
+    VIB_MODE_REPEAT // on and off, RepeatVibrator
+};
 
 typedef struct {
     s16 stat;
@@ -28,8 +40,5 @@ typedef struct {
 #define	osMotorStart(x)		__osMotorAccess((x), MOTOR_START)
 #define	osMotorStop(x)		__osMotorAccess((x), MOTOR_STOP)
 extern s32 __osMotorAccess(OSPfs *, s32);
-
-void func_80088604_89204(s16 contId, s16 onTime, s16 offTime, s16 duration);
-s32 func_800883B8_88FB8(s16* contId);
 
 #endif

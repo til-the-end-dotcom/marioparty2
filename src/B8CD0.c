@@ -1,6 +1,9 @@
+/* Math library (libm): sind.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-f64 func_800B80D0_B8CD0(f64 angle) {
+// Sine of an angle in degrees, by the same method as cosd.
+f64 sind(f64 angle) {
     f64 term = 1;
     f64 wholeAngle;
     s32 index;
@@ -23,9 +26,9 @@ f64 func_800B80D0_B8CD0(f64 angle) {
     }
 
     if (angle < 90.0 || 270.0 < angle) {
-        D_800F6060_F6C60 = 1.0;
+        HuCosSignF64 = 1.0;
     } else {
-        D_800F6060_F6C60 = -1.0;
+        HuCosSignF64 = -1.0;
     }
 
     if (180.0 < angle) {
@@ -43,23 +46,23 @@ f64 func_800B80D0_B8CD0(f64 angle) {
     fraction = angle - wholeAngle;
     fraction *= M_DTOR;
 
-    sinTbl = D_800CFDD0_D09D0[index];
+    sinTbl = HuSinTblF64[index];
     result = sinTbl;
-    cosTbl = D_800CFDD0_D09D0[90 - index];
+    cosTbl = HuSinTblF64[90 - index];
 
     termsRemaining = 8;
     termIndex = 0;
     do {
-        term = D_800CF7B0_D03B0[9 - termsRemaining] * (term * fraction);
-        if (-D_800F6050_F6C50 <= term && term <= D_800F6050_F6C50) {
+        term = libmRecipTbl[9 - termsRemaining] * (term * fraction);
+        if (-HuTrigTolerance <= term && term <= HuTrigTolerance) {
             break;
         }
         if (toggle) {
-            wholeAngle = D_800CF780_D0380[termIndex] ? term * cosTbl : -term * cosTbl;
+            wholeAngle = HuCosdSignTbl[termIndex] ? term * cosTbl : -term * cosTbl;
             result += wholeAngle;
             toggle = 0;
         } else {
-            wholeAngle = D_800CF780_D0380[termIndex] ? term * sinTbl : -term * sinTbl;
+            wholeAngle = HuCosdSignTbl[termIndex] ? term * sinTbl : -term * sinTbl;
             result += wholeAngle;
             toggle = 1;
         }

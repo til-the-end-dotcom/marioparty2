@@ -87,9 +87,9 @@
 #define alCSPSetVol		n_alCSPSetVol
 #define alCSPStop		n_alCSPStop
 
-#define ALSoundState            N_ALSoundState
-#define ALSndpEvent             N_ALSndpEvent
-#define ALSndPlayer             N_ALSndPlayer
+#define HuSndpState            N_ALSoundState
+#define HuSndpEvent             N_ALSndpEvent
+#define HuSndpPlayer             N_ALSndPlayer
 
 #define alSndpNew( a, b)	        n_alSndpNew( a, b)
 #define alSndpDelete( a)	        n_alSndpDelete()

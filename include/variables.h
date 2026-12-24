@@ -1,5 +1,5 @@
-#ifndef _TYPES_H_
-#define _TYPES_H_
+#ifndef _VARIABLES_H_
+#define _VARIABLES_H_
 
 #include "ultra64.h"
 #include "common_structs.h"
@@ -7,59 +7,70 @@
 extern s16 omovlhisidx;
 extern omOvlHisData omovlhis[12];
 extern GW_SYSTEM GwSystem;
-extern GW_PLAYER gPlayers[4];
+extern GW_PLAYER gPlayers[4]; // the four players. Mario Party 3: GwPlayer
 
-extern s16 D_800FA660_FB260[];
-extern s16 D_800CD430_CE030;
-extern u16 D_800F9562_FA162;
-extern u16 D_800FCE84_FDA84;
-extern u16 D_800FFDF2_1009F2;
-extern u16 D_80102702_103302;
-extern u8 D_800CD412_CE012;
-extern u16 D_800E2130_E2D30;
-extern u16 D_800F93A0_F9FA0;
-extern u8 D_800CD360_CDF60[][2];
-extern u8 D_800CD3F0_CDFF0[][2];
-extern u16 D_800CD404_CE004;
-extern u32 D_800CD408_CE008;
-extern s16 D_800CD414_CE014;
-extern s16 D_800CD416_CE016;
-extern u8 D_800CD41C_CE01C;
-extern s8 D_800CD434_CE034;
-extern s16 D_800CD528_CE128;
-extern s16 D_800CD52C_CE12C;
-extern u8 D_800F92B2_F9EB2;
-extern s32 D_800FA63C_FB23C;
-extern u16 D_800FA63E_FB23E;
-extern s16 D_800F8D18[];
-extern UnkomOvl D_800CAD90[]; //matches D_800A1920_A2520 in mp3
-extern f32 D_800FA610_FB210;
-extern Vec D_800FD474_FE074;
-extern Vec D_8010274C_10334C;
+extern s16 HuAudFXVolTbl[];
+extern s16 omVideoModeChangeF;
+extern u16 HuGfxBufNum;
+extern u16 omOvlChangeDelay;
+extern u16 HuGfxVtxBufNum;
+extern u16 HuGfxMtxBufNum;
+extern u8 omOvlKillWaitCnt;
+extern u16 omOvlAudWaitTimer;
+extern u16 omOvlAudWaitTime;
+extern u8 omMgReverbTbl[][2]; // reverb type and amount of each minigame
+extern u8 omBoardReverbTbl[][2]; // reverb type and amount of each board
+extern u16 omOvlPrev;
+extern u32 omPrevOvlMain; // overlay before this one, without the result and instruction screens (0x5F, 0x6F, 0x70)
+extern s16 omovlevtno; // event number that the overlay was started with
+extern s16 omovlstat;
+extern u8 omOvlChangeF;
+extern s8 omReverbAmount;
+extern s16 omReverbTypeNext;
+extern s16 HuAudBankNext; // sound bank to use for the next overlay
+extern u8 omVideoModeCur;
+extern s32 omovl;
+extern u16 omOvlEvent; // event number of the running overlay
+extern MgInfo mgInfoTbl[]; // overlay, type and picture of each minigame
+extern f32 CZoom;
+extern Vec CRot;
+extern Vec Center;
 
-extern s32 D_800F8708_F9308;
-extern s16 D_800E1F50_E2B50;
-extern s16 D_800E1F80_E2B80;
-extern s16 D_800E1F88_E2B88;
-extern s16 D_800E1FA2_E2BA2;
-extern s16 D_800CCC64_CD864;
-extern u8 D_800F851A_F911A;
+extern s32 mbStatusMgSoloPlayerNo;
+extern s16 mbOvlBoardF; // load the board once the list of overlays is empty; 0 leaves the game
+extern s16 mbOvlReturnF; // the board is running again after another overlay
+extern s16 mbBoardMusicNo;
+extern s16 mbCameraFocusMode;
+extern s16 mbReturnWipeType;
+extern u8 HuWinPauseF; // pause
 
-extern s16 D_80101058_101C58;
-extern s16 D_800E2112_E2D12;
+extern s16 mbBranchHelpF;
+extern s16 coasterCameraFocusMode;
 
-extern s16 D_800FA188_FAD88;
+extern s16 HuAudSeqId;
 
 
-extern char D_80101080_101C80[];
+extern char omDbgStrBuf[];
 
-extern u16 D_801011FC_101DFC;
-extern D_800CCF58_main_Struct* D_800F92B4_F9EB4;
+extern u16 omSysExitReq; // the minigame or scene has to end
+extern Hu3DMotionInfo* Hu3DMotionData;
 
-extern s16 D_800FA1A4_FADA4;
+extern s16 mbItemUseBtnF;
 
-extern u16 D_8010163C_10223C[];
+extern u16 HuPadBtnDown[]; // pad
 
-extern u8 D_800F94A4_FA0A4;
+extern u8 Hu3DBGColorF; // clear the screen with the background color
 
-#endif //_TYPES_H_
+extern u16 mgItemTbl[]; // items that can be won in an item minigame
+extern u16 mgItemOddsTbl[]; // chance of each item, in percent
+extern s16 mgVariantSelNo; // version chosen last on the screen before a minigame, -1 for none
+extern u8 mbItemPriceTbl[]; // price of each item in the shop
+extern s32 mbCharNameMesTbl[]; // names of the characters, for messages
+extern s32 mbKettouLoser; // player who lost the duel, -1 for a draw
+extern s32 instPracticeF; // practice was chosen on the screen before a minigame
+extern u8 mgPlayerOrder[];
+extern u8 mgVariantNo; // which version of the minigame is played
+extern s32 mbKettouWinner; // player who won the duel, -1 for a draw
+extern s16 mgmodeType; // minigame type that was selected last, -1 for none
+
+#endif

@@ -1,21 +1,12 @@
 #include "common.h"
 
-void func_80105A74_158F04_MoveToTheMusic(s32 arg0);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_OvlEntry);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CE10_1602A0_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_SpriteModelMake);
 
-void func_80105594_158A24_MoveToTheMusic(omObjData *);
-void func_80105664_158AF4_MoveToTheMusic();
-void func_80105A20_158EB0_MoveToTheMusic(s32);
-void func_801055FC_158A8C_MoveToTheMusic(omObjData *);
-void func_80105A58_158EE8_MoveToTheMusic(s32);
-void func_80105A3C_158ECC_MoveToTheMusic(s32);
-void func_80105A90_158F20_MoveToTheMusic(s32, s32);
-void func_80105A74_158F04_MoveToTheMusic(s32 arg0);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_GameInit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80102800_155C90_MoveToTheMusic);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80102A68_155EF8_MoveToTheMusic);
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_StartText);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CE1C_1602AC_MoveToTheMusic);
 
@@ -25,8 +16,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CE58_1602E8_MoveToTheMusic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80102B18_155FA8_MoveToTheMusic);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CE78_160308_MoveToTheMusic);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CE90_160320_MoveToTheMusic);
@@ -35,7 +24,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CEA8_160338_MoveToTheMusic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80103424_1568B4_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_GameMain);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CEF8_160388_MoveToTheMusic);
 
@@ -51,63 +40,39 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CF88_160418_MoveToTheMusic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80104DBC_15824C_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_StageInit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80105568_1589F8_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_BackgroundMain);
 
-void func_80105594_158A24_MoveToTheMusic(omObjData *obj) {
-    func_80105664_158AF4_MoveToTheMusic(obj, 0);
-    obj->func = (void *)func_80105A20_158EB0_MoveToTheMusic;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player1Init);
 
-void func_801055C8_158A58_MoveToTheMusic(omObjData *obj) {
-    func_80105664_158AF4_MoveToTheMusic(obj, 1);
-    obj->func = func_80105A3C_158ECC_MoveToTheMusic;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player2Init);
 
-void func_801055FC_158A8C_MoveToTheMusic(omObjData *obj) {
-    func_80105664_158AF4_MoveToTheMusic(obj, 2);
-    obj->func = (void *)func_80105A58_158EE8_MoveToTheMusic;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player3Init);
 
-void func_80105630_158AC0_MoveToTheMusic(omObjData *obj) {
-    func_80105664_158AF4_MoveToTheMusic(obj, 3);
-    obj->func = func_80105A74_158F04_MoveToTheMusic;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player4Init);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80105664_158AF4_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_PlayerInit);
 
-void func_80105A20_158EB0_MoveToTheMusic(s32 arg0) {
-    func_80105A90_158F20_MoveToTheMusic(arg0, 0);
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player1Main);
 
-void func_80105A3C_158ECC_MoveToTheMusic(s32 arg0) {
-    func_80105A90_158F20_MoveToTheMusic(arg0, 1);
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player2Main);
 
-void func_80105A58_158EE8_MoveToTheMusic(s32 arg0) {
-    func_80105A90_158F20_MoveToTheMusic(arg0, 2);
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player3Main);
 
-void func_80105A74_158F04_MoveToTheMusic(s32 arg0) {
-    func_80105A90_158F20_MoveToTheMusic(arg0, 3);
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_Player4Main);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010CFD0_160460_MoveToTheMusic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80105A90_158F20_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_PlayerMain);
 
-void func_80106E84_15A314_MoveToTheMusic(s16 model, s32 value) {
-    HmfModel *m = &D_800FC834_FD434[model];
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_ModelTimeSet);
 
-    m->hmf->unk98->unk08 = (s16)value;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_MoveBarDraw);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_80106EC8_15A358_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_BackgroundDraw);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_8010A704_15DB94_MoveToTheMusic);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_8010A730_15DBC0_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_PictureDraw);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010D3A8_160838_MoveToTheMusic);
 
@@ -121,4 +86,4 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010D
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", D_8010D40C_16089C_MoveToTheMusic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", func_8010B7F0_15EC80_MoveToTheMusic);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_MoveToTheMusic/155C90", moveToTheMusic_CameraMain);

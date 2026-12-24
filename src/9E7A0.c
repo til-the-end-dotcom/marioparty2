@@ -1,15 +1,3 @@
 #include "common.h"
-#include "types.h"
 
-s32 osEPiRawReadIo(OSPiHandle *, u32, u32 *);
-void __osPiGetAccess(void);
-void __osPiRelAccess(void);
-
-s32 osEPiReadIo(OSPiHandle *pihandle, u32 devAddr, u32 *data) {
-    register s32 ret;
-
-    __osPiGetAccess();
-    ret = osEPiRawReadIo(pihandle, devAddr, data);
-    __osPiRelAccess();
-    return ret;
-}
+INCLUDE_ASM("asm/nonmatchings/9E7A0", osEPiReadIo);

@@ -3,8 +3,18 @@
 
 #include "ultra64.h"
 #include "engine/sched.h"
+struct CoasterWork;
 
 #define HOS_PRIORITY_SIMGR 0x5A
+
+// Lists of functions that the SI thread calls (functionListEntry.type).
+#define SI_CLIENT_RETRACE 0 // after every retrace
+#define SI_CLIENT_RESET 1 // when the reset button is pressed
+
+// How RequestSIFunction waits for its function.
+#define SI_WAIT_NONE 0
+#define SI_WAIT_BLOCK 1 // the whole thread waits
+#define SI_WAIT_SLEEP 2 // the process sleeps
 
 typedef s32 (*HuSiFuncVoid)(void);
 typedef s32 (*HuSiFunc)(void *);
@@ -17,28 +27,48 @@ typedef struct functionListEntryt {
 
 typedef struct {
     HuSiFunc func;
-    //functionListEntry *pFuncListEntry;
-    void* arg;
+    void *arg;
     s32 ret;
     OSMesgQueue *recvQueue;
-} unkMesg;
+} HuSiMessage;
 
-void func_8007EA50_7F650(void);
-functionListEntry ** func_8007EAF4_7F6F4(functionListEntry* entry);
-s32 func_8007EB2C_7F72C(functionListEntry* node);
-void func_8007EB8C_7F78C(functionListEntry* entry, s16 type, void* func);
-s32 func_8007EBFC_7F7FC(functionListEntry* arg0);
-void func_8007EC68_7F868(void* entry);
-void func_8007ECD0_7F8D0(s16 type);
-s32 func_8007EE0C_7FA0C(unkMesg* siMessg, void* func, void* arg, s32 type);
-void func_8007ED44_7F944(void* arg0);
+extern OSThread HuSiThread;
 
-extern OSThread D_800ECC50_ED850;
+extern functionListEntry *siClientList; // called after every retrace
+extern functionListEntry *siClientListHead; // called when the reset button is pressed
 
-extern functionListEntry* D_800ED600_EE200;
-extern functionListEntry* D_800ED604_EE204;
+extern OSMesgQueue siEventMesgQ;
+extern OSMesgQueue HuSiMesgQ;
 
-extern OSMesgQueue D_800FA5E0_FB1E0;
-extern OSMesgQueue D_800FD3C8_FDFC8;
+// src/7E850.c
+void SLInitData(void);
+s32 SLInit(void);
+void SLSaveSettings(void);
+void SLSaveCommon(void);
+void SLSaveCoaster(void);
+void SLSaveCoasterBackup(void);
+void SLReadCoaster(struct CoasterWork *data);
+void SLReadCoasterBackup(void *data);
+void SLLoadCoaster(void);
+void SLLoadCoasterBackup(); // one caller passes a different number of arguments
+void SLSaveCommonAll(void);
+void SLSaveAll(void);
+void InitSchedulerEvent(void);
+void InitScheduler(u8 mode, u8 retrace);
+void AddSchedulerClient(SchedClient *c, OSMesgQueue *mq, s32 mask);
+void RemoveSchedulerClient(SchedClient *c);
+void InitSI(void);
+functionListEntry **GetSIClientListTable(functionListEntry *entry);
+s32 _AddSIClient(functionListEntry *node);
+void AddSIClient(functionListEntry *entry, s16 type, void *func);
+s32 _RemoveSIClient(functionListEntry *entry);
+void RemoveSIClient(void *entry);
+void CallSIClient(s16 type);
+void SIProc(void *unused);
+s32 RequestSIFunction(HuSiMessage *msg, void *func, void *arg, s32 type);
+
+extern u32 _osPreNMI; // the reset button was pressed
+extern OSMesgQueue nnAudioTaskMesgQ;
+extern OSMesgQueue HuSchedTaskMesgQ; // the scheduler's task queue
 
 #endif

@@ -1,18 +1,18 @@
 #ifndef _INPUT_H
 #define _INPUT_H
 
+extern u16 ContBtnDown[];
+extern s16 ContBtnRep[];
+extern s16 HuPadRepeatTimerTbl[];
+extern u16 ContBtnPrev[];
+extern u16 ContBtn[];
 
-extern u16 D_800F6098_F6C98[];
-extern s16 D_800FC9E0_FD5E0[];
-extern s16 D_800FD2AC_FDEAC[];
-extern u16 D_800FD434_FE034[];
-extern u16 D_80101504_102104[];
+extern s8 HuPadStkX[]; // pad
+extern u16 HuPadBtn[]; // pad
+extern s8 HuPadStkY[];
 
-extern s8 D_800F870C_F930C[];
-extern u16 D_800F9D24_FA924[];
-extern s8 D_800FDC94_FE894[];
-
-void func_800172F0_17EF0(void);
-void func_8001736C_17F6C(void);
+// src/17EF0.c
+void ContDataInit(void);
+void ContDataUpdate(void);
 
 #endif

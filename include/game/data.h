@@ -40,8 +40,8 @@ typedef struct
     s16 compType;
     u32 size;
     u8* block;
-    s16 unkC;
-    s16 unkE;
+    s16 readF;
+    s16 blockPos;
     void* bytes;
     void* bytesCopy;
 } HuFileInfoD;
@@ -56,16 +56,18 @@ extern s32* DataFileTbl; // Directory offset table pointer (copy)
 
 extern HuArchive gArchive;
 
-void DataInit(u8* fsRomPtr);
-void DataInfoRead(EArchiveType type, s32 index, HuFileInfo* info);
-void* DataRead(s32 dirAndFile);
-void* DataReadTemp(s32 dirAndFile);
 void* DataReadNum(s32 dirAndFile, s32 tag);
-void* DataDecode(EArchiveType type, s32 index);
-void* DataDecodeTemp(EArchiveType type, s32 index);
 void* DataDecodeNum(EArchiveType type, s32 index, s32 tag);
-void DataClose(void* data);
-void DataCloseTemp(void* data);
+
+// src/data.c
+void DataInit(u8 *fsRomPtr);
+void DataInfoRead(EArchiveType type, s32 index, HuFileInfo *info);
+void *DataRead(s32 dirAndFile);
+void *DataReadTemp(s32 dirAndFile);
+void *DataDecode(EArchiveType type, s32 index);
+void *DataDecodeTemp(EArchiveType type, s32 index);
+void DataClose(void *data);
+void DataCloseTemp(void *data);
 void DataDirInit(EArchiveType type, s32 dir);
 
 #endif

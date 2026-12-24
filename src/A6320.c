@@ -1,11 +1,3 @@
 #include "common.h"
-#include "PR/osint.h"
 
-void osCreateMesgQueue(OSMesgQueue *mq, OSMesg *msgBuf, s32 count) {
-    mq->mtqueue = (OSThread *)&D_800CDEC0_CEAC0;
-    mq->fullqueue = (OSThread *)&D_800CDEC0_CEAC0;
-    mq->validCount = 0;
-    mq->first = 0;
-    mq->msgCount = count;
-    mq->msg = msgBuf;
-}
+INCLUDE_ASM("asm/nonmatchings/A6320", osCreateMesgQueue);

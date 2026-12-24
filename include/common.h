@@ -15,7 +15,6 @@
 #include "game/data.h"
 #include "game/esprite.h"
 #include "game/gamemes.h"
-#include "game/hmflight.h"
 #include "game/hmfman.h"
 #include "game/malloc.h"
 #include "game/object.h"

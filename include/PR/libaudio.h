@@ -896,7 +896,7 @@ typedef struct {
     s32         maxSounds;
     s32         maxEvents;
     ALHeap      *heap;
-} ALSndpConfig;
+} HuSndpConfig;
 
 typedef struct {
     ALPlayer            node;           /* note: must be first in structure */
@@ -909,30 +909,30 @@ typedef struct {
     ALMicroTime         frameTime;
     ALMicroTime         nextDelta;      /* microseconds to next callback    */
     ALMicroTime         curTime;
-} ALSndPlayer;
+} HuSndpPlayer;
 
 typedef s16   ALSndId;
 
-void            alSndpNew(ALSndPlayer *sndp, ALSndpConfig *c);
-void            alSndpDelete(ALSndPlayer *sndp);
+void            alSndpNew(HuSndpPlayer *sndp, HuSndpConfig *c);
+void            alSndpDelete(HuSndpPlayer *sndp);
 
-ALSndId         alSndpAllocate(ALSndPlayer *sndp, ALSound *sound);
-void            alSndpDeallocate(ALSndPlayer *sndp, ALSndId id);
+ALSndId         alSndpAllocate(HuSndpPlayer *sndp, ALSound *sound);
+void            alSndpDeallocate(HuSndpPlayer *sndp, ALSndId id);
 
-void            alSndpSetSound(ALSndPlayer *sndp, ALSndId id);
-ALSndId         alSndpGetSound(ALSndPlayer *sndp);
+void            alSndpSetSound(HuSndpPlayer *sndp, ALSndId id);
+ALSndId         alSndpGetSound(HuSndpPlayer *sndp);
 
-void            alSndpPlay(ALSndPlayer *sndp);
-void            alSndpPlayAt(ALSndPlayer *sndp, ALMicroTime delta);
-void            alSndpStop(ALSndPlayer *sndp);
+void            alSndpPlay(HuSndpPlayer *sndp);
+void            alSndpPlayAt(HuSndpPlayer *sndp, ALMicroTime delta);
+void            alSndpStop(HuSndpPlayer *sndp);
 
-void            alSndpSetVol(ALSndPlayer *sndp, s16 vol);
-void            alSndpSetPitch(ALSndPlayer *sndp, f32 pitch);
-void            alSndpSetPan(ALSndPlayer *sndp, ALPan pan);
-void            alSndpSetPriority(ALSndPlayer *sndp, ALSndId id, u8 priority);
+void            alSndpSetVol(HuSndpPlayer *sndp, s16 vol);
+void            alSndpSetPitch(HuSndpPlayer *sndp, f32 pitch);
+void            alSndpSetPan(HuSndpPlayer *sndp, ALPan pan);
+void            alSndpSetPriority(HuSndpPlayer *sndp, ALSndId id, u8 priority);
 
-void            alSndpSetFXMix(ALSndPlayer *sndp, u8 mix);
-s32             alSndpGetState(ALSndPlayer *sndp);
+void            alSndpSetFXMix(HuSndpPlayer *sndp, u8 mix);
+s32             alSndpGetState(HuSndpPlayer *sndp);
 
 #ifndef _FINALROM
 void alParseAbiCL(Acmd *cmdList, u32 nbytes);

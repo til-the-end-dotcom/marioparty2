@@ -1,12 +1,3 @@
 #include "common.h"
-#include "types.h"
 
-void func_8009EC00_9F800(void *src, void *dest, s32 len) {
-    s32 i;
-    u8 *s = (u8 *)src;
-    u8 *d = (u8 *)dest;
-
-    for (i = 0; i < len; i++) {
-        *d++ = *s++;
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/9F800", alCopy);

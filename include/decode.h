@@ -25,6 +25,8 @@ void HuDecodeLZ(DecodeStruct* decode);
 void HuDecodeSlide(DecodeStruct* decode);
 void HuDecodeFslide(DecodeStruct* decode);
 void HuDecodeRLE(DecodeStruct* decode);
-void DecodeData(void * src, void * dest, s32 len, EDecodeType decodeType);
+
+// src/187C0.c
+void DecodeData(void *src, void *dest, s32 len, EDecodeType decodeType);
 
 #endif

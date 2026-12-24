@@ -1,5 +1,3 @@
 #include "common.h"
 
-void func_800A15B0_A21B0(ALSynth *drvr) {
-    drvr->head = 0;
-}
+INCLUDE_ASM("asm/nonmatchings/A21B0", alSynDelete);
