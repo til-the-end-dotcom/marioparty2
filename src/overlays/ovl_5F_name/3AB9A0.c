@@ -77,6 +77,7 @@ typedef struct InstGame {
     /* 0x08 */ s32 unk_08[3];
 } InstGame;
 
+extern s32 D_800F9910_FA510; // flags
 extern s16 D_80114DC4_3BDF64_name_5F;
 extern s16 D_80114F70_3BE110_name_5F;
 extern s16 D_80114DC0_3BDF60_name_5F;
@@ -883,9 +884,29 @@ s32 func_80105A14_3AEBB4_name_5F(void) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80105A54_3AEBF4_name_5F);
+s16 func_80105A54_3AEBF4_name_5F(void) {
+    if (func_80105A14_3AEBB4_name_5F() != 0) {
+        if (func_80104F18_3AE0B8_name_5F(0x10) != 0) {
+            _SetFlag(21);
+            D_80114E4A_3BDFEA_name_5F = 1;
+            D_800F9910_FA510 |= 1;
+        }
+    }
+    return D_80114E4A_3BDFEA_name_5F;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", func_80105AB8_3AEC58_name_5F);
+void func_80105AB8_3AEC58_name_5F(void) {
+    D_80114E4A_3BDFEA_name_5F = 0;
+    D_800F9910_FA510 &= ~1;
+    _ClearFlag(21);
+    SprAttrReset(func_80089674_8A274(D_80114E3C_3BDFDC_name_5F)->unk_6C, D_80114E42_3BDFE2_name_5F[0], 0x8000);
+    func_80089544_8A144(D_80114E3C_3BDFDC_name_5F, D_80114E42_3BDFE2_name_5F[1]);
+    D_80114E42_3BDFE2_name_5F[1] = func_80089404_8A004(D_80114E3C_3BDFDC_name_5F, 0xB0022, 190, -40, 0);
+    omAddPrcObj(func_801056A8_3AE848_name_5F, 0x1001, 0x800, 0);
+    if (D_80114DC2_3BDF62_name_5F == 3) {
+        omAddPrcObj(func_801046A4_3AD844_name_5F, 0x1001, 0x800, 0);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_5F_name/3AB9A0", D_801147D8_3BD978_name_5F);
 
