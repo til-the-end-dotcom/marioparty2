@@ -12,7 +12,12 @@ options:
   symbol_name_format_no_rom: $VRAM
   undefined_funcs_auto_path: undefined_funcs_auto.txt
   undefined_syms_auto_path: undefined_syms_auto.txt
-  symbol_addrs_path: symbol_addrs.txt
+  symbol_addrs_path:
+    - symbol_addrs.txt
+    - symbol_addrs_part1.txt
+    - symbol_addrs_part2.txt
+    - symbol_addrs_part3.txt
+    - symbol_addrs_part4.txt
   asm_path: asm
   src_path: src
   build_path: build
@@ -52,7 +57,7 @@ segments:
     bss_size: 0x2DC10
     subalign: null
     subsegments:
-      - [0x1060, asm]
+      - [0x1060, c]
       - [0xB6E0, c]
       - [0xC8E0, c]
       - [0xECC0, c]
@@ -98,6 +103,7 @@ segments:
       - [0x565E0, c]
       - [0x57150, c]
       - [0x58080, c]
+      - [0x5B9B0, c]
       - [0x5EF10, c]
       - [0x5F3B0, c]
       - [0x63670, c]
@@ -123,18 +129,22 @@ segments:
       - [0x84FF0, c]
       - [0x8FBB0, c]
       - [0x936F0, c]
-      - [0x939A0, c]
+      - [0x939A0, asm]
       - [0x93A80, c]
       - [0x978F0, c]
       - [0x97D60, c]
+      - [0x98750, c]
+      - [0x990A0, c]
       - [0x99370, c]
       - [0x995C0, c]
       - [0x99690, c]
       - [0x997E0, c]
       - [0x998D0, c]
-      - [0x99D50, c]
+      - [0x99D50, asm]
+      - [0x99DA0, c]
       - [0x99FE0, c]
       - [0x9A210, c]
+      - [0x9B300, c]
       - [0x9B990, c]
       - [0x9BAF0, c]
       - [0x9BBE0, c]
@@ -151,7 +161,8 @@ segments:
       - [0x9D750, c]
       - [0x9D840, c]
       - [0x9D8C0, asm]
-      - [0x9E2C0, c]
+      - [0x9E2C0, asm]
+      - [0x9E360, c]
       - [0x9E740, c]
       - [0x9E7A0, c]
       - [0x9E800, c]
@@ -192,9 +203,9 @@ segments:
       - [0xA2650, c]
       - [0xA27A0, c]
       - [0xA28E0, c]
-      - [0xA2940, c]
-      - [0xA2A70, c]
-      - [0xA2AF0, c]
+      - [0xA2940, asm]
+      - [0xA2A70, asm]
+      - [0xA2AF0, asm]
       - [0xA2B20, c]
       - [0xA2D00, c]
       - [0xA3010, c]
@@ -211,18 +222,20 @@ segments:
       - [0xA57A0, c]
       - [0xA5AC0, c]
       - [0xA5BA0, c]
-      - [0xA5E10, c]
-      - [0xA6130, c]
+      - [0xA5E10, asm]
+      - [0xA6130, asm]
+      - [0xA61D0, c]
       - [0xA6260, c]
       - [0xA62F0, c]
       - [0xA6320, c]
       - [0xA6350, c]
       - [0xA6490, c]
       - [0xA65C0, c]
-      - [0xA67A0, c]
-      - [0xA67B0, c]
-      - [0xA67C0, c]
-      - [0xA67D0, c]
+      - [0xA67A0, asm]
+      - [0xA67B0, asm]
+      - [0xA67C0, asm]
+      - [0xA67D0, asm]
+      - [0xA67E0, c]
       - [0xA6A20, c]
       - [0xA6A40, c]
       - [0xA6A90, c]
@@ -237,7 +250,7 @@ segments:
       - [0xA7140, c]
       - [0xA71D0, c]
       - [0xA7270, c]
-      - [0xA7570, c]
+      - [0xA7570, asm]
       - [0xA7630, c]
       - [0xA7670, c]
       - [0xA76B0, c]
@@ -270,22 +283,25 @@ segments:
       - [0xADE30, c]
       - [0xADE40, c]
       - [0xADEF0, c]
-      - [0xAE950, c]
-      - [0xAE960, c]
-      - [0xAE970, c]
+      - [0xAE940, asm]
+      - [0xAE950, asm]
+      - [0xAE960, asm]
+      - [0xAE970, asm]
+      - [0xAE990, c]
       - [0xAE9B0, c]
       - [0xAEA90, c]
       - [0xAEAE0, c]
       - [0xAEB30, c]
-      - [0xAEC20, c]
-      - [0xAEC80, c]
+      - [0xAEC20, asm]
+      - [0xAEC80, asm]
       - [0xAECD0, c]
       - [0xAEDE0, c]
       - [0xAEDF0, c]
       - [0xAF0D0, c]
       - [0xAF2E0, c]
       - [0xAFD70, c]
-      - [0xB0360, c]
+      - [0xB0360, asm]
+      - [0xB0470, c]
       - [0xB1150, c]
       - [0xB1170, c]
       - [0xB1330, c]
@@ -297,12 +313,13 @@ segments:
       - [0xB1BD0, c]
       - [0xB1CE0, c]
       - [0xB1DB0, c]
-      - [0xB2020, c]
-      - [0xB2310, c]
+      - [0xB1E20, asm]
+      - [0xB2020, asm]
+      - [0xB2310, asm]
       - [0xB2410, c]
       - [0xB2420, c]
       - [0xB2430, c]
-      - [0xB2440, asm]
+      - [0xB2440, c]
       - [0xB2470, c]
       - [0xB24A0, c]
       - [0xB2800, c]
@@ -371,6 +388,11 @@ segments:
       - [0xB8CD0, c]
       - [0xB8FC0, c]
       - [0xB9190, data]
+      - [0xC9470, .data, util]
+      - [0xCA5C0, data]
+      - [0xCE9B0, .data, 9D1C0]
+      - [0xCE9C0, data]
+      - [0xD2340, .rodata, 1060]
       - [0xD2400, .rodata, B6E0]
       - [0xD2410, .rodata, C8E0]
       - [0xD2420, .rodata, ECE0]
@@ -394,6 +416,7 @@ segments:
       - [0xD3938, .rodata, 512A0]
       - [0xD39B8, .rodata, 57150]
       - [0xD39F0, .rodata, 58080]
+      - [0xD3AB0, .rodata, 5B9B0]
       - [0xD3B00, .rodata, 5F3B0]
       - [0xD3BE8, .rodata, 63670]
       - [0xD3D60, .rodata, 69950]
@@ -404,9 +427,11 @@ segments:
       - [0xD42A0, .rodata, 84FF0]
       - [0xD45E0, .rodata, 93A80]
       - [0xD4620, .rodata, 978F0]
-      - [0xD4630, .rodata, 97D60]
-      - [0xD4728, rodata]
+      - [0xD4630, .rodata, 98750]
+      - [0xD46A0, .rodata, 990A0]
+      - [0xD4720, rodata]
       - [0xD4900, .rodata, 9A210]
+      - [0xD4D20, .rodata, 9B300]
       - [0xD4DD0, .rodata, 9BC80]
       - [0xD4DE0, .rodata, 9C540]
       - [0xD4E00, rodata]
@@ -430,7 +455,7 @@ segments:
       - [0xD53B0, rodata]
       - [0xD53C0, .rodata, ADEF0]
       - [0xD5540, .rodata, AFD70]
-      - [0xD5570, .rodata, B0360]
+      - [0xD5570, .rodata, B0470]
       - [0xD55E0, .rodata, B1350]
       - [0xD5620, .rodata, B14D0]
       - [0xD5680, .rodata, B1910]
@@ -547,9 +572,11 @@ segments:
     subalign: null
     subsegments:
       - [0x105FC0, c]
+      - [0x1088B0, c]
       - [0x108DF0, c]
       - [0x10BC10, data]
       - [0x10BCD0, .rodata, 105FC0]
+      - [0x10BD58, .rodata, 1088B0]
       - [0x10BD70, .rodata, 108DF0]
       - {0x10BE10, type: bss, vram: 0x80108650, name: ovl_06_bss}
   - type: code
@@ -682,10 +709,14 @@ segments:
     subalign: null
     subsegments:
       - [0x13CB90, c]
+      - [0x140760, c]
       - [0x141320, c]
+      - [0x141720, c]
       - [0x143CF0, data]
       - [0x143E50, .rodata, 13CB90]
+      - [0x143F20, .rodata, 140760]
       - [0x143F60, .rodata, 141320]
+      - [0x143F90, .rodata, 141720]
       - {0x144190, type: bss, vram: 0x80109E00, name: ovl_0E_bss}
   - type: code
     start: 0x144190
@@ -895,8 +926,8 @@ segments:
   - type: code
     start: 0x1A40A0
     vram: 0x80102800
-    dir: overlays/ovl_1B_BallonBurst
-    name: BallonBurst
+    dir: overlays/ovl_1B_BalloonBurst
+    name: BalloonBurst
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1153,8 +1184,10 @@ segments:
     subalign: null
     subsegments:
       - [0x2111A0, c]
+      - [0x216DB0, c]
       - [0x218980, data]
       - [0x218A40, .rodata, 2111A0]
+      - [0x218BC0, .rodata, 216DB0]
       - {0x218BF0, type: bss, vram: 0x8010A250, name: ovl_2A_bss}
   - type: code
     start: 0x218BF0
@@ -1169,9 +1202,11 @@ segments:
     subsegments:
       - [0x218BF0, c]
       - [0x21EA10, c]
+      - [0x21F330, c]
       - [0x223080, data]
       - [0x2236B0, .rodata, 218BF0]
       - [0x223AF0, .rodata, 21EA10]
+      - [0x223B60, .rodata, 21F330]
       - {0x223D30, type: bss, vram: 0x8010D940, name: ovl_2B_bss}
   - type: code
     start: 0x223D30
@@ -1455,8 +1490,8 @@ segments:
   - type: code
     start: 0x297890
     vram: 0x80102800
-    dir: overlays/ovl_3D_name
-    name: name_3D
+    dir: overlays/ovl_3D_BoardStart
+    name: BoardStart
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1467,8 +1502,8 @@ segments:
   - type: code
     start: 0x297AD0
     vram: 0x80102800
-    dir: overlays/ovl_3E_name
-    name: name_3E
+    dir: overlays/ovl_3E_WesternLand
+    name: WesternLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1513,8 +1548,8 @@ segments:
   - type: code
     start: 0x2B10C0
     vram: 0x80102800
-    dir: overlays/ovl_41_name
-    name: name_41
+    dir: overlays/ovl_41_PirateLand
+    name: PirateLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1544,8 +1579,8 @@ segments:
   - type: code
     start: 0x2C7CF0
     vram: 0x80102800
-    dir: overlays/ovl_43_name
-    name: name_43
+    dir: overlays/ovl_43_HorrorLand
+    name: HorrorLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1560,8 +1595,8 @@ segments:
   - type: code
     start: 0x2DA8B0
     vram: 0x80102800
-    dir: overlays/ovl_44_name
-    name: name_44
+    dir: overlays/ovl_44_HorrorDuel
+    name: HorrorDuel
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1575,8 +1610,8 @@ segments:
   - type: code
     start: 0x2E0F30
     vram: 0x80102800
-    dir: overlays/ovl_45_name
-    name: name_45
+    dir: overlays/ovl_45_SpaceLand
+    name: SpaceLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1591,8 +1626,8 @@ segments:
   - type: code
     start: 0x2F1730
     vram: 0x80102800
-    dir: overlays/ovl_46_name
-    name: name_46
+    dir: overlays/ovl_46_SpaceDuel
+    name: SpaceDuel
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1606,8 +1641,8 @@ segments:
   - type: code
     start: 0x2F7100
     vram: 0x80102800
-    dir: overlays/ovl_47_name
-    name: name_47
+    dir: overlays/ovl_47_MysteryLand
+    name: MysteryLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1622,8 +1657,8 @@ segments:
   - type: code
     start: 0x306BA0
     vram: 0x80102800
-    dir: overlays/ovl_48_name
-    name: name_48
+    dir: overlays/ovl_48_MysteryDuel
+    name: MysteryDuel
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1637,8 +1672,8 @@ segments:
   - type: code
     start: 0x30CCB0
     vram: 0x80102800
-    dir: overlays/ovl_49_name
-    name: name_49
+    dir: overlays/ovl_49_BowserLand
+    name: BowserLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1653,8 +1688,8 @@ segments:
   - type: code
     start: 0x31EE40
     vram: 0x80102800
-    dir: overlays/ovl_4A_name
-    name: name_4A
+    dir: overlays/ovl_4A_BowserDuel
+    name: BowserDuel
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1668,8 +1703,8 @@ segments:
   - type: code
     start: 0x3252C0
     vram: 0x80102800
-    dir: overlays/ovl_4B_name
-    name: name_4B
+    dir: overlays/ovl_4B_MinigameStadium
+    name: MinigameStadium
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1684,8 +1719,8 @@ segments:
   - type: code
     start: 0x325BC0
     vram: 0x80102800
-    dir: overlays/ovl_4C_name
-    name: name_4C
+    dir: overlays/ovl_4C_RulesLandBoard
+    name: RulesLandBoard
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1715,8 +1750,8 @@ segments:
   - type: code
     start: 0x32A1C0
     vram: 0x80102800
-    dir: overlays/ovl_4E_name
-    name: name_4E
+    dir: overlays/ovl_4E_BattleMode
+    name: BattleMode
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1732,8 +1767,8 @@ segments:
   - type: code
     start: 0x335440
     vram: 0x80102800
-    dir: overlays/ovl_4F_name
-    name: name_4F
+    dir: overlays/ovl_4F_BoardEnding1
+    name: BoardEnding1
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1743,18 +1778,21 @@ segments:
       - [0x335440, c]
       - [0x336DE0, c]
       - [0x339250, c]
+      - [0x33B540, c]
       - [0x33FE50, c]
       - [0x342390, data]
       - [0x342FE0, .rodata, 335440]
       - [0x342FF0, .rodata, 336DE0]
       - [0x342FFC, .rodata, 339250]
+      - [0x343008, .rodata, 33B540]
+      - [0x343038, pad]
       - [0x343040, .rodata, 33FE50]
       - {0x343060, type: bss, vram: 0x80110420, name: ovl_4F_bss}
   - type: code
     start: 0x343060
     vram: 0x80102800
-    dir: overlays/ovl_50_name
-    name: name_50
+    dir: overlays/ovl_50_BoardEnding2
+    name: BoardEnding2
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1762,17 +1800,21 @@ segments:
     subalign: null
     subsegments:
       - [0x343060, c]
+      - [0x344AE0, c]
+      - [0x3498D0, c]
       - [0x34DBC0, c]
       - [0x351EF0, c]
       - [0x3521C0, data]
       - [0x352D40, .rodata, 343060]
+      - [0x352D50, .rodata, 344AE0]
+      - [0x352D60, .rodata, 3498D0]
       - [0x352DF0, .rodata, 34DBC0]
       - {0x352E10, type: bss, vram: 0x801125B0, name: ovl_50_bss}
   - type: code
     start: 0x352E10
     vram: 0x80102800
-    dir: overlays/ovl_51_name
-    name: name_51
+    dir: overlays/ovl_51_BoardResult2
+    name: BoardResult2
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1786,8 +1828,8 @@ segments:
   - type: code
     start: 0x358DE0
     vram: 0x80102800
-    dir: overlays/ovl_52_name
-    name: name_52
+    dir: overlays/ovl_52_BoardResult
+    name: BoardResult
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1801,8 +1843,8 @@ segments:
   - type: code
     start: 0x35D110
     vram: 0x80102800
-    dir: overlays/ovl_53_name
-    name: name_53
+    dir: overlays/ovl_53_BowserSpace
+    name: BowserSpace
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1816,8 +1858,8 @@ segments:
   - type: code
     start: 0x360670
     vram: 0x80102800
-    dir: overlays/ovl_54_name
-    name: name_54
+    dir: overlays/ovl_54_MagicLamp
+    name: MagicLamp
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1831,13 +1873,13 @@ segments:
   - type: code
     start: 0x3616F0
     vram: 0x80102800
-    dir: overlays/ovl_55_name
-    name: name_55
+    dir: overlays/ovl_55_BoardOpening
+    name: BoardOpening
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
     bss_size: 0x70
-    subalign: null
+    subalign: 16
     subsegments:
       - [0x3616F0, c]
       - [0x364580, c]
@@ -1853,8 +1895,8 @@ segments:
   - type: code
     start: 0x36B420
     vram: 0x80102800
-    dir: overlays/ovl_56_name
-    name: name_56
+    dir: overlays/ovl_56_CharacterTest
+    name: CharacterTest
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1898,8 +1940,8 @@ segments:
   - type: code
     start: 0x37EE80
     vram: 0x80102800
-    dir: overlays/ovl_59_name
-    name: name_59
+    dir: overlays/ovl_59_SaveTest
+    name: SaveTest
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1914,8 +1956,8 @@ segments:
   - type: code
     start: 0x37F290
     vram: 0x80102800
-    dir: overlays/ovl_5A_name
-    name: name_5A
+    dir: overlays/ovl_5A_SaveError
+    name: SaveError
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1927,8 +1969,8 @@ segments:
   - type: code
     start: 0x37F4B0
     vram: 0x80102800
-    dir: overlays/ovl_5B_name
-    name: name_5B
+    dir: overlays/ovl_5B_ModeSelect
+    name: ModeSelect
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1945,8 +1987,8 @@ segments:
   - type: code
     start: 0x3906C0
     vram: 0x80102800
-    dir: overlays/ovl_5C_name
-    name: name_5C
+    dir: overlays/ovl_5C_MinigameLand
+    name: MinigameLand
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1964,8 +2006,8 @@ segments:
   - type: code
     start: 0x3A01F0
     vram: 0x80102800
-    dir: overlays/ovl_5D_name
-    name: name_5D
+    dir: overlays/ovl_5D_MinigamePark
+    name: MinigamePark
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1981,8 +2023,8 @@ segments:
   - type: code
     start: 0x3A9460
     vram: 0x80102800
-    dir: overlays/ovl_5E_name
-    name: name_5E
+    dir: overlays/ovl_5E_MinigameEnter
+    name: MinigameEnter
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -1996,8 +2038,8 @@ segments:
   - type: code
     start: 0x3AB9A0
     vram: 0x80102800
-    dir: overlays/ovl_5F_name
-    name: name_5F
+    dir: overlays/ovl_5F_Instructions
+    name: Instructions
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2014,8 +2056,8 @@ segments:
   - type: code
     start: 0x3BDF60
     vram: 0x80102800
-    dir: overlays/ovl_60_name
-    name: name_60
+    dir: overlays/ovl_60_Instructions2
+    name: Instructions2
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2032,8 +2074,8 @@ segments:
   - type: code
     start: 0x3D0050
     vram: 0x80102800
-    dir: overlays/ovl_61_name
-    name: name_61
+    dir: overlays/ovl_61_Ending
+    name: Ending
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2064,8 +2106,8 @@ segments:
   - type: code
     start: 0x3E4250
     vram: 0x80102800
-    dir: overlays/ovl_63_name
-    name: name_63
+    dir: overlays/ovl_63_CoasterBoot
+    name: CoasterBoot
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2077,8 +2119,8 @@ segments:
   - type: code
     start: 0x3E4320
     vram: 0x80102800
-    dir: overlays/ovl_64_name
-    name: name_64
+    dir: overlays/ovl_64_CoasterWorld1
+    name: CoasterWorld1
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2093,8 +2135,8 @@ segments:
   - type: code
     start: 0x3E7ED0
     vram: 0x80102800
-    dir: overlays/ovl_65_name
-    name: name_65
+    dir: overlays/ovl_65_CoasterWorld2
+    name: CoasterWorld2
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2109,8 +2151,8 @@ segments:
   - type: code
     start: 0x3EBBB0
     vram: 0x80102800
-    dir: overlays/ovl_66_name
-    name: name_66
+    dir: overlays/ovl_66_CoasterWorld3
+    name: CoasterWorld3
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2125,8 +2167,8 @@ segments:
   - type: code
     start: 0x3EF7F0
     vram: 0x80102800
-    dir: overlays/ovl_67_name
-    name: name_67
+    dir: overlays/ovl_67_CoasterWorld4
+    name: CoasterWorld4
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2141,8 +2183,8 @@ segments:
   - type: code
     start: 0x3F33E0
     vram: 0x80102800
-    dir: overlays/ovl_68_name
-    name: name_68
+    dir: overlays/ovl_68_CoasterWorld5
+    name: CoasterWorld5
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2157,8 +2199,8 @@ segments:
   - type: code
     start: 0x3F7130
     vram: 0x80102800
-    dir: overlays/ovl_69_name
-    name: name_69
+    dir: overlays/ovl_69_CoasterWorld6
+    name: CoasterWorld6
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2173,8 +2215,8 @@ segments:
   - type: code
     start: 0x3FAE40
     vram: 0x80102800
-    dir: overlays/ovl_6A_name
-    name: name_6A
+    dir: overlays/ovl_6A_CoasterWorld7
+    name: CoasterWorld7
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2189,8 +2231,8 @@ segments:
   - type: code
     start: 0x3FEAA0
     vram: 0x80102800
-    dir: overlays/ovl_6B_name
-    name: name_6B
+    dir: overlays/ovl_6B_CoasterWorld8
+    name: CoasterWorld8
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2205,8 +2247,8 @@ segments:
   - type: code
     start: 0x402700
     vram: 0x80102800
-    dir: overlays/ovl_6C_name
-    name: name_6C
+    dir: overlays/ovl_6C_CoasterWorld9
+    name: CoasterWorld9
     overlay: True
     exclusive_ram_id: minigame
     symbol_name_format: $VRAM_$ROM_$SEG
@@ -2305,5 +2347,31 @@ segments:
       - [0x417E10, data]
       - [0x418A40, .rodata, 415790]
       - {0x418A50, type: bss, vram: 0x80105AC0, name: ovl_72_bss}
-  - [0x418A50, bin] #has code?
+
+  - type: code
+    start: 0x418A50
+    vram: 0x80102800
+    dir: overlays/ovl_73_SelMenu
+    name: SelMenu
+    overlay: True
+    exclusive_ram_id: minigame
+    symbol_name_format: $VRAM_$ROM_$SEG
+    bss_size: 0x200
+    subalign: null
+    subsegments:
+      - [0x418A50, c]
+      - [0x41C0F0, data]
+      - [0x41CC90, rodata]
+      - [0x41D4D8, .rodata, 418A50]
+      - {0x41D530, type: bss, vram: 0x801072E0, name: ovl_73_bss}
+  - [0x41D530, bin, unk_41D530]
+  # the names are the ones of Mario Party 3
+  - [0x41DD30, bin, mainfs]
+  - [0x1142DD0, bin, strings]
+  - [0x1164160, bin, hvq_data]
+  - [0x16EC470, bin, hvq_anim]
+  - [0x1750450, bin, audio_mbf0]
+  - [0x190A090, bin, audio_sbf0]
+  - [0x1CBF410, bin, audio_sbf1]
+  - [0x1E2A560, bin, audio_fxd0]
   - [0x2000000]

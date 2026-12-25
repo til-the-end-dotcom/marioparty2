@@ -1,63 +1,7 @@
 #include "common.h"
-#include "types.h"
 
-#define VEC_NORMALIZE(x, y, z)                                                   \
-    ({                                                                           \
-        f32 *vx = (x), *vy = (y), *vz = (z);                                     \
-        f32 invLen = 1.0f / func_800B1830_B2430(*vx * *vx + *vy * *vy + *vz * *vz);          \
-        *vx *= invLen;                                                           \
-        *vy *= invLen;                                                           \
-        *vz *= invLen;                                                           \
-    })
+INCLUDE_ASM("asm/nonmatchings/B24A0", HuVecNormalize);
 
-void func_800B18A0_B24A0(f32 *x, f32 *y, f32 *z) {
-    f32 oldX;
-    f32 oldY;
-    f32 oldZ;
-    f32 invMag;
+INCLUDE_ASM("asm/nonmatchings/B24A0", HuVecDotProduct);
 
-    oldX = *x;
-    oldY = *y;
-    oldZ = *z;
-    invMag = 1.0f / func_800B1830_B2430((oldX * oldX) + (oldY * oldY) + (oldZ * oldZ));
-
-    *x *= invMag;
-    *y *= invMag;
-    *z *= invMag;
-}
-
-f32 func_800B1930_B2530(f32 aX, f32 aY, f32 aZ, f32 bX, f32 bY, f32 bZ) {
-    return (aX * bX) + (aY * bY) + (aZ * bZ);
-}
-
-void func_800B1960_B2560(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp) {
-    f32 xLook, yLook, zLook;
-    f32 xRight, yRight, zRight;
-
-    xLook = xEye - xAt;
-    yLook = yEye - yAt;
-    zLook = zEye - zAt;
-    VEC_NORMALIZE(&xLook, &yLook, &zLook);
-    mf[0][2] = xLook;
-    mf[1][2] = yLook;
-    mf[2][2] = zLook;
-    mf[3][2] = -(xEye * xLook + yEye * yLook + zEye * zLook);
-    xRight = yUp * zLook - zUp * yLook;
-    yRight = zUp * xLook - xUp * zLook;
-    zRight = xUp * yLook - yUp * xLook;
-    VEC_NORMALIZE(&xRight, &yRight, &zRight);
-    mf[0][0] = xRight;
-    mf[1][0] = yRight;
-    mf[2][0] = zRight;
-    mf[3][0] = -(xEye * xRight + yEye * yRight + zEye * zRight);
-    xUp = yLook * zRight - zLook * yRight;
-    yUp = zLook * xRight - xLook * zRight;
-    zUp = xLook * yRight - yLook * xRight;
-    VEC_NORMALIZE(&xUp, &yUp, &zUp);
-    mf[3][3] = 1.0f;
-    mf[0][3] = mf[1][3] = mf[2][3] = 0.0f;
-    mf[0][1] = xUp;
-    mf[1][1] = yUp;
-    mf[2][1] = zUp;
-    mf[3][1] = -(xEye * xUp + yEye * yUp + zEye * zUp);
-}
+INCLUDE_ASM("asm/nonmatchings/B24A0", HuMtxLookAtF);

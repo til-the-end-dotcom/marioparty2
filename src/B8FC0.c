@@ -1,6 +1,9 @@
+/* Math library (libm): sindf.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-f32 func_800B83C0_B8FC0(f32 angle) {
+// Sine of an angle in degrees.
+f32 sindf(f32 angle) {
     f32 period;
     f32 wholeAngle;
     f32 fraction;
@@ -18,9 +21,9 @@ f32 func_800B83C0_B8FC0(f32 angle) {
     }
 
     if (angle < 90.0f || 270.0f < angle) {
-        D_800F6070_F6C70 = 1.0f;
+        HuCosSignF32 = 1.0f;
     } else {
-        D_800F6070_F6C70 = -1.0f;
+        HuCosSignF32 = -1.0f;
     }
 
     if (180.0f < angle) {
@@ -39,8 +42,8 @@ f32 func_800B83C0_B8FC0(f32 angle) {
     fraction *= M_DTORf;
     square = fraction * fraction;
 
-    result = D_800CFC60_D0860[index] * (1.0f - (0.125f * square * (4.0f + square))) +
-             D_800CFC60_D0860[90 - index] * fraction;
+    result = HuSinTblF32[index] * (1.0f - (0.125f * square * (4.0f + square))) +
+             HuSinTblF32[90 - index] * fraction;
     if (sign != 0) {
         fraction = -result;
     } else {

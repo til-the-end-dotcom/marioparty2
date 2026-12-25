@@ -1,6 +1,9 @@
+/* Math library (libm): cosdf.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-f32 func_800B7890_B8490(f32 angle) {
+// Cosine of an angle in degrees.
+f32 cosdf(f32 angle) {
     f32 period;
     f32 wholeAngle;
     f32 fraction;
@@ -33,8 +36,8 @@ f32 func_800B7890_B8490(f32 angle) {
     fraction = angle - wholeAngle;
     fraction *= M_DTORf;
     square = fraction * fraction;
-    result = D_800CFC60_D0860[index] * (1.0f - (0.125f * square * (4.0f + square))) +
-             D_800CFC60_D0860[90 - index] * fraction;
+    result = HuSinTblF32[index] * (1.0f - (0.125f * square * (4.0f + square))) +
+             HuSinTblF32[90 - index] * fraction;
     if (sign != 0) {
         fraction = -result;
     } else {

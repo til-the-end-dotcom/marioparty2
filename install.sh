@@ -28,6 +28,13 @@ if cat /etc/os-release | grep -E 'ID=debian|ID_LIKE=(.*)debian' &> /dev/null; th
     echo "Installing dependencies..."
     pip install -r requirements.txt
 
+    # IDO 5.3 for the libraries that were not built with GCC (see the Makefile)
+    if [ ! -x tools/ido_recomp/linux/5.3/cc ]; then
+        echo "Downloading IDO 5.3..."
+        mkdir -p tools/ido_recomp/linux/5.3
+        curl -fsSL https://github.com/decompals/ido-static-recomp/releases/latest/download/ido-5.3-recomp-linux.tar.gz | tar xz -C tools/ido_recomp/linux/5.3
+    fi
+
     echo "Setup complete! Virtual environment is ready and dependencies are installed."
 
     # Keep the virtual environment activated (optional)

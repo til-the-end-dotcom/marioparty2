@@ -4,8 +4,11 @@
 #include "ultra64.h"
 #include "common_structs.h"
 
-unsigned int func_800A5610_A6210(const char *);
+unsigned int strlen(const char *);
 
-int func_800B0FD0_B1BD0(const char *,const char *);
+int strcmp(const char *, const char *);
+char *strcpy(char *, const char *);
+char *strchr(const char *, int);
+void *memcpy(void *, const void *, unsigned int);
 
 #endif

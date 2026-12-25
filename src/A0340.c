@@ -1,6 +1,3 @@
 #include "common.h"
-#include "types.h"
 
-ALPan func_8009F740_A0340(ALCSPlayer *seqp, u8 chan) {
-    return seqp->chanState[chan].pan;
-}
+INCLUDE_ASM("asm/nonmatchings/A0340", alCSPGetChlPan);

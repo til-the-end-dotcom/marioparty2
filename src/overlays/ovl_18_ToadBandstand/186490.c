@@ -1,27 +1,20 @@
 #include "common.h"
 
-void func_8010780C_18B49C_ToadBandstand(s32 arg0);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_OvlEntry);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CD80_190A10_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_MotionTimeSet);
 
-void func_801070F8_18AD88_ToadBandstand(omObjData *);
-void func_801071C8_18AE58_ToadBandstand();
-void func_801077B8_18B448_ToadBandstand(s32);
-void func_80107160_18ADF0_ToadBandstand(omObjData *);
-void func_801077F0_18B480_ToadBandstand(s32);
-void func_801077D4_18B464_ToadBandstand(s32);
-void func_80107828_18B4B8_ToadBandstand(s32, s32);
-void func_8010780C_18B49C_ToadBandstand(s32 arg0);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_GameInit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80102800_186490_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_EasySongInit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80102A68_1866F8_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_HardSongInit);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_StartText);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CD8C_190A1C_ToadBandstand);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CD90_190A20_ToadBandstand);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80102AA4_186734_ToadBandstand);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CD94_190A24_ToadBandstand);
 
@@ -31,8 +24,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CE
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CE90_190B20_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_8010329C_186F2C_ToadBandstand);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CEA8_190B38_ToadBandstand);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CEF0_190B80_ToadBandstand);
@@ -41,23 +32,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CF
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CFA4_190C34_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80103780_187410_ToadBandstand);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CFBC_190C4C_ToadBandstand);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CFC4_190C54_ToadBandstand);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010CFD4_190C64_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80103C64_1878F4_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_GameMain);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_StageInit);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D140_190DD0_ToadBandstand);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D17C_190E0C_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80105480_189110_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_StageMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80105CB8_189948_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player1Init);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player2Init);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player3Init);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player4Init);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D290_190F20_ToadBandstand);
 
@@ -117,43 +114,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D3
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D360_190FF0_ToadBandstand);
 
-void func_801070F8_18AD88_ToadBandstand(omObjData *obj) {
-    func_801071C8_18AE58_ToadBandstand(obj, 0);
-    obj->func = (void *)func_801077B8_18B448_ToadBandstand;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_PlayerInit);
 
-void func_8010712C_18ADBC_ToadBandstand(omObjData *obj) {
-    func_801071C8_18AE58_ToadBandstand(obj, 1);
-    obj->func = func_801077D4_18B464_ToadBandstand;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player1Main);
 
-void func_80107160_18ADF0_ToadBandstand(omObjData *obj) {
-    func_801071C8_18AE58_ToadBandstand(obj, 2);
-    obj->func = (void *)func_801077F0_18B480_ToadBandstand;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player2Main);
 
-void func_80107194_18AE24_ToadBandstand(omObjData *obj) {
-    func_801071C8_18AE58_ToadBandstand(obj, 3);
-    obj->func = func_8010780C_18B49C_ToadBandstand;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player3Main);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_801071C8_18AE58_ToadBandstand);
-
-void func_801077B8_18B448_ToadBandstand(s32 arg0) {
-    func_80107828_18B4B8_ToadBandstand(arg0, 0);
-}
-
-void func_801077D4_18B464_ToadBandstand(s32 arg0) {
-    func_80107828_18B4B8_ToadBandstand(arg0, 1);
-}
-
-void func_801077F0_18B480_ToadBandstand(s32 arg0) {
-    func_80107828_18B4B8_ToadBandstand(arg0, 2);
-}
-
-void func_8010780C_18B49C_ToadBandstand(s32 arg0) {
-    func_80107828_18B4B8_ToadBandstand(arg0, 3);
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_Player4Main);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D380_191010_ToadBandstand);
 
@@ -163,15 +132,13 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D3
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D3A8_191038_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80107828_18B4B8_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_PlayerMain);
 
-void func_80109344_18CFD4_ToadBandstand(s16 model, s32 value) {
-    HmfModel *m = &D_800FC834_FD434[model];
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_TexAnimFrameSet);
 
-    m->hmf->unk98->unk08 = (s16)value;
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_NotesDraw);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_80109388_18D018_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_BackgroundDraw);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D560_1911F0_ToadBandstand);
 
@@ -221,8 +188,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D6
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", D_8010D610_1912A0_ToadBandstand);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_8010B6E4_18F374_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_BackgroundScrollDraw);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_8010B710_18F3A0_ToadBandstand);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", func_8010C804_190494_ToadBandstand);
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_ToadBandstand/186490", toadBandstand_CameraMain);

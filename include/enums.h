@@ -27,7 +27,7 @@ enum CHARACTER_IMAGES {
     CHAR_PICKER_TRANS_BACKGROUND = 21,
     CHAR_WIGGLER = 22,
     CHAR_SUSHI = 23,
-    CHAR_THOWMP = 24,
+    CHAR_THWOMP = 24,
     CHAR_SNUFIT = 25,
     CHAR_BOWSER_WESTERN = 26,
     CHAR_BOWSER_PIRATE = 27,
@@ -45,6 +45,39 @@ enum CHARACTER_IMAGES {
     CHAR_WHOMP = 39,
     CHAR_BIG_BOO = 40,
     CHAR_BATTLE_T = 41,
+};
+
+// Items: GW_PLAYER.item
+enum ITEMS {
+    ITEM_NONE = -1,
+    ITEM_MUSHROOM = 0,
+    ITEM_SKELETON_KEY = 1,
+    ITEM_PLUNDER_CHEST = 2,
+    ITEM_BOWSER_BOMB = 3,
+    ITEM_DUELING_GLOVE = 4,
+    ITEM_WARP_BLOCK = 5,
+    ITEM_GOLDEN_MUSHROOM = 6,
+    ITEM_BOO_BELL = 7,
+    ITEM_BOWSER_SUIT = 8,
+    ITEM_MAGIC_LAMP = 9
+};
+
+// What a board does for the items: MBItemHookSet
+enum MB_ITEM_HOOKS {
+    MB_ITEM_HOOK_TERESA, // Boo comes and steals
+    MB_ITEM_HOOK_MAJIN_LAMP, // the lamp is used
+    MB_ITEM_HOOK_WARP_BLOCK, // the players change places
+    MB_ITEM_HOOK_ROB_BOX, // the Plunder Chest is used
+    MB_ITEM_HOOK_KSUIT_START, // the player becomes Bowser
+    MB_ITEM_HOOK_KSUIT_END, // and turns back
+    MB_ITEM_HOOK_EAT, // scene of an item that is eaten or put on
+    MB_ITEM_HOOK_BELL, // scene of an item that is rung or thrown
+    MB_ITEM_HOOK_MAJIN_LAMP_STAR, // the star is bought after the lamp
+    MB_ITEM_HOOK_BOMB_GET, // the player gets the Bowser Bomb
+    MB_ITEM_HOOK_KOOPA_START, // the turn of Bowser starts
+    MB_ITEM_HOOK_KOOPA_WALK, // Bowser walks over a space
+    MB_ITEM_HOOK_KOOPA_END, // the turn of Bowser ends
+    MB_ITEM_HOOK_RANDOM_ITEM // never called
 };
 
 enum SPACE_TYPES {

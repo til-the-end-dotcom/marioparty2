@@ -1,8 +1,11 @@
+/* Math library (libm): expf.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-extern f32 D_800CF770_D0370; // the series converges fast enough below this value
+extern f32 expfSeriesMax; // the series converges fast enough below this value
 
-f32 func_800B7BC0_B87C0(f32 x) {
+// E to the x: halve x until small, sum the series, then square back up.
+f32 expf(f32 x) {
     f32 tolerance = 1.0e-7f;
     f32 term;
     f32 result;
@@ -13,16 +16,16 @@ f32 func_800B7BC0_B87C0(f32 x) {
         return 1.0f;
     }
     if (x < 0.0f) {
-        return 1.0f / func_800B7BC0_B87C0(-x);
+        return 1.0f / expf(-x);
     }
-    while (x > D_800CF770_D0370) {
+    while (x > expfSeriesMax) {
         x *= 0.5f;
         tolerance *= 0.5f;
         halvings++;
     }
     term = result = 1.0f;
     for (i = 1; i < 100; i++) {
-        term *= x * D_800CFAD0_D06D0[i];
+        term *= x * libmReciprocalTbl[i];
         result += term;
         if (term <= tolerance) {
             break;

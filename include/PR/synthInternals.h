@@ -58,13 +58,16 @@ typedef struct ALMainBus_s {
     /* 0x1C */ ALFilter **sources;
 } ALMainBus;
 
-typedef struct ALAuxBus_s {
-    /* 0x00 */ ALFilter filter;
-    /* 0x14 */ s32 sourceCount;
-    /* 0x18 */ s32 maxSources;
-    /* 0x1C */ ALFilter **sources;
-    /* 0x20 */ char fx[0x2C];
-} ALAuxBus;
+typedef struct {
+    /* 0x00 */ s16 fc;
+    /* 0x02 */ s16 fgain;
+    /* 0x08 */ union {
+        s16 fccoef[16];
+        s64 force_aligned;
+    } fcvec;
+    /* 0x28 */ void *fstate;
+    /* 0x2C */ s32 first;
+} ALLowPass;
 
 typedef struct ALParam_s {
     /* 0x00 */ struct ALParam_s *next;
@@ -117,20 +120,136 @@ typedef struct {
     /* 0x18 */ ALWaveTable *wave;
 } ALStartParamAlt;
 
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ ADPCM_STATE *state;
+    /* 0x18 */ ADPCM_STATE *lstate;
+    /* 0x1C */ ALRawLoop loop;
+    /* 0x28 */ ALWaveTable *table;
+    /* 0x2C */ s32 bookSize;
+    /* 0x30 */ ALDMAproc dma;
+    /* 0x34 */ void *dmaState;
+    /* 0x38 */ s32 sample;
+    /* 0x3C */ s32 lastsam;
+    /* 0x40 */ s32 first;
+    /* 0x44 */ s32 memin;
+} ALLoadFilter;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ void *state;
+    /* 0x18 */ f32 ratio;
+    /* 0x1C */ s32 upitch;
+    /* 0x20 */ f32 delta;
+    /* 0x24 */ s32 first;
+    /* 0x28 */ ALParam *ctrlList;
+    /* 0x2C */ ALParam *ctrlTail;
+    /* 0x30 */ s32 motion;
+} ALResampler;
+
+typedef struct {
+    /* 0x00 */ u32 input;
+    /* 0x04 */ u32 output;
+    /* 0x08 */ s16 ffcoef;
+    /* 0x0A */ s16 fbcoef;
+    /* 0x0C */ s16 gain;
+    /* 0x10 */ f32 rsinc;
+    /* 0x14 */ f32 rsval;
+    /* 0x18 */ s32 rsdelta;
+    /* 0x1C */ f32 rsgain;
+    /* 0x20 */ ALLowPass *lp;
+    /* 0x24 */ ALResampler *rs;
+} ALDelay;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s16 *base;
+    /* 0x18 */ s16 *input;
+    /* 0x1C */ u32 length;
+    /* 0x20 */ ALDelay *delay;
+    /* 0x24 */ u8 section_count;
+    /* 0x28 */ ALSetParam paramHdl;
+} ALFx;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ void *state;
+    /* 0x18 */ s16 pan;
+    /* 0x1A */ s16 volume;
+    /* 0x1C */ s16 cvolL;
+    /* 0x1E */ s16 cvolR;
+    /* 0x20 */ s16 dryamt;
+    /* 0x22 */ s16 wetamt;
+    /* 0x24 */ u16 lratl;
+    /* 0x26 */ s16 lratm;
+    /* 0x28 */ s16 ltgt;
+    /* 0x2A */ u16 rratl;
+    /* 0x2C */ s16 rratm;
+    /* 0x2E */ s16 rtgt;
+    /* 0x30 */ s32 delta;
+    /* 0x34 */ s32 segEnd;
+    /* 0x38 */ s32 first;
+    /* 0x3C */ ALParam *ctrlList;
+    /* 0x40 */ ALParam *ctrlTail;
+    /* 0x44 */ ALFilter **sources;
+    /* 0x48 */ s32 motion;
+} ALEnvMixer;
+
+typedef struct ALAuxBus_s {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s32 sourceCount;
+    /* 0x18 */ s32 maxSources;
+    /* 0x1C */ ALFilter **sources;
+    /* 0x20 */ ALFx fx[1];
+} ALAuxBus;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s32 dramout;
+    /* 0x18 */ s32 first;
+} ALSave;
+
 typedef struct PVoice_s {
     /* 0x00 */ ALLink node;
     /* 0x08 */ struct ALVoice_s *vvoice;
     /* 0x0C */ ALFilter *channelKnob;
-    /* 0x10 */ char decoder[0x48];
-    /* 0x58 */ char resampler[0x34];
-    /* 0x8C */ char envmixer[0x4C];
+    /* 0x10 */ ALLoadFilter decoder;
+    /* 0x58 */ ALResampler resampler;
+    /* 0x8C */ ALEnvMixer envmixer;
     /* 0xD8 */ s32 offset;
 } PVoice;
 
-extern ALGlobals *D_800CDE50_CEA50; // alGlobals
+extern ALGlobals *alGlobals;
 
-ALParam *func_800A13EC_A1FEC(void);
-void func_800A1484_A2084(ALSynth *drvr, PVoice *pvoice);
-s32 func_800A150C_A210C(ALSynth *synth, s32 micros);
+Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd *alResamplePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+
+s32 alAuxBusParam(void *filter, s32 paramID, void *param);
+s32 alEnvmixerParam(void *filter, s32 paramID, void *param);
+s32 alFxParam(void *filter, s32 paramID, void *param);
+void alLoadParam(void *filter, s32 paramID, void *param);
+s32 alMainBusParam(void *filter, s32 paramID, void *param);
+s32 alResampleParam(void *filter, s32 paramID, void *param);
+s32 alSaveParam(void *filter, s32 paramID, void *param);
+s32 alFxParamHdl(void *filter, s32 paramID, void *param);
+
+void alFilterNew(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type);
+void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
+void alEnvmixerNew(ALEnvMixer *e, ALHeap *hp);
+void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
+void alLoadNew(ALLoadFilter *f, ALDMANew dmaNew, ALHeap *hp);
+void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
+void alResampleNew(ALResampler *r, ALHeap *hp);
+void alSaveNew(ALSave *f);
+void init_lpfilter(ALLowPass *lp);
+void __freeParam(ALParam *param);
+ALParam *__allocParam(void);
+void _freePVoice(ALSynth *drvr, PVoice *pvoice);
+s32 _timeToSamples(ALSynth *synth, s32 micros);
 
 #endif

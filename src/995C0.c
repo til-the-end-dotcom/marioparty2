@@ -1,11 +1,12 @@
+/* libleo (64DD disk drive): LeoDriveExist, checks whether a drive is connected. */
 #include "ultra64.h"
 #include "PR/os_internal.h"
 #include "PR/rcp.h"
+#include "PR/piint.h"
 
-void __osPiGetAccess(void);
-void __osPiRelAccess(void);
 
-s32 func_800989C0_995C0(void) {
+// Checks whether a disk drive is connected.
+s32 LeoDriveExist(void) {
     u32 data;
     register u32 stat;
     register u32 lat;

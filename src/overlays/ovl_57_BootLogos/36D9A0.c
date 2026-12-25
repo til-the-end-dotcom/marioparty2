@@ -1,15 +1,19 @@
+/*
+ * First function of the overlay with the logos at the start of the console.
+ */
 #include "common.h"
+#include "game/board.h"
 
+void boot_OvlEntry1(void);
+void boot_OvlEntry2(void);
 
-void func_8010290C_36DAAC_BootLogos(void);
-void func_8010292C_36DACC_BootLogos(void);
-
-static OvlEntrypoint D_80102D30_36DED0_BootLogos[] = {
-    {0, &func_8010290C_36DAAC_BootLogos},
-    {1, &func_8010292C_36DACC_BootLogos},
+static OvlEntrypoint boot_OvlEntryTbl[] = {
+    {0, &boot_OvlEntry1},
+    {1, &boot_OvlEntry2},
     {-1, 0},
 };
 
-void func_80102800_36D9A0(void) {
-    func_80066F6C_67B6C(&D_80102D30_36DED0_BootLogos, D_800CD414_CE014);
+// First function of the overlay: calls the entry that was asked for.
+void boot_OvlEntry(void) {
+    ovlEventCall(boot_OvlEntryTbl, omovlevtno);
 }

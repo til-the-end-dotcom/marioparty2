@@ -1,6 +1,9 @@
+/* Math library (libm): sincosd.c (Mario Party 3: src/libm). */
 #include "libm.h"
+#include "libfuncs.h"
 
-void func_800B8000_B8C00(f64 angle, f64 *sine, f64 *cosine) {
-    *sine = func_800B80D0_B8CD0(angle);
-    *cosine = func_800B1820_B2420(1.0 - *sine * *sine) * D_800F6060_F6C60;
+// Sine and cosine of an angle in degrees.
+void sincosd(f64 angle, f64 *sine, f64 *cosine) {
+    *sine = sind(angle);
+    *cosine = kmc_sqrt(1.0 - *sine * *sine) * HuCosSignF64;
 }

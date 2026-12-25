@@ -4,35 +4,13 @@
 #include "ultra64.h"
 #include "engine/sched.h"
 
-typedef struct {
-    s32 unk00;
-    u16 unk04;
-    s32 unk08;
-    OSMesgQueue *unk0C;
-    s32 unk10; // OSMesg to send to unk0C
-} graphicsMessage; // OSMesg
-
-typedef struct combinedStruct {
-    OSTask task;
-    OSMesgQueue mesgQueue;
-} swapChainTaskQueue;
-
- // Init graphics frame buffer pool
-void func_8001D13C_1DD3C(u64**); // Set gThreadStacks
- // Set graphics state
- // Set unk swap chain state
-void func_8001CCDC_1D8DC(void*); // Swap Chain Loop
-
-/* TODO: Where is the libultra header for this? */
-extern void		*osViGetCurrentFramebuffer(void);
-extern void		*func_800A6A70_A7670(void);
-extern void		osViSwapBuffer(void *);
-extern void		osViBlack(u8);
-extern void		osViSetYScale(f32);
-
-// TODO: Move to respective header files
-typedef struct {
-    u8 unk00[0x20];
-} unkGraphicsMessage2; // OSMesg
+/// A display list that waits for the graphics thread.
+typedef struct GraphicsMessage {
+    /* 0x00 */ void *dispList;
+    /* 0x04 */ u16 ucode;
+    /* 0x08 */ s32 flags; // bit 0: the last task of the frame
+    /* 0x0C */ OSMesgQueue *doneQueue; // gets doneMsg when the task is done
+    /* 0x10 */ s32 doneMsg;
+} GraphicsMessage;
 
 #endif

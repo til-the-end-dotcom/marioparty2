@@ -70,7 +70,9 @@ ENDLINE := \n'
 ASFLAGS      := -G 0 -I include -mips3 -mabi=32
 NOP_FIX 	 :=
 OPTFLAGS     := -O1
-CFLAGS       = $(OPTFLAGS) -G0 -mips3 -mgp32 -mfp32 $(NOP_FIX)
+# The original assembly had no .size directives. Their labels change where the assembler adds the multiply fix.
+SIZEFLAGS    := -finhibit-size-directive
+CFLAGS       = $(OPTFLAGS) $(SIZEFLAGS) -G0 -mips3 -mgp32 -mfp32 $(NOP_FIX)
 CPPFLAGS     := -I include -I $(BUILD_DIR)/include -I src -DF3DEX_GBI_2 -D_LANGUAGE_C
 LDFLAGS      := -T undefined_syms.txt -T undefined_funcs.txt -T undefined_funcs_auto.txt -T undefined_syms_auto.txt -T $(LD_SCRIPT) -Map $(LD_MAP) --no-check-sections
 CFLAGS_CHECK := -fsyntax-only -fsigned-char -nostdinc -fno-builtin -D CC_CHECK\
@@ -99,17 +101,17 @@ build/src/overlays/ovl_00_Debug/D57F0.c : NOP_FIX = -Wa,--vr4300mul-off
 
 # libultra and its audio library: -O3, so small functions are inlined into their callers
 ULTRA_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o, \
-	9D320 9D6D0 9D750 9D840 9E2C0 9E740 9E7A0 9E800 9E8A0 9EA20 \
+	9D320 9D6D0 9D750 9D840 9E360 9E740 9E7A0 9E800 9E8A0 9EA20 \
 	9EDE0 9EED0 9F000 9F0A0 9F6C0 9F770 9F7B0 9F800 9F840 A0340 \
 	A0360 A0380 A0400 A0440 A0470 A0580 A17E0 A1810 A1920 A19E0 \
 	A1A50 A1A80 A1AD0 A1B20 A1B70 A21C0 A22B0 A2350 A25B0 A2650 \
 	A27A0 A2B20 A2D00 A3010 A30D0 A3220 A3930 A4390 A4980 A4B10 A4E90 \
-	A5110 A5490 A54C0 A57A0 A5AC0 A5BA0 A5E10 A6130 A6260 A6350 \
-	A6490 A67D0 A6A40 A6A90 A6B40 A6C30 A6E00 A6ED0 A6FF0 A70F0 \
+	A5110 A5490 A54C0 A57A0 A5AC0 A5BA0 A61D0 A6260 A6350 \
+	A6490 A67E0 A6A40 A6A90 A6B40 A6C30 A6E00 A6ED0 A6FF0 A70F0 \
 	A7140 A71D0 A7270 A76B0 A79F0 A7A50 A7AA0 A7C10 A7C60 A7CB0 \
 	A7FC0 A8020 A83B0 A8420 A8610 A88A0 A8C30 A8EE0 A9140 A92D0 \
 	A9B00 AA610 AA720 AB3F0 AB810 AC3B0 ADEF0 AE9B0 AEA90 AEAE0 \
-	AECD0 AEDF0 AF0D0 AF2E0 AFD70 B0360 B1170)
+	AECD0 AEDF0 AF0D0 AF2E0 AFD70 B0470 B1170)
 $(ULTRA_OBJECTS): OPTFLAGS := -O3
 # Other library files (libkmc, libhmath, hvq) and osSendMesg with osSetEventMesg
 O2_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o, \
@@ -118,7 +120,7 @@ O2_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o, \
 	B4420 B4470 B4500 B45F0 B4680 B4780 B4810 B4910 B4B40 B4CB0 B50B0 B5650 \
 	B5A00 B5B90 B6270 B6930 B6E80 B6EE0 B6F40 B6FB0 B7010 B7610 B77A0 B7920)
 $(O2_OBJECTS): OPTFLAGS := -O2
-$(patsubst %,$(BUILD_DIR)/src/%.c.o,ADE30 B1BC0 B2420 B2430): OPTFLAGS := -O2 -ffast-math
+$(patsubst %,$(BUILD_DIR)/src/%.c.o,ADE30 B1BC0 B2420 B2430 B2440): OPTFLAGS := -O2 -ffast-math
 # These files match only with the nops that strip_nop.py removes. MP3 also strips only a list of files.
 KEEP_NOP_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,A57A0 A5BA0 B1910)
 STRIP_NOP = $(PYTHON) tools/strip_nop.py --quiet
@@ -130,7 +132,7 @@ $(BUILD_DIR)/src/936F0.c.o: OPTFLAGS := -O0 -Wa,-g
 IDO_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,B7A90 B7B50 B7EB0 B81D0 B8490 B8640 B87C0 B8920 B8AC0 B8C00 B8C70 B8CD0 B8FC0)
 
 # libleo and driverom: IDO 5.3 with -mips2 (branch-likely instructions)
-LEO_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,978F0 995C0 99690 997E0 9B990 9BAF0 9BBE0 9BE10 9BFD0 9C410 9C540)
+LEO_OBJECTS := $(patsubst %,$(BUILD_DIR)/src/%.c.o,978F0 97D60 98750 998D0 99DA0 9CA50 990A0 99FE0 9A210 9C070 995C0 99690 997E0 9B990 9BAF0 9BBE0 9BE10 9BFD0 9C410 9C540 9D1C0 9B300 9BC80 99370)
 $(IDO_OBJECTS): IDO_MIPS := -mips1
 $(LEO_OBJECTS): IDO_MIPS := -mips2
 
@@ -163,6 +165,8 @@ export VR4300MUL := ON
 export MALLOC_PERTURB_ := 255
 # hand-written library assembly, not built with the multiply fix
 $(BUILD_DIR)/src/B1DB0.c.o: export VR4300MUL := OFF
+# Constants of a file begin at a multiple of 16, except in these files. A file that still calls assembly would only ask for 8.
+RODATA_UNALIGNED := $(foreach f,1D0B0 21920 274D0 4F650 512A0 57150 63670 1088B0 17C100 1B7900 289BC0 339250 33B540 398050 3A5AB0 3CE370 418A50,%/$(f).c.o)
 # Compile .c files with kmc gcc (use strip to fix objects so that they can be linked with modern gnu ld) 
 $(BUILD_DIR)/src/%.c.o: src/%.c
 	@$(PRINT)$(GREEN)Compiling C file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
@@ -172,6 +176,7 @@ $(BUILD_DIR)/src/%.c.o: src/%.c
 	$(V)$(STRIP_NOP) $(@:.o=.s)
 	$(V)export COMPILER_PATH=tools/gcc_2.7.2 && $(CC) $(CFLAGS) $(CPPFLAGS) -I include/ -c -o $@ $(@:.o=.s)
 	@$(STRIP) $@ -N dummy-symbol-name
+	@$(if $(filter $(RODATA_UNALIGNED),$@),,$(OBJCOPY) --set-section-alignment .rodata=16 $@)
 
 # Compile the libm files with IDO 5.3
 $(IDO_OBJECTS) $(LEO_OBJECTS): $(BUILD_DIR)/%.c.o: %.c

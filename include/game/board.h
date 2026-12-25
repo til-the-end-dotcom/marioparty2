@@ -37,12 +37,12 @@ typedef struct DecisionTreeNonLeafNode {
     } node_data2;
 } DecisionTreeNonLeafNode; // sizeof 0x0C
 
-typedef struct UnkVibrateProcess {
+typedef struct MBVibrateWork {
     s16 playerNo;
     s16 vibrateStrength;
     s16 sleepTime;
     Process *proc;
-} UnkVibrateProcess;
+} MBVibrateWork;
 
 #define STARS_MAX 99
 
@@ -56,94 +56,80 @@ typedef struct LinkData {
 /* 0x04 */ s16* spaces;
 } LinkData;
 
-typedef struct Unk800CD2A0 {
-    u8 unk_00;
-    s16 unk_02;
-} Unk800CD2A0;
-
-typedef struct UnkMBGuideData {
+typedef struct MBGuide {
     Object* obj;
-    Process* unk_04;
-    s16 amount;
-    s16 spriteGroup;
-} UnkMBGuideData;
-typedef struct ScreenPos {
-    f32 x;
-    f32 y;
-} ScreenPos;
-typedef struct UnkBoard8 {
-    struct UnkBoard8* unk_00; //double check this
-    struct UnkBoard8* unk_04; //?
-    s16 amount; //number of entries for model, rot, scale, x/y positions
+    Process* process;
+    s16 winId;
+    s16 y;
+} MBGuide;
+typedef struct MBSprSet {
+    struct MBSprSet* prev;
+    struct MBSprSet* next;
+    s16 amount; // members of the group and entries of model
     s16 spriteGroup;
     s16* model;
-    f32* unk_10; //rot?
-    f32* unk_14; //scale?
-    s16* xPositions;
-    s16* yPositions;
-} UnkBoard8;
+} MBSprSet;
 
-typedef struct UnkBoard {
-/* 0x00 */ s16 unk_00;
-/* 0x02 */ s16 unk_02;
-/* 0x04 */ Object* unk_04;
-/* 0x08 */ omObjData* unk_08;
-} UnkBoard;
+typedef struct MBMotionShift {
+/* 0x00 */ s16 motionNo;
+/* 0x02 */ s16 attr;
+/* 0x04 */ Object* object;
+/* 0x08 */ omObjData* obj;
+} MBMotionShift;
 
-typedef struct UnkBoard2 {
-/* 0x00 */ s16 unk_00;
+typedef struct MBArrow {
+/* 0x00 */ s16 flags;
 /* 0x04 */ Object* obj;
-} UnkBoard2;
+} MBArrow;
 
-typedef struct UnkEA790Struct {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ UnkBoard2** unk_04;
+typedef struct MBArrowSel {
+    /* 0x00 */ s16 flags;
+    /* 0x02 */ s16 num;
+    /* 0x04 */ MBArrow** arrows;
     /* 0x08 */ Process* proc;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unkE;                            /* inferred */
-    /* 0x10 */ OSMesgQueue unk10;                   /* inferred */
-    /* 0x28 */ void* unk28;                         /* inferred */
-    /* 0x2C */ char pad2C[0x3C];                    /* maybe part of unk28[0x10]? */
+    /* 0x0C */ s16 selected;
+    /* 0x0E */ s16 padNo;                            /* inferred */
+    /* 0x10 */ OSMesgQueue mesgQueue;                   /* inferred */
+    /* 0x28 */ OSMesg mesgBuf[16];
     /* 0x68 */ GW_PLAYER* player;
-} UnkEA790Struct;
+} MBArrowSel;
 
-typedef struct Name81Alloc {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u16 unk06;
-    /* 0x08 */ f32 unk08;
-    /* 0x0C */ Vec *unk0C;
-} Name81Alloc;
+typedef struct MBModelPath {
+    /* 0x00 */ Object *obj;
+    /* 0x04 */ u16 num;
+    /* 0x06 */ u16 no;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ Vec *points;
+} MBModelPath;
 
 typedef struct BoardStatus {
-    /* 0x00 */ s8 unk_00;
-    /* 0x01 */ s8 unk1;
-    /* 0x02 */ u8 unk2[2];
+    /* 0x00 */ s8 itemDispF;
+    /* 0x01 */ s8 rankOverride;
+    /* 0x02 */ u8 popTimer[2];
     /* 0x04 */ u8 spaceType;
     /* 0x05 */ u8 unk_05;
     /* 0x06 */ u8 uiVisible;
     /* 0x07 */ char pad7[1];
     /* 0x08 */ s16 spriteGroup;
     /* 0x0A */ char padA[2];
-    /* 0x0C */ s16 unk_0C;
+    /* 0x0C */ s16 moveFrames;
     /* 0x0E */ char padE[2];
     /* 0x10 */ f32 xPos;
     /* 0x14 */ f32 yPos;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ f32 unk_20;
-    /* 0x24 */ f32 unk_24;
-    /* 0x28 */ f32 unk_28;
-    /* 0x2C */ f32 unk_2C;
-    /* 0x30 */ omObjData* unk30;
+    /* 0x18 */ f32 targetX;
+    /* 0x1C */ f32 targetY;
+    /* 0x20 */ f32 speedX;
+    /* 0x24 */ f32 speedY;
+    /* 0x28 */ f32 accelX;
+    /* 0x2C */ f32 accelY;
+    /* 0x30 */ omObjData* pulseObj;
     /* 0x34 */ char pad34[2];
-    /* 0x36 */ s16 unk_36[2];
-    /* 0x3A */ s16 unk_3A;
+    /* 0x36 */ s16 itemAnim[2];
+    /* 0x3A */ s16 numAnim;
     /* 0x3C */ s16 unk_3C;
     /* 0x3E */ char unk_3E[4];
     /* 0x42 */ s16 unk_42;
-    /* 0x44 */ s16 unk_44[2];
+    /* 0x44 */ s16 counts[2];
 } BoardStatus; // sizeof 0x48
 
 typedef struct HvqHeader {
@@ -157,170 +143,592 @@ typedef struct HvqHeader {
 } HvqHeader;
 
 typedef struct OverlayBgEntry {
-    /* 0x00 */ u8 unk0;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s16 unk2;
+    /* 0x00 */ u8 usedF;
+    /* 0x01 */ u8 animNo;
+    /* 0x02 */ s16 tileNo;
     /* 0x04 */ u16 *pixels;
     /* 0x08 */ HvqHeader *compressedData;
     /* 0x0C */ s32 compressedSize;
-    /* 0x10 */ u32 romAddr;
+    /* 0x10 */ u8 *romAddr;
 } OverlayBgEntry;
 
-typedef struct UnkBoard7 {
-    /* 0x00 */ s8  unk_00;
-    /* 0x01 */ s8  unk_01;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
+typedef struct MBBoardSpr {
+    /* 0x00 */ s8  flags;
+    /* 0x01 */ s8  parallax;
+    /* 0x02 */ s16 sprGrp;
+    /* 0x04 */ s16 anim;
+    /* 0x06 */ s16 tpLvl;
     /* 0x08 */ Vec pos;
     /* 0x14 */ Vec vel;
-} UnkBoard7;
+} MBBoardSpr;
 
-extern u8 D_800F94C0_FA0C0;
-extern s16 D_800F9052_F9C52;
-extern s16 D_800E1F52_E2B52;
-extern s32 D_800E1F8C_E2B8C;
-extern s16 D_800FD80A_FE40A;
-extern omOvlHisData D_800E1F58_E2B58[5];
-extern Object* D_800CC1F0_CCDF0;
-extern s8 D_800FDC9C_FE89C;
+
+extern u8 Hu3DObjDitherModeLast;
+extern s16 mbDlgWinId; // window of the current board message
+extern s16 mbovlhisidx;
+extern s32 mbGameMode;
+extern s16 mbWinId;
+extern omOvlHisData mbovlhis[5];
+extern Object* mbKSuitModel;
+extern s8 HmfPauseF;
 extern s16 coinBlockSpaceIndex;
 extern s16 starBlockSpaceIndex;
-extern s8 D_800CCC16;
-extern s16 D_800FA198_FAD98;
-extern s16 D_800FC734_FD334;
-
-SpaceData *GetSpaceData(s16 spaceIdx);
-GW_PLAYER *BoardPlayerGet(s32 playerNo);
-s16 GetCurrentPlayerIndex(void);
-
-void func_80041B40_42740(s32 arg0);
-void func_80041B60_42760(s8 arg0, Vec *arg1, s16 arg2, s16 arg3);
-s32 func_80041AEC_426EC(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
-f32 func_80042BE0_437E0(Vec *arg0);
-Object *func_80043510_44110(u8 type, s32 *motions);
-Object *MBModelFileCreate(s32 dirAndFile, s32 arg1, f32 arg2, f32 arg3, s32 *arg4);
-void func_80056754_57354(Object *arg0);
-
-void func_80043DAC_449AC(Object *arg0);
-Object *func_80043F7C_44B7C(Object *src);
-void func_80044258_44E58(Object *arg0);
-void func_800442DC_44EDC(Object *arg0);
-void func_8004430C_44F0C(Object *arg0);
-void func_80044494_45094(Object *arg0, s16 arg1, u16 arg2);
-void func_800505C4_511C4(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
-void func_80044530_45130(Object *arg0, s16 arg1, s32 arg2, s32 arg3, u16 arg4);
-s16 func_80044800_45400(DecisionTreeNonLeafNode *tree);
-void func_8004B224_4BE24(u8 *output, s32 count);
-void func_8004CA14_4D614(s32 playerNo, s32 coins);
-void func_8004CA34_4D634(s32 playerNo, s32 coins);
-void func_8004D60C_4E20C(s32 idx, void (*func)());
-void func_80050860_51460(void);
-void func_800508E4_514E4(s16 arg0, s32 arg1);
-void func_800509C4_515C4(s16 arg0);
-Process *func_80052F70_53B70(f32 arg0);
-void func_80053608_54208(f32 arg0);
-f32 func_80053614_54214(void);
-u16 func_80053620_54220(Vec *arg0);
-void func_80053980_54580(f32 arg0);
-f32 func_8005398C_5458C(void);
-s32 func_80053998_54598(void);
-void func_80054268_54E68(f32 arg0);
-void func_800542B8_54EB8(s16 arg0);
-void func_800542E8_54EE8(s32 arg0, s16 arg1);
-s16 func_80054BB0_557B0(u16 linkIdx, u16 spaceIdx);
-void func_8005521C_55E1C(s16 spaceIdx, s32 newSpaceType);
-void func_8005568C_5628C(event_table_entry *arg0);
-s32 func_800556F4_562F4(s16 spaceIdx, s16 arg1);
-void func_80055928_56528(s16 *arg0);
-void func_8005600C_56C0C(s32 arg0, s32 arg1);
-void func_800560A4_56CA4(s32 arg0, s32 arg1);
-void func_80056124_56D24(void);
-void func_80056144_56D44(void);
-void func_80056658_57258(Vec *arg0, Vec *arg1, Vec *arg2);
-void func_8005670C_5730C(Vec *out);
-s16 func_8005694C_5754C(s8 arg0);
-void func_800572E0_57EE0(s16 playerNo, s16 link, s16 idx);
-s32 func_8005A358_5AF58(f32 arg0);
-void func_800614B4_620B4(s32 playerNo, s32 arg1);
-void func_80062824_63424(s32 arg0);
-void func_800632F0_63EF0(s32 arg0);
-void func_80066C34_67834(u32 arg0);
-
-s16 func_800670B0_67CB0(void);
-void func_80067170_67D70(s16 playerIndex, s16 vibrationStrength);
-UnkVibrateProcess *func_800672BC_67EBC(s16 playerNo, s16 vibrateStrength, s32 sleepTime);
-void func_8006735C_67F5C(UnkVibrateProcess *arg0);
-void func_80067C6C_6886C(s32 pad);
-
-void func_80054C78_55878(s16 spaceIdx, s16 *link, s16 *index);
-void func_800650BC_65CBC(void);
-
-void func_800115B4_121B4(s32 arg0);
-
-s32 func_80057718_58318(void);
-
-f32 func_800B1870_B2470(f32 x, f32 y, f32 z);
-
-Object *func_8005070C_5130C(void);
-void func_80055E90_56A90(s32 messageId);
-Process *func_80056B78_57778(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3);
-void func_8006296C_6356C(s32 playerNo, f32 *x, f32 *y);
-void func_800629AC_635AC(s32 playerNo, s16 x, s16 y);
-void func_800636F8_642F8(s32 arg0);
-s16 func_800632FC_63EFC(void);
+extern s8 mbStarLampF; // the star is reached with the lamp of the genie
+extern s16 mbCameraBtnF;
+extern s16 mbItemBtnF;
 
 typedef struct BoardData {
-    /* 0x00 - 800F8CE4 */ s16 data[23]; // meaning depends on the board
-    /* 0x2E - 800F8D12 */ s16 unk_2E;
-    /* 0x30 - 800F8D14 */ s16 unk_30;
-    /* 0x32 - 800F8D16 */ s16 unk_32;
-    /* 0x34 - 800F8D18 */ s16 unk_34;
-    /* 0x36 - 800F8D1A */ s16 unk_36;
-    /* 0x38 - 800F8D1C */ s16 unk_38;
-    /* 0x3A - 800F8D1E */ s16 bank_coins;
-    /* 0x3C - 800F8D20 */ s16 unk_3C;
+    /* 0x00 */ s16 data[23]; // meaning depends on the board
+    /* 0x2E */ s16 starModeF; // there is a true and a false star
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 koopaTalkF;
+    /* 0x34 */ s16 miniKoopaCoins; // coins that Baby Bowser took, a player in the Bowser Suit gets them
+    /* 0x36 */ s16 duelRivalMask;
+    /* 0x38 */ s16 duelPlayerMask;
+    /* 0x3A */ s16 bank_coins;
+    /* 0x3C */ s16 unk_3C;
 } BoardData;
-extern BoardData D_800F8CE4_F98E4;
-UnkEA790Struct *func_80041A74_42674(s16 playerNo, s16 *links);
-s32 func_800417EC_423EC(UnkEA790Struct *arg0, s16 playerNo, s32 arg2);
-s32 func_80041610_42210(UnkEA790Struct *arg0, s32 arg1);
-s32 func_800418D8_424D8(UnkEA790Struct *arg0);
-void func_8004108C_41C8C(UnkEA790Struct *arg0);
-void func_80053AA0_546A0(s32 arg0);
-void func_8005734C_57F4C(s16 playerNo, s16 link, s16 idx);
-s32 func_8005DCA0_5E8A0(s16 playerNo);
-void func_8005DD68_5E968(s32 playerNo, s16 motion, u16 arg2);
-void func_80055C88_56888(s32 messageId, char *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
-void func_80055E3C_56A3C(s32 playerNo);
-void func_80055E60_56A60(void);
-void func_80073410_74010(s16 arg0);
-void func_80074DB8_759B8(s32 arg0);
-void func_80074FAC_75BAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80075010_75C10(s32 arg0);
-void func_80062E10_63A10(s32 bgNo, s16 mapNo, s32 arg2, s32 unused);
-void func_80055980_56580(s16 *arg0);
-void func_80044D98_45998(void *arg0);
+extern BoardData mbBoardData;
 
-extern s32 D_800E210C_E2D0C;
-extern s16 D_800E2110_E2D10;
+extern s32 coasterExitOvlId;
+extern s16 coasterExitOvlEvent;
 
-extern void (*D_800DF718_E0318[14])(void); // item event hooks, set by the board overlays
+extern void (*MBItemSubFunctions[14])(void); // item event hooks, set by the board overlays
 
-extern s32 D_800DFE5C_E0A5C;
+extern s32 mbBackAnimNo;
 
-/* work of the process that func_80049ED4_4AAD4 starts to follow an object */
-typedef struct UnkStruct80049ED4 {
+/* work of the process that MBTrailCreate starts to follow an object */
+typedef struct MBTrail {
     /* 0x00 */ Process *process;
-    /* 0x04 */ Object *unk04;
+    /* 0x04 */ Object *object;
     /* 0x08 */ Object *target;
-    /* 0x0C */ Vec unk0C;
-    /* 0x18 */ f32 unk18;
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ u16 unk1E;
-} UnkStruct80049ED4;    /* 0x20 */
+    /* 0x0C */ Vec ofs;
+    /* 0x18 */ f32 scale;
+    /* 0x1C */ s16 type;
+    /* 0x1E */ u16 flags;
+} MBTrail;    /* 0x20 */
 
-UnkStruct80049ED4 *func_80049ED4_4AAD4(Object *target, s16 arg1);
-void func_80049F90_4AB90(UnkStruct80049ED4 *arg0);
+// src/512A0.c
+Object *MBKSuitCreate(void);
+void MBKSuitKill(void);
+void MBKSuitInit(void);
+void MBKSuitClose(void);
+void MBKSuitMotionSet(s16 motionNo, s32 attr);
+void MBKSuitMotionShiftSet(s16 motionNo, s16 start, s16 blendTime, s32 attr);
+void MBKSuitMasuPut(void);
+void MBKSuitMasuSet(s16 masuNo);
+void MBKSuitDispOn(void);
+
+// src/5F3B0.c
+void MBStatusAllSprHide(void);
+void MBStatusInit(void);
+void MBStatusClose(void);
+void MBStatusColorSet(u32 playerNo, s32 spaceType);
+s32 MBStatusColorGet(s32 playerNo);
+void MBStatusRankSet(s32 playerNo, s32 value);
+void MBStatusPosSet(s32 playerIndex, s16 x, s16 y);
+void MBStatusDispSideSet(s32 playerNo, s32 layout);
+void MBStatusSideSet(s32 playerNo, s32 posNo);
+s32 MBStatusDispMoveSet(s32 mode);
+s32 MBStatusMoveCheck(void);
+s32 MBStatusMgTypeGet(void);
+void MBVsSprCreate(void);
+void MBVsSprCreateY(f32 x, f32 y);
+void MBVsSprKill(void);
+void MBStatusPulseStart(s32 playerNo);
+void MBStatusPulseStop(s32 playerNo);
+void MBCoinTakeCreateSound(s32 playerIndex, s32 coinAmount, s32 soundF);
+void MBCoinTakeCreate(s32 playerNo, s32 coinAmount);
+void MBCoinTakeStop(); // one caller passes a different number of arguments
+s32 MBStatusHideCheck(void);
+void MBStatusHideAll(void);
+void MBStatusShowAll(void);
+void MBStatusDuelRivalSet(s32 playerNo);
+void MBStatusDuelMapInit(); // one caller passes a different number of arguments
+void MBStatusDuelClose(void);
+void MBStatusDuelPlayerSet(s32 playerNo1, s32 playerNo2);
+void MBStatusTradeFirstMove(void);
+void MBStatusTradeSecondMove(void);
+void coasterStatus_WorldCreate(void);
+void coasterStatus_LifeCreate(void);
+void coasterStatus_CoinCreate(void);
+void coasterStatus_Create(void);
+void coasterStatus_WorldKill(void);
+void coasterStatus_LifeKill(void);
+void coasterStatus_CoinKill(void);
+void coasterStatus_Kill(void);
+void MBStatusItemSprReinit(s32 playerNo);
+void MBStatusItemDispSetAll(s32 dispF);
+s32 MBStatusItemDispGet(s32 playerNo);
+void MBStatusItemOfsApply(s32 playerNo, f32 xOfs, f32 yOfs);
+void MBStatusItemSprPosGet(s32 playerNo, f32 *x, f32 *y);
+void MBStatusItemPosSet(s32 playerNo, s16 x, s16 y);
+void MBStatusItemTPLvlSet(s32 playerNo, s16 alpha);
+void MBStatusItemRotSet(s32 playerNo, f32 rot);
+
+// src/50E70.c
+MBGuide *MBGuideCreate(s32 *motions, s32 y);
+void MBGuideKill(MBGuide *guide);
+void MBGuidePosSet(MBGuide *guide, s16 winY, s16 ofsY);
+
+// src/4D660.c
+MBHelpWin *MBHelpWinCreate(s16 type, s16 y, u8 hideable);
+void MBHelpWinKill(MBHelpWin *work);
+void MBItemWarpBlockSwapInit(void);
+s32 sMBItemWarpBlockRivalGet(void);
+void MBItemWarpBlockSwapCreate(void);
+void MBItemHookSet(s32 idx, void (*func)());
+void MBItemSelExec(s32 playerNo);
+void MBItemViewExec(s32 playerNo);
+void MBItemDescExec(s32 playerNo);
+void MBItemKSuitWalkExec(void);
+void MBItemMajinLampStarExec(void);
+void MBItemKoopaBombGetExec(void);
+s32 MBItemKoopaBombCheck(void);
+void MBKoopaTurnStartExec(void);
+void MBKoopaTurnEndExec(void);
+void MBKoopaWalkExec(void);
+
+// src/58080.c
+s32 MBWinBlankCharCreate(s16 x, s16 y, s32 w, s32 h);
+void MBWinSpinOpen(s32 win);
+void MBWinSpinClose(s32 win);
+void MBWinComWaitSet(s32 speed);
+s32 MBWinComWaitGet(void);
+void MBWinInputWait(s32 winId, s32 playerNo);
+void MBWinInputTextWait(s32 winId, s32 playerNo);
+void MBWinPairInputWait(s32 winId, s32 playerNo1, s32 playerNo2);
+void MBWinAnyInputWait(s32 winId);
+void MBPlayerChoiceExec(s32 winId);
+void MBDlgWinChoiceWait(s32 winId);
+void MBTweenInit(void);
+void MBTweenStoppedKill(void);
+omObjData *MBTweenMoveCreate(s32 player, Vec *pos, s32 time, Object *target);
+omObjData *MBTweenArcCreate(s32 target, Vec *pos, s32 time, Vec *rot);
+omObjData *MBTweenTurnCreate(s32 player, Vec *target, s32 time, Object *model);
+void MBModelJumpSet(Object *obj, f32 speed, f32 gravity);
+void MBModelJumpWait(Object *obj);
+void MBCameraProcKill(void);
+s32 MBStarModelCreate(void);
+s32 MBCoinModelCreate(void);
+void MBMotionEndShiftInit(void);
+void MBMotionEndShiftClose(void);
+u32 MBMotionEndShiftSet(Object *model, s16 motion, s16 attr);
+void MBMotionShiftSetQuick(Object *obj, s16 motion, s32 attr);
+void MBModelMotionWait(Object *obj);
+void MBSprSlotInit(void);
+void MBSprSlotKill(s32 index);
+void MBSprSlotKillAll(void);
+s32 MBSprSlotCreate(s32 dataNum, u16 prio, s16 x, s16 y);
+void MBSprSlotPosSet(s32 index, s32 x, s16 y);
+void MBSprSlotTPLvlSet(s32 index, u8 alpha);
+void MBSprSlotScaleSet(s32 index, f32 x, f32 y);
+void MBSprSlotAttrSet(s32 index, s32 attr);
+void MBSprSlotAnmSpeedSet(s32 index, f32 speed);
+void MBSprSlotColorSet(s32 index, u8 r, u8 g, u8 b);
+void MBEffSlotInit(void);
+s32 MBEffSlotCreate(s32 dataNum, s16 count);
+void MBEffSlotStart(s32 index, f32 x, f32 y, f32 z, s16 mode);
+void MBEffSlotKill(s32 index);
+void MBTexAnimSlotInit(void);
+void MBTexAnimSlotKillAll(void);
+s32 MBCameraPosMoveStart(Vec *from, Vec *to, f32 speed);
+s32 MBPlayerRankGet(s32 player);
+void MBPlayerButtonWait(void);
+void MBMusicPauseFadeDown(void);
+s32 MBRand(f32 max);
+void MBPlayerVibrateSet(s32 player, s32 strength);
+s32 MBModelMoveStepKeep(Object *obj, Vec *target, f32 speed);
+s32 MBModelMoveStep(Object *obj, Vec *target, f32 speed);
+MBModelPath *MBModelPathCreate(Object *obj, f32 speed, u16 num, Vec *points);
+s32 MBModelPathStep(MBModelPath *p);
+s32 MBModelTurnStep(Object *obj, Vec *target, f32 speed);
+void MBCameraZoomPosMove(Vec *pos, f32 from, f32 to, u32 time);
+void MBModelHookSet(Object *obj, const char *hook, s16 model);
+void MBModelHookReset(s16 model);
+s32 MBWinBlankCreate(s32 x, s32 y, s16 w, s16 h);
+void MBGuideFaceCreate(Object *obj, s16 motion, s16 chr, s32 dataNum);
+void MBPlayerEyeMotionCreate(GW_PLAYER *player, s16 anim, s16 motion);
+void MBGuideFaceSet(Object *obj, s32 dataNum);
+void MBPlayerEyeMotionSet(GW_PLAYER *player, s16 motion);
+void MBGuideFaceStop(Object *obj);
+void MBGuideFaceStart(Object *obj);
+
+// src/4F650.c
+void MBTelopInit(void);
+void MBTelopClose(void);
+void MBTelopMgTypeCreate(s32 forceType);
+s32 MBTelopMgTypeStatGet(void);
+void MBTelopMgTypeKill(void);
+Process *MBTelopCreate(s32 playerNo);
+
+// src/57150.c
+void MBPlayerPosMasuSet(s16 playerNo, s16 spaceIdx);
+void MBVecDirGet(Vec *from, Vec *to, Vec *dir);
+void MBVecForwardSet(Vec *out);
+void MBPlayerForwardSet(s16 playerNo);
+void MBModelCameraFace(Object *obj);
+void MBPlayerMasuSwap(s16 playerNo1, s16 playerNo2);
+void MBPlayerMasuColorSet(s16 playerNo, s16 spaceType);
+s16 MBTotalStarGet(void);
+s16 MBRandCheck100(s8 percent);
+s16 MBTurnRemain(void);
+s16 MBPadStickTiltCheck(s16 padNo, f32 min);
+void MBWinComWaitSpeedSet(s16 index);
+Process *MBVecTurnCreate(Vec *from, Vec *to, Vec *out, s32 frames);
+void MBPlayerTurnMasu(s16 playerNo, s32 frames, s16 masuAbsIndex);
+Process *MBPlayerPosMoveCreate(Vec *from, Vec *to, Vec *outVec, s32 interpolationTime);
+void MBPlayerPosMoveSet(s16 playerNo, s32 interpolationFrameTotal);
+Process *MBPosStepCreate(Vec *from, Vec *to, Vec *out, f32 speed);
+Process *MBPosStepEndCreate(Vec *from, Vec *to, Vec *out, f32 speed);
+void MBMoveMasuSet(s16 playerNo, s16 link, s16 idx);
+void MBMoveNextMasuSet(s16 playerNo, s16 link, s16 idx);
+s32 MBStarGetExitCheck(void);
+void MBMasuStarModeSet(void);
+
+// src/67FA0.c
+void MBPlayerMapModelSet(void);
+void MBPlayerMapModelReset(void);
+void MBMapScrollExec(s32 padNo);
+
+// src/459D0.c
+void MBDebugPlayerStatPrint(s16 x, s16 y);
+void MBDebugTotalStarPrint(s16 x, s16 y);
+void MBDebugMgCountPrint(s16 x, s16 y);
+void MBDebugYobidasiPrint(s32 x, s16 y);
+void MBDebugStarPrint(s16 x, s16 y);
+void MBDebugTurnPrint(s16 x, s16 y);
+
+// src/43E90.c
+void MBModelInit(void);
+void MBModelClose(void);
+Object *MBModelCreate(u8 type, s32 *dataPtr);
+Object *MBModelFileCreate(s32 dataNum, s32 shadowDataNum, f32 scale, f32 shadowScale, s32 *motionList);
+void MBModelTempAllocFree(Object *object);
+void MBModelChange(Object *object, u8 type);
+Object *MBModelLinkCreate(Object *src);
+void MBModelDispOn(Object *object);
+void MBModelDispOff(Object *object);
+void MBModelKill(Object *object);
+void MBMotionSet(Object *object, s16 motionNo, u16 attr);
+void MBMotionShiftSet(Object *object, s16 motionNo, s32 start, s32 blendTime, u16 attr);
+u16 MBMotionCheck(Object *obj);
+omObjData *MBModelTurnCreate(Object *model, Vec *target, s32 frames);
+
+// src/5B9B0.c
+void sMBPauseGuideHeadSet(MBGuide *guide);
+void sMBPauseGuideMove(MBGuide *guide, s16 x);
+void MBPauseCreate(s32 padNo);
+s16 GetCurrentPlayerIndex(void);
+GW_PLAYER *BoardPlayerGet(s32 player);
+s32 MBPlayerComCheck(s16 player);
+void MBPlayerCoinAdd(s32 playerNo, s32 amount);
+s32 BoardSpaceGet(s32 playerNo, s32 coins);
+void MBPlayerMotionSet(s32 playerNo, s16 motionNo, u16 attr);
+void MBPlayerMotionShiftSet(s32 playerNo, s16 motionNo, s16 start, s16 blendTime, u16 attr);
+void MBPlayerComLevelReset(s32 playerNo);
+void MBPlayerModelCreate(s16 playerNo, s32 *motions, s32 type);
+void MBPlayerModelMotCreate(s16 playerNo, s32 *motionList);
+void MBPlayerModelDefaultCreate(s16 playerNo);
+void MBPlayerModelNoMotCreate(s16 playerNo);
+void MBPlayerModelKill(s16 playerIndex);
+void MBPlayerModelInit(void);
+void MBPlayerModelClose(void);
+void MBGuideStub(void);
+
+// src/54CB0.c
+void MBMasuInit(void);
+void MBMasuArrowAngleAdd(f32 angle);
+void MBMasuClose(void);
+void MBMasuBmpChange(s16 modeNo);
+void MBMasuStarSet(s32 starNo, s16 spaceIdx);
+s32 MBMasuCreate(s32 dirId, s32 fileId);
+void MBMasuKill(void);
+SpaceData *GetSpaceData(s16 spaceIdx);
+s16 MBMasuLinkMasuIdGet(u16 linkIdx, u16 spaceIdx);
+s16 MBMasuLinkNumGet(u16 linkIdx);
+void MBMasuLinkFind(s16 spaceIdx, s16 *link, s16 *index);
+s16 MBMasuLinkFindOther(s16 spaceIdx, s16 *linkNo, s16 *idxOut);
+void MBMasuTypeSet(s16 spaceIdx, s32 newSpaceType);
+void MBMasuPopStart(s16 spaceIdx);
+void MBMasuEventTblAdd(event_table_entry *tbl);
+s32 MBMasuEventCall(s16 spaceIdx, s16 type);
+void MBMasuEventResultSet(s32 result);
+void MBMasuCurSet(s16 spaceIdx);
+s16 MBMasuCurGet(void);
+s16 MBMasuKakusiBlockGet(u8 blockNo);
+void MBMasuBlockTblSet(s16 *tbl);
+void MBMasuBlockTblExtSet(s16 *tbl);
+
+// src/437E0.c
+f32 MBVecAngleGet(Vec *vec);
+void MBVecNormalize(Vec *vec);
+void MBVecRotateY(Vec *vec, f32 angle);
+f32 MBVecAngleBetweenGet(Vec *a, Vec *b);
+
+// src/5EF10.c
+void MBScissorFullSet(void);
+void MBScissorClosedSet(void);
+Process *MBScissorWipeOut(void);
+Process *MBScissorWipeIn(void);
+void MBSprSetInit(void);
+void MBSprSetCloseAll(void);
+MBSprSet *MBSprSetCreate(s16 memberNum, s16 type);
+void MBSprSetKill(MBSprSet *set);
+
+// src/74AA0.c
+void coaster_OvlCallInit(void);
+void coaster_OvlCallExec(void);
+void coaster_OvlEnd(void);
+void coaster_WorldStart(void);
+void coaster_ObjectSetup(s32 backNo, s16 masuNo);
+void coaster_Exit(void);
+void coaster_MapStart(s32 mode);
+void coaster_ExitOvlDataSet(s32 ovlId, s32 event, s32 wipeType, s32 fadeF);
+void coaster_ExitWorldSet(s32 world, s32 event, s32 wipeType, s32 musFadeF);
+void coaster_CarAngleModeSet(s32 mode);
+void coaster_ExitMapSet(void);
+void coaster_PosSave(void);
+void coaster_PosLoad(void);
+void coaster_WorkBackup(void);
+void coaster_WorkRestore(void);
+s32 coaster_FlagCheck(s32 flag);
+void coaster_FlagSet(s32 flag);
+void coaster_FlagClear(s32 flag);
+s32 coaster_BackupFlagCheck(s32 flag);
+void coaster_BackupFlagSet(s32 flag);
+void coaster_BackupFlagClear(s32 flag);
+void LightDebugOpen(void);
+void LightDebugClose(void);
+
+// src/41B20.c
+void MBArrowSelKill(MBArrowSel *sel);
+// Messages for MBArrowSelMesgSend; 0 and up pick the arrow with that number.
+enum {
+    MB_ARROW_NONE = -6, // no arrow is picked
+    MB_ARROW_CANCEL,
+    MB_ARROW_CONFIRM,
+    MB_ARROW_PREV,
+    MB_ARROW_NEXT
+};
+s32 MBArrowSelMesgSend(MBArrowSel *sel, s32 mesg);
+s32 MBArrowSelStart(MBArrowSel *sel, s16 playerNo, s32 flags);
+s32 MBArrowSelWait(MBArrowSel *work);
+MBArrowSel *sMBArrowSelSpacesCreate(s16 playerNo, s16 *spaces, s32 modelNo);
+MBArrowSel *MBArrowSelSpacesCreate(s16 playerNo, s16 *spaces);
+
+// src/4A500.c
+MBTrail *MBTrailCreate(Object *target, s16 param);
+void MBTrailStop(MBTrail *work);
+void MBTrailKillAll(void);
+
+// src/4ABB0.c
+void MBMgCallHisInit(void);
+void MBMgCallInit(void);
+void MBMgCallClose(void);
+void MBMgCallListCreate(s32 type);
+void MBMgCallListStart(void);
+void MBArrayShuffle(u8 *output, s32 count);
+Process *MBMgCallCreate(void);
+Process *MBMgCallBattleCreate(s32 playerNo);
+Process *MBMgCallTutorialCreate(void);
+void MBCoinChangeInit(void);
+void MBCoinChangeKillAll(void);
+void MBCoinChangeStatusCreate(s32 player, s32 coins);
+void MBCoinChangeCreate(s32 player, s32 coins);
+
+// src/63670.c
+void MBOvlCall(s32 overlayID, s16 event, s16 stat);
+void MBOvlCallInit(void);
+void MBOvlCallExec(void);
+void MBOvlBoardEnd(void);
+s16 MBOvlReturnCheck(void);
+void sMBOvlEventCall(s16 event);
+s32 MBGameModeGet(void);
+void MBObjectSetup(s32 bgNo, s16 mapNo, s32 mapArg, s32 unused);
+void MBExit(void);
+void MBExitHookSet(void (*arg0)(void));
+void MBBoardMusicNoSet(s32 value);
+s16 MBBoardMusicNoGet(void);
+void MBCameraFocusModeSet(s32 value);
+void MBCameraFocusStaticPosSet(Vec *pos);
+void MBCameraFocusVecSet(Vec *focus);
+void MBNextPlayerTurn(void);
+s32 MBLast5Check(void);
+void MBPlayerPosFixSet(s32 playerNo, s32 frames);
+s32 MBPlayerJumpCheck(s32 playerNo);
+s32 MBKettouExec(GW_PLAYER *player);
+void MBHelpBoardCreate(void);
+void MBHelpBoardKill(void);
+void MBGameModeWarpSet(void);
+void MBGameModeMajinLampSet(void);
+void MBStart(u32 startNo);
+void ovlEventCall(OvlEntrypoint *table, s16 event);
+void MBExitReloadSet(s16 wipeType);
+void MBExitWipeSet(s32 value);
+void MBExitOvlSet(s32 ovlId, s16 event, s16 wipeType);
+void MBExitReqSet(s32 unused);
+s16 MBExitTypeGet(void);
+void MBCameraViewSnap(Vec *pos);
+void MBPlayerVibrate(s16 playerIndex, s16 vibrationStrength);
+MBVibrateWork *MBPlayerVibrateObjCreate(s16 playerNo, s16 vibrateStrength, s32 sleepTime);
+void MBPlayerVibrateObjKill(MBVibrateWork *work);
+
+// src/743F0.c
+void coasterPause_Create(s32 playerNo);
+
+// src/426A0.c
+void MBMapFullInit(s32 backNo);
+void MBMapFullClose(void);
+s32 MBMapFullIconObjAdd(s8 type, Object *obj, s16 ofsX, s16 ofsY);
+void MBMapFullIconKill(s32 iconNo);
+void MBMapFullIconPosAdd(s8 type, Vec *pos, s16 ofsX, s16 ofsY);
+void MBMapFullExec(s32 playerPadNo);
+
+// src/69060.c
+void *HuMemHeapInit(void *ptr, u32 size);
+void *HuMemMemoryAlloc(HeapNode *heap, s32 size);
+void HuMemMemoryFree(void *ptr);
+void *HuMemMemoryRealloc(HeapNode *heap, void *mem, u32 new_size);
+u32 HuMemUsedMemorySizeGet(HeapNode *heap);
+u32 HuMemUsedMemoryBlockGet(HeapNode *heap);
+s32 HuMemMemoryAllocSizeGet(s32 value);
+
+// src/565E0.c
+void sMBDlgWinTextWait(s32 winId, s32 playerNo);
+s16 MBWinCreate(s16 portrait, s16 *size, s16 y);
+void MBWinInsertOpen(s32 mesNo, char *str0, u32 str1, u32 str2, u32 str3, u32 str4);
+void MBWinTextWait(s32 playerNo);
+void MBWinCloseKill(void);
+void MBDlgResultWinExec(s32 mesNo);
+void MBDlgWinExecY(s16 portrait, s32 mesNo, s32 y);
+void MBDlgWinExec(s32 portrait, s32 mesNo);
+void MBDlgWinExecAny(s16 portrait, s32 mesNo);
+void MBDlgWinExecYAny(s16 portrait, s32 mesNo, s16 y);
+void MBDlgWinCreate(s32 portrait, s32 mesNo);
+void MBDlgWinReopen(void);
+void MBDlgWinClose(void);
+void MBDlgWinKill(void);
+void sMBDlgWinInsertCreate(s16 portrait, u32 mess, s32 insert0, s32 insert1, s32 insert2, s32 insert3, s32 insert4, s16 winType);
+void MBDlgWinInsertCreate(s16 portrait, u32 mess, s32 insert0, s32 insert1, s32 insert2, s32 insert3, s32 insert4);
+void MBDlgWinInsertCreateYAny(s16 portrait, s32 mess, const char *insert0, const char *insert1, const char *insert2, const char *insert3, const char *insert4, s16 y);
+void MBDlgWinPromptWait(void);
+void MBDlgWinPromptWaitAny(void);
+void MBDlgWinTabWidthSet(s32 value);
+void MBDlgWinFlagInit(void);
+
+// src/45400.c
+s16 MBComTreeExec(DecisionTreeNonLeafNode *node);
+void MBItemSelNoSet(s32 (*func)(void));
+s32 MBComItemDecide(void);
+
+// src/51630.c
+void MBBackDataInit(u8 *romAddr);
+void MBBackStateInit(void);
+void MBBackClose(void);
+void MBBackLoad(s32 backNo);
+void MBBackKill(void);
+void MBBackDecodeFast(void);
+void MBBackDecodeSlow(void);
+void MBBackDecodeStart(void);
+void MBBackDecodeStop(void);
+void MBBackDecodeOff(void);
+f32 MBBackMdlScaleGet(void);
+f32 MBCameraZoomGet(void);
+void MBCameraZoomSet(f32 zoom);
+Process *MBCameraZoomMotStart(f32 zoom);
+void MBBackScaleProcKill(void);
+void MBCameraNearFarSet(f32 nearZ, f32 farZ);
+void MBCameraScrollDivSet(f32 div);
+f32 MBCameraScrollDivGet(void);
+u16 MBCameraPos3DSet(Vec *pos);
+u16 MBCameraPos2DSet(Vec2f *pos);
+void MBCameraPos3DGet(Vec2f *pos);
+void MBCameraPos2DGet(Vec2f *pos);
+void MBCamera3Dto2D(Vec *pos, Vec2f *screen);
+void MBBackTPLvlSet(u8 alpha);
+void MBCameraSpeedSet(f32 speed);
+f32 MBCameraSpeedGet(void);
+s32 MBCameraStopCheck(void);
+void MBBackAnimInit(void);
+void MBBackAnimCreate(s32 index);
+void MBBackAnimKill(void);
+void MBBackAnimClose(void);
+void MBBackAnimOn(void);
+void MBBackAnimOff(void);
+void MBBackAnimStart(void);
+void MBBackAnimStop(void);
+void MBBackHvqDataInit(void);
+void MBBackChange(s32 backNo);
+void MBCameraOffsetSet(s16 x, s16 y);
+void MBCameraScrPosSet(s16 x, s16 y);
+
+// src/46250.c
+void MBDiceSoundStart(s32 playerNo);
+void MBDiceValInit(void);
+void MBDiceInit(void);
+void MBDiceNumberSprCreate(s32 diceNo);
+void MBDiceNumberDisp(s32 playerNo);
+void MBDiceNumberObjKill(s32 playerNo);
+s32 MBDiceNumberKill(s32 playerNo);
+void MBDiceNumberDec(s32 playerNo);
+void MBDiceBlockDispOff(s32 playerNo);
+void MBDiceBlockHide(s32 playerNo);
+void MBDiceBlockDispOn(s32 playerNo);
+void MBDiceBlockShow(s32 playerNo);
+s16 MBDiceBlockCreate(s32 playerNo);
+void MBDiceBlockKill(s32 playerNo);
+void MBDiceKillAll(void);
+void MBDiceBlockHit(s32 diceNo);
+void MBDiceTurnOrderSet(void);
+void MBDiceValSet(s32 playerNo, s32 val);
+void MBDiceValForceSet(s32 playerNo, s32 val);
+s32 MBDiceValGet(s32 playerNo);
+s32 sMBDiceValEventGet(s32 diceNo);
+Process *MBDiceRollCreate(s32 playerNo);
+Process *MBDiceStarRollCreate(s32 playerNo);
+Process *MBKakusiStarCreate(s32 playerNo);
+Process *MBKakusiCoinCreate(s32 playerNo);
+u8 MBHitBlockWaitGet(void);
+void MBHitBlockWaitSet(void);
+void MBHitBlockWaitReset(void);
+void MBDiceSoundStop(s32 playerNo);
+void MBDiceSoundResume(s32 playerNo);
+void MBDiceModeSet(s8 mode);
+void MBDiceNumSet(s32 playerNo, s32 num);
+void MBMusicFadeUp(void);
+
+extern u8 mbMgColorTbl[]; // text color of each minigame's name
+extern s32 *mbGuideMotionTblTbl[]; // motion list of the guide on each board
+extern f32 mbGuideRotXTbl[]; // tilt of the guide on each board, in degrees
+extern s32 *mbPlayerMotionTbl[];
+extern s32 mbItemIconFileTbl[]; // small picture of each item
+extern s8 mbExplainSetting; // explanation setting of the last game, -1 if there was none
+extern s8 mbMesSpeedSetting; // message speed of the last game, -1 if there was none
+extern s32 mbTurnVoiceOffF; // the player whose turn it is can't call out with L
+extern s32 coasterFinalCnt; // counts frames in coasterFinal_ExitWait
+extern u8 omKeepSoundF;
+extern s16 mbSubMusId;
+extern Object *mbStarGuideObj; // the guide that stands next to the star
+extern u16 mbBattleCoins; // coins that the battle minigame is played for
+extern s16 mbMgNumBattle; // battle minigames played in this game
+extern s16 mbStatusMoveTime;
+extern s16 mbMgNum2vs2; // 2 vs 2 minigames played in this game
+extern Object *coasterCarObj;
+extern Vec2f mbStatusMoveAccel;
+extern s16 coasterMgIndex;
+extern s16 HuSprReplayHookModelId;
+extern s16 mbMgNumItem; // item minigames played in this game
+extern s16 coasterMgLevel;
+extern Vec2f mbVsSprVel;
+extern s16 mbMgNum1vs3; // 1 vs 3 minigames played in this game
+extern s16 kakusiMasuCoin;
+extern s16 kakusiMasuStar;
+extern s32 mbDiceMoveNum; // spaces that the player still has to move
+extern s16 mbMapFullStat;
+extern BoardStatus mbStatusData[]; // status boxes of the players
+extern s16 mbMgNum4P; // 4 player minigames played in this game
+extern s32 mbBackNo;
+extern MBMotionShift mbMotionEndShiftObjs[16];
 
 #endif

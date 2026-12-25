@@ -9,83 +9,85 @@
 
 #define GMES_STRMAX 16
 
-#define GMES_MES_0 0 // START (ALT?)
-#define GMES_MES_1 1 // START (ALT?)
-#define GMES_MES_2 2 // START (ALT?)
-#define GMES_MES_3 3
-#define GMES_MES_4 4
-#define GMES_MES_5 5
-#define GMES_MES_MG_START 6
-#define GMES_MES_7 7
-#define GMES_MES_8 8
-#define GMES_MES_9 9
-#define GMES_MES_10 10
-#define GMES_MES_11 11 // FINISH (ALT?)
-#define GMES_MES_12 12 // FINISH (ALT?)
-#define GMES_MES_13 13 // TIME UP
-#define GMES_MES_14 14
-#define GMES_MES_15 15
-#define GMES_MES_16 16
-#define GMES_MES_MG_FINISH 17
-#define GMES_MES_18 18
-#define GMES_MES_19 19
-#define GMES_MES_20 20
-#define GMES_MES_21 21
-#define GMES_MES_MG_WINNER 22
-#define GMES_MES_MG_LOSER 23
-#define GMES_MES_24 24
-#define GMES_MES_25 25
-#define GMES_MES_TIMER 10
-#define GMES_MES_MG_RECORD 27
-#define GMES_MES_28 28
-#define GMES_MES_29 29 // GAME_OVER
-#define GMES_MES_MG_WINNERS_2 30
-#define GMES_MES_31 31 // TIME UP (ALT?)
-#define GMES_MES_MG_DRAW 32
-#define GMES_MES_33 33 // GOAL
-#define GMES_MES_MG_WINNERS_3 34
-#define GMES_MES_MG_WINNERS_4 35
-#define GMES_MES_36 36 // GOT ITEM
-#define GMES_MES_37 37 // GOT ITEM?
+// Messages for GMesCreate. Mario Party 3 has other numbers.
+enum GMES_MES {
+    GMES_MES_START_A, // "START": the letters open vertically
+    GMES_MES_START_B, // "START", another animation
+    GMES_MES_START_C, // "START", another animation
+    GMES_MES_FINISH_A, // "FINISH"
+    GMES_MES_FINISH_B, // "FINISH", another animation
+    GMES_MES_FINISH_C, // "FINISH", bounces twice
+    GMES_MES_WINNER, // name of the character and "WON!"
+    GMES_MES_LOSER, // name of a character and "LOSES"; no minigame shows it
+    GMES_MES_TEXT_ZOOM, // given text that stretches in and shrinks out
+    GMES_MES_TEXT, // given text, shown still
+    GMES_MES_TIMER, // two digits that count down
+    GMES_MES_GREAT, // "GREAT!"
+    GMES_MES_BRAVO, // "BRAVO!"
+    GMES_MES_STRIKE, // "STRIKE!"
+    GMES_MES_RECORD, // "NEW RECORD"
+    GMES_MES_READY_GO, // "READY", then "GO!"
+    GMES_MES_GAME_OVER, // "GAME OVER"
+    GMES_MES_WINNERS_2, // two names and "WON!"
+    GMES_MES_TIME_UP, // "TIME UP"
+    GMES_MES_DRAW, // "DRAW"
+    GMES_MES_GOAL, // "GOAL"
+    GMES_MES_WINNERS_3, // three names and "WON!"
+    GMES_MES_WINNERS_4, // four names and "WON!"
+    GMES_MES_GOT_ITEM_A, // "GOT ITEM!"
+    GMES_MES_GOT_ITEM_B // "GOT ITEM", with a different mark
+};
 
 #define GMES_STAT_NONE 0
 #define GMES_STAT_EXIST (1 << 0)
+#define GMES_STAT_DONE (1 << 1) // the game may go on, although the message can still be seen
 #define GMES_STAT_KILL (1 << 2)
 
 typedef struct GAMEMES {
     /* 0x00 */ u8 mesNo;
     /* 0x01 */ u8 stat;
-    /* 0x02 */ s8 unk02;
-    /* 0x03 */ u8 unk03;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 unk18;
-    /* 0x1C */ s32 unk1C;
+    /* 0x02 */ s8 color;
+    /* 0x03 */ u8 alpha;
+    /* 0x04 */ s16 time;
+    /* 0x06 */ s16 maxTime;
+    /* 0x08 */ s16 step;
+    /* 0x0A */ s16 angle;
+    /* 0x0C */ s16 alphaAngle;
+    /* 0x0E */ s16 angleSpeed;
+    /* 0x10 */ f32 scaleBase;
+    /* 0x14 */ f32 velY;
+    /* 0x18 */ f32 bobAngle;
+    /* 0x1C */ void *str;
     /* 0x20 */ s16 strGId[16];
     /* 0x40 */ s16 strSprId[16];
-    /* 0x60 */ f32 unk60;
-    /* 0x64 */ f32 unk64;
-    /* 0x68 */ f32 unk68;
-    /* 0x6C */ f32 unk6C;
-    /* 0x70 */ f32 unk70;
+    /* 0x60 */ f32 x;
+    /* 0x64 */ f32 y;
+    /* 0x68 */ f32 scaleX;
+    /* 0x6C */ f32 scaleY;
+    /* 0x70 */ f32 rot;
 } GAMEMES;
 
-s16 func_800691FC_69DFC(s16 mesNo, ...);
-s16 func_8006A608_6B208(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
-void func_8006AE14_6BA14(GAMEMES *gMes);
-s32 func_80069538_6A138(void);
-void func_80059400_5A000(void);
+// src/69950.c
+void GMesInit(void);
+void GMesExec(Gfx **gfx);
+s16 GMesCreate(s16 mesNo, ...);
+s32 GMesStatGet(void);
+void GMesDurationSet(s16 mesId, s16 frames);
+void GMesPosSet(s16 mesId, f32 x, f32 y);
+void GMesKill(s16 mesId);
+void GMesClose(void);
+s32 GMesBusyCheck(void);
+void GMesDelaySet(s16 frames);
+void GMesGlyphKill(void);
+void GMesSprKill(GAMEMES *gMes);
+s16 GMesStrCreateFirst(GAMEMES *gMes, const char *str, u8 flags, s16 x, s16 y);
+s16 GMesStrCreateScale(GAMEMES *gMes, const char *str, u8 flags, s16 x, s16 y);
+void GMesKillAllSpr(GAMEMES *gMes);
+void GMesTimerValueSet(s16 value);
+void GMesTimerEnd(void);
+void GMesPreload(const void *str, s32 flags);
 
-void func_8006D4D0_6E0D0(s16);
-void func_8006D518_6E118(void);
-void func_8007273C_7333C(const s16*, s32);
-
-s16 func_800691FC_69DFC(s16 mesNo, ...);
+extern GAMEMES gMesData[];
+extern u8 omPauseDisableF;
 
 #endif

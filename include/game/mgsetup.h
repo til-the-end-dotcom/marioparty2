@@ -20,7 +20,7 @@ typedef struct PadSave {
 
 typedef struct CameraSetup {
     /* 0x00 */ Vec pos;
-    /* 0x0C */ Vec rot;
+    /* 0x0C */ Vec at; // the point it looks at
     /* 0x18 */ f32 fov;
     /* 0x1C */ s16 viewport[4];
     /* 0x24 */ s16 scissor[4];
