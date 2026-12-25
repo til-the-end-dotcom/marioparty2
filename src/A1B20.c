@@ -1,3 +1,17 @@
+/* libultra: audio/sndpsetfxmix.c. */
 #include "common.h"
+#include "PR/synthInternals.h"
+#include "PR/sndp.h"
+#include "libfuncs.h"
 
-INCLUDE_ASM("asm/nonmatchings/A1B20", alSndpSetFXMix);
+
+// Set the effect (reverb) mix of the current sound.
+void alSndpSetFXMix(HuSndpPlayer *sndp, u8 mix) {
+    HuSndpEvent evt;
+    HuSndpState *sState = sndp->sndState;
+
+    evt.common.type = AL_SNDP_FX_EVT;
+    evt.common.state = &sState[sndp->target];
+    evt.fx.mix = mix;
+    alEvtqPostEvent(&sndp->evtq, (ALEvent *)&evt, 0);
+}

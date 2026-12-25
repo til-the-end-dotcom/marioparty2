@@ -1,3 +1,7 @@
+/* libultra: audio/cspgetstate.c (Mario Party 3: src/2.0L). */
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/A0430", alCSPGetState);
+// Libultra alCSPGetState.
+s32 alCSPGetState(ALCSPlayer *seqp) {
+    return seqp->state;
+}

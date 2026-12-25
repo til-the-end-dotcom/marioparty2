@@ -1,3 +1,7 @@
+/* libultra: io/sptaskyield.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "PR/os_internal_rsp.h"
 
-INCLUDE_ASM("asm/nonmatchings/A6A20", osSpTaskYield);
+void osSpTaskYield(void) {
+    __osSpSetStatus(SP_SET_YIELD);
+}

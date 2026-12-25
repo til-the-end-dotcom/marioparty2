@@ -1,5 +1,9 @@
+/* libultra: libc/syncprintf.c (Mario Party 3: src/2.0L). */
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/A62F0", osSyncPrintf);
+void osSyncPrintf(const char *fmt, ...) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/A62F0", rmonPrintf);
+// Libultra: prints for the debugger. Empty in the finished game.
+void rmonPrintf(const char *fmt, ...) {
+}

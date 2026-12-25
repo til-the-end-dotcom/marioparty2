@@ -1,3 +1,9 @@
+/* libultra: audio/cspgetpan.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "types.h"
+#include "libfuncs.h"
 
-INCLUDE_ASM("asm/nonmatchings/A0340", alCSPGetChlPan);
+// Libultra alCSPGetChlPan.
+ALPan alCSPGetChlPan(ALCSPlayer *seqp, u8 chan) {
+    return seqp->chanState[chan].pan;
+}

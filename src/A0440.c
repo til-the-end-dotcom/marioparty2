@@ -1,3 +1,11 @@
+/* libultra: audio/cspplay.c. */
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/A0440", alCSPPlay);
+// Libultra alCSPPlay.
+void alCSPPlay(ALCSPlayer *seqp) {
+    ALEvent evt;
+
+    evt.type = AL_SEQP_PLAY_EVT;
+
+    alEvtqPostEvent(&seqp->evtq, &evt, 0);
+}

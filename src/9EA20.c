@@ -1,3 +1,111 @@
+/* libultra: io/devmgr.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "types.h"
+#include "PR/piint.h"
 
-INCLUDE_ASM("asm/nonmatchings/9EA20", __osDevMgrMain);
+typedef struct {
+    u32 active;
+    OSThread *thread;
+    OSMesgQueue *cmdQueue;
+    OSMesgQueue *evtQueue;
+    OSMesgQueue *acsQueue;
+    s32 (*dma)(s32, u32, void *, u32);
+    s32 (*edma)(OSPiHandle *, s32, u32, void *, u32);
+} OSDevMgr_;
+
+
+// GOTO-REVIEW: reads the second block. Tried: do and while with continue or break. With a real loop the compiler keeps the address 0xA4600010 in
+// a register for all rounds. The original loads it again.
+void __osDevMgrMain(void *args) {
+    OSIoMesg *mb;
+    OSMesg em;
+    OSMesg dummy;
+    s32 ret;
+    OSDevMgr_ *dm;
+    s32 messageSend;
+
+    messageSend = 0;
+    dm = (OSDevMgr_ *)args;
+    mb = NULL;
+    ret = 0;
+    while (TRUE) {
+        osRecvMesg(dm->cmdQueue, (OSMesg *)&mb, OS_MESG_BLOCK);
+        if (mb->piHandle != NULL && mb->piHandle->type == 2 &&
+            (mb->piHandle->transferInfo.cmdType == 0 || mb->piHandle->transferInfo.cmdType == 1)) {
+            __OSBlockInfo *blockInfo;
+            __OSTranxInfo *info;
+
+            info = &mb->piHandle->transferInfo;
+            blockInfo = &info->block[info->blockNum];
+            info->sectorNum = -1;
+            if (info->transferMode != 3) {
+                blockInfo->dramAddr = (void *)((u32)blockInfo->dramAddr - blockInfo->sectorSize);
+            }
+            if (info->transferMode == 2 && mb->piHandle->transferInfo.cmdType == 0) {
+                messageSend = 1;
+            } else {
+                messageSend = 0;
+            }
+            osRecvMesg(dm->acsQueue, &dummy, OS_MESG_BLOCK);
+            __osResetGlobalIntMask(0x00100401);
+            __osEPiRawWriteIo(mb->piHandle, 0x05000510, (info->bmCtlShadow | 0x80000000));
+        readblock1:
+            osRecvMesg(dm->evtQueue, &em, OS_MESG_BLOCK);
+            info = &mb->piHandle->transferInfo;
+            blockInfo = &info->block[info->blockNum];
+            if (blockInfo->errStatus == 29) {
+                u32 stat;
+
+                __osEPiRawWriteIo(mb->piHandle, 0x05000510, info->bmCtlShadow | 0x10000000);
+                __osEPiRawWriteIo(mb->piHandle, 0x05000510, info->bmCtlShadow);
+                osEPiRawReadIo(mb->piHandle, 0x05000508, &stat);
+                if (stat & 0x02000000) {
+                    __osEPiRawWriteIo(mb->piHandle, 0x05000510, info->bmCtlShadow | 0x01000000);
+                }
+                blockInfo->errStatus = 4;
+                IO_WRITE(PI_STATUS_REG, 2);
+                __osSetGlobalIntMask(0x00100C01);
+            }
+            osSendMesg(mb->hdr.retQueue, mb, OS_MESG_NOBLOCK);
+            if (messageSend == 1 && mb->piHandle->transferInfo.block[0].errStatus == 0) {
+                messageSend = 0;
+                goto readblock1;
+            }
+            osSendMesg(dm->acsQueue, NULL, OS_MESG_NOBLOCK);
+            if (mb->piHandle->transferInfo.blockNum == 1) {
+                osYieldThread();
+            }
+        } else {
+            switch (mb->hdr.type) {
+                case 11:
+                    osRecvMesg(dm->acsQueue, &dummy, OS_MESG_BLOCK);
+                    ret = dm->dma(OS_READ, mb->devAddr, mb->dramAddr, mb->size);
+                    break;
+                case 12:
+                    osRecvMesg(dm->acsQueue, &dummy, OS_MESG_BLOCK);
+                    ret = dm->dma(OS_WRITE, mb->devAddr, mb->dramAddr, mb->size);
+                    break;
+                case 15:
+                    osRecvMesg(dm->acsQueue, &dummy, OS_MESG_BLOCK);
+                    ret = dm->edma(mb->piHandle, OS_READ, mb->devAddr, mb->dramAddr, mb->size);
+                    break;
+                case 16:
+                    osRecvMesg(dm->acsQueue, &dummy, OS_MESG_BLOCK);
+                    ret = dm->edma(mb->piHandle, OS_WRITE, mb->devAddr, mb->dramAddr, mb->size);
+                    break;
+                case 10:
+                    osSendMesg(mb->hdr.retQueue, mb, OS_MESG_NOBLOCK);
+                    ret = -1;
+                    break;
+                default:
+                    ret = -1;
+                    break;
+            }
+            if (ret == 0) {
+                osRecvMesg(dm->evtQueue, &em, OS_MESG_BLOCK);
+                osSendMesg(mb->hdr.retQueue, mb, OS_MESG_NOBLOCK);
+                osSendMesg(dm->acsQueue, NULL, OS_MESG_NOBLOCK);
+            }
+        }
+    }
+}

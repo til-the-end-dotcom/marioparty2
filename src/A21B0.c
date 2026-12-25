@@ -1,3 +1,7 @@
+/* libultra: audio/syndelete.c (Mario Party 3: src/2.0L). */
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/A21B0", alSynDelete);
+// Libultra alSynDelete.
+void alSynDelete(ALSynth *drvr) {
+    drvr->head = 0;
+}

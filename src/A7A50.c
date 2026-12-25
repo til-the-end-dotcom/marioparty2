@@ -1,3 +1,15 @@
+/* libultra: io/visetmode.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "PR/viint.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/A7A50", osViSetMode);
+#define VI_STATE_MODE_UPDATED 0x01
+
+void osViSetMode(OSViMode *modep) {
+    register u32 saveMask = __osDisableInt();
+
+    __osViNext->modep = modep;
+    __osViNext->state = VI_STATE_MODE_UPDATED;
+    __osViNext->control = __osViNext->modep->comRegs.ctrl;
+    __osRestoreInt(saveMask);
+}

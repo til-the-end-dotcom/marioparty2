@@ -1,3 +1,14 @@
+/* libultra: io/epiwrite.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "types.h"
+#include "PR/piint.h"
 
-INCLUDE_ASM("asm/nonmatchings/9E740", osEPiWriteIo);
+
+s32 osEPiWriteIo(OSPiHandle *pihandle, u32 devAddr, u32 data) {
+    register s32 ret;
+
+    __osPiGetAccess();
+    ret = __osEPiRawWriteIo(pihandle, devAddr, data);
+    __osPiRelAccess();
+    return ret;
+}

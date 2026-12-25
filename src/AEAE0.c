@@ -1,3 +1,11 @@
+/* libultra: io/sprawwrite.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "PR/siint.h"
 
-INCLUDE_ASM("asm/nonmatchings/AEAE0", __osSpRawWriteIo);
+s32 __osSpRawWriteIo(u32 devAddr, u32 data) {
+    if (__osSiDeviceBusy()) {
+        return -1;
+    }
+    IO_WRITE(devAddr, data);
+    return 0;
+}

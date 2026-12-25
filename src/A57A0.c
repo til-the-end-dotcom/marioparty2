@@ -1,5 +1,43 @@
+/* libultra: gu/rotaterpy.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "libfuncs.h"
 
-INCLUDE_ASM("asm/nonmatchings/A57A0", guRotateRPYF);
+extern f32 guRotateRPYF_dtor;
 
-INCLUDE_ASM("asm/nonmatchings/A57A0", guRotateRPY);
+// Libultra guRotateRPYF: matrix that turns around three axes, in float.
+void guRotateRPYF(float mf[4][4], float r, float p, float h) {
+    float sinr;
+    float sinp;
+    float sinh;
+    float cosr;
+    float cosp;
+    float cosh;
+
+    r *= guRotateRPYF_dtor;
+    p *= guRotateRPYF_dtor;
+    h *= guRotateRPYF_dtor;
+    sinr = sinf(r);
+    cosr = cosf(r);
+    sinp = sinf(p);
+    cosp = cosf(p);
+    sinh = sinf(h);
+    cosh = cosf(h);
+    guMtxIdentF(mf);
+    mf[0][0] = cosp * cosh;
+    mf[0][1] = cosp * sinh;
+    mf[0][2] = -sinp;
+    mf[1][0] = sinr * sinp * cosh - cosr * sinh;
+    mf[1][1] = sinr * sinp * sinh + cosr * cosh;
+    mf[1][2] = sinr * cosp;
+    mf[2][0] = cosr * sinp * cosh + sinr * sinh;
+    mf[2][1] = cosr * sinp * sinh - sinr * cosh;
+    mf[2][2] = cosr * cosp;
+}
+
+// Libultra guRotateRPY: matrix that turns around three axes.
+void guRotateRPY(Mtx *m, float r, float p, float h) {
+    float mf[4][4];
+
+    guRotateRPYF(mf, r, p, h);
+    guMtxF2L(mf, m);
+}

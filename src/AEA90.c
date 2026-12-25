@@ -1,3 +1,11 @@
+/* libultra: io/sprawread.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "PR/siint.h"
 
-INCLUDE_ASM("asm/nonmatchings/AEA90", __osSpRawReadIo);
+s32 __osSpRawReadIo(u32 devAddr, u32 *data) {
+    if (__osSiDeviceBusy()) {
+        return -1;
+    }
+    *data = IO_READ(devAddr);
+    return 0;
+}

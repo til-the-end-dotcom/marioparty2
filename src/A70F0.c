@@ -1,3 +1,14 @@
+/* libultra: os/yieldthread.c (Mario Party 3: src/2.0L). */
 #include "common.h"
+#include "types.h"
+#include "PR/osint.h"
 
-INCLUDE_ASM("asm/nonmatchings/A70F0", osYieldThread);
+
+
+void osYieldThread(void) {
+    register u32 saveMask = __osDisableInt();
+
+    __osRunningThread->state = OS_STATE_RUNNABLE;
+    __osEnqueueAndYield(&__osRunQueue);
+    __osRestoreInt(saveMask);
+}

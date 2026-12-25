@@ -1,19 +1,367 @@
+/* libultra: audio/env.c and audio/filter.c. Mario Party 3: src/2.0L. */
 #include "common.h"
+#include "PR/synthInternals.h"
+#include "types.h"
 
-INCLUDE_ASM("asm/nonmatchings/AA720", alEnvmixerPull);
+extern s16 alEqPowerTbl[];
 
-INCLUDE_ASM("asm/nonmatchings/AA720", alEnvmixerParam);
+f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
-INCLUDE_ASM("asm/nonmatchings/AA720", _pullSubFrame);
+f64 _frexpf(f64 value, s32 *eptr);
+s16 _getRate(f64 vol, f64 tgt, s32 count, u16 *ratel);
 
-INCLUDE_ASM("asm/nonmatchings/AA720", _frexpf);
+Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
-INCLUDE_ASM("asm/nonmatchings/AA720", _ldexpf);
+// Libultra alEnvmixerPull.
+Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+    s16 inp;
+    s32 lastOffset;
+    s32 thisOffset = sampleOffset;
+    s32 samples;
+    s16 loutp = 0;
+    s32 fVol;
+    ALParam *thisParam;
 
-INCLUDE_RODATA("asm/nonmatchings/AA720", D_800D4640_D5240);
+    inp = 0;
 
-INCLUDE_ASM("asm/nonmatchings/AA720", _getRate);
+    while (e->ctrlList != NULL) {
+        lastOffset = thisOffset;
+        thisOffset = e->ctrlList->delta;
+        samples = thisOffset - lastOffset;
+        if (samples > outCount) {
+            break;
+        }
 
-INCLUDE_ASM("asm/nonmatchings/AA720", _getVol);
+        switch (e->ctrlList->type) {
+            case AL_FILTER_START_VOICE_ALT: {
+                ALStartParamAlt *param = (ALStartParamAlt *)e->ctrlList;
+                ALFilter *f = (ALFilter *)e;
+                s32 tmp;
 
-INCLUDE_ASM("asm/nonmatchings/AA720", alFilterNew);
+                if (param->unity) {
+                    (*f->setParam)(f, AL_FILTER_SET_UNITY_PITCH, 0);
+                }
+
+                (*f->setParam)(f, AL_FILTER_SET_WAVETABLE, param->wave);
+                (*f->setParam)(f, AL_FILTER_START, 0);
+
+                e->first = 1;
+                e->delta = 0;
+                e->segEnd = param->samples;
+
+                tmp = ((s32)param->volume * (s32)param->volume) >> 15;
+                e->volume = (s16)tmp;
+                e->pan = param->pan;
+                e->dryamt = alEqPowerTbl[param->fxMix];
+                e->wetamt = alEqPowerTbl[128 - param->fxMix - 1];
+
+                if (param->samples) {
+                    e->cvolL = 1;
+                    e->cvolR = 1;
+                } else {
+                    e->cvolL = (e->volume * alEqPowerTbl[e->pan]) >> 15;
+                    e->cvolR = (e->volume * alEqPowerTbl[128 - e->pan - 1]) >> 15;
+                }
+
+                if (f->source) {
+                    union {
+                        f32 f;
+                        s32 i;
+                    } data;
+
+                    data.f = param->pitch;
+                    (*f->source->setParam)(f->source, AL_FILTER_SET_PITCH, (void *)data.i);
+                }
+            } break;
+
+            case AL_FILTER_SET_FXAMT:
+            case AL_FILTER_SET_PAN:
+            case AL_FILTER_SET_VOLUME:
+                ptr = _pullSubFrame(e, &inp, &loutp, samples, sampleOffset, ptr);
+
+                if (e->delta >= e->segEnd) {
+                    e->ltgt = (e->volume * alEqPowerTbl[e->pan]) >> 15;
+                    e->rtgt = (e->volume * alEqPowerTbl[128 - e->pan - 1]) >> 15;
+                    e->delta = e->segEnd;
+                    e->cvolL = e->ltgt;
+                    e->cvolR = e->rtgt;
+                } else {
+                    e->cvolL = _getVol(e->cvolL, e->delta, e->lratm, e->lratl);
+                    e->cvolR = _getVol(e->cvolR, e->delta, e->rratm, e->rratl);
+                }
+
+                if (e->cvolL == 0) {
+                    e->cvolL = 1;
+                }
+                if (e->cvolR == 0) {
+                    e->cvolR = 1;
+                }
+
+                if (e->ctrlList->type == AL_FILTER_SET_PAN) {
+                    e->pan = (s16)e->ctrlList->data.i;
+                }
+
+                if (e->ctrlList->type == AL_FILTER_SET_VOLUME) {
+                    e->delta = 0;
+                    fVol = (e->ctrlList->data.i);
+                    fVol = (fVol * fVol) >> 15;
+                    e->volume = (s16)fVol;
+                    e->segEnd = e->ctrlList->moredata.i;
+                }
+
+                if (e->ctrlList->type == AL_FILTER_SET_FXAMT) {
+                    e->dryamt = alEqPowerTbl[e->ctrlList->data.i];
+                    e->wetamt = alEqPowerTbl[128 - e->ctrlList->data.i - 1];
+                }
+
+                e->first = 1;
+                break;
+
+            case AL_FILTER_START_VOICE: {
+                ALStartParam *sp = (ALStartParam *)e->ctrlList;
+
+                if (sp->unity) {
+                    (*e->filter.setParam)(&e->filter, AL_FILTER_SET_UNITY_PITCH, 0);
+                }
+
+                (*e->filter.setParam)(&e->filter, AL_FILTER_SET_WAVETABLE, sp->wave);
+                (*e->filter.setParam)(&e->filter, AL_FILTER_START, 0);
+            } break;
+
+            case AL_FILTER_STOP_VOICE:
+                ptr = _pullSubFrame(e, &inp, &loutp, samples, sampleOffset, ptr);
+                (*e->filter.setParam)(&e->filter, AL_FILTER_RESET, 0);
+                break;
+
+            case AL_FILTER_FREE_VOICE: {
+                ALSynth *drvr = &alGlobals->drvr;
+                ALFreeParam *param = (ALFreeParam *)e->ctrlList;
+
+                param->pvoice->offset = 0;
+                _freePVoice(drvr, param->pvoice);
+            } break;
+
+            default:
+                ptr = _pullSubFrame(e, &inp, &loutp, samples, sampleOffset, ptr);
+                (*e->filter.setParam)(&e->filter, e->ctrlList->type, (void *)e->ctrlList->data.i);
+                break;
+        }
+
+        loutp += (samples << 1);
+        outCount -= samples;
+
+        thisParam = e->ctrlList;
+        e->ctrlList = e->ctrlList->next;
+        if (e->ctrlList == NULL) {
+            e->ctrlTail = NULL;
+        }
+
+        __freeParam(thisParam);
+    }
+
+    ptr = _pullSubFrame(e, &inp, &loutp, outCount, sampleOffset, ptr);
+
+    if (e->delta > e->segEnd) {
+        e->delta = e->segEnd;
+    }
+
+    return ptr;
+}
+
+// Libultra alEnvmixerParam.
+s32 alEnvmixerParam(void *filter, s32 paramID, void *param) {
+    ALFilter *f = (ALFilter *)filter;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+
+    switch (paramID) {
+        case AL_FILTER_ADD_UPDATE:
+            if (e->ctrlTail) {
+                e->ctrlTail->next = (ALParam *)param;
+            } else {
+                e->ctrlList = (ALParam *)param;
+            }
+            e->ctrlTail = (ALParam *)param;
+            break;
+        case AL_FILTER_RESET:
+            e->first = 1;
+            e->motion = AL_STOPPED;
+            e->volume = 1;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_RESET, param);
+            }
+            break;
+        case AL_FILTER_START:
+            e->motion = AL_PLAYING;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_START, param);
+            }
+            break;
+        case AL_FILTER_SET_SOURCE:
+            f->source = (ALFilter *)param;
+            break;
+        default:
+            if (f->source) {
+                (*f->source->setParam)(f->source, paramID, param);
+            }
+            break;
+    }
+    return 0;
+}
+
+// Libultra _pullSubFrame.
+Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+    ALFilter *source = e->filter.source;
+
+    if (e->motion != AL_PLAYING || !outCount) {
+        return ptr;
+    }
+
+    ptr = (*source->handler)(source, inp, outCount, sampleOffset, p);
+
+    aSetBuffer(ptr++, A_MAIN, *inp, 0x440 + *outp, outCount << 1);
+    aSetBuffer(ptr++, A_AUX, 0x580 + *outp, 0x6C0 + *outp, 0x800 + *outp);
+
+    if (e->first) {
+        e->first = 0;
+
+        e->ltgt = (e->volume * alEqPowerTbl[e->pan]) >> 15;
+        e->lratm = _getRate((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &(e->lratl));
+        e->rtgt = (e->volume * alEqPowerTbl[128 - e->pan - 1]) >> 15;
+        e->rratm = _getRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &(e->rratl));
+
+        aSetVolume(ptr++, A_VOL | A_LEFT, e->cvolL, 0, 0);
+        aSetVolume(ptr++, A_VOL | A_RIGHT, e->cvolR, 0, 0);
+        aSetVolume(ptr++, A_RATE | A_LEFT, e->ltgt, e->lratm, e->lratl);
+        aSetVolume(ptr++, A_RATE | A_RIGHT, e->rtgt, e->rratm, e->rratl);
+        aSetVolume(ptr++, A_AUX, e->dryamt, 0, e->wetamt);
+        aEnvMixer(ptr++, A_INIT | A_AUX, osVirtualToPhysical(e->state));
+    } else {
+        aEnvMixer(ptr++, A_CONTINUE | A_AUX, osVirtualToPhysical(e->state));
+    }
+
+    *inp += (outCount << 1);
+    e->delta += outCount;
+
+    return ptr;
+}
+
+// Libultra _frexpf.
+f64 _frexpf(f64 value, s32 *eptr) {
+    f64 absvalue;
+
+    *eptr = 0;
+    if (value == 0.0) {
+        return value;
+    }
+
+    absvalue = (value > 0.0) ? value : -value;
+
+    for (; absvalue >= 1.0; absvalue *= 0.5) {
+        ++*eptr;
+    }
+    for (; absvalue < 0.5; absvalue += absvalue) {
+        --*eptr;
+    }
+
+    return (value > 0.0) ? absvalue : -absvalue;
+}
+
+// Libultra _ldexpf.
+f64 _ldexpf(f64 in, s32 ex) {
+    if (ex != 0) {
+        in *= (f64)(1 << ex);
+    }
+    return in;
+}
+
+// Libultra _getRate.
+s16 _getRate(f64 vol, f64 tgt, s32 count, u16 *ratel) {
+    s16 s;
+    f64 invn = 1.0 / count, eps, a, fs, mant;
+    s32 i_invn, ex, indx;
+
+    if (count == 0) {
+        if (tgt >= vol) {
+            *ratel = 0xFFFF;
+            return 0x7FFF;
+        } else {
+            *ratel = 0;
+            return 0;
+        }
+    }
+
+    if (tgt < 1.0) {
+        tgt = 1.0;
+    }
+    if (vol <= 0) {
+        vol = 1;
+    }
+
+    {
+        f64 logtab[8] = { -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804 };
+
+        a = tgt / vol;
+        i_invn = (s32)(0x40000000 * invn);
+        mant = _frexpf(a, &ex);
+        indx = (s32)(mant * 16);
+        eps = (logtab[indx - 8] + ex) * 0.693147180559945286 / 0x40000000 + 1.0;
+        fs = 1.0;
+
+        while (i_invn) {
+            if (i_invn & 1) {
+                fs *= eps;
+            }
+            eps *= eps;
+            i_invn >>= 1;
+        }
+    }
+
+    fs *= fs;
+    fs *= fs;
+    fs *= fs;
+
+    s = (s16)fs;
+    *ratel = (s32)(0xFFFF * (fs - (f32)s));
+
+    return s;
+}
+
+// Libultra _getVol.
+f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel) {
+    f32 r;
+    f32 a;
+    s32 i;
+
+    samples >>= 3;
+    if (samples == 0) {
+        return ivol;
+    }
+    r = ((f32)(ratem << 16) + (f32)ratel) / 65536;
+    a = 1.0;
+    for (i = 0; i < 32; i++) {
+        if (samples & 1) {
+            a *= r;
+        }
+        samples >>= 1;
+        if (samples == 0) {
+            break;
+        }
+        r *= r;
+    }
+    ivol *= a;
+    return ivol;
+}
+
+// Libultra alFilterNew.
+void alFilterNew(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type) {
+    f->source = NULL;
+    f->handler = h;
+    f->setParam = s;
+    f->inp = 0;
+    f->outp = 0;
+    f->type = type;
+}
