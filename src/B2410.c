@@ -1,3 +1,8 @@
+/* KMC math library: hook for math errors (matherr). It does nothing. */
 #include "common.h"
+#include "libm_except.h"
 
-INCLUDE_ASM("asm/nonmatchings/B2410", _mathErrorHook);
+// matherr: returning 0 lets the caller set errno
+s32 _mathErrorHook(MathException *exception) {
+    return 0;
+}

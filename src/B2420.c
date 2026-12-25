@@ -1,3 +1,9 @@
+/* KMC math library: square root of a double. */
 #include "common.h"
+#include "types.h"
+#include "libfuncs.h"
 
-INCLUDE_ASM("asm/nonmatchings/B2420", kmc_sqrt);
+// Square root of a double.
+f64 kmc_sqrt(f64 x) {
+    return __builtin_fsqrt(x);
+}

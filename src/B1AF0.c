@@ -1,5 +1,43 @@
+/* KMC C library: memset.c (Mario Party 3: src/libkmc). */
 #include "common.h"
+#include "libfuncs.h"
 
-INCLUDE_ASM("asm/nonmatchings/B1AF0", memset);
+// Fills memory with a byte.
+void *memset(void *dst, int c, unsigned int n) {
+    u8 *p;
+    unsigned int words;
 
-INCLUDE_ASM("asm/nonmatchings/B1AF0", setmem);
+    if (n != 0) {
+        c &= 0xFF;
+        c |= c << 8;
+        c |= c << 16;
+        p = dst;
+        if ((u32)dst & 1) {
+            *p++ = c;
+            n--;
+        }
+        if (n >= 2 && ((u32)p & 2)) {
+            *(u16 *)p = c;
+            p += 2;
+            n -= 2;
+        }
+        words = n >> 2;
+        while (words--) {
+            *(u32 *)p = c;
+            p += 4;
+        }
+        if (n & 2) {
+            *(u16 *)p = c;
+            p += 2;
+        }
+        if (n & 1) {
+            *p = c;
+        }
+    }
+    return dst;
+}
+
+// Fills memory with a byte.
+void setmem(void *dst, unsigned int n, int c) {
+    memset(dst, c, n);
+}
