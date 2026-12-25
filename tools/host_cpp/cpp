@@ -1,0 +1,14 @@
+#!/bin/sh
+# Stand-in for GCC 2.7.2's own preprocessor. That one is a 32-bit program and fails with
+# "Value too large for defined data type" on Windows drives (/mnt/c), whose file IDs need 64 bits.
+# This runs the system's 64-bit preprocessor instead. GCC 2.7.2 still does the compiling.
+# Called by tools/gcc_2.7.2/gcc as: cpp -lang-c [options] input output
+for arg do
+    shift
+    case "$arg" in
+        -lang-c|'-$') ;;
+        *) set -- "$@" "$arg" ;;
+    esac
+done
+unset COMPILER_PATH  # otherwise the system cpp would run the old cc1
+exec /usr/bin/cpp -nostdinc -std=gnu90 -w "$@"

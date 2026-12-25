@@ -10,3 +10,5 @@ ctx.c
 __pycache__
 venv/
 tools/ido_recomp/
+install.log
+baserom.tmp

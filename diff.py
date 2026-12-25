@@ -261,12 +261,11 @@ import time
 
 MISSING_PREREQUISITES = (
     "Missing prerequisite python module {}. "
-    "Run `python3 -m pip install --user colorama ansiwrap watchdog python-Levenshtein cxxfilt` to install prerequisites (cxxfilt only needed with --source)."
+    "Run `python3 -m pip install --user colorama watchdog python-Levenshtein cxxfilt` to install prerequisites (cxxfilt only needed with --source)."
 )
 
 try:
     from colorama import Fore, Style, Back  # type: ignore
-    import ansiwrap  # type: ignore
     import watchdog  # type: ignore
 except ModuleNotFoundError as e:
     fail(MISSING_PREREQUISITES.format(e.name))
@@ -582,7 +581,7 @@ def dump_binary() -> Tuple[str, ObjdumpCommand, ObjdumpCommand]:
 
 def ansi_ljust(s: str, width: int) -> str:
     """Like s.ljust(width), but accounting for ANSI colors."""
-    needed: int = width - ansiwrap.ansilen(s)
+    needed: int = width - len(re.sub(r"\x1b\[[0-9;]*m", "", s))
     if needed > 0:
         return s + " " * needed
     else:

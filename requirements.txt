@@ -1,13 +1,12 @@
 ninja_syntax
-#temporary until splat 0.39.2 releases
-splat64[mips] @ git+https://github.com/Rainchus/splat.git@rework_bss_size
+#temporary until splat 0.39.2 releases (the commit is the branch rework_bss_size)
+splat64[mips] @ git+https://github.com/Rainchus/splat.git@78c21c6d29f82ceb45301f1d501cb665a71a6b12
 #splat64[mips]==0.39.2
 
 spimdisasm==1.40.0
 GitPython
 colour
 colorama
-ansiwrap
 watchdog
 python-Levenshtein
 cxxfilt
