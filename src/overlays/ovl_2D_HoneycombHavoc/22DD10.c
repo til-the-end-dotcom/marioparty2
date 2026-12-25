@@ -1,7 +1,34 @@
+/*
+ * Honeycomb Havoc: helpers.
+ * Camera and leaving the game.
+ */
 #include "common.h"
+#include "engine/pad.h"
+#include "game/mgobj.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/22DD10", honeycombHavoc_CameraSet);
+// Sets the camera.
+void honeycombHavoc_CameraSet(f32 fov, f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
+    omCameraInit(1);
+    omCameraViewAdd();
+    CZoom = zoom;
+    CRot.x = rotX;
+    CRot.y = rotY;
+    CRot.z = rotZ;
+    Center.x = x;
+    Center.y = y;
+    Center.z = z;
+    gCameraList->fov = fov;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/22DD10", honeycombHavoc_PadUnused);
+// Has no effect: a loop over the controllers without anything in it.
+void honeycombHavoc_PadUnused(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_HoneycombHavoc/22DD10", honeycombHavoc_GameExit);
+    for (i = 0; i < gNumOfControllers; i++) {
+    }
+}
+
+// Leaves the minigame.
+void honeycombHavoc_GameExit(void) {
+    omOvlReturnEx(1);
+}
